@@ -11,6 +11,7 @@
 		"sources": "https://github.com/sotadevop/storyquest"
 	},
 	"license": "All-Rights-Reserved",
+	"icon": "assets/storyquest/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [

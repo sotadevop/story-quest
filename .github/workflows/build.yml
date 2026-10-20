@@ -64,6 +64,7 @@ jobs:
                    io/github/sotadevop/storyquest/client/QuestJournalScreen.class \
                    io/github/sotadevop/storyquest/client/QuestHud.class \
                    io/github/sotadevop/storyquest/client/ModMenuIntegration.class \
+                   assets/storyquest/icon.png \
                    assets/storyquest/lang/en_us.json \
                    data/storyquest/storyquest/questline/start.json \
                    data/storyquest/tags/item/torches.json \

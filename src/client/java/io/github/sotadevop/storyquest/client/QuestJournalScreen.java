@@ -13,6 +13,7 @@ import java.util.Optional;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -40,6 +41,7 @@ public final class QuestJournalScreen extends Screen {
 	private static final int QUEST_ROW = 13;
 	private static final int SCROLL_STEP = 12;
 	private static final int OUTLINE = 0xFF000000;
+	private static final int TRACK_BUTTON_HEIGHT = 20;
 
 	private static final int LINES = 0;
 	private static final int QUESTS = 1;
@@ -74,6 +76,10 @@ public final class QuestJournalScreen extends Screen {
 	private final Area[] columns = new Area[3];
 	private final List<Hit> hits = new ArrayList<>();
 
+	/** A real vanilla button: hover border, click sound, Tab focus and narration come for free. */
+	private Button trackButton;
+	private String trackButtonQuest;
+
 	public QuestJournalScreen() {
 		super(Component.literal("Quest Journal"));
 	}
@@ -81,6 +87,17 @@ public final class QuestJournalScreen extends Screen {
 	@Override
 	public boolean isPauseScreen() {
 		return false;
+	}
+
+	@Override
+	protected void init() {
+		// Positioned every frame in drawDetail, because it follows the details column.
+		trackButton = addRenderableWidget(Button.builder(Component.literal("Track quest"), button -> {
+			if (trackButtonQuest != null) {
+				ClientPlayNetworking.send(new TrackQuestPayload(trackButtonQuest));
+			}
+		}).bounds(0, 0, 100, TRACK_BUTTON_HEIGHT).build());
+		trackButton.visible = false;
 	}
 
 	// ------------------------------------------------------------------ selection
@@ -121,6 +138,8 @@ public final class QuestJournalScreen extends Screen {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
 		hits.clear();
+		trackButton.visible = false; // shown again by drawDetail if the selected quest can be tracked
+		trackButtonQuest = null;
 		JournalTheme t = JournalTheme.current();
 		QuestBook book = ClientQuests.book();
 		QuestProgress progress = ClientQuests.progress();
@@ -281,7 +300,7 @@ public final class QuestJournalScreen extends Screen {
 		boolean open = line.map(l -> Unlocks.isAvailable(l, quest, progress)).orElse(false);
 
 		// The Track button stays visible at the bottom; the text above it scrolls.
-		int buttonHeight = open ? 18 : 0;
+		int buttonHeight = open ? TRACK_BUTTON_HEIGHT + 4 : 0;
 		Area area = new Area(column.x0(), column.y0(), column.x1(), column.y1() - buttonHeight);
 		int x = area.x0() + 2;
 		int width = area.width() - 4;
@@ -317,8 +336,12 @@ public final class QuestJournalScreen extends Screen {
 
 		if (open) {
 			boolean tracked = ClientQuests.tracking().isTracked(quest.id());
-			button(g, t, column.x0(), column.y1() - 16, column.width(), 16, tracked ? "Tracking" : "Track", tracked,
-				() -> ClientPlayNetworking.send(new TrackQuestPayload(quest.id())));
+			trackButton.setX(column.x0());
+			trackButton.setY(column.y1() - TRACK_BUTTON_HEIGHT);
+			trackButton.setWidth(column.width());
+			trackButton.setMessage(Component.literal(tracked ? "Stop tracking" : "Track quest"));
+			trackButton.visible = true;
+			trackButtonQuest = quest.id();
 		}
 	}
 
@@ -433,19 +456,6 @@ public final class QuestJournalScreen extends Screen {
 	private static void selectedRow(GuiGraphicsExtractor g, JournalTheme t, int x, int y, int w, int h) {
 		g.fill(x, y, x + w, y + h, t.selected());
 		g.outline(x, y, w, h, 0xFFFFFFFF);
-	}
-
-	private void button(GuiGraphicsExtractor g, JournalTheme t, int x, int y, int w, int h, String label,
-			boolean pressed, Runnable action) {
-		if (pressed) {
-			raised(g, x, y, w, h, t.inset(), t.insetDark(), t.insetLight());
-			g.outline(x - 1, y - 1, w + 2, h + 2, 0xFFFFFFFF);
-		} else {
-			g.outline(x - 1, y - 1, w + 2, h + 2, OUTLINE);
-			raised(g, x, y, w, h, t.button(), t.buttonLight(), t.buttonDark());
-		}
-		g.text(font, label, x + (w - font.width(label)) / 2, y + (h - 8) / 2, 0xFFFFFFFF, true);
-		hits.add(new Hit(x, y, x + w, y + h, action));
 	}
 
 	private static void check(GuiGraphicsExtractor g, int x, int y, int color) {
