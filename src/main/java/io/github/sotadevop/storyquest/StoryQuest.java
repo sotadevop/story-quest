@@ -1,9 +1,12 @@
 package io.github.sotadevop.storyquest;
 
 import io.github.sotadevop.storyquest.network.QuestBookPayload;
+import io.github.sotadevop.storyquest.network.QuestCompletedPayload;
+import io.github.sotadevop.storyquest.network.TrackQuestPayload;
 import io.github.sotadevop.storyquest.progress.LiveStatus;
 import io.github.sotadevop.storyquest.progress.QuestProgress;
 import io.github.sotadevop.storyquest.progress.QuestTracker;
+import io.github.sotadevop.storyquest.progress.Tracking;
 import io.github.sotadevop.storyquest.quest.QuestLoader;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -24,7 +27,10 @@ public final class StoryQuest implements ModInitializer {
 	public void onInitialize() {
 		QuestProgress.register();
 		LiveStatus.register();
+		Tracking.register();
 		QuestBookPayload.register();
+		QuestCompletedPayload.register();
+		TrackQuestPayload.register();
 		DataResourceLoader.get().registerReloadListener(QuestLoader.ID, new QuestLoader());
 		QuestTracker.register();
 		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) ->

@@ -45,6 +45,12 @@ public final class QuestBook {
 		return Optional.ofNullable(lineOfQuest.get(questId));
 	}
 
+	/** The line a quest belongs to, with its data. */
+	public Optional<Line> lineFor(String questId) {
+		Identifier id = lineOfQuest.get(questId);
+		return lines.stream().filter(line -> line.id().equals(id)).findFirst();
+	}
+
 	public int questCount() {
 		return quests.size();
 	}

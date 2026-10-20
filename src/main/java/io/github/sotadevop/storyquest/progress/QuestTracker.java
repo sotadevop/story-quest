@@ -1,5 +1,6 @@
 package io.github.sotadevop.storyquest.progress;
 
+import io.github.sotadevop.storyquest.network.QuestCompletedPayload;
 import io.github.sotadevop.storyquest.quest.Quest;
 import io.github.sotadevop.storyquest.quest.QuestBook;
 import io.github.sotadevop.storyquest.quest.QuestLoader;
@@ -7,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -72,8 +74,13 @@ public final class QuestTracker {
 		QuestProgress after = before.withCompleted(quest.id());
 		player.setAttached(QuestProgress.ATTACHMENT, after);
 
-		player.sendSystemMessage(Component.literal("Quest complete: ").withStyle(ChatFormatting.GOLD)
-			.append(Component.literal(quest.title()).withStyle(ChatFormatting.YELLOW)));
+		// Players with the mod get a toast; anyone else (e.g. a vanilla client) gets a chat line.
+		if (ServerPlayNetworking.canSend(player, QuestCompletedPayload.TYPE)) {
+			ServerPlayNetworking.send(player, new QuestCompletedPayload(quest.id()));
+		} else {
+			player.sendSystemMessage(Component.literal("Quest complete: ").withStyle(ChatFormatting.GOLD)
+				.append(Component.literal(quest.title()).withStyle(ChatFormatting.YELLOW)));
+		}
 
 		for (QuestBook.Line line : book.lines()) {
 			if (!Unlocks.isLineUnlocked(line, before) && Unlocks.isLineUnlocked(line, after)) {
@@ -96,5 +103,6 @@ public final class QuestTracker {
 	public static void reset(ServerPlayer player) {
 		player.setAttached(QuestProgress.ATTACHMENT, QuestProgress.EMPTY);
 		player.setAttached(LiveStatus.ATTACHMENT, LiveStatus.EMPTY);
+		player.setAttached(Tracking.ATTACHMENT, Tracking.NONE);
 	}
 }
