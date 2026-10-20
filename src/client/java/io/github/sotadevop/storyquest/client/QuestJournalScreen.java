@@ -146,8 +146,9 @@ public final class QuestJournalScreen extends Screen {
 
 		int top = y0 + PAD + HEADER;
 		int bottom = y0 + h - PAD;
-		int leftWidth = Math.max(100, w * 28 / 100);
-		int midWidth = Math.max(110, w * 30 / 100);
+		// Proportional widths with small minimums, so the details column keeps room on small windows.
+		int leftWidth = Math.max(80, w * 27 / 100);
+		int midWidth = Math.max(90, w * 29 / 100);
 		columns[LINES] = new Area(x0 + PAD, top, x0 + PAD + leftWidth, bottom);
 		columns[QUESTS] = new Area(columns[LINES].x1() + 7, top, columns[LINES].x1() + 7 + midWidth, bottom);
 		columns[DETAIL] = new Area(columns[QUESTS].x1() + 7, top, x0 + w - PAD, bottom);

@@ -9,6 +9,7 @@ import net.minecraft.util.FormattedCharSequence;
 final class Text {
 
 	private static final String ELLIPSIS = "...";
+	private static final int MIN_WRAP_WIDTH = 40;
 
 	private Text() {
 	}
@@ -23,6 +24,7 @@ final class Text {
 
 	/** Word-wraps text (line breaks in the text are kept) into lines of at most the given width. */
 	static List<FormattedCharSequence> wrap(Font font, String text, int width) {
-		return font.split(Component.literal(text), width);
+		// A tiny window can make columns very narrow; never ask the splitter for a width below one word.
+		return font.split(Component.literal(text), Math.max(width, MIN_WRAP_WIDTH));
 	}
 }
