@@ -1,15 +1,30 @@
 package io.github.sotadevop.storyquest;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import io.github.sotadevop.storyquest.progress.GoalChecker;
+import io.github.sotadevop.storyquest.progress.QuestProgress;
+import io.github.sotadevop.storyquest.progress.QuestTracker;
+import io.github.sotadevop.storyquest.progress.Unlocks;
+import io.github.sotadevop.storyquest.quest.Quest;
 import io.github.sotadevop.storyquest.quest.QuestBook;
 import io.github.sotadevop.storyquest.quest.QuestLoader;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 
 /**
- * /storyquest info: lists the loaded questlines. Read-only, so every player may use it.
- * Mainly for checking that quest files load correctly.
+ * /storyquest info       loaded questlines (everyone)
+ * /storyquest progress   your progress and unlocked quests (everyone)
+ * /storyquest reset      clears your progress (needs cheats / operator)
+ * /storyquest complete <quest>   completes a quest for you (needs cheats / operator)
+ *
+ * <p>reset and complete are testing tools; they need the same permission as /give.
  */
 final class StoryQuestCommand {
 
@@ -18,17 +33,83 @@ final class StoryQuestCommand {
 
 	static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal(StoryQuest.MOD_ID)
-			.then(Commands.literal("info").executes(context -> {
-				CommandSourceStack source = context.getSource();
-				QuestBook book = source.getServer().getOrThrow(QuestLoader.BOOK);
+			.then(Commands.literal("info").executes(StoryQuestCommand::info))
+			.then(Commands.literal("progress").executes(StoryQuestCommand::progress))
+			.then(Commands.literal("reset")
+				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.executes(StoryQuestCommand::reset))
+			.then(Commands.literal("complete")
+				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.then(Commands.argument("quest", StringArgumentType.word())
+					.suggests((context, builder) -> SharedSuggestionProvider.suggest(
+						book(context.getSource()).lines().stream()
+							.flatMap(line -> line.data().quests().stream())
+							.map(Quest::id), builder))
+					.executes(StoryQuestCommand::complete))));
+	}
 
-				source.sendSuccess(() -> Component.literal(
-					"StoryQuest: " + book.lines().size() + " questlines, " + book.questCount() + " quests"), false);
-				for (QuestBook.Line line : book.lines()) {
-					source.sendSuccess(() -> Component.literal(
-						"- " + line.data().title() + " (" + line.data().quests().size() + ")"), false);
+	private static QuestBook book(CommandSourceStack source) {
+		return source.getServer().getOrThrow(QuestLoader.BOOK);
+	}
+
+	private static int info(CommandContext<CommandSourceStack> context) {
+		CommandSourceStack source = context.getSource();
+		QuestBook book = book(source);
+		source.sendSuccess(() -> Component.literal(
+			"StoryQuest: " + book.lines().size() + " questlines, " + book.questCount() + " quests"), false);
+		for (QuestBook.Line line : book.lines()) {
+			source.sendSuccess(() -> Component.literal(
+				"- " + line.data().title() + " (" + line.data().quests().size() + ")"), false);
+		}
+		return book.questCount();
+	}
+
+	private static int progress(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+		CommandSourceStack source = context.getSource();
+		ServerPlayer player = source.getPlayerOrException();
+		QuestBook book = book(source);
+		QuestProgress progress = QuestTracker.progressOf(player);
+
+		long done = book.lines().stream().flatMap(l -> l.data().quests().stream())
+			.filter(q -> progress.isDone(q.id())).count();
+		source.sendSuccess(() -> Component.literal(
+			"Completed " + done + " / " + book.questCount() + " quests").withStyle(ChatFormatting.GOLD), false);
+
+		for (QuestBook.Line line : book.lines()) {
+			if (!Unlocks.isLineUnlocked(line, progress)) {
+				continue;
+			}
+			long lineDone = line.data().quests().stream().filter(q -> progress.isDone(q.id())).count();
+			source.sendSuccess(() -> Component.literal(
+				line.data().title() + ": " + lineDone + " / " + line.data().quests().size()), false);
+			for (Quest quest : line.data().quests()) {
+				if (Unlocks.isAvailable(line, quest, progress)) {
+					GoalChecker.Status status = GoalChecker.check(player, quest);
+					source.sendSuccess(() -> Component.literal("  > " + quest.title()
+						+ (quest.isMain() ? "" : " (side)") + "  " + status.current() + "/" + status.target())
+						.withStyle(ChatFormatting.GRAY), false);
 				}
-				return book.questCount();
-			})));
+			}
+		}
+		return (int) done;
+	}
+
+	private static int reset(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+		QuestTracker.reset(context.getSource().getPlayerOrException());
+		context.getSource().sendSuccess(() -> Component.literal("Your StoryQuest progress was reset."), false);
+		return 1;
+	}
+
+	private static int complete(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+		CommandSourceStack source = context.getSource();
+		String id = StringArgumentType.getString(context, "quest");
+		QuestBook book = book(source);
+		var quest = book.quest(id);
+		if (quest.isEmpty()) {
+			source.sendFailure(Component.literal("Unknown quest: " + id));
+			return 0;
+		}
+		QuestTracker.complete(source.getPlayerOrException(), book, quest.get());
+		return 1;
 	}
 }

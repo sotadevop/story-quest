@@ -1,0 +1,157 @@
+package io.github.sotadevop.storyquest.progress;
+
+import io.github.sotadevop.storyquest.StoryQuest;
+import io.github.sotadevop.storyquest.quest.Goal;
+import io.github.sotadevop.storyquest.quest.Quest;
+import java.util.function.Predicate;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.StatType;
+import net.minecraft.stats.Stats;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.structure.Structure;
+
+/**
+ * Checks how far a player is with a quest's goal. Returns a {@link Status} (current / target)
+ * instead of a plain yes/no, so the HUD can later show "2 / 3".
+ */
+public final class GoalChecker {
+
+	private GoalChecker() {
+	}
+
+	/** Progress towards a goal. Yes/no goals use 0/1. */
+	public record Status(int current, int target) {
+		public boolean done() {
+			return current >= target;
+		}
+
+		static Status of(boolean done) {
+			return new Status(done ? 1 : 0, 1);
+		}
+	}
+
+	public static Status check(ServerPlayer player, Quest quest) {
+		return switch (quest.goal()) {
+			case Goal.Items g -> items(player, g);
+			case Goal.Stat g -> stat(player, g);
+			case Goal.Location g -> Status.of(location(player, g));
+			case Goal.Event g -> Status.of(advancementDone(player, eventAdvancement(quest)));
+			case Goal.Advancement g -> Status.of(advancementDone(player, g.advancement()));
+			case Goal.Level g -> new Status(Math.min(player.experienceLevel, g.level()), g.level());
+			case Goal.Riding g -> Status.of(player.getVehicle() != null && isType(player.getVehicle(), g.entity()));
+			case Goal.Near g -> Status.of(near(player, g));
+		};
+	}
+
+	/** The hidden advancement generated for an event goal (see tools/convert_quests.py). */
+	public static Identifier eventAdvancement(Quest quest) {
+		return Identifier.fromNamespaceAndPath(StoryQuest.MOD_ID, "event/" + quest.id());
+	}
+
+	// Items: every entry counts separately, capped at its target, so 10/4 logs can't hide 0/1 table.
+	private static Status items(ServerPlayer player, Goal.Items goal) {
+		Inventory inventory = player.getInventory();
+		int current = 0;
+		int target = 0;
+		for (Goal.ItemCount entry : goal.items()) {
+			Predicate<Holder<Item>> matches = holderMatcher(Registries.ITEM, entry.item());
+			int found = 0;
+			for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+				ItemStack stack = inventory.getItem(slot);
+				if (!stack.isEmpty() && stack.is(matches)) {
+					found += stack.getCount();
+				}
+			}
+			current += Math.min(found, entry.count());
+			target += entry.count();
+		}
+		return new Status(current, target);
+	}
+
+	// Stats count everything since the world started, like vanilla statistics.
+	private static Status stat(ServerPlayer player, Goal.Stat goal) {
+		int total = 0;
+		for (Identifier id : goal.ids()) {
+			total += switch (goal.stat()) {
+				case "mined" -> statValue(player, Stats.BLOCK_MINED, BuiltInRegistries.BLOCK, id);
+				case "crafted" -> statValue(player, Stats.ITEM_CRAFTED, BuiltInRegistries.ITEM, id);
+				case "used" -> statValue(player, Stats.ITEM_USED, BuiltInRegistries.ITEM, id);
+				case "killed" -> statValue(player, Stats.ENTITY_KILLED, BuiltInRegistries.ENTITY_TYPE, id);
+				default -> 0;
+			};
+		}
+		return new Status(Math.min(total, goal.count()), goal.count());
+	}
+
+	private static <T> int statValue(ServerPlayer player, StatType<T> type, Registry<T> registry, Identifier id) {
+		return registry.getOptional(id).map(value -> player.getStats().getValue(type, value)).orElse(0);
+	}
+
+	private static boolean location(ServerPlayer player, Goal.Location goal) {
+		ServerLevel level = player.level();
+		BlockPos pos = player.blockPosition();
+
+		if (goal.dimension().isPresent()
+				&& !level.dimension().equals(ResourceKey.create(Registries.DIMENSION, goal.dimension().get()))) {
+			return false;
+		}
+		if (goal.yBelow().isPresent() && pos.getY() >= goal.yBelow().get()) {
+			return false;
+		}
+		if (goal.yAbove().isPresent() && pos.getY() <= goal.yAbove().get()) {
+			return false;
+		}
+		if (goal.biome().isPresent()) {
+			Predicate<Holder<Biome>> matches = holderMatcher(Registries.BIOME, goal.biome().get());
+			if (!matches.test(level.getBiome(pos))) {
+				return false;
+			}
+		}
+		if (goal.structure().isPresent()) {
+			Predicate<Holder<Structure>> matches = holderMatcher(Registries.STRUCTURE, goal.structure().get());
+			// "With piece" means standing inside an actual building part, not just its bounding box.
+			if (!level.structureManager().getStructureWithPieceAt(pos, matches).isValid()) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private static boolean advancementDone(ServerPlayer player, Identifier id) {
+		AdvancementHolder advancement = player.level().getServer().getAdvancements().get(id);
+		return advancement != null && player.getAdvancements().getOrStartProgress(advancement).isDone();
+	}
+
+	private static boolean near(ServerPlayer player, Goal.Near goal) {
+		return !player.level().getEntities(player, player.getBoundingBox().inflate(goal.distance()),
+			entity -> isType(entity, goal.entity())).isEmpty();
+	}
+
+	private static boolean isType(Entity entity, Identifier type) {
+		return type.equals(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()));
+	}
+
+	/** "minecraft:oak_log" matches that entry, "#minecraft:logs" matches every entry in the tag. */
+	private static <T> Predicate<Holder<T>> holderMatcher(ResourceKey<? extends Registry<T>> registry, String idOrTag) {
+		if (idOrTag.startsWith("#")) {
+			TagKey<T> tag = TagKey.create(registry, Identifier.parse(idOrTag.substring(1)));
+			return holder -> holder.is(tag);
+		}
+		Identifier id = Identifier.parse(idOrTag);
+		return holder -> holder.is(id);
+	}
+}

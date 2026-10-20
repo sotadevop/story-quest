@@ -77,12 +77,7 @@
       ],
       "goal": {
         "type": "event",
-        "trigger": "minecraft:filled_bucket",
-        "conditions": {
-          "item": {
-            "items": "minecraft:water_bucket"
-          }
-        }
+        "trigger": "minecraft:filled_bucket"
       }
     },
     {

@@ -2,7 +2,6 @@ package io.github.sotadevop.storyquest.quest;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
-import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
@@ -77,11 +76,13 @@ public sealed interface Goal {
 		}
 	}
 
-	/** {"type": "event"}: an advancement trigger fires, optionally with trigger conditions. */
-	record Event(Identifier trigger, Optional<Dynamic<?>> conditions) implements Goal {
+	/**
+	 * {"type": "event"}: an advancement trigger fires. The trigger and its conditions live in a
+	 * generated hidden advancement, storyquest:event/<quest id>; the trigger here is informational.
+	 */
+	record Event(Identifier trigger) implements Goal {
 		static final MapCodec<Event> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-			Identifier.CODEC.fieldOf("trigger").forGetter(Event::trigger),
-			Codec.PASSTHROUGH.optionalFieldOf("conditions").forGetter(Event::conditions)
+			Identifier.CODEC.fieldOf("trigger").forGetter(Event::trigger)
 		).apply(i, Event::new));
 
 		@Override

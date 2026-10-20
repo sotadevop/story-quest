@@ -1,0 +1,7 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:slept_in_bed"
+    }
+  }
+}

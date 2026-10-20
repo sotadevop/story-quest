@@ -3,6 +3,11 @@
 Writes:
   src/main/resources/data/storyquest/storyquest/questline/<line id>.json   one file per questline
   src/main/resources/data/storyquest/tags/item/<name>.json                  item tags from [tags]
+  src/main/resources/data/storyquest/advancement/event/<quest id>.json     one per "event" goal
+
+Event goals are detected by a hidden advancement (no "display", so it never shows up in the
+advancement screen or as a toast). That reuses Minecraft's own trigger system instead of
+re-implementing triggers like slept_in_bed in the mod.
 
 Usage:
   python3 tools/convert_quests.py           write the files
@@ -21,6 +26,7 @@ SOURCE = ROOT / "quests" / "quests.toml"
 DATA = ROOT / "src" / "main" / "resources" / "data" / "storyquest"
 LINE_DIR = DATA / "storyquest" / "questline"
 TAG_DIR = DATA / "tags" / "item"
+EVENT_DIR = DATA / "advancement" / "event"
 
 GOAL_KEYS = ("items", "stat", "location", "event", "advancement", "level", "riding", "near")
 # Goals where the player has to go somewhere or meet something; these should get a "where" hint.
@@ -62,10 +68,8 @@ def convert_goal(q: dict, p: Problems) -> dict | None:
                 goal[dst] = value[src]
         return goal
     if kind == "event":
-        goal = {"type": "event", "trigger": value}
-        if "event_conditions" in q:
-            goal["conditions"] = q["event_conditions"]
-        return goal
+        # The trigger itself lives in the generated hidden advancement (see module docstring).
+        return {"type": "event", "trigger": value}
     if kind == "advancement":
         return {"type": "advancement", "advancement": value}
     if kind == "level":
@@ -170,6 +174,13 @@ def build(book: dict) -> tuple[dict[Path, str], Problems]:
         }
         files[LINE_DIR / f"{l['id']}.json"] = json.dumps(line_json, indent=2, ensure_ascii=False) + "\n"
 
+    for q in quests:
+        if "event" in q:
+            criterion = {"trigger": q["event"]}
+            if "event_conditions" in q:
+                criterion["conditions"] = q["event_conditions"]
+            files[EVENT_DIR / f"{q['id']}.json"] = json.dumps({"criteria": {"done": criterion}}, indent=2) + "\n"
+
     for name, entries in book.get("tags", {}).items():
         values = [{"id": e[1:], "required": False} if e.startswith("?") else e for e in entries]
         files[TAG_DIR / f"{name}.json"] = json.dumps({"values": values}, indent=2) + "\n"
@@ -189,7 +200,7 @@ def main() -> int:
         print(f"{len(p.errors)} error(s), nothing written.")
         return 1
 
-    existing = set(LINE_DIR.glob("*.json")) | set(TAG_DIR.glob("*.json"))
+    existing = set(LINE_DIR.glob("*.json")) | set(TAG_DIR.glob("*.json")) | set(EVENT_DIR.glob("*.json"))
     if check:
         stale = [path for path, text in files.items() if not path.exists() or path.read_text("utf-8") != text]
         stale += [path for path in existing - files.keys()]

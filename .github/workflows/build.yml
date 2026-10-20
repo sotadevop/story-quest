@@ -60,7 +60,8 @@ jobs:
                    io/github/sotadevop/storyquest/StoryQuestClient.class \
                    io/github/sotadevop/storyquest/quest/QuestLoader.class \
                    data/storyquest/storyquest/questline/start.json \
-                   data/storyquest/tags/item/torches.json; do
+                   data/storyquest/tags/item/torches.json \
+                   data/storyquest/advancement/event/c1_sleep.json; do
             grep -qx "$f" contents.txt || { echo "::error title=Jar check::missing $f"; exit 1; }
           done
           echo "$(wc -l < contents.txt) entries, all required files present"
