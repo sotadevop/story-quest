@@ -1,0 +1,50 @@
+# Publishes a GitHub release when a version tag is pushed, e.g. v1.0.0.
+# The tag must match mod_version in gradle.properties, so the jar name and the release agree.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write # needed to create the release; nothing else
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Check tag matches mod_version
+        run: |
+          version=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error title=Version mismatch::tag $GITHUB_REF_NAME but mod_version=$version"
+            exit 1
+          fi
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build
+        run: ./gradlew build --stacktrace
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jar=$(ls build/libs/storyquest-*.jar | grep -v sources)
+          gh release create "$GITHUB_REF_NAME" "$jar" \
+            --title "StoryQuest $GITHUB_REF_NAME" \
+            --notes-file .github/release-notes.md
