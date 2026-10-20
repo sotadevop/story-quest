@@ -3,7 +3,9 @@ package io.github.sotadevop.storyquest.progress;
 import io.github.sotadevop.storyquest.quest.Quest;
 import io.github.sotadevop.storyquest.quest.QuestBook;
 import io.github.sotadevop.storyquest.quest.QuestLoader;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -35,11 +37,25 @@ public final class QuestTracker {
 			if ((tick + player.getId()) % CHECK_INTERVAL_TICKS != 0 || player.isSpectator()) {
 				continue;
 			}
-			for (Quest quest : Unlocks.available(book, progressOf(player))) {
-				if (GoalChecker.check(player, quest).done()) {
-					complete(player, book, quest);
-				}
+			check(player, book);
+		}
+	}
+
+	/** Completes finished quests and publishes the current numbers of the others. */
+	private static void check(ServerPlayer player, QuestBook book) {
+		Map<String, GoalChecker.Status> statuses = new HashMap<>();
+		for (Quest quest : Unlocks.available(book, progressOf(player))) {
+			GoalChecker.Status status = GoalChecker.check(player, quest);
+			if (status.done()) {
+				complete(player, book, quest);
+			} else {
+				statuses.put(quest.id(), status);
 			}
+		}
+		// Quests unlocked just now get their numbers on the next check, one second later.
+		LiveStatus live = new LiveStatus(statuses);
+		if (!live.equals(player.getAttached(LiveStatus.ATTACHMENT))) {
+			player.setAttached(LiveStatus.ATTACHMENT, live); // only changes are sent to the client
 		}
 	}
 
@@ -79,5 +95,6 @@ public final class QuestTracker {
 	/** Removes all progress of a player. Used by /storyquest reset. */
 	public static void reset(ServerPlayer player) {
 		player.setAttached(QuestProgress.ATTACHMENT, QuestProgress.EMPTY);
+		player.setAttached(LiveStatus.ATTACHMENT, LiveStatus.EMPTY);
 	}
 }

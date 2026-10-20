@@ -59,6 +59,8 @@ jobs:
                    io/github/sotadevop/storyquest/StoryQuest.class \
                    io/github/sotadevop/storyquest/StoryQuestClient.class \
                    io/github/sotadevop/storyquest/quest/QuestLoader.class \
+                   io/github/sotadevop/storyquest/network/QuestBookPayload.class \
+                   io/github/sotadevop/storyquest/client/ClientQuestSync.class \
                    data/storyquest/storyquest/questline/start.json \
                    data/storyquest/tags/item/torches.json \
                    data/storyquest/advancement/event/c1_sleep.json; do

@@ -49,6 +49,15 @@ public final class QuestBook {
 		return quests.size();
 	}
 
+	/** The lines as id -> data, e.g. to send them to a client, which rebuilds the book from it. */
+	public Map<Identifier, Questline> asMap() {
+		Map<Identifier, Questline> map = new LinkedHashMap<>();
+		for (Line line : lines) {
+			map.put(line.id(), line.data());
+		}
+		return map;
+	}
+
 	/**
 	 * Builds a book from the parsed files. Every problem found is added to {@code problems}.
 	 */

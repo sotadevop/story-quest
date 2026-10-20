@@ -1,5 +1,6 @@
 package io.github.sotadevop.storyquest;
 
+import io.github.sotadevop.storyquest.client.ClientQuestSync;
 import net.fabricmc.api.ClientModInitializer;
 
 /**
@@ -10,6 +11,6 @@ public final class StoryQuestClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		StoryQuest.LOGGER.info("StoryQuest client loaded");
+		ClientQuestSync.register();
 	}
 }

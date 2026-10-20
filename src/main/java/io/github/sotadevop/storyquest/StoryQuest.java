@@ -1,5 +1,7 @@
 package io.github.sotadevop.storyquest;
 
+import io.github.sotadevop.storyquest.network.QuestBookPayload;
+import io.github.sotadevop.storyquest.progress.LiveStatus;
 import io.github.sotadevop.storyquest.progress.QuestProgress;
 import io.github.sotadevop.storyquest.progress.QuestTracker;
 import io.github.sotadevop.storyquest.quest.QuestLoader;
@@ -11,7 +13,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Common entry point. Runs on both the client and the server (also the built-in server in
- * singleplayer). Quest loading and progress tracking live on this side.
+ * singleplayer). Quest loading, progress tracking and syncing to clients live on this side.
  */
 public final class StoryQuest implements ModInitializer {
 
@@ -21,6 +23,8 @@ public final class StoryQuest implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		QuestProgress.register();
+		LiveStatus.register();
+		QuestBookPayload.register();
 		DataResourceLoader.get().registerReloadListener(QuestLoader.ID, new QuestLoader());
 		QuestTracker.register();
 		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) ->

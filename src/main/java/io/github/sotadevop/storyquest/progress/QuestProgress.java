@@ -2,12 +2,16 @@ package io.github.sotadevop.storyquest.progress;
 
 import com.mojang.serialization.Codec;
 import io.github.sotadevop.storyquest.StoryQuest;
+import io.netty.buffer.ByteBuf;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 
 /**
@@ -26,16 +30,23 @@ public record QuestProgress(Set<String> completed) {
 		ids -> new QuestProgress(new LinkedHashSet<>(ids)),
 		progress -> List.copyOf(progress.completed));
 
+	/** Network form: the same list of ids. */
+	public static final StreamCodec<ByteBuf, QuestProgress> STREAM_CODEC = ByteBufCodecs.STRING_UTF8
+		.apply(ByteBufCodecs.list())
+		.map(ids -> new QuestProgress(new LinkedHashSet<>(ids)), progress -> List.copyOf(progress.completed));
+
 	/**
 	 * Stored on the player and saved with the player's data, so progress is per player in
 	 * multiplayer. copyOnDeath keeps it when the player dies and respawns.
+	 * targetOnly(): Fabric sends it to that player's own client whenever it changes, and to no one else.
 	 */
 	public static final AttachmentType<QuestProgress> ATTACHMENT = AttachmentRegistry.create(
 		Identifier.fromNamespaceAndPath(StoryQuest.MOD_ID, "progress"),
 		builder -> builder
 			.persistent(CODEC)
 			.copyOnDeath()
-			.initializer(() -> EMPTY));
+			.initializer(() -> EMPTY)
+			.syncWith(STREAM_CODEC, AttachmentSyncPredicate.targetOnly()));
 
 	public QuestProgress {
 		completed = Collections.unmodifiableSet(new LinkedHashSet<>(completed));
