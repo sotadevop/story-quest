@@ -1,12 +1,12 @@
 package io.github.sotadevop.storyquest.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.sotadevop.storyquest.StoryQuest;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * The "Open Quest Journal" key, J by default. Listed under its own "StoryQuest" category in
@@ -18,7 +18,7 @@ public final class JournalKey {
 		KeyMapping.Category.register(Identifier.fromNamespaceAndPath(StoryQuest.MOD_ID, "main"));
 
 	public static final KeyMapping KEY = KeyMappingHelper.registerKeyMapping(
-		new KeyMapping("key.storyquest.journal", GLFW.GLFW_KEY_J, CATEGORY));
+		new KeyMapping("key.storyquest.journal", InputConstants.KEY_J, CATEGORY));
 
 	private JournalKey() {
 	}
