@@ -1,0 +1,86 @@
+# Developer helper: prints signatures of Minecraft / Fabric classes of the version this repo builds
+# against, as annotations. Builds nothing.
+name: Probe API
+
+# Triggered by pushing a change to .github/probe-request.env, which holds the query
+# (CLASSES, FIND, BYTECODE, METHODS, RESOURCES as shell variables).
+on:
+  push:
+    paths:
+      - '.github/probe-request.env'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+
+      # Configuring the project makes Loom download and prepare the Minecraft jar.
+      - name: Prepare Minecraft
+        run: ./gradlew help -q
+
+      - name: Probe
+        run: |
+          CLASSES=""; FIND=""; BYTECODE=""; METHODS=""; RESOURCES=""
+          source .github/probe-request.env
+          jars=$(find ~/.gradle/caches .gradle -name '*.jar' 2>/dev/null \
+            | grep -E 'minecraft|fabric' | grep -vE 'sources|javadoc' | sort -u)
+          mc=""
+          for j in $jars; do
+            if unzip -l "$j" 2>/dev/null | grep -q 'net/minecraft/client/Minecraft.class'; then mc="$j"; break; fi
+          done
+          cp=$(echo $jars | tr ' ' ':')
+          {
+            echo "Minecraft jar: $mc"
+            if [ -n "$FIND" ]; then
+              echo "=== classes matching $FIND"
+              for j in $jars; do unzip -Z1 "$j" 2>/dev/null; done | grep '\.class$' | sed 's/\.class$//' \
+                | grep -E "$FIND" | sort -u | head -300
+            fi
+            # Each entry is a class name, optionally followed by ::regex to keep only matching members.
+            for entry in $CLASSES; do
+              c="${entry%%::*}"
+              echo "=== $c"
+              if [ "$entry" != "$c" ]; then
+                javap -p -cp "$cp" "$c" 2>&1 | grep -E "(class|interface|enum|record) |${entry#*::}" | head -200
+              else
+                javap -p -cp "$cp" "$c" 2>&1 | grep -v 'static final int' | head -400
+              fi
+            done
+            # BYTECODE entries: class::regex - prints the 70 bytecode lines before each match.
+            for entry in $BYTECODE; do
+              c="${entry%%::*}"; re="${entry#*::}"
+              echo "=== bytecode $c / $re"
+              javap -c -p -cp "$cp" "$c" 2>&1 | grep -B70 -E "$re" | head -200
+            done
+            # METHODS entries: class::methodName - prints the full bytecode of every overload.
+            for entry in $METHODS; do
+              c="${entry%%::*}"; m="${entry#*::}"
+              echo "=== method $c.$m"
+              javap -c -p -cp "$cp" "$c" 2>&1 | awk -v m="$m" '
+                /^  [a-z].*\(.*\)/ { on = index($0, " " m "(") > 0 }
+                on { print }' | grep -vE '^\s*[0-9]+: (dup|pop|nop)\b' | head -400
+            done
+            if [ -n "$RESOURCES" ]; then
+              echo "=== resources matching $RESOURCES"
+              for j in $jars; do unzip -Z1 "$j" 2>/dev/null | grep -E "$RESOURCES" | sed "s|^|$(basename $j): |"; done | head -100
+            fi
+          } > probe.txt
+          wc -l probe.txt
+
+      - name: Report (1)
+        run: .github/scripts/annotate.sh probe.txt 0 "Probe"
+      - name: Report (2)
+        run: .github/scripts/annotate.sh probe.txt 10 "Probe"
+      - name: Report (3)
+        run: .github/scripts/annotate.sh probe.txt 20 "Probe"
+      - name: Report (4)
+        run: .github/scripts/annotate.sh probe.txt 30 "Probe"

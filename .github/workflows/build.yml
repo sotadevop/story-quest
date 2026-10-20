@@ -1,0 +1,66 @@
+# Builds the mod on every push and keeps the jar as a downloadable artifact.
+# Publishes nothing and uses no secrets.
+name: Build
+
+on:
+  push:
+    paths-ignore:
+      - '.github/probe-request.env'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Pinned instead of ubuntu-latest so the build environment only changes when we choose to.
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build
+        run: |
+          set -o pipefail
+          ./gradlew build --stacktrace 2>&1 | tee build.log
+
+      # On failure, repeat the compiler errors as annotations, so they can be read through the
+      # GitHub API without downloading the full log.
+      - name: Report build errors (1)
+        if: failure()
+        run: |
+          python3 .github/scripts/condense-errors.py build.log > report.txt
+          .github/scripts/annotate.sh report.txt 0 "Build log"
+      - name: Report build errors (2)
+        if: failure()
+        run: .github/scripts/annotate.sh report.txt 10 "Build log"
+
+      - name: Check the jar contents
+        run: |
+          jar=$(ls build/libs/storyquest-*.jar | grep -v sources)
+          unzip -Z1 "$jar" > contents.txt
+          for f in fabric.mod.json \
+                   io/github/sotadevop/storyquest/StoryQuest.class \
+                   io/github/sotadevop/storyquest/StoryQuestClient.class; do
+            grep -qx "$f" contents.txt || { echo "::error title=Jar check::missing $f"; exit 1; }
+          done
+          echo "$(wc -l < contents.txt) entries, all required files present"
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: storyquest
+          path: build/libs/storyquest-*.jar
+          if-no-files-found: error

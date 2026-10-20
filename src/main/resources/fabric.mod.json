@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "storyquest",
+	"version": "${version}",
+	"name": "StoryQuest",
+	"description": "A guided quest system with a quest journal and an on-screen tracker.",
+	"authors": [
+		"sotadevop"
+	],
+	"contact": {
+		"sources": "https://github.com/sotadevop/storyquest"
+	},
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.sotadevop.storyquest.StoryQuest"
+		],
+		"client": [
+			"io.github.sotadevop.storyquest.StoryQuestClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
