@@ -1,5 +1,6 @@
 package io.github.sotadevop.storyquest.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.sotadevop.storyquest.network.TrackQuestPayload;
 import io.github.sotadevop.storyquest.progress.GoalChecker;
 import io.github.sotadevop.storyquest.progress.QuestProgress;
@@ -167,15 +168,10 @@ public final class QuestJournalScreen extends Screen {
 			QuestProgress progress, int x0, int y0, int w) {
 		g.text(font, getTitle().getString(), x0 + PAD + 1, y0 + PAD + 2, t.heading(), false);
 
-		String toggle = ClientConfig.darkMode() ? "Dark mode: On" : "Dark mode: Off";
-		int buttonWidth = font.width(toggle) + 12;
-		int bx = x0 + w - PAD - buttonWidth;
-		button(g, t, bx, y0 + PAD - 1, buttonWidth, 14, toggle, false, ClientConfig::toggleDarkMode);
-
 		line.ifPresent(l -> {
 			long done = l.data().quests().stream().filter(q -> progress.isDone(q.id())).count();
 			String summary = done + " / " + l.data().quests().size() + " complete";
-			g.text(font, summary, bx - 8 - font.width(summary), y0 + PAD + 2, t.secondary(), false);
+			g.text(font, summary, x0 + w - PAD - font.width(summary), y0 + PAD + 2, t.secondary(), false);
 		});
 	}
 
@@ -494,7 +490,8 @@ public final class QuestJournalScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.button() == 0) {
+		// Use the named constant: 26.3 numbers mouse buttons differently than older versions (left is not 0).
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
 			for (Hit hit : List.copyOf(hits)) {
 				if (hit.contains(event.x(), event.y())) {
 					hit.action().run();

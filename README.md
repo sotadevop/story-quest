@@ -16,7 +16,7 @@ Requires Java 25.
 
 - The tracker on the right shows your next main quest (and a recommended side quest, if there is one).
 - `J` opens the quest journal (change it under Options > Controls > Key Binds). Select a quest and press Track to pin it to the tracker; press again to unpin.
-- Dark mode is the button at the top right of the journal; the choice is saved in `config/storyquest.json`.
+- Dark mode for the journal: Mods (Mod Menu) > StoryQuest > Configure. The choice is saved in `config/storyquest.json`.
 - `/storyquest progress` lists your progress in chat. With cheats on, `/storyquest reset` and `/storyquest complete <quest>` help with testing.
 
 ## Editing quests

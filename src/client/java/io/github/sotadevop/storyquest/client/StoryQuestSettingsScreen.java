@@ -1,0 +1,50 @@
+package io.github.sotadevop.storyquest.client;
+
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.CycleButton;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+
+/**
+ * StoryQuest's settings, opened from Mod Menu. Uses vanilla buttons so it looks like the
+ * game's own options screens.
+ */
+public final class StoryQuestSettingsScreen extends Screen {
+
+	private static final int BUTTON_WIDTH = 200;
+	private static final int BUTTON_HEIGHT = 20;
+
+	private final Screen parent;
+
+	public StoryQuestSettingsScreen(Screen parent) {
+		super(Component.literal("StoryQuest Settings"));
+		this.parent = parent;
+	}
+
+	@Override
+	protected void init() {
+		int x = (width - BUTTON_WIDTH) / 2;
+		int y = height / 4 + 24;
+
+		addRenderableWidget(CycleButton.onOffBuilder(ClientConfig.darkMode())
+			.create(x, y, BUTTON_WIDTH, BUTTON_HEIGHT, Component.literal("Journal dark mode"),
+				(button, value) -> ClientConfig.setDarkMode(value)));
+
+		addRenderableWidget(Button.builder(Component.literal("Done"), button -> onClose())
+			.bounds(x, height - 40, BUTTON_WIDTH, BUTTON_HEIGHT)
+			.build());
+	}
+
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		graphics.centeredText(font, getTitle(), width / 2, 20, 0xFFFFFFFF);
+	}
+
+	@Override
+	public void onClose() {
+		// Back to Mod Menu's list instead of closing all menus.
+		minecraft.setScreenAndShow(parent);
+	}
+}

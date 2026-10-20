@@ -56,8 +56,8 @@ public final class ClientConfig {
 		return values.darkMode;
 	}
 
-	public static void toggleDarkMode() {
-		values.darkMode = !values.darkMode;
+	public static void setDarkMode(boolean darkMode) {
+		values.darkMode = darkMode;
 		save();
 	}
 }
