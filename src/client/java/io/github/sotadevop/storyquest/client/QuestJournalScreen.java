@@ -1,0 +1,527 @@
+package io.github.sotadevop.storyquest.client;
+
+import io.github.sotadevop.storyquest.network.TrackQuestPayload;
+import io.github.sotadevop.storyquest.progress.GoalChecker;
+import io.github.sotadevop.storyquest.progress.QuestProgress;
+import io.github.sotadevop.storyquest.progress.Unlocks;
+import io.github.sotadevop.storyquest.quest.Quest;
+import io.github.sotadevop.storyquest.quest.QuestBook;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * The quest journal: questlines on the left, the quests of the selected line in the middle, and
+ * the selected quest's details on the right. Each column scrolls on its own.
+ *
+ * <p>Everything is drawn directly with fills and text instead of vanilla widgets, so light and
+ * dark mode can color every part (vanilla buttons are always light).
+ *
+ * <p>Not a pause screen, like the inventory: live progress keeps updating while it is open.
+ */
+public final class QuestJournalScreen extends Screen {
+
+	private static final int MAX_WIDTH = 440;
+	private static final int MAX_HEIGHT = 260;
+	private static final int PAD = 6;
+	private static final int HEADER = 18;
+	private static final int LINE_ROW = 24;
+	private static final int QUEST_ROW = 13;
+	private static final int SCROLL_STEP = 12;
+	private static final int OUTLINE = 0xFF000000;
+
+	private static final int LINES = 0;
+	private static final int QUESTS = 1;
+	private static final int DETAIL = 2;
+
+	/** A clickable rectangle, collected while drawing so clicks always match what is visible. */
+	private record Hit(int x0, int y0, int x1, int y1, Runnable action) {
+		boolean contains(double x, double y) {
+			return x >= x0 && x < x1 && y >= y0 && y < y1;
+		}
+	}
+
+	/** A column's visible area. */
+	private record Area(int x0, int y0, int x1, int y1) {
+		int width() {
+			return x1 - x0;
+		}
+
+		int height() {
+			return y1 - y0;
+		}
+
+		boolean contains(double x, double y) {
+			return x >= x0 && x < x1 && y >= y0 && y < y1;
+		}
+	}
+
+	private Identifier selectedLine;
+	private String selectedQuest;
+	private final int[] scroll = new int[3];
+	private final int[] maxScroll = new int[3];
+	private final Area[] columns = new Area[3];
+	private final List<Hit> hits = new ArrayList<>();
+
+	public QuestJournalScreen() {
+		super(Component.literal("Quest Journal"));
+	}
+
+	@Override
+	public boolean isPauseScreen() {
+		return false;
+	}
+
+	// ------------------------------------------------------------------ selection
+
+	/** Opens on the quest the HUD shows, so the journal starts where the player is. */
+	private void selectDefault() {
+		QuestBook book = ClientQuests.book();
+		Optional<Quest> main = ClientQuests.shownMain();
+		if (main.isPresent()) {
+			selectedQuest = main.get().id();
+			selectedLine = book.lineOf(selectedQuest).orElse(null);
+		} else if (!book.lines().isEmpty()) {
+			selectLine(book.lines().get(0));
+		}
+	}
+
+	private void selectLine(QuestBook.Line line) {
+		selectedLine = line.id();
+		List<Quest> quests = line.data().quests();
+		selectedQuest = quests.stream().filter(ClientQuests::isAvailable).findFirst()
+			.or(() -> quests.stream().findFirst())
+			.map(Quest::id).orElse(null);
+		scroll[QUESTS] = 0;
+		scroll[DETAIL] = 0;
+	}
+
+	private void selectQuest(Quest quest) {
+		selectedQuest = quest.id();
+		scroll[DETAIL] = 0;
+	}
+
+	private Optional<QuestBook.Line> currentLine(QuestBook book) {
+		return book.lines().stream().filter(l -> l.id().equals(selectedLine)).findFirst();
+	}
+
+	// ------------------------------------------------------------------ drawing
+
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+		hits.clear();
+		JournalTheme t = JournalTheme.current();
+		QuestBook book = ClientQuests.book();
+		QuestProgress progress = ClientQuests.progress();
+
+		int w = Math.min(width - 16, MAX_WIDTH);
+		int h = Math.min(height - 16, MAX_HEIGHT);
+		int x0 = (width - w) / 2;
+		int y0 = (height - h) / 2;
+
+		g.outline(x0 - 1, y0 - 1, w + 2, h + 2, OUTLINE);
+		raised(g, x0, y0, w, h, t.panel(), t.panelLight(), t.panelDark());
+
+		if (book.lines().isEmpty()) {
+			g.centeredText(font, "No quests loaded", x0 + w / 2, y0 + h / 2 - 4, t.text());
+			super.extractRenderState(g, mouseX, mouseY, partialTick);
+			return;
+		}
+		if (selectedLine == null || currentLine(book).isEmpty()) {
+			selectDefault();
+		}
+		Optional<QuestBook.Line> line = currentLine(book);
+
+		drawHeader(g, t, line, progress, x0, y0, w);
+
+		int top = y0 + PAD + HEADER;
+		int bottom = y0 + h - PAD;
+		int leftWidth = Math.max(100, w * 28 / 100);
+		int midWidth = Math.max(110, w * 30 / 100);
+		columns[LINES] = new Area(x0 + PAD, top, x0 + PAD + leftWidth, bottom);
+		columns[QUESTS] = new Area(columns[LINES].x1() + 7, top, columns[LINES].x1() + 7 + midWidth, bottom);
+		columns[DETAIL] = new Area(columns[QUESTS].x1() + 7, top, x0 + w - PAD, bottom);
+		divider(g, t, columns[LINES].x1() + 3, top, bottom);
+		divider(g, t, columns[QUESTS].x1() + 3, top, bottom);
+
+		drawLines(g, t, book, progress);
+		line.ifPresent(l -> drawQuests(g, t, book, progress, l));
+		Optional<Quest> quest = Optional.ofNullable(selectedQuest).flatMap(book::quest);
+		quest.ifPresent(q -> drawDetail(g, t, book, progress, q));
+
+		super.extractRenderState(g, mouseX, mouseY, partialTick);
+	}
+
+	private void drawHeader(GuiGraphicsExtractor g, JournalTheme t, Optional<QuestBook.Line> line,
+			QuestProgress progress, int x0, int y0, int w) {
+		g.text(font, getTitle().getString(), x0 + PAD + 1, y0 + PAD + 2, t.heading(), false);
+
+		String toggle = ClientConfig.darkMode() ? "Dark mode: On" : "Dark mode: Off";
+		int buttonWidth = font.width(toggle) + 12;
+		int bx = x0 + w - PAD - buttonWidth;
+		button(g, t, bx, y0 + PAD - 1, buttonWidth, 14, toggle, false, ClientConfig::toggleDarkMode);
+
+		line.ifPresent(l -> {
+			long done = l.data().quests().stream().filter(q -> progress.isDone(q.id())).count();
+			String summary = done + " / " + l.data().quests().size() + " complete";
+			g.text(font, summary, bx - 8 - font.width(summary), y0 + PAD + 2, t.secondary(), false);
+		});
+	}
+
+	private void drawLines(GuiGraphicsExtractor g, JournalTheme t, QuestBook book, QuestProgress progress) {
+		Area area = columns[LINES];
+		g.enableScissor(area.x0(), area.y0(), area.x1(), area.y1());
+		int y = area.y0() - scroll[LINES];
+		String group = null;
+
+		for (QuestBook.Line line : book.lines()) {
+			if (!line.data().group().equals(group)) {
+				group = line.data().group();
+				g.text(font, Text.fit(font, group, area.width() - 4), area.x0() + 2, y + 2, t.secondary(), false);
+				y += 12;
+			}
+			boolean unlocked = Unlocks.isLineUnlocked(line, progress);
+			boolean selected = line.id().equals(selectedLine);
+			if (selected) {
+				selectedRow(g, t, area.x0(), y, area.width(), LINE_ROW);
+			}
+			sunken(g, area.x0() + 2, y + 2, 20, 20, t);
+			g.item(new ItemStack(line.data().icon()), area.x0() + 4, y + 4);
+
+			int textX = area.x0() + 26;
+			int textWidth = area.width() - 28;
+			g.text(font, Text.fit(font, line.data().title(), textWidth), textX, y + 3, unlocked ? t.text() : t.locked(), false);
+			long done = line.data().quests().stream().filter(q -> progress.isDone(q.id())).count();
+			String sub = unlocked ? done + " / " + line.data().quests().size() : "Locked";
+			g.text(font, sub, textX, y + 13, t.secondary(), false);
+
+			addHit(area, area.x0(), y, area.x1(), y + LINE_ROW, () -> selectLine(line));
+			y += LINE_ROW;
+		}
+		g.disableScissor();
+		setContentHeight(LINES, y + scroll[LINES] - area.y0());
+	}
+
+	private void drawQuests(GuiGraphicsExtractor g, JournalTheme t, QuestBook book, QuestProgress progress,
+			QuestBook.Line line) {
+		Area area = columns[QUESTS];
+		g.enableScissor(area.x0(), area.y0(), area.x1(), area.y1());
+		int y = area.y0() - scroll[QUESTS];
+
+		if (!Unlocks.isLineUnlocked(line, progress)) {
+			y = paragraph(g, "Locked. Finish first: " + titles(book, line.data().requires()),
+				area.x0() + 2, y + 2, area.width() - 4, t.locked()) + 6;
+		}
+
+		List<Quest> mains = line.data().quests().stream().filter(Quest::isMain).toList();
+		List<Quest> sides = line.data().quests().stream().filter(q -> !q.isMain()).toList();
+		g.text(font, "Main quests", area.x0() + 2, y + 2, t.secondary(), false);
+		y += 13;
+		for (int i = 0; i < mains.size(); i++) {
+			y = questRow(g, t, line, progress, mains.get(i), String.valueOf(i + 1), area, y);
+		}
+		if (!sides.isEmpty()) {
+			g.text(font, "Side quests", area.x0() + 2, y + 6, t.secondary(), false);
+			y += 17;
+			for (Quest side : sides) {
+				y = questRow(g, t, line, progress, side, "-", area, y);
+			}
+		}
+		g.disableScissor();
+		setContentHeight(QUESTS, y + scroll[QUESTS] - area.y0());
+	}
+
+	private int questRow(GuiGraphicsExtractor g, JournalTheme t, QuestBook.Line line, QuestProgress progress,
+			Quest quest, String marker, Area area, int y) {
+		boolean done = progress.isDone(quest.id());
+		boolean open = Unlocks.isAvailable(line, quest, progress);
+		boolean tracked = ClientQuests.tracking().isTracked(quest.id());
+
+		if (quest.id().equals(selectedQuest)) {
+			selectedRow(g, t, area.x0(), y, area.width(), QUEST_ROW);
+		}
+		if (tracked) {
+			trackedMarker(g, area.x0() + 2, y + 4, t.accent());
+		}
+		g.text(font, marker, area.x0() + 7, y + 3, t.secondary(), false);
+
+		String right = "";
+		if (open) {
+			right = ClientQuests.status(quest.id()).filter(s -> s.target() > 1)
+				.map(s -> s.current() + "/" + s.target()).orElse("");
+		}
+		int rightWidth = done || !open ? 10 : font.width(right) + 4;
+		g.text(font, Text.fit(font, quest.title(), area.width() - 20 - rightWidth), area.x0() + 18, y + 3,
+			open || done ? t.text() : t.locked(), false);
+
+		int iconX = area.x1() - 10;
+		if (done) {
+			check(g, iconX, y + 3, t.done());
+		} else if (!open) {
+			lock(g, iconX + 1, y + 2, t.locked());
+		} else if (!right.isEmpty()) {
+			g.text(font, right, area.x1() - 2 - font.width(right), y + 3, t.accent(), false);
+		}
+
+		addHit(area, area.x0(), y, area.x1(), y + QUEST_ROW, () -> selectQuest(quest));
+		return y + QUEST_ROW;
+	}
+
+	private void drawDetail(GuiGraphicsExtractor g, JournalTheme t, QuestBook book, QuestProgress progress, Quest quest) {
+		Area column = columns[DETAIL];
+		Optional<QuestBook.Line> line = book.lineFor(quest.id());
+		boolean done = progress.isDone(quest.id());
+		boolean open = line.map(l -> Unlocks.isAvailable(l, quest, progress)).orElse(false);
+
+		// The Track button stays visible at the bottom; the text above it scrolls.
+		int buttonHeight = open ? 18 : 0;
+		Area area = new Area(column.x0(), column.y0(), column.x1(), column.y1() - buttonHeight);
+		int x = area.x0() + 2;
+		int width = area.width() - 4;
+
+		g.enableScissor(area.x0(), area.y0(), area.x1(), area.y1());
+		int y = area.y0() - scroll[DETAIL];
+
+		// Icon, title, kind
+		sunken(g, x, y, 22, 22, t);
+		g.item(new ItemStack(quest.icon()), x + 3, y + 3);
+		int titleBottom = paragraph(g, quest.title(), x + 27, y + 1, width - 27, t.accent());
+		g.text(font, kindLabel(line, quest), x + 27, titleBottom + 1, t.secondary(), false);
+		y = Math.max(y + 22, titleBottom + 10) + 6;
+
+		// Status box
+		y = statusBox(g, t, book, quest, line, done, open, x, y, width) + 6;
+
+		if (quest.recommendedBefore().isPresent()) {
+			String target = quest.recommendedBefore().flatMap(book::quest).map(Quest::title).orElse("");
+			y = paragraph(g, "Recommended before: " + target, x, y, width, t.secondary()) + 6;
+		}
+		if (quest.where().isPresent()) {
+			g.text(font, "Where to find", x, y, t.heading(), false);
+			y = insetText(g, t, quest.where().get(), x, y + 11, width) + 6;
+		}
+		if (quest.warning().isPresent()) {
+			y = warningBox(g, t, quest.warning().get(), x, y, width) + 6;
+		}
+		y = paragraph(g, quest.text(), x, y, width, t.text());
+
+		g.disableScissor();
+		setContentHeight(DETAIL, y + scroll[DETAIL] - area.y0() + 2, area.height());
+
+		if (open) {
+			boolean tracked = ClientQuests.tracking().isTracked(quest.id());
+			button(g, t, column.x0(), column.y1() - 16, column.width(), 16, tracked ? "Tracking" : "Track", tracked,
+				() -> ClientPlayNetworking.send(new TrackQuestPayload(quest.id())));
+		}
+	}
+
+	private String kindLabel(Optional<QuestBook.Line> line, Quest quest) {
+		String kind;
+		if (quest.isMain()) {
+			List<Quest> mains = line.map(l -> l.data().quests().stream().filter(Quest::isMain).toList()).orElse(List.of());
+			kind = "Main quest " + (mains.indexOf(quest) + 1) + " of " + mains.size();
+		} else {
+			kind = "Side quest";
+		}
+		return quest.milestone() ? kind + " - Milestone" : kind;
+	}
+
+	private int statusBox(GuiGraphicsExtractor g, JournalTheme t, QuestBook book, Quest quest,
+			Optional<QuestBook.Line> line, boolean done, boolean open, int x, int y, int width) {
+		List<FormattedCharSequence> lines;
+		int color;
+		Optional<GoalChecker.Status> status = Optional.empty();
+		if (done) {
+			lines = Text.wrap(font, "Completed", width - 8);
+			color = t.done();
+		} else if (open) {
+			lines = Text.wrap(font, quest.summary(), width - 8);
+			color = t.insetText();
+			status = ClientQuests.status(quest.id()).filter(s -> s.target() > 1);
+		} else {
+			List<String> needed = new ArrayList<>(quest.requires());
+			line.ifPresent(l -> needed.addAll(0, l.data().requires()));
+			needed.removeIf(ClientQuests.progress()::isDone);
+			lines = Text.wrap(font, "Locked. Finish first: " + titles(book, needed), width - 8);
+			color = t.insetText();
+		}
+
+		int height = 6 + lines.size() * 10 + (status.isPresent() ? 12 : 0);
+		sunken(g, x, y, width, height, t);
+		int ty = y + 4;
+		for (FormattedCharSequence text : lines) {
+			g.text(font, text, x + 4, ty, color, t.insetShadow());
+			ty += 10;
+		}
+		if (status.isPresent()) {
+			GoalChecker.Status s = status.get();
+			String numbers = s.current() + " / " + s.target();
+			int barRight = x + width - 8 - font.width(numbers);
+			int filled = x + 4 + (barRight - x - 4) * s.current() / s.target();
+			g.fill(x + 4, ty + 2, barRight, ty + 5, t.insetDark());
+			g.fill(x + 4, ty + 2, filled, ty + 5, 0xFF6FD23A);
+			g.text(font, numbers, x + width - 4 - font.width(numbers), ty, color, t.insetShadow());
+		}
+		return y + height;
+	}
+
+	private int insetText(GuiGraphicsExtractor g, JournalTheme t, String text, int x, int y, int width) {
+		List<FormattedCharSequence> lines = Text.wrap(font, text, width - 8);
+		int height = 6 + lines.size() * 10;
+		sunken(g, x, y, width, height, t);
+		int ty = y + 4;
+		for (FormattedCharSequence line : lines) {
+			g.text(font, line, x + 4, ty, t.insetText(), t.insetShadow());
+			ty += 10;
+		}
+		return y + height;
+	}
+
+	private int warningBox(GuiGraphicsExtractor g, JournalTheme t, String text, int x, int y, int width) {
+		List<FormattedCharSequence> lines = Text.wrap(font, text, width - 8);
+		int height = 17 + lines.size() * 10;
+		g.outline(x, y, width, height, t.warning());
+		g.text(font, "Warning", x + 4, y + 4, t.warning(), false);
+		int ty = y + 15;
+		for (FormattedCharSequence line : lines) {
+			g.text(font, line, x + 4, ty, t.text(), false);
+			ty += 10;
+		}
+		return y + height;
+	}
+
+	/** Draws wrapped text and returns the y below it. */
+	private int paragraph(GuiGraphicsExtractor g, String text, int x, int y, int width, int color) {
+		for (FormattedCharSequence line : Text.wrap(font, text, width)) {
+			g.text(font, line, x, y, color, false);
+			y += 10;
+		}
+		return y;
+	}
+
+	private static String titles(QuestBook book, List<String> ids) {
+		return String.join(", ", ids.stream().map(id -> book.quest(id).map(Quest::title).orElse(id)).toList());
+	}
+
+	// ------------------------------------------------------------------ shapes
+
+	private static void raised(GuiGraphicsExtractor g, int x, int y, int w, int h, int fill, int light, int dark) {
+		g.fill(x, y, x + w, y + h, fill);
+		g.fill(x, y, x + w - 1, y + 1, light);
+		g.fill(x, y, x + 1, y + h - 1, light);
+		g.fill(x + 1, y + h - 1, x + w, y + h, dark);
+		g.fill(x + w - 1, y + 1, x + w, y + h, dark);
+	}
+
+	/** Sunken box like an inventory slot: dark top-left edge, light bottom-right edge. */
+	private static void sunken(GuiGraphicsExtractor g, int x, int y, int w, int h, JournalTheme t) {
+		raised(g, x, y, w, h, t.inset(), t.insetDark(), t.insetLight());
+	}
+
+	private static void divider(GuiGraphicsExtractor g, JournalTheme t, int x, int top, int bottom) {
+		g.fill(x, top, x + 1, bottom, t.insetDark());
+		g.fill(x + 1, top, x + 2, bottom, t.insetLight());
+	}
+
+	private static void selectedRow(GuiGraphicsExtractor g, JournalTheme t, int x, int y, int w, int h) {
+		g.fill(x, y, x + w, y + h, t.selected());
+		g.outline(x, y, w, h, 0xFFFFFFFF);
+	}
+
+	private void button(GuiGraphicsExtractor g, JournalTheme t, int x, int y, int w, int h, String label,
+			boolean pressed, Runnable action) {
+		if (pressed) {
+			raised(g, x, y, w, h, t.inset(), t.insetDark(), t.insetLight());
+			g.outline(x - 1, y - 1, w + 2, h + 2, 0xFFFFFFFF);
+		} else {
+			g.outline(x - 1, y - 1, w + 2, h + 2, OUTLINE);
+			raised(g, x, y, w, h, t.button(), t.buttonLight(), t.buttonDark());
+		}
+		g.text(font, label, x + (w - font.width(label)) / 2, y + (h - 8) / 2, 0xFFFFFFFF, true);
+		hits.add(new Hit(x, y, x + w, y + h, action));
+	}
+
+	private static void check(GuiGraphicsExtractor g, int x, int y, int color) {
+		int[][] pixels = {{0, 3}, {1, 4}, {2, 5}, {3, 4}, {4, 3}, {5, 2}, {6, 1}, {7, 0}};
+		for (int[] p : pixels) {
+			g.fill(x + p[0], y + p[1], x + p[0] + 1, y + p[1] + 2, color);
+		}
+	}
+
+	private static void lock(GuiGraphicsExtractor g, int x, int y, int color) {
+		g.fill(x + 1, y, x + 5, y + 1, color);
+		g.fill(x + 1, y, x + 2, y + 4, color);
+		g.fill(x + 4, y, x + 5, y + 4, color);
+		g.fill(x, y + 4, x + 6, y + 9, color);
+	}
+
+	private static void trackedMarker(GuiGraphicsExtractor g, int x, int y, int color) {
+		g.fill(x, y, x + 1, y + 5, color);
+		g.fill(x + 1, y + 1, x + 2, y + 4, color);
+		g.fill(x + 2, y + 2, x + 3, y + 3, color);
+	}
+
+	// ------------------------------------------------------------------ scrolling and input
+
+	private void setContentHeight(int column, int contentHeight) {
+		setContentHeight(column, contentHeight, columns[column].height());
+	}
+
+	private void setContentHeight(int column, int contentHeight, int visibleHeight) {
+		maxScroll[column] = Math.max(0, contentHeight - visibleHeight);
+		scroll[column] = Math.clamp(scroll[column], 0, maxScroll[column]);
+	}
+
+	/** Adds a click area, cut to the visible part of its column so hidden rows can't be clicked. */
+	private void addHit(Area area, int x0, int y0, int x1, int y1, Runnable action) {
+		int top = Math.max(y0, area.y0());
+		int bottom = Math.min(y1, area.y1());
+		if (top < bottom) {
+			hits.add(new Hit(x0, top, x1, bottom, action));
+		}
+	}
+
+	@Override
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if (event.button() == 0) {
+			for (Hit hit : List.copyOf(hits)) {
+				if (hit.contains(event.x(), event.y())) {
+					hit.action().run();
+					return true;
+				}
+			}
+		}
+		return super.mouseClicked(event, doubleClick);
+	}
+
+	@Override
+	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+		for (int i = 0; i < columns.length; i++) {
+			if (columns[i] != null && columns[i].contains(mouseX, mouseY)) {
+				scroll[i] = Math.clamp(scroll[i] - (int) Math.round(scrollY * SCROLL_STEP), 0, maxScroll[i]);
+				return true;
+			}
+		}
+		return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+	}
+
+	@Override
+	public boolean keyPressed(KeyEvent event) {
+		// The journal key closes the journal again, like E closes the inventory.
+		if (event.key() == KeyMappingHelper.getBoundKeyOf(JournalKey.KEY).getValue()) {
+			onClose();
+			return true;
+		}
+		return super.keyPressed(event);
+	}
+}

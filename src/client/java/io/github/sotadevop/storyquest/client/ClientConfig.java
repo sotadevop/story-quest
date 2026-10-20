@@ -1,0 +1,63 @@
+package io.github.sotadevop.storyquest.client;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import io.github.sotadevop.storyquest.StoryQuest;
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import net.fabricmc.loader.api.FabricLoader;
+
+/**
+ * Client settings, saved as config/storyquest.json in the game folder.
+ * Client-only on purpose: dark mode is a personal display choice, not part of the world.
+ */
+public final class ClientConfig {
+
+	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("storyquest.json");
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+
+	/** The saved values. Fields are read and written by Gson, so names are the JSON keys. */
+	private static final class Values {
+		boolean darkMode = false;
+	}
+
+	private static Values values = new Values();
+
+	private ClientConfig() {
+	}
+
+	public static void load() {
+		if (!Files.exists(FILE)) {
+			return;
+		}
+		try (Reader reader = Files.newBufferedReader(FILE)) {
+			Values loaded = GSON.fromJson(reader, Values.class);
+			if (loaded != null) {
+				values = loaded;
+			}
+		} catch (IOException | RuntimeException e) {
+			// A broken file must not stop the game; defaults are used and the file is rewritten on next save.
+			StoryQuest.LOGGER.warn("Could not read {}, using defaults", FILE, e);
+		}
+	}
+
+	private static void save() {
+		try (Writer writer = Files.newBufferedWriter(FILE)) {
+			GSON.toJson(values, writer);
+		} catch (IOException e) {
+			StoryQuest.LOGGER.warn("Could not save {}", FILE, e);
+		}
+	}
+
+	public static boolean darkMode() {
+		return values.darkMode;
+	}
+
+	public static void toggleDarkMode() {
+		values.darkMode = !values.darkMode;
+		save();
+	}
+}
