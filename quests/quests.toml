@@ -240,6 +240,7 @@ You need a pickaxe to mine stone. Without one, stone breaks very slowly and drop
 [[quests]]
 id = "c1_cobble"
 line = "start"
+warning = "Never dig straight down below your feet. You could fall into a cave or into lava. Dig in a staircase pattern instead."
 kind = "main"
 requires = ["c1_wood_pickaxe"]
 title = "Into the Stone"
@@ -248,9 +249,7 @@ icon = "minecraft:cobblestone"
 stat = { type = "mined", ids = ["minecraft:stone", "minecraft:deepslate"], count = 3 }
 long = """Stone is under the grass and dirt almost everywhere, and you can often see it on hills and cliffs.
 
-Mine 3 stone blocks with your wooden pickaxe. They drop cobblestone, which you'll need for the next quests. Deeper down, stone turns into darker deepslate - that counts too.
-
-Safety tip: never dig straight down below your feet. You could fall into a cave or into lava. Dig in a staircase pattern instead."""
+Mine 3 stone blocks with your wooden pickaxe. They drop cobblestone, which you'll need for the next quests. Deeper down, stone turns into darker deepslate - that counts too."""
 
 [[quests]]
 id = "c1_stone_tools"
@@ -323,6 +322,7 @@ Place the bed and right click it once it gets dark. Sleeping skips the night and
 [[quests]]
 id = "c1_food"
 line = "start"
+recommended_before = "c1_sleep"
 kind = "side"
 requires = ["c1_table"]
 title = "Something to Eat"
@@ -335,13 +335,12 @@ To eat: hold the food and keep the right mouse button pressed.
 
 Easy early food:
 - Pigs, cows, sheep and chickens drop meat. Cook it in a furnace - cooked meat restores much more hunger.
-- Breaking oak leaves sometimes drops apples.
-
-Recommended before your first night."""
+- Breaking oak leaves sometimes drops apples."""
 
 [[quests]]
 id = "c1_wool"
 line = "start"
+recommended_before = "c1_sleep"
 kind = "side"
 requires = ["c1_torches"]
 title = "Wool for a Bed"
@@ -350,9 +349,7 @@ icon = "minecraft:white_wool"
 items = [{ item = "#minecraft:wool", count = 3 }]
 long = """Sheep drop 1 wool when killed. Later, with shears (made from iron), you can shear them for 1-3 wool without killing them, and the wool grows back.
 
-For a bed you need 3 wool of the same color. White sheep are the most common.
-
-Recommended before the quest "Survive the First Night"."""
+For a bed you need 3 wool of the same color. White sheep are the most common."""
 
 [[quests]]
 id = "c1_chest"
@@ -437,6 +434,8 @@ A water bucket saves lives underground:
 [[quests]]
 id = "c2_depths"
 line = "start2"
+warning = "Lava lakes are common down here. Dig in a staircase, never straight down, keep your water bucket ready and place torches as you go."
+where = "Anywhere in the Overworld. Dig down in a staircase, or follow a big cave downward - many caves reach below Y=0."
 kind = "main"
 requires = ["c2_bucket"]
 title = "Into the Depths"
@@ -445,9 +444,7 @@ icon = "minecraft:deepslate"
 location = { dimension = "minecraft:overworld", y_below = 0 }
 long = """Press F3 to see your coordinates. The Y value is your height.
 
-Below Y=0 stone turns into deepslate. Deepslate takes longer to mine, but this is where diamonds are most common.
-
-Dig down in a staircase pattern, never straight down. Lava lakes are common down here - keep your water bucket ready and place torches as you go."""
+Below Y=0 stone turns into deepslate. Deepslate takes longer to mine, but this is where diamonds are most common."""
 
 [[quests]]
 id = "c2_diamond"
@@ -481,6 +478,7 @@ The diamond pickaxe is the only common tool that can mine obsidian - the purple-
 [[quests]]
 id = "c2_shield"
 line = "start2"
+recommended_before = "c2_depths"
 kind = "side"
 requires = ["c2_smelt"]
 title = "Shield"
@@ -494,11 +492,12 @@ long = """At the crafting table:
 
 Put it in your offhand: hover over it in your inventory and press F. Hold right click to block.
 
-It stops skeleton arrows and most melee hits. Recommended before going deep underground."""
+It stops skeleton arrows and most melee hits."""
 
 [[quests]]
 id = "c2_armor"
 line = "start2"
+recommended_before = "c2_diamond"
 kind = "side"
 requires = ["c2_smelt"]
 title = "Iron Armor"
@@ -516,9 +515,7 @@ long = """A full set needs 24 iron ingots:
 - leggings: 7
 - boots: 4
 
-Right click an armor piece to put it on, or drag it into the armor slots in your inventory. Armor counts for this quest whether you wear it or carry it.
-
-Recommended before searching for diamonds."""
+Right click an armor piece to put it on, or drag it into the armor slots in your inventory. Armor counts for this quest whether you wear it or carry it."""
 
 [[quests]]
 id = "c2_hot_meal"
@@ -598,6 +595,8 @@ Use flint and steel on the inside of the frame to light it. Keep it with you: yo
 [[quests]]
 id = "n_enter"
 line = "nether"
+warning = "Beds explode in the Nether, so never try to sleep here. Water evaporates, so your water bucket won't help. Lava is often hidden behind blocks."
+where = "Through the Nether portal you built in the previous quests."
 kind = "main"
 requires = ["n_flint"]
 title = "Into the Nether"
@@ -606,11 +605,7 @@ icon = "minecraft:netherrack"
 location = { dimension = "minecraft:the_nether" }
 long = """Stand inside the portal for a few seconds to travel.
 
-Important rules in the Nether:
-- Beds explode. Never try to sleep here.
-- Water evaporates, so your water bucket won't help.
-- Lava is everywhere, often hidden behind blocks.
-- Ghasts (big white floating mobs) shoot fireballs that can put out your portal. Keep flint and steel with you.
+Ghasts (big white floating mobs) shoot fireballs that can put out your portal. Keep flint and steel with you.
 
 Write down your portal's coordinates (F3). 1 block in the Nether equals 8 blocks in the Overworld."""
 
@@ -690,6 +685,7 @@ The quest is done as soon as you take any brewed potion out of the stand."""
 [[quests]]
 id = "n_gold_armor"
 line = "nether"
+recommended_before = "n_enter"
 kind = "side"
 requires = ["n_flint"]
 title = "Golden Armor"
@@ -700,9 +696,7 @@ long = """Piglins (the pig-like mobs in the Nether) attack you on sight - unless
 
 A golden helmet costs only 5 gold ingots. Gold ore exists in the Overworld, and nether gold ore in the Nether drops gold nuggets (9 nuggets = 1 ingot).
 
-Careful: piglins still get angry if you open chests or mine gold blocks near them.
-
-Recommended before entering the Nether."""
+Careful: piglins still get angry if you open chests or mine gold blocks near them."""
 
 [[quests]]
 id = "n_barter"
@@ -876,6 +870,7 @@ Dye a sheep before shearing it and it gives colored wool from then on."""
 [[quests]]
 id = "vil_find"
 line = "villages"
+where = "Villages generate in plains, meadows, deserts, savannas, taigas and snowy plains. Climb a hill or a tall tree and look for paths, roofs and fields."
 kind = "main"
 title = "Village"
 short = "Find a village."
@@ -927,6 +922,7 @@ Look for useful books like Mending or Unbreaking. Fishing and chest loot also gi
 [[quests]]
 id = "vil_omen"
 line = "villages"
+warning = "Drinking the bottle gives you Bad Omen: the next village you enter is attacked by a raid. Only drink it when you're ready."
 kind = "main"
 requires = ["vil_book"]
 title = "Ominous Bottle"
@@ -935,7 +931,7 @@ icon = "minecraft:ominous_bottle"
 items = [{ item = "minecraft:ominous_bottle", count = 1 }]
 long = """Pillager captains carry a banner on their back. Defeat one (patrols or outposts) and it may drop an ominous bottle.
 
-Drinking it gives you Bad Omen. Entering a village with Bad Omen starts a raid - waves of pillagers attack. Prepare before you drink it."""
+Drinking it gives you Bad Omen. Entering a village with Bad Omen starts a raid - waves of pillagers attack."""
 
 [[quests]]
 id = "vil_hero"
@@ -956,6 +952,7 @@ Winning gives you Hero of the Village: villagers give you big discounts for a wh
 [[quests]]
 id = "vil_golem"
 line = "villages"
+recommended_before = "vil_hero"
 kind = "side"
 requires = ["vil_find"]
 title = "Iron Golem"
@@ -964,7 +961,7 @@ icon = "minecraft:carved_pumpkin"
 advancement = "minecraft:adventure/summon_iron_golem"
 long = """Place 4 iron blocks in a T shape and a carved pumpkin on top (carve a pumpkin with shears).
 
-The golem protects you and villagers from monsters. Recommended before a raid."""
+The golem protects you and villagers from monsters."""
 
 [[quests]]
 id = "vil_doctor"
@@ -999,19 +996,21 @@ Hold the map and right click to fill it with the area around you. Cartographer v
 [[quests]]
 id = "exp_desert"
 line = "explorer"
+warning = "Under the blue block in the middle of the floor is a room with a pressure plate wired to TNT. Don't step on it: dig down at the side and remove the plate first."
+where = "Only in deserts. The sandstone pyramid is easy to spot from far away. No villager sells a map to it, so watch out for one while crossing deserts."
 kind = "main"
 requires = ["exp_map"]
 title = "Desert Temple"
 short = "Find a desert temple."
 icon = "minecraft:sandstone"
 location = { structures = "minecraft:desert_pyramid" }
-long = """Desert temples are sandstone pyramids in deserts.
-
-Warning: in the center of the floor there's a blue block. Below it is a room with 4 chests - and a pressure plate connected to TNT. Don't step on the pressure plate! Dig down at the side and mine the plate carefully first."""
+long = """Desert temples are sandstone pyramids in deserts."""
 
 [[quests]]
 id = "exp_jungle"
 line = "explorer"
+warning = "Tripwires (thin strings) trigger arrow dispensers. Break them with shears or walk around them."
+where = "In jungles and bamboo jungles, often hidden between the trees. Cartographers (map makers) from desert, savanna and swamp villages can sell a map to one."
 kind = "main"
 requires = ["exp_desert"]
 title = "Jungle Temple"
@@ -1020,7 +1019,7 @@ icon = "minecraft:mossy_cobblestone"
 location = { structures = "minecraft:jungle_pyramid" }
 long = """Jungle temples are mossy stone buildings hidden in jungles.
 
-They have traps: tripwires that trigger arrow dispensers, and a lever puzzle that opens a hidden chest. Look closely for tripwires (thin strings) and break them with shears or walk around them."""
+They have traps: tripwires that trigger arrow dispensers, and a lever puzzle that opens a hidden chest."""
 
 [[quests]]
 id = "exp_sherd"
@@ -1038,6 +1037,7 @@ Suspicious sand and suspicious gravel look slightly different from normal blocks
 [[quests]]
 id = "exp_trial"
 line = "explorer"
+where = "Underground in almost every Overworld biome, so exploring large caves often leads to one. Cartographers sell a trial chambers map from their third level (journeyman)."
 kind = "main"
 requires = ["exp_sherd"]
 title = "Trial Chambers"
@@ -1064,6 +1064,7 @@ Each vault opens only once per player. Ominous vaults need ominous trial keys an
 [[quests]]
 id = "exp_camp"
 line = "explorer"
+where = "In wooded biomes: forests, birch, flower and dappled forests, taigas, jungles, swamps, savannas, meadows, cherry groves, pale gardens and wooded badlands. No villager sells a map to camps, so explore through the trees."
 kind = "main"
 requires = ["exp_vault"]
 title = "Abandoned Camp"
@@ -1072,11 +1073,12 @@ icon = "minecraft:campfire"
 location = { structures = "#minecraft:abandoned_camp" }
 long = """Abandoned camps (new in 26.3) are small campsites left in forests, taigas, swamps, meadows and many more biomes.
 
-They have chests with useful supplies. Some cartographers sell maps that lead to them."""
+They have chests with useful supplies."""
 
 [[quests]]
 id = "exp_mansion"
 line = "explorer"
+where = "Only in dark forests and pale gardens, usually very far away. Cartographers sell a woodland explorer map at their highest level (master)."
 kind = "main"
 requires = ["exp_camp"]
 milestone = true
@@ -1084,7 +1086,7 @@ title = "Woodland Mansion"
 short = "Find a woodland mansion."
 icon = "minecraft:dark_oak_log"
 location = { structures = "minecraft:mansion" }
-long = """Woodland mansions are huge buildings deep in dark forests, often thousands of blocks away. Cartographers sell woodland explorer maps that show the way.
+long = """Woodland mansions are huge buildings deep in dark forests and pale gardens, often thousands of blocks away.
 
 Very dangerous: vindicators hit hard and evokers summon fangs and vexes. Evokers drop the Totem of Undying, which saves you from death once."""
 
@@ -1104,6 +1106,7 @@ Hold right click to zoom in very far - great for spotting structures."""
 [[quests]]
 id = "exp_dappled"
 line = "explorer"
+where = "A normal surface biome you find by exploring. Its red, orange and yellow trees stand out, so look across the land from a high point."
 kind = "side"
 requires = ["exp_map"]
 title = "Dappled Forest"
@@ -1117,6 +1120,7 @@ Poplar wood gives you a new wood set for building."""
 [[quests]]
 id = "exp_outpost"
 line = "explorer"
+where = "In deserts, plains, savannas, snowy plains, taigas, groves and mountains. The tall dark wooden tower is visible from far away."
 kind = "side"
 requires = ["exp_desert"]
 title = "Pillager Outpost"
@@ -1144,6 +1148,7 @@ Boats are much faster than swimming and keep you safe from drowned. Monsters can
 [[quests]]
 id = "ocean_wreck"
 line = "ocean"
+where = "In all oceans and on beaches. Travel by boat along a coast or over shallow water and look down: the dark wood stands out on the sand."
 kind = "main"
 requires = ["ocean_boat"]
 title = "Shipwreck"
@@ -1186,6 +1191,8 @@ A conduit needs 8 shells around the Heart of the Sea."""
 [[quests]]
 id = "ocean_monument"
 line = "ocean"
+warning = "Elder guardians give you Mining Fatigue, so you can barely break blocks inside. Bring water breathing and blocks to make air pockets."
+where = "Only in deep oceans. The easiest way: a cartographer sells an ocean explorer map from their third level (journeyman) for emeralds and a compass."
 kind = "main"
 requires = ["ocean_shells"]
 title = "Ocean Monument"
@@ -1226,6 +1233,8 @@ Place it underwater and surround it with prismarine blocks in a frame. An active
 [[quests]]
 id = "ocean_turtle"
 line = "ocean"
+recommended_before = "ocean_monument"
+where = "Turtles live on beaches. Their eggs are laid on the sand of the beach where they hatched."
 kind = "side"
 requires = ["ocean_boat"]
 title = "Turtle Shell"
@@ -1234,9 +1243,7 @@ icon = "minecraft:turtle_helmet"
 items = [{ item = "minecraft:turtle_helmet", count = 1 }]
 long = """When baby turtles grow up, they drop turtle scutes. Protect turtle eggs on beaches and breed turtles with seagrass.
 
-5 scutes in a helmet shape make a turtle shell. Wearing it gives you extra time to breathe underwater.
-
-Recommended before the Ocean Monument."""
+5 scutes in a helmet shape make a turtle shell. Wearing it gives you extra time to breathe underwater."""
 
 [[quests]]
 id = "ocean_sponge"
@@ -1389,13 +1396,14 @@ Eyes sometimes break, so bring extra. Find the portal room with the silverfish s
 [[quests]]
 id = "end_enter"
 line = "end"
+warning = "There's no way back until the Ender Dragon is defeated or you die. Pack everything before you jump in."
 kind = "main"
 requires = ["end_stronghold"]
 title = "The End"
 short = "Enter the End."
 icon = "minecraft:end_stone"
 advancement = "minecraft:story/enter_the_end"
-long = """Jump into the activated portal. There's no way back until the dragon is defeated or you die.
+long = """Jump into the activated portal.
 
 Bring: your best armor and sword, a bow with many arrows, blocks, food, water bucket, and a carved pumpkin to wear (endermen ignore you then)."""
 
@@ -1558,15 +1566,14 @@ Their hits cause the wither effect. A smite sword deals extra damage to them."""
 [[quests]]
 id = "nite_summon"
 line = "netherite"
+warning = "The Wither destroys blocks and explodes when it appears. Summon it far away from your base."
 kind = "main"
 requires = ["nite_skulls"]
 title = "Summon the Wither"
 short = "Summon the Wither."
 icon = "minecraft:soul_sand"
 advancement = "minecraft:nether/summon_wither"
-long = """Place 4 soul sand (or soul soil) in a T shape and the 3 skulls on top. The last skull you place summons it.
-
-Do it far from your base - the Wither destroys blocks and explodes when spawning. Many players fight it underground or in the Nether."""
+long = """Place 4 soul sand (or soul soil) in a T shape and the 3 skulls on top. The last skull you place summons it. Many players fight it underground or in the Nether."""
 
 [[quests]]
 id = "nite_wither"
@@ -1611,6 +1618,7 @@ Netherite armor also reduces knockback."""
 [[quests]]
 id = "nite_totem"
 line = "netherite"
+recommended_before = "nite_wither"
 kind = "side"
 requires = ["nite_debris"]
 title = "Totem of Undying"
@@ -1619,13 +1627,15 @@ icon = "minecraft:totem_of_undying"
 advancement = "minecraft:adventure/totem_of_undying"
 long = """Evokers (in woodland mansions and raids) drop the Totem of Undying.
 
-Hold it in your offhand. If you would die, it saves you instead and is used up. Recommended before fighting the Wither."""
+Hold it in your offhand. If you would die, it saves you instead and is used up."""
 
 # ================================================================ The Deep Dark
 
 [[quests]]
 id = "deep_city"
 line = "deepdark"
+warning = "Sculk shriekers summon the Warden if they hear you too often. Sneak everywhere and never run."
+where = "Only in the deep dark biome, far underground and often beneath large mountains. Sculk (dark blue-black blocks) spreading over cave walls means the deep dark is close."
 kind = "main"
 title = "Ancient City"
 short = "Find an ancient city."
@@ -1633,7 +1643,7 @@ icon = "minecraft:sculk"
 location = { structures = "minecraft:ancient_city" }
 long = """Ancient cities are deep underground (around Y=-51) in the deep dark biome, full of sculk (dark blue-black blocks).
 
-Sculk sensors hear your steps. Sculk shriekers summon the Warden if they hear you too often. Sneak everywhere and never run. Wool blocks vibrations, so placing wool can help you move safely."""
+Sculk sensors hear your steps. Wool blocks vibrations, so placing wool can help you move safely."""
 
 [[quests]]
 id = "deep_sneak"
@@ -1768,6 +1778,7 @@ Trick: stand under a 2-block-high roof - endermen are 3 blocks tall and can't re
 [[quests]]
 id = "hunt_witch"
 line = "hunter"
+where = "Witches live in swamp huts in swamps and also spawn in the dark in most biomes. Cartographers from taiga, snowy and jungle villages can sell a map to a swamp hut."
 kind = "main"
 requires = ["hunt_enderman"]
 title = "Witch"
@@ -1898,6 +1909,7 @@ Copper chests are the input for the copper golem: put items into a copper chest 
 [[quests]]
 id = "cu_golem"
 line = "copper"
+where = "You build it yourself: put a carved pumpkin on top of a block of copper."
 kind = "main"
 requires = ["cu_chest"]
 milestone = true
@@ -1957,6 +1969,7 @@ Horses, donkeys, camels, pigs and striders need a saddle to be controlled."""
 [[quests]]
 id = "ride_horse"
 line = "mounts"
+where = "Plains, sunflower plains and savannas, usually in small herds."
 kind = "main"
 requires = ["ride_saddle"]
 title = "Horse Rider"
@@ -1970,6 +1983,7 @@ Open your inventory while riding to put on the saddle. Horse armor protects it."
 [[quests]]
 id = "ride_camel"
 line = "mounts"
+where = "In deserts. Desert villages often have a camel as well."
 kind = "main"
 requires = ["ride_horse"]
 title = "Camel"
@@ -1983,6 +1997,7 @@ Camels are tall, so most mobs can't reach you, and they can dash forward. Two pl
 [[quests]]
 id = "ride_nautilus"
 line = "mounts"
+where = "In all oceans, swimming at different depths."
 kind = "main"
 requires = ["ride_camel"]
 title = "Nautilus"
@@ -1996,6 +2011,7 @@ Nautilus armor exists in copper, gold, iron, diamond and netherite."""
 [[quests]]
 id = "ride_ghast"
 line = "mounts"
+where = "Craft a dried ghast from 8 ghast tears around a block of soul sand (ghasts in the Nether drop the tears), or barter for one: piglins sometimes give one for gold."
 kind = "main"
 requires = ["ride_nautilus"]
 milestone = true
@@ -2003,13 +2019,14 @@ title = "Happy Ghast"
 short = "Ride a happy ghast."
 icon = "minecraft:ghast_tear"
 riding = "minecraft:happy_ghast"
-long = """Find a dried ghast block (in soul sand valleys in the Nether), place it in water in the Overworld and wait until it hatches into a ghastling. Feed it snowballs to make it grow.
+long = """Get a dried ghast block, place it in water in the Overworld and wait until it hatches into a ghastling. Feed it snowballs to make it grow.
 
 Put a harness on the grown happy ghast (crafted from leather, glass and wool) and ride it through the sky. Up to 4 players fit on one."""
 
 [[quests]]
 id = "ride_strider"
 line = "mounts"
+where = "On lava in every Nether biome."
 kind = "side"
 requires = ["ride_saddle"]
 title = "Strider"
@@ -2023,6 +2040,7 @@ The safest way to cross lava oceans."""
 [[quests]]
 id = "ride_zombie_horse"
 line = "mounts"
+where = "At night in plains, sunflower plains, savannas and snowy plains."
 kind = "side"
 requires = ["ride_horse"]
 title = "Zombie Horse"
@@ -2169,6 +2187,7 @@ It outputs a signal based on sunlight. Right click to invert it - lamps that tur
 [[quests]]
 id = "ug_lush"
 line = "underground"
+where = "Underground, often below azalea trees on the surface (round trees with pink flowers). Dig down next to one."
 kind = "main"
 title = "Lush Caves"
 short = "Find lush caves."
@@ -2194,6 +2213,7 @@ Axolotls help you fight underwater mobs and can heal you. Feed them buckets of t
 [[quests]]
 id = "ug_dripstone"
 line = "underground"
+where = "Underground in the Overworld. Explore big caves: dripstone caves are recognizable by the pointed spikes hanging from the ceiling."
 kind = "main"
 requires = ["ug_axolotl"]
 title = "Dripstone Caves"
@@ -2220,6 +2240,7 @@ Don't break the budding amethyst blocks (they can't be moved) - they keep growin
 [[quests]]
 id = "ug_sulfur"
 line = "underground"
+where = "Underground in the Overworld. Geysers on the surface can be a hint that a sulfur cave is below."
 kind = "main"
 requires = ["ug_amethyst"]
 title = "Sulfur Caves"

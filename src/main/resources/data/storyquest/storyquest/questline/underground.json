@@ -15,6 +15,7 @@
       "icon": "minecraft:moss_block",
       "short": "Find lush caves.",
       "text": "Lush caves are green caves full of moss, glow berries and hanging roots. On the surface, azalea trees (round trees with flowers) often grow above them.\n\nGlow berries give light and food.",
+      "where": "Underground, often below azalea trees on the surface (round trees with pink flowers). Dig down next to one.",
       "goal": {
         "type": "location",
         "biome": "minecraft:lush_caves"
@@ -45,6 +46,7 @@
       "requires": [
         "ug_axolotl"
       ],
+      "where": "Underground in the Overworld. Explore big caves: dripstone caves are recognizable by the pointed spikes hanging from the ceiling.",
       "goal": {
         "type": "location",
         "biome": "minecraft:dripstone_caves"
@@ -80,6 +82,7 @@
       "requires": [
         "ug_amethyst"
       ],
+      "where": "Underground in the Overworld. Geysers on the surface can be a hint that a sulfur cave is below.",
       "goal": {
         "type": "location",
         "biome": "minecraft:sulfur_caves"

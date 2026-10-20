@@ -86,10 +86,12 @@
       "title": "Into the Depths",
       "icon": "minecraft:deepslate",
       "short": "Go below height Y=0.",
-      "text": "Press F3 to see your coordinates. The Y value is your height.\n\nBelow Y=0 stone turns into deepslate. Deepslate takes longer to mine, but this is where diamonds are most common.\n\nDig down in a staircase pattern, never straight down. Lava lakes are common down here - keep your water bucket ready and place torches as you go.",
+      "text": "Press F3 to see your coordinates. The Y value is your height.\n\nBelow Y=0 stone turns into deepslate. Deepslate takes longer to mine, but this is where diamonds are most common.",
       "requires": [
         "c2_bucket"
       ],
+      "where": "Anywhere in the Overworld. Dig down in a staircase, or follow a big cave downward - many caves reach below Y=0.",
+      "warning": "Lava lakes are common down here. Dig in a staircase, never straight down, keep your water bucket ready and place torches as you go.",
       "goal": {
         "type": "location",
         "dimension": "minecraft:overworld",
@@ -143,10 +145,11 @@
       "title": "Shield",
       "icon": "minecraft:shield",
       "short": "Craft a shield.",
-      "text": "At the crafting table:\n- top row: plank, iron ingot, plank\n- middle row: 3 planks\n- bottom row: 1 plank in the middle\n\nPut it in your offhand: hover over it in your inventory and press F. Hold right click to block.\n\nIt stops skeleton arrows and most melee hits. Recommended before going deep underground.",
+      "text": "At the crafting table:\n- top row: plank, iron ingot, plank\n- middle row: 3 planks\n- bottom row: 1 plank in the middle\n\nPut it in your offhand: hover over it in your inventory and press F. Hold right click to block.\n\nIt stops skeleton arrows and most melee hits.",
       "requires": [
         "c2_smelt"
       ],
+      "recommended_before": "c2_depths",
       "goal": {
         "type": "items",
         "items": [
@@ -163,10 +166,11 @@
       "title": "Iron Armor",
       "icon": "minecraft:iron_chestplate",
       "short": "Craft a full set of iron armor.",
-      "text": "A full set needs 24 iron ingots:\n- helmet: 5\n- chestplate: 8\n- leggings: 7\n- boots: 4\n\nRight click an armor piece to put it on, or drag it into the armor slots in your inventory. Armor counts for this quest whether you wear it or carry it.\n\nRecommended before searching for diamonds.",
+      "text": "A full set needs 24 iron ingots:\n- helmet: 5\n- chestplate: 8\n- leggings: 7\n- boots: 4\n\nRight click an armor piece to put it on, or drag it into the armor slots in your inventory. Armor counts for this quest whether you wear it or carry it.",
       "requires": [
         "c2_smelt"
       ],
+      "recommended_before": "c2_diamond",
       "goal": {
         "type": "items",
         "items": [

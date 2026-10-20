@@ -14,7 +14,9 @@
       "title": "Ancient City",
       "icon": "minecraft:sculk",
       "short": "Find an ancient city.",
-      "text": "Ancient cities are deep underground (around Y=-51) in the deep dark biome, full of sculk (dark blue-black blocks).\n\nSculk sensors hear your steps. Sculk shriekers summon the Warden if they hear you too often. Sneak everywhere and never run. Wool blocks vibrations, so placing wool can help you move safely.",
+      "text": "Ancient cities are deep underground (around Y=-51) in the deep dark biome, full of sculk (dark blue-black blocks).\n\nSculk sensors hear your steps. Wool blocks vibrations, so placing wool can help you move safely.",
+      "where": "Only in the deep dark biome, far underground and often beneath large mountains. Sculk (dark blue-black blocks) spreading over cave walls means the deep dark is close.",
+      "warning": "Sculk shriekers summon the Warden if they hear you too often. Sneak everywhere and never run.",
       "goal": {
         "type": "location",
         "structure": "minecraft:ancient_city"

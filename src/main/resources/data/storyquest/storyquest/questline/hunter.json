@@ -116,6 +116,7 @@
       "requires": [
         "hunt_enderman"
       ],
+      "where": "Witches live in swamp huts in swamps and also spawn in the dark in most biomes. Cartographers from taiga, snowy and jungle villages can sell a map to a swamp hut.",
       "goal": {
         "type": "stat",
         "stat": "killed",

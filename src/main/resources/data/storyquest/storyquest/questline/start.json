@@ -69,10 +69,11 @@
       "title": "Into the Stone",
       "icon": "minecraft:cobblestone",
       "short": "Mine 3 stone.",
-      "text": "Stone is under the grass and dirt almost everywhere, and you can often see it on hills and cliffs.\n\nMine 3 stone blocks with your wooden pickaxe. They drop cobblestone, which you'll need for the next quests. Deeper down, stone turns into darker deepslate - that counts too.\n\nSafety tip: never dig straight down below your feet. You could fall into a cave or into lava. Dig in a staircase pattern instead.",
+      "text": "Stone is under the grass and dirt almost everywhere, and you can often see it on hills and cliffs.\n\nMine 3 stone blocks with your wooden pickaxe. They drop cobblestone, which you'll need for the next quests. Deeper down, stone turns into darker deepslate - that counts too.",
       "requires": [
         "c1_wood_pickaxe"
       ],
+      "warning": "Never dig straight down below your feet. You could fall into a cave or into lava. Dig in a staircase pattern instead.",
       "goal": {
         "type": "stat",
         "stat": "mined",
@@ -169,10 +170,11 @@
       "title": "Something to Eat",
       "icon": "minecraft:apple",
       "short": "Eat any food.",
-      "text": "Your hunger bar (the drumsticks above your hotbar) drains while you run, mine and fight. When it's empty, you start losing health.\n\nTo eat: hold the food and keep the right mouse button pressed.\n\nEasy early food:\n- Pigs, cows, sheep and chickens drop meat. Cook it in a furnace - cooked meat restores much more hunger.\n- Breaking oak leaves sometimes drops apples.\n\nRecommended before your first night.",
+      "text": "Your hunger bar (the drumsticks above your hotbar) drains while you run, mine and fight. When it's empty, you start losing health.\n\nTo eat: hold the food and keep the right mouse button pressed.\n\nEasy early food:\n- Pigs, cows, sheep and chickens drop meat. Cook it in a furnace - cooked meat restores much more hunger.\n- Breaking oak leaves sometimes drops apples.",
       "requires": [
         "c1_table"
       ],
+      "recommended_before": "c1_sleep",
       "goal": {
         "type": "event",
         "trigger": "minecraft:consume_item"
@@ -184,10 +186,11 @@
       "title": "Wool for a Bed",
       "icon": "minecraft:white_wool",
       "short": "Collect 3 wool.",
-      "text": "Sheep drop 1 wool when killed. Later, with shears (made from iron), you can shear them for 1-3 wool without killing them, and the wool grows back.\n\nFor a bed you need 3 wool of the same color. White sheep are the most common.\n\nRecommended before the quest \"Survive the First Night\".",
+      "text": "Sheep drop 1 wool when killed. Later, with shears (made from iron), you can shear them for 1-3 wool without killing them, and the wool grows back.\n\nFor a bed you need 3 wool of the same color. White sheep are the most common.",
       "requires": [
         "c1_torches"
       ],
+      "recommended_before": "c1_sleep",
       "goal": {
         "type": "items",
         "items": [

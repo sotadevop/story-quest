@@ -31,10 +31,12 @@
       "title": "Desert Temple",
       "icon": "minecraft:sandstone",
       "short": "Find a desert temple.",
-      "text": "Desert temples are sandstone pyramids in deserts.\n\nWarning: in the center of the floor there's a blue block. Below it is a room with 4 chests - and a pressure plate connected to TNT. Don't step on the pressure plate! Dig down at the side and mine the plate carefully first.",
+      "text": "Desert temples are sandstone pyramids in deserts.",
       "requires": [
         "exp_map"
       ],
+      "where": "Only in deserts. The sandstone pyramid is easy to spot from far away. No villager sells a map to it, so watch out for one while crossing deserts.",
+      "warning": "Under the blue block in the middle of the floor is a room with a pressure plate wired to TNT. Don't step on it: dig down at the side and remove the plate first.",
       "goal": {
         "type": "location",
         "structure": "minecraft:desert_pyramid"
@@ -46,10 +48,12 @@
       "title": "Jungle Temple",
       "icon": "minecraft:mossy_cobblestone",
       "short": "Find a jungle temple.",
-      "text": "Jungle temples are mossy stone buildings hidden in jungles.\n\nThey have traps: tripwires that trigger arrow dispensers, and a lever puzzle that opens a hidden chest. Look closely for tripwires (thin strings) and break them with shears or walk around them.",
+      "text": "Jungle temples are mossy stone buildings hidden in jungles.\n\nThey have traps: tripwires that trigger arrow dispensers, and a lever puzzle that opens a hidden chest.",
       "requires": [
         "exp_desert"
       ],
+      "where": "In jungles and bamboo jungles, often hidden between the trees. Cartographers (map makers) from desert, savanna and swamp villages can sell a map to one.",
+      "warning": "Tripwires (thin strings) trigger arrow dispensers. Break them with shears or walk around them.",
       "goal": {
         "type": "location",
         "structure": "minecraft:jungle_pyramid"
@@ -80,6 +84,7 @@
       "requires": [
         "exp_sherd"
       ],
+      "where": "Underground in almost every Overworld biome, so exploring large caves often leads to one. Cartographers sell a trial chambers map from their third level (journeyman).",
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:adventure/minecraft_trials_edition"
@@ -106,10 +111,11 @@
       "title": "Abandoned Camp",
       "icon": "minecraft:campfire",
       "short": "Find an abandoned camp.",
-      "text": "Abandoned camps (new in 26.3) are small campsites left in forests, taigas, swamps, meadows and many more biomes.\n\nThey have chests with useful supplies. Some cartographers sell maps that lead to them.",
+      "text": "Abandoned camps (new in 26.3) are small campsites left in forests, taigas, swamps, meadows and many more biomes.\n\nThey have chests with useful supplies.",
       "requires": [
         "exp_vault"
       ],
+      "where": "In wooded biomes: forests, birch, flower and dappled forests, taigas, jungles, swamps, savannas, meadows, cherry groves, pale gardens and wooded badlands. No villager sells a map to camps, so explore through the trees.",
       "goal": {
         "type": "location",
         "structure": "#minecraft:abandoned_camp"
@@ -121,10 +127,11 @@
       "title": "Woodland Mansion",
       "icon": "minecraft:dark_oak_log",
       "short": "Find a woodland mansion.",
-      "text": "Woodland mansions are huge buildings deep in dark forests, often thousands of blocks away. Cartographers sell woodland explorer maps that show the way.\n\nVery dangerous: vindicators hit hard and evokers summon fangs and vexes. Evokers drop the Totem of Undying, which saves you from death once.",
+      "text": "Woodland mansions are huge buildings deep in dark forests and pale gardens, often thousands of blocks away.\n\nVery dangerous: vindicators hit hard and evokers summon fangs and vexes. Evokers drop the Totem of Undying, which saves you from death once.",
       "requires": [
         "exp_camp"
       ],
+      "where": "Only in dark forests and pale gardens, usually very far away. Cartographers sell a woodland explorer map at their highest level (master).",
       "milestone": true,
       "goal": {
         "type": "location",
@@ -161,6 +168,7 @@
       "requires": [
         "exp_map"
       ],
+      "where": "A normal surface biome you find by exploring. Its red, orange and yellow trees stand out, so look across the land from a high point.",
       "goal": {
         "type": "location",
         "biome": "minecraft:dappled_forest"
@@ -176,6 +184,7 @@
       "requires": [
         "exp_desert"
       ],
+      "where": "In deserts, plains, savannas, snowy plains, taigas, groves and mountains. The tall dark wooden tower is visible from far away.",
       "goal": {
         "type": "location",
         "structure": "minecraft:pillager_outpost"

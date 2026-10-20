@@ -15,6 +15,7 @@
       "icon": "minecraft:bell",
       "short": "Find a village.",
       "text": "Villages appear in plains, deserts, savannas, taigas and snowy plains. Look for paths, houses and farms.\n\nVillages are a great place to start: farms with crops, beds, chests and friendly villagers. Don't attack villagers - iron golems protect them.",
+      "where": "Villages generate in plains, meadows, deserts, savannas, taigas and snowy plains. Climb a hill or a tall tree and look for paths, roofs and fields.",
       "goal": {
         "type": "location",
         "structure": "#minecraft:village"
@@ -81,10 +82,11 @@
       "title": "Ominous Bottle",
       "icon": "minecraft:ominous_bottle",
       "short": "Get an ominous bottle.",
-      "text": "Pillager captains carry a banner on their back. Defeat one (patrols or outposts) and it may drop an ominous bottle.\n\nDrinking it gives you Bad Omen. Entering a village with Bad Omen starts a raid - waves of pillagers attack. Prepare before you drink it.",
+      "text": "Pillager captains carry a banner on their back. Defeat one (patrols or outposts) and it may drop an ominous bottle.\n\nDrinking it gives you Bad Omen. Entering a village with Bad Omen starts a raid - waves of pillagers attack.",
       "requires": [
         "vil_book"
       ],
+      "warning": "Drinking the bottle gives you Bad Omen: the next village you enter is attacked by a raid. Only drink it when you're ready.",
       "goal": {
         "type": "items",
         "items": [
@@ -117,10 +119,11 @@
       "title": "Iron Golem",
       "icon": "minecraft:carved_pumpkin",
       "short": "Build an iron golem.",
-      "text": "Place 4 iron blocks in a T shape and a carved pumpkin on top (carve a pumpkin with shears).\n\nThe golem protects you and villagers from monsters. Recommended before a raid.",
+      "text": "Place 4 iron blocks in a T shape and a carved pumpkin on top (carve a pumpkin with shears).\n\nThe golem protects you and villagers from monsters.",
       "requires": [
         "vil_find"
       ],
+      "recommended_before": "vil_hero",
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:adventure/summon_iron_golem"

@@ -35,6 +35,7 @@
       "requires": [
         "ocean_boat"
       ],
+      "where": "In all oceans and on beaches. Travel by boat along a coast or over shallow water and look down: the dark wood stands out on the sand.",
       "goal": {
         "type": "location",
         "structure": "#minecraft:shipwreck"
@@ -90,6 +91,8 @@
       "requires": [
         "ocean_shells"
       ],
+      "where": "Only in deep oceans. The easiest way: a cartographer sells an ocean explorer map from their third level (journeyman) for emeralds and a compass.",
+      "warning": "Elder guardians give you Mining Fatigue, so you can barely break blocks inside. Bring water breathing and blocks to make air pockets.",
       "goal": {
         "type": "location",
         "structure": "minecraft:monument"
@@ -141,10 +144,12 @@
       "title": "Turtle Shell",
       "icon": "minecraft:turtle_helmet",
       "short": "Craft a turtle shell.",
-      "text": "When baby turtles grow up, they drop turtle scutes. Protect turtle eggs on beaches and breed turtles with seagrass.\n\n5 scutes in a helmet shape make a turtle shell. Wearing it gives you extra time to breathe underwater.\n\nRecommended before the Ocean Monument.",
+      "text": "When baby turtles grow up, they drop turtle scutes. Protect turtle eggs on beaches and breed turtles with seagrass.\n\n5 scutes in a helmet shape make a turtle shell. Wearing it gives you extra time to breathe underwater.",
       "requires": [
         "ocean_boat"
       ],
+      "where": "Turtles live on beaches. Their eggs are laid on the sand of the beach where they hatched.",
+      "recommended_before": "ocean_monument",
       "goal": {
         "type": "items",
         "items": [

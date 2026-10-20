@@ -51,10 +51,12 @@
       "title": "Into the Nether",
       "icon": "minecraft:netherrack",
       "short": "Enter the Nether.",
-      "text": "Stand inside the portal for a few seconds to travel.\n\nImportant rules in the Nether:\n- Beds explode. Never try to sleep here.\n- Water evaporates, so your water bucket won't help.\n- Lava is everywhere, often hidden behind blocks.\n- Ghasts (big white floating mobs) shoot fireballs that can put out your portal. Keep flint and steel with you.\n\nWrite down your portal's coordinates (F3). 1 block in the Nether equals 8 blocks in the Overworld.",
+      "text": "Stand inside the portal for a few seconds to travel.\n\nGhasts (big white floating mobs) shoot fireballs that can put out your portal. Keep flint and steel with you.\n\nWrite down your portal's coordinates (F3). 1 block in the Nether equals 8 blocks in the Overworld.",
       "requires": [
         "n_flint"
       ],
+      "where": "Through the Nether portal you built in the previous quests.",
+      "warning": "Beds explode in the Nether, so never try to sleep here. Water evaporates, so your water bucket won't help. Lava is often hidden behind blocks.",
       "goal": {
         "type": "location",
         "dimension": "minecraft:the_nether"
@@ -157,10 +159,11 @@
       "title": "Golden Armor",
       "icon": "minecraft:golden_helmet",
       "short": "Craft a piece of golden armor.",
-      "text": "Piglins (the pig-like mobs in the Nether) attack you on sight - unless you wear at least one piece of golden armor.\n\nA golden helmet costs only 5 gold ingots. Gold ore exists in the Overworld, and nether gold ore in the Nether drops gold nuggets (9 nuggets = 1 ingot).\n\nCareful: piglins still get angry if you open chests or mine gold blocks near them.\n\nRecommended before entering the Nether.",
+      "text": "Piglins (the pig-like mobs in the Nether) attack you on sight - unless you wear at least one piece of golden armor.\n\nA golden helmet costs only 5 gold ingots. Gold ore exists in the Overworld, and nether gold ore in the Nether drops gold nuggets (9 nuggets = 1 ingot).\n\nCareful: piglins still get angry if you open chests or mine gold blocks near them.",
       "requires": [
         "n_flint"
       ],
+      "recommended_before": "n_enter",
       "goal": {
         "type": "items",
         "items": [

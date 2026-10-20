@@ -106,10 +106,11 @@
       "title": "Summon the Wither",
       "icon": "minecraft:soul_sand",
       "short": "Summon the Wither.",
-      "text": "Place 4 soul sand (or soul soil) in a T shape and the 3 skulls on top. The last skull you place summons it.\n\nDo it far from your base - the Wither destroys blocks and explodes when spawning. Many players fight it underground or in the Nether.",
+      "text": "Place 4 soul sand (or soul soil) in a T shape and the 3 skulls on top. The last skull you place summons it. Many players fight it underground or in the Nether.",
       "requires": [
         "nite_skulls"
       ],
+      "warning": "The Wither destroys blocks and explodes when it appears. Summon it far away from your base.",
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:nether/summon_wither"
@@ -171,10 +172,11 @@
       "title": "Totem of Undying",
       "icon": "minecraft:totem_of_undying",
       "short": "Get saved by a Totem of Undying.",
-      "text": "Evokers (in woodland mansions and raids) drop the Totem of Undying.\n\nHold it in your offhand. If you would die, it saves you instead and is used up. Recommended before fighting the Wither.",
+      "text": "Evokers (in woodland mansions and raids) drop the Totem of Undying.\n\nHold it in your offhand. If you would die, it saves you instead and is used up.",
       "requires": [
         "nite_debris"
       ],
+      "recommended_before": "nite_wither",
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:adventure/totem_of_undying"

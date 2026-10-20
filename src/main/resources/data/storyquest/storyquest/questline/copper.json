@@ -110,6 +110,7 @@
       "requires": [
         "cu_chest"
       ],
+      "where": "You build it yourself: put a carved pumpkin on top of a block of copper.",
       "milestone": true,
       "goal": {
         "type": "near",

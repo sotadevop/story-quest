@@ -46,10 +46,11 @@
       "title": "The End",
       "icon": "minecraft:end_stone",
       "short": "Enter the End.",
-      "text": "Jump into the activated portal. There's no way back until the dragon is defeated or you die.\n\nBring: your best armor and sword, a bow with many arrows, blocks, food, water bucket, and a carved pumpkin to wear (endermen ignore you then).",
+      "text": "Jump into the activated portal.\n\nBring: your best armor and sword, a bow with many arrows, blocks, food, water bucket, and a carved pumpkin to wear (endermen ignore you then).",
       "requires": [
         "end_stronghold"
       ],
+      "warning": "There's no way back until the Ender Dragon is defeated or you die. Pack everything before you jump in.",
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:story/enter_the_end"
