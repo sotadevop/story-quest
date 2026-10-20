@@ -1,14 +1,16 @@
-# Publishes a GitHub release when a version tag is pushed, e.g. v1.0.0.
-# The tag must match mod_version in gradle.properties, so the jar name and the release agree.
+# Publishes a GitHub release with the mod jar. Two ways to start it:
+# - "Run workflow" in the Actions tab: tags the current commit as v<mod_version> and releases it
+# - pushing a tag like v1.0.0 (it must match mod_version in gradle.properties)
 name: Release
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'v*'
 
 permissions:
-  contents: write # needed to create the release; nothing else
+  contents: write # needed to create the tag and the release; nothing else
 
 jobs:
   release:
@@ -17,13 +19,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Check tag matches mod_version
+      - name: Work out the tag
         run: |
           version=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
-          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
             echo "::error title=Version mismatch::tag $GITHUB_REF_NAME but mod_version=$version"
             exit 1
           fi
+          echo "TAG=v$version" >> "$GITHUB_ENV"
 
       - name: Validate Gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
@@ -40,11 +43,14 @@ jobs:
       - name: Build
         run: ./gradlew build --stacktrace
 
+      # --target creates the tag on this commit if it doesn't exist yet. Fails if the release
+      # already exists, so a version can't be published twice by accident.
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           jar=$(ls build/libs/storyquest-*.jar | grep -v sources)
-          gh release create "$GITHUB_REF_NAME" "$jar" \
-            --title "StoryQuest $GITHUB_REF_NAME" \
+          gh release create "$TAG" "$jar" \
+            --target "$GITHUB_SHA" \
+            --title "StoryQuest $TAG" \
             --notes-file .github/release-notes.md
