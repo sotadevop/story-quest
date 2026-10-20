@@ -1,0 +1,199 @@
+{
+  "title": "The Deep Ocean",
+  "description": "Shipwrecks, treasure and the ocean monument.",
+  "group": "Depths",
+  "icon": "minecraft:heart_of_the_sea",
+  "order": 10,
+  "requires": [
+    "c2_bucket"
+  ],
+  "quests": [
+    {
+      "id": "ocean_boat",
+      "kind": "main",
+      "title": "Set Sail",
+      "icon": "minecraft:oak_boat",
+      "short": "Craft a boat.",
+      "text": "5 planks in a U shape make a boat. Place it on water and right click to get in.\n\nBoats are much faster than swimming and keep you safe from drowned. Monsters can't attack you as easily while you're in one.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#minecraft:boats",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ocean_wreck",
+      "kind": "main",
+      "title": "Shipwreck",
+      "icon": "minecraft:oak_planks",
+      "short": "Find a shipwreck.",
+      "text": "Shipwrecks lie on the ocean floor or on beaches. They have up to 3 chests: supplies, treasure and a map room.\n\nThe map chest often contains a buried treasure map - you'll need it for the next quest.",
+      "requires": [
+        "ocean_boat"
+      ],
+      "goal": {
+        "type": "location",
+        "structure": "#minecraft:shipwreck"
+      }
+    },
+    {
+      "id": "ocean_heart",
+      "kind": "main",
+      "title": "Buried Treasure",
+      "icon": "minecraft:heart_of_the_sea",
+      "short": "Find a Heart of the Sea.",
+      "text": "Open a buried treasure map and walk to the red X. The chest is buried a few blocks under the X, usually in sand or gravel.\n\nEvery buried treasure contains a Heart of the Sea - the core of a conduit.",
+      "requires": [
+        "ocean_wreck"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:heart_of_the_sea",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ocean_shells",
+      "kind": "main",
+      "title": "Nautilus Shells",
+      "icon": "minecraft:nautilus_shell",
+      "short": "Collect 8 nautilus shells.",
+      "text": "Nautilus shells come from:\n- fishing (as treasure)\n- drowned that hold a shell in their offhand\n- wandering traders\n\nA conduit needs 8 shells around the Heart of the Sea.",
+      "requires": [
+        "ocean_heart"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:nautilus_shell",
+            "count": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "ocean_monument",
+      "kind": "main",
+      "title": "Ocean Monument",
+      "icon": "minecraft:prismarine_bricks",
+      "short": "Find an ocean monument.",
+      "text": "Ocean monuments are huge prismarine temples in deep oceans, guarded by guardians that shoot lasers.\n\nElder guardians inside give you Mining Fatigue, so you can barely mine. Bring water breathing (turtle shell or potion), many blocks to make air pockets, and good armor.",
+      "requires": [
+        "ocean_shells"
+      ],
+      "goal": {
+        "type": "location",
+        "structure": "minecraft:monument"
+      }
+    },
+    {
+      "id": "ocean_elder",
+      "kind": "main",
+      "title": "Elder Guardian",
+      "icon": "minecraft:prismarine_shard",
+      "short": "Defeat an elder guardian.",
+      "text": "Each monument has 3 elder guardians: one at the top and two in the wings.\n\nTheir laser charges up slowly - hide behind a block when it turns yellow. Defeating them removes the Mining Fatigue and drops wet sponges.",
+      "requires": [
+        "ocean_monument"
+      ],
+      "goal": {
+        "type": "stat",
+        "stat": "killed",
+        "ids": [
+          "minecraft:elder_guardian"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "ocean_conduit",
+      "kind": "main",
+      "title": "Conduit",
+      "icon": "minecraft:conduit",
+      "short": "Craft a conduit.",
+      "text": "Heart of the Sea in the middle, 8 nautilus shells around it.\n\nPlace it underwater and surround it with prismarine blocks in a frame. An active conduit gives you water breathing, underwater vision and fast mining nearby, and attacks hostile mobs.",
+      "requires": [
+        "ocean_elder"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:conduit",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ocean_turtle",
+      "kind": "side",
+      "title": "Turtle Shell",
+      "icon": "minecraft:turtle_helmet",
+      "short": "Craft a turtle shell.",
+      "text": "When baby turtles grow up, they drop turtle scutes. Protect turtle eggs on beaches and breed turtles with seagrass.\n\n5 scutes in a helmet shape make a turtle shell. Wearing it gives you extra time to breathe underwater.\n\nRecommended before the Ocean Monument.",
+      "requires": [
+        "ocean_boat"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:turtle_helmet",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ocean_sponge",
+      "kind": "side",
+      "title": "Sponge",
+      "icon": "minecraft:sponge",
+      "short": "Get a sponge.",
+      "text": "Sponges come from elder guardians and from sponge rooms inside monuments.\n\nA dry sponge soaks up water around it. Dry a wet sponge in a furnace to reuse it - useful for draining water from areas.",
+      "requires": [
+        "ocean_elder"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#storyquest:sponges",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ocean_trident",
+      "kind": "side",
+      "title": "Trident",
+      "icon": "minecraft:trident",
+      "short": "Get a trident.",
+      "text": "Tridents can't be crafted. Only drowned that already hold a trident can drop one, and only sometimes.\n\nA trident can be thrown or used in melee. Enchanted with Loyalty it returns to you, with Riptide it launches you through water and rain.",
+      "requires": [
+        "ocean_wreck"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:trident",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "title": "Underground Wonders",
+  "description": "Lush caves, dripstone, geodes and the new sulfur caves.",
+  "group": "Depths",
+  "icon": "minecraft:amethyst_shard",
+  "order": 9,
+  "requires": [
+    "c2_depths"
+  ],
+  "quests": [
+    {
+      "id": "ug_lush",
+      "kind": "main",
+      "title": "Lush Caves",
+      "icon": "minecraft:moss_block",
+      "short": "Find lush caves.",
+      "text": "Lush caves are green caves full of moss, glow berries and hanging roots. On the surface, azalea trees (round trees with flowers) often grow above them.\n\nGlow berries give light and food.",
+      "goal": {
+        "type": "location",
+        "biome": "minecraft:lush_caves"
+      }
+    },
+    {
+      "id": "ug_axolotl",
+      "kind": "main",
+      "title": "Axolotl",
+      "icon": "minecraft:axolotl_bucket",
+      "short": "Catch an axolotl in a bucket.",
+      "text": "Axolotls live in water in lush caves. Use a water bucket on one to catch it.\n\nAxolotls help you fight underwater mobs and can heal you. Feed them buckets of tropical fish to breed them.",
+      "requires": [
+        "ug_lush"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:husbandry/axolotl_in_a_bucket"
+      }
+    },
+    {
+      "id": "ug_dripstone",
+      "kind": "main",
+      "title": "Dripstone Caves",
+      "icon": "minecraft:pointed_dripstone",
+      "short": "Find dripstone caves.",
+      "text": "Dripstone caves are full of pointed stalactites and stalagmites. Careful: falling onto pointed dripstone hurts a lot, and stalactites fall when broken.\n\nLots of copper ore here.",
+      "requires": [
+        "ug_axolotl"
+      ],
+      "goal": {
+        "type": "location",
+        "biome": "minecraft:dripstone_caves"
+      }
+    },
+    {
+      "id": "ug_amethyst",
+      "kind": "main",
+      "title": "Amethyst Geode",
+      "icon": "minecraft:amethyst_shard",
+      "short": "Mine an amethyst shard.",
+      "text": "Geodes are round structures with an outer layer of smooth basalt and purple amethyst inside. Mine fully grown amethyst clusters to get shards.\n\nDon't break the budding amethyst blocks (they can't be moved) - they keep growing new crystals.",
+      "requires": [
+        "ug_dripstone"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:amethyst_shard",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ug_sulfur",
+      "kind": "main",
+      "title": "Sulfur Caves",
+      "icon": "minecraft:sulfur",
+      "short": "Find sulfur caves.",
+      "text": "Sulfur caves (new in 26.2) have bands of yellow sulfur and red cinnabar and sulfur spikes.\n\nHazards: water in noxious pools gives you Nausea, geysers erupt where potent sulfur sits above magma, and cave spiders spawn here. Geysers on the surface can hint at sulfur caves below.",
+      "requires": [
+        "ug_amethyst"
+      ],
+      "goal": {
+        "type": "location",
+        "biome": "minecraft:sulfur_caves"
+      }
+    },
+    {
+      "id": "ug_cube",
+      "kind": "main",
+      "title": "Sulfur Cube",
+      "icon": "minecraft:sulfur_cube_bucket",
+      "short": "Catch a sulfur cube in a bucket.",
+      "text": "Sulfur cubes are passive, slime-like mobs in sulfur caves. They absorb blocks, and the absorbed block changes how they move. When defeated, they split into smaller cubes.\n\nUse a bucket on a small sulfur cube to carry it with you.",
+      "requires": [
+        "ug_sulfur"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:sulfur_cube_bucket",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ug_cinnabar",
+      "kind": "side",
+      "title": "Cinnabar",
+      "icon": "minecraft:cinnabar",
+      "short": "Collect cinnabar.",
+      "text": "Cinnabar is a red stone found in sulfur caves. It comes with a full set of building blocks: polished, bricks, chiseled, stairs, slabs and walls.",
+      "requires": [
+        "ug_sulfur"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:cinnabar",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ]
+}

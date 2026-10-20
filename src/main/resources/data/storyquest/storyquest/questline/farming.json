@@ -1,0 +1,181 @@
+{
+  "title": "Farming and Animals",
+  "description": "Crops, animals, bees - food that never runs out.",
+  "group": "Overworld",
+  "icon": "minecraft:wheat",
+  "order": 2,
+  "requires": [
+    "c1_sleep"
+  ],
+  "quests": [
+    {
+      "id": "farm_hoe",
+      "kind": "main",
+      "title": "Hoe",
+      "icon": "minecraft:iron_hoe",
+      "short": "Craft a hoe.",
+      "text": "A hoe: 2 materials across the top (planks, cobblestone, iron...), 2 sticks down the middle, like a pickaxe with only 2 on top.\n\nUse it on dirt or grass to make farmland. Crops need farmland within 4 blocks of water to grow well.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#minecraft:hoes",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "farm_crops",
+      "kind": "main",
+      "title": "Crop Variety",
+      "icon": "minecraft:carrot",
+      "short": "Have wheat, a carrot, a potato and beetroot.",
+      "text": "- Wheat grows from seeds (break tall grass).\n- Beetroot seeds are found in village farms and chests.\n- Carrots and potatoes are planted directly. Find them in village farms or as zombie drops.\n\nPlant everything on farmland and harvest when fully grown. Bone meal speeds up growth.",
+      "requires": [
+        "farm_hoe"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:wheat",
+            "count": 1
+          },
+          {
+            "item": "minecraft:carrot",
+            "count": 1
+          },
+          {
+            "item": "minecraft:potato",
+            "count": 1
+          },
+          {
+            "item": "minecraft:beetroot",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "farm_breed",
+      "kind": "main",
+      "title": "Breeding",
+      "icon": "minecraft:wheat_seeds",
+      "short": "Breed two animals.",
+      "text": "Feed two animals of the same kind their favorite food and they make a baby:\n- cows and sheep: wheat\n- pigs: carrots, potatoes or beetroot\n- chickens: seeds\n\nKeep animals in a fenced area so they don't wander off. A lead helps you bring them home.",
+      "requires": [
+        "farm_crops"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:husbandry/breed_an_animal"
+      }
+    },
+    {
+      "id": "farm_tame",
+      "kind": "main",
+      "title": "Best Friend",
+      "icon": "minecraft:bone",
+      "short": "Tame an animal.",
+      "text": "Some animals can be tamed and become your companions:\n- Wolf: feed it bones until hearts appear. It follows you and fights for you.\n- Cat: feed it raw cod or salmon (found in villages).\n- Horse, donkey, camel: ride it repeatedly until it stops throwing you off.\n\nRight click a tamed wolf or cat to make it sit or follow.",
+      "requires": [
+        "farm_breed"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:husbandry/tame_an_animal"
+      }
+    },
+    {
+      "id": "farm_honey",
+      "kind": "main",
+      "title": "Beekeeper",
+      "icon": "minecraft:honey_bottle",
+      "short": "Collect honey without angering the bees.",
+      "text": "Bee nests hang from trees, especially in flower forests and plains.\n\nPlace a campfire under the nest first: the smoke calms the bees. Then, when the nest is full of honey (dripping), use a glass bottle on it to get honey, or shears to get honeycomb.\n\nWithout a campfire, the bees attack you.",
+      "requires": [
+        "farm_tame"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:husbandry/safely_harvest_honey"
+      }
+    },
+    {
+      "id": "farm_cake",
+      "kind": "main",
+      "title": "Cake",
+      "icon": "minecraft:cake",
+      "short": "Bake a cake.",
+      "text": "A cake combines your whole farm:\n- top row: 3 milk buckets (use a bucket on a cow)\n- middle row: sugar, egg, sugar (sugar from sugar cane, eggs from chickens)\n- bottom row: 3 wheat\n\nPlace it and right click to eat a slice. You keep the empty buckets.",
+      "requires": [
+        "farm_honey"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:cake",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "farm_lead",
+      "kind": "side",
+      "title": "Lead",
+      "icon": "minecraft:lead",
+      "short": "Get a lead.",
+      "text": "Leads let you walk animals wherever you want. Craft one from 5 string (two 2x2 squares diagonally), or find it in chests and from wandering traders.\n\nRight click an animal to attach it, right click a fence to tie it up.",
+      "requires": [
+        "farm_hoe"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:lead",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "farm_fish",
+      "kind": "side",
+      "title": "Fishing",
+      "icon": "minecraft:fishing_rod",
+      "short": "Catch a fish with a fishing rod.",
+      "text": "Fishing rod: 3 sticks diagonally and 2 string hanging down on the right side.\n\nCast into water (right click), wait until the bobber dips under, then right click again. Besides fish you can catch enchanted books, saddles and nautilus shells.",
+      "requires": [
+        "farm_hoe"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:husbandry/fishy_business"
+      }
+    },
+    {
+      "id": "farm_shear",
+      "kind": "side",
+      "title": "Shepherd",
+      "icon": "minecraft:shears",
+      "short": "Use shears on a sheep.",
+      "text": "Right click a sheep with shears to get 1-3 wool. The sheep stays alive and its wool grows back after it eats grass.\n\nDye a sheep before shearing it and it gives colored wool from then on.",
+      "requires": [
+        "farm_breed"
+      ],
+      "goal": {
+        "type": "stat",
+        "stat": "used",
+        "ids": [
+          "minecraft:shears"
+        ],
+        "count": 1
+      }
+    }
+  ]
+}

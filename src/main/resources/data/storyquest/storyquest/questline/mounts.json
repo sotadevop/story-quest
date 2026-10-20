@@ -1,0 +1,120 @@
+{
+  "title": "Mounts and Riders",
+  "description": "Horses, camels, nautiluses and flying ghasts.",
+  "group": "Overworld",
+  "icon": "minecraft:saddle",
+  "order": 5,
+  "requires": [
+    "c1_sleep"
+  ],
+  "quests": [
+    {
+      "id": "ride_saddle",
+      "kind": "main",
+      "title": "Saddle",
+      "icon": "minecraft:saddle",
+      "short": "Get a saddle.",
+      "text": "Craft a saddle from 3 leather and 1 iron ingot: leather in the top middle, then leather - iron - leather in the row below. Saddles are also found in chests and by fishing.\n\nHorses, donkeys, camels, pigs and striders need a saddle to be controlled.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:saddle",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ride_horse",
+      "kind": "main",
+      "title": "Horse Rider",
+      "icon": "minecraft:iron_horse_armor",
+      "short": "Ride a horse.",
+      "text": "Horses live in plains and savannas. Get on with an empty hand (right click) repeatedly until hearts appear - then it's tamed. Golden apples or carrots help.\n\nOpen your inventory while riding to put on the saddle. Horse armor protects it.",
+      "requires": [
+        "ride_saddle"
+      ],
+      "goal": {
+        "type": "riding",
+        "entity": "minecraft:horse"
+      }
+    },
+    {
+      "id": "ride_camel",
+      "kind": "main",
+      "title": "Camel",
+      "icon": "minecraft:cactus",
+      "short": "Ride a camel.",
+      "text": "Camels live in deserts, often near villages. They don't need taming - just put a saddle on them.\n\nCamels are tall, so most mobs can't reach you, and they can dash forward. Two players can ride one camel.",
+      "requires": [
+        "ride_horse"
+      ],
+      "goal": {
+        "type": "riding",
+        "entity": "minecraft:camel"
+      }
+    },
+    {
+      "id": "ride_nautilus",
+      "kind": "main",
+      "title": "Nautilus",
+      "icon": "minecraft:nautilus_shell",
+      "short": "Ride a nautilus.",
+      "text": "Nautiluses swim in oceans. Tame one and it becomes an underwater mount that can dash. While riding, you get Breath of the Nautilus, which pauses your oxygen use.\n\nNautilus armor exists in copper, gold, iron, diamond and netherite.",
+      "requires": [
+        "ride_camel"
+      ],
+      "goal": {
+        "type": "riding",
+        "entity": "minecraft:nautilus"
+      }
+    },
+    {
+      "id": "ride_ghast",
+      "kind": "main",
+      "title": "Happy Ghast",
+      "icon": "minecraft:ghast_tear",
+      "short": "Ride a happy ghast.",
+      "text": "Find a dried ghast block (in soul sand valleys in the Nether), place it in water in the Overworld and wait until it hatches into a ghastling. Feed it snowballs to make it grow.\n\nPut a harness on the grown happy ghast (crafted from leather, glass and wool) and ride it through the sky. Up to 4 players fit on one.",
+      "requires": [
+        "ride_nautilus"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "riding",
+        "entity": "minecraft:happy_ghast"
+      }
+    },
+    {
+      "id": "ride_strider",
+      "kind": "side",
+      "title": "Strider",
+      "icon": "minecraft:warped_fungus_on_a_stick",
+      "short": "Ride a strider in the Nether.",
+      "text": "Striders walk on lava in the Nether. Put a saddle on one and steer it with a warped fungus on a stick (fishing rod + warped fungus).\n\nThe safest way to cross lava oceans.",
+      "requires": [
+        "ride_saddle"
+      ],
+      "goal": {
+        "type": "riding",
+        "entity": "minecraft:strider"
+      }
+    },
+    {
+      "id": "ride_zombie_horse",
+      "kind": "side",
+      "title": "Zombie Horse",
+      "icon": "minecraft:rotten_flesh",
+      "short": "Ride a zombie horse.",
+      "text": "Zombie horses spawn naturally at night, sometimes with a zombie rider. Tame and ride them like normal horses.",
+      "requires": [
+        "ride_horse"
+      ],
+      "goal": {
+        "type": "riding",
+        "entity": "minecraft:zombie_horse"
+      }
+    }
+  ]
+}

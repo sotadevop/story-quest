@@ -1,0 +1,252 @@
+{
+  "title": "Getting Started II: The Iron Age",
+  "description": "From stone to iron - and deep down to diamonds.",
+  "group": "Beginnings",
+  "icon": "minecraft:iron_pickaxe",
+  "order": 1,
+  "requires": [
+    "c1_sleep"
+  ],
+  "quests": [
+    {
+      "id": "c2_iron_ore",
+      "kind": "main",
+      "title": "Iron Hunt",
+      "icon": "minecraft:raw_iron",
+      "short": "Mine 3 iron ore.",
+      "text": "Iron ore looks like stone with beige-orange spots. It's very common in caves and on the sides of mountains.\n\nYou need a stone pickaxe or better. With a wooden pickaxe, iron ore drops nothing.\n\nEach ore block drops raw iron. Mine 3 ore blocks. Ore in deepslate (the darker stone deeper down) counts too.",
+      "goal": {
+        "type": "stat",
+        "stat": "mined",
+        "ids": [
+          "minecraft:iron_ore",
+          "minecraft:deepslate_iron_ore"
+        ],
+        "count": 3
+      }
+    },
+    {
+      "id": "c2_smelt",
+      "kind": "main",
+      "title": "Smelting",
+      "icon": "minecraft:iron_ingot",
+      "short": "Smelt 3 iron ingots.",
+      "text": "Raw iron has to be smelted before you can use it.\n\nOpen your furnace:\n- top slot: raw iron\n- bottom slot: fuel (coal, charcoal or wood)\n\nOne piece of coal smelts 8 items. Take the iron ingots out of the right slot when they're done.",
+      "requires": [
+        "c2_iron_ore"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2_iron_pickaxe",
+      "kind": "main",
+      "title": "Iron Pickaxe",
+      "icon": "minecraft:iron_pickaxe",
+      "short": "Craft an iron pickaxe.",
+      "text": "Same shape as before: 3 iron ingots across the top, 2 sticks down the middle.\n\nAn iron pickaxe can mine gold, redstone, emerald and diamond ore. Stone pickaxes can't.",
+      "requires": [
+        "c2_smelt"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:iron_pickaxe",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2_bucket",
+      "kind": "main",
+      "title": "Bucket of Water",
+      "icon": "minecraft:water_bucket",
+      "short": "Fill a bucket with water.",
+      "text": "Craft a bucket from 3 iron ingots in a V shape: one in the left and right slot of the middle row, one in the middle of the bottom row.\n\nRight click any water to fill it.\n\nA water bucket saves lives underground:\n- it puts out fire when you're burning\n- placed right before you land, it cancels fall damage\n- poured onto lava, it turns the lava into stone or obsidian",
+      "requires": [
+        "c2_iron_pickaxe"
+      ],
+      "goal": {
+        "type": "event",
+        "trigger": "minecraft:filled_bucket",
+        "conditions": {
+          "item": {
+            "items": "minecraft:water_bucket"
+          }
+        }
+      }
+    },
+    {
+      "id": "c2_depths",
+      "kind": "main",
+      "title": "Into the Depths",
+      "icon": "minecraft:deepslate",
+      "short": "Go below height Y=0.",
+      "text": "Press F3 to see your coordinates. The Y value is your height.\n\nBelow Y=0 stone turns into deepslate. Deepslate takes longer to mine, but this is where diamonds are most common.\n\nDig down in a staircase pattern, never straight down. Lava lakes are common down here - keep your water bucket ready and place torches as you go.",
+      "requires": [
+        "c2_bucket"
+      ],
+      "goal": {
+        "type": "location",
+        "dimension": "minecraft:overworld",
+        "y_below": 0
+      }
+    },
+    {
+      "id": "c2_diamond",
+      "kind": "main",
+      "title": "Diamonds!",
+      "icon": "minecraft:diamond",
+      "short": "Mine diamond ore.",
+      "text": "Diamond ore has light blue spots. It's most common deep down, around Y=-58. You need an iron pickaxe to mine it.\n\nDiamond ore that touches air (cave walls) is rarer than ore hidden inside stone. So digging your own tunnels often finds more diamonds than walking through caves.\n\nA common method: at around Y=-58, dig one long tunnel and then side tunnels every 3 blocks.",
+      "requires": [
+        "c2_depths"
+      ],
+      "goal": {
+        "type": "stat",
+        "stat": "mined",
+        "ids": [
+          "minecraft:diamond_ore",
+          "minecraft:deepslate_diamond_ore"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "c2_diamond_pickaxe",
+      "kind": "main",
+      "title": "Diamond Pickaxe",
+      "icon": "minecraft:diamond_pickaxe",
+      "short": "Craft a diamond pickaxe.",
+      "text": "3 diamonds across the top, 2 sticks down the middle.\n\nThe diamond pickaxe is the only common tool that can mine obsidian - the purple-black block you need to build a portal to the Nether.",
+      "requires": [
+        "c2_diamond"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:diamond_pickaxe",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2_shield",
+      "kind": "side",
+      "title": "Shield",
+      "icon": "minecraft:shield",
+      "short": "Craft a shield.",
+      "text": "At the crafting table:\n- top row: plank, iron ingot, plank\n- middle row: 3 planks\n- bottom row: 1 plank in the middle\n\nPut it in your offhand: hover over it in your inventory and press F. Hold right click to block.\n\nIt stops skeleton arrows and most melee hits. Recommended before going deep underground.",
+      "requires": [
+        "c2_smelt"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:shield",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2_armor",
+      "kind": "side",
+      "title": "Iron Armor",
+      "icon": "minecraft:iron_chestplate",
+      "short": "Craft a full set of iron armor.",
+      "text": "A full set needs 24 iron ingots:\n- helmet: 5\n- chestplate: 8\n- leggings: 7\n- boots: 4\n\nRight click an armor piece to put it on, or drag it into the armor slots in your inventory. Armor counts for this quest whether you wear it or carry it.\n\nRecommended before searching for diamonds.",
+      "requires": [
+        "c2_smelt"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:iron_helmet",
+            "count": 1
+          },
+          {
+            "item": "minecraft:iron_chestplate",
+            "count": 1
+          },
+          {
+            "item": "minecraft:iron_leggings",
+            "count": 1
+          },
+          {
+            "item": "minecraft:iron_boots",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2_hot_meal",
+      "kind": "side",
+      "title": "Hot Meal",
+      "icon": "minecraft:cooked_beef",
+      "short": "Cook meat or fish.",
+      "text": "Put raw meat or fish into the top slot of your furnace, fuel below.\n\nCooked food restores much more hunger than raw food. Cooked beef (steak) and cooked porkchops are among the best early foods.\n\nRaw chicken can make you sick, so always cook it.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#storyquest:cooked_food",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2_bread",
+      "kind": "side",
+      "title": "Farmer",
+      "icon": "minecraft:bread",
+      "short": "Bake bread from wheat.",
+      "text": "A farm gives you food that never runs out.\n\n1. Break tall grass to find wheat seeds.\n2. Craft a hoe (2 materials and 2 sticks) and use it on dirt next to water to make farmland.\n3. Plant the seeds. Wheat is ready when it's golden.\n4. 3 wheat in a row make 1 bread.\n\nVillage farms already have grown wheat you can harvest.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:bread",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2_shears",
+      "kind": "side",
+      "title": "Shears",
+      "icon": "minecraft:shears",
+      "short": "Craft shears.",
+      "text": "2 iron ingots placed diagonally make shears.\n\nShearing a sheep gives 1-3 wool without hurting it, and the wool grows back. Shears also collect leaves and cobwebs as blocks.",
+      "requires": [
+        "c2_smelt"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:shears",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ]
+}

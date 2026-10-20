@@ -1,0 +1,222 @@
+{
+  "title": "Getting Started I: The First Day",
+  "description": "From empty hands to stone tools, light and a bed.",
+  "group": "Beginnings",
+  "icon": "minecraft:crafting_table",
+  "order": 0,
+  "requires": [],
+  "quests": [
+    {
+      "id": "c1_wood",
+      "kind": "main",
+      "title": "Gather Wood",
+      "icon": "minecraft:oak_log",
+      "short": "Collect 4 logs from any tree.",
+      "text": "Walk up to a tree, look at the trunk and hold the left mouse button until the block breaks. It drops a log - walk over it to pick it up.\n\nRepeat until you have 4 logs. Any wood type counts.\n\nYou don't need a tool for this. It just takes a few seconds per block.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#minecraft:logs",
+            "count": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1_table",
+      "kind": "main",
+      "title": "Crafting Table",
+      "icon": "minecraft:crafting_table",
+      "short": "Craft a crafting table.",
+      "text": "Open your inventory (E). The small 2x2 grid is your personal crafting area.\n\n1. Put a log into it to get 4 planks.\n2. Fill all 4 slots with planks to get a crafting table.\n\nPlace it on the ground with right click and use it. It gives you a 3x3 grid for bigger recipes like tools.",
+      "requires": [
+        "c1_wood"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:crafting_table",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1_wood_pickaxe",
+      "kind": "main",
+      "title": "Wooden Pickaxe",
+      "icon": "minecraft:wooden_pickaxe",
+      "short": "Craft a wooden pickaxe.",
+      "text": "First make sticks: put 2 planks on top of each other in any crafting grid. That gives 4 sticks.\n\nAt the crafting table:\n- top row: 3 planks\n- middle column below: 2 sticks\n\nYou need a pickaxe to mine stone. Without one, stone breaks very slowly and drops nothing.",
+      "requires": [
+        "c1_table"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:wooden_pickaxe",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1_cobble",
+      "kind": "main",
+      "title": "Into the Stone",
+      "icon": "minecraft:cobblestone",
+      "short": "Mine 3 stone.",
+      "text": "Stone is under the grass and dirt almost everywhere, and you can often see it on hills and cliffs.\n\nMine 3 stone blocks with your wooden pickaxe. They drop cobblestone, which you'll need for the next quests. Deeper down, stone turns into darker deepslate - that counts too.\n\nSafety tip: never dig straight down below your feet. You could fall into a cave or into lava. Dig in a staircase pattern instead.",
+      "requires": [
+        "c1_wood_pickaxe"
+      ],
+      "goal": {
+        "type": "stat",
+        "stat": "mined",
+        "ids": [
+          "minecraft:stone",
+          "minecraft:deepslate"
+        ],
+        "count": 3
+      }
+    },
+    {
+      "id": "c1_stone_tools",
+      "kind": "main",
+      "title": "Stone Age",
+      "icon": "minecraft:stone_pickaxe",
+      "short": "Craft a stone pickaxe and a stone sword.",
+      "text": "Same recipes as wooden tools, but with cobblestone instead of planks:\n\n- Pickaxe: 3 cobblestone across the top, 2 sticks down the middle\n- Sword: 2 cobblestone stacked vertically, 1 stick below\n\nYou need 5 cobblestone in total. Stone tools are faster and last much longer than wooden ones, and the sword helps against monsters at night.",
+      "requires": [
+        "c1_cobble"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "item": "minecraft:stone_sword",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1_furnace",
+      "kind": "main",
+      "title": "Furnace",
+      "icon": "minecraft:furnace",
+      "short": "Craft a furnace.",
+      "text": "Put 8 cobblestone into the crafting table in a ring: every slot except the middle one.\n\nThe furnace cooks food and smelts ores:\n- bottom slot: fuel (logs, planks, coal)\n- top slot: what you want to cook or smelt\n- right slot: the result",
+      "requires": [
+        "c1_stone_tools"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:furnace",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1_torches",
+      "kind": "main",
+      "title": "Let There Be Light",
+      "icon": "minecraft:torch",
+      "short": "Craft 4 torches.",
+      "text": "A torch is coal (or charcoal) placed above a stick. One craft gives 4 torches.\n\nCoal ore looks like stone with black spots. It's common on cliffs and in caves. Mine it with any pickaxe.\n\nNo coal nearby? Make charcoal: put logs in the top slot of your furnace and planks as fuel. Charcoal works exactly like coal.\n\nMonsters can't spawn near torches, so light up the area around your base.",
+      "requires": [
+        "c1_furnace"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#storyquest:torches",
+            "count": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1_sleep",
+      "kind": "main",
+      "title": "Survive the First Night",
+      "icon": "minecraft:red_bed",
+      "short": "Sleep in a bed.",
+      "text": "Monsters spawn in the dark. The safest way through the night is to sleep through it.\n\nA bed needs 3 wool of the same color in the top row and 3 planks in the middle row, crafted at the crafting table.\n\nPlace the bed and right click it once it gets dark. Sleeping skips the night and also sets your respawn point to the bed.",
+      "requires": [
+        "c1_torches"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "event",
+        "trigger": "minecraft:slept_in_bed"
+      }
+    },
+    {
+      "id": "c1_food",
+      "kind": "side",
+      "title": "Something to Eat",
+      "icon": "minecraft:apple",
+      "short": "Eat any food.",
+      "text": "Your hunger bar (the drumsticks above your hotbar) drains while you run, mine and fight. When it's empty, you start losing health.\n\nTo eat: hold the food and keep the right mouse button pressed.\n\nEasy early food:\n- Pigs, cows, sheep and chickens drop meat. Cook it in a furnace - cooked meat restores much more hunger.\n- Breaking oak leaves sometimes drops apples.\n\nRecommended before your first night.",
+      "requires": [
+        "c1_table"
+      ],
+      "goal": {
+        "type": "event",
+        "trigger": "minecraft:consume_item"
+      }
+    },
+    {
+      "id": "c1_wool",
+      "kind": "side",
+      "title": "Wool for a Bed",
+      "icon": "minecraft:white_wool",
+      "short": "Collect 3 wool.",
+      "text": "Sheep drop 1 wool when killed. Later, with shears (made from iron), you can shear them for 1-3 wool without killing them, and the wool grows back.\n\nFor a bed you need 3 wool of the same color. White sheep are the most common.\n\nRecommended before the quest \"Survive the First Night\".",
+      "requires": [
+        "c1_torches"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#minecraft:wool",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1_chest",
+      "kind": "side",
+      "title": "Storage",
+      "icon": "minecraft:chest",
+      "short": "Craft a chest.",
+      "text": "Put 8 planks into the crafting table in a ring: every slot except the middle one.\n\nA chest holds 27 stacks of items. Two chests placed side by side become one large chest.\n\nKeep your valuables in a chest near your bed. If you die, everything in your inventory drops where you died.",
+      "requires": [
+        "c1_table"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#storyquest:chests",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ]
+}

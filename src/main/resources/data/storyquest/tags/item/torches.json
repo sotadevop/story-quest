@@ -1,0 +1,13 @@
+{
+  "values": [
+    "minecraft:torch",
+    {
+      "id": "minecraft:soul_torch",
+      "required": false
+    },
+    {
+      "id": "minecraft:copper_torch",
+      "required": false
+    }
+  ]
+}

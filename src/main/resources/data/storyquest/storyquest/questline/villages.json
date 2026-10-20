@@ -1,0 +1,145 @@
+{
+  "title": "Villages and Trading",
+  "description": "Meet villagers, trade for emeralds and defend a village.",
+  "group": "Overworld",
+  "icon": "minecraft:emerald",
+  "order": 3,
+  "requires": [
+    "c1_sleep"
+  ],
+  "quests": [
+    {
+      "id": "vil_find",
+      "kind": "main",
+      "title": "Village",
+      "icon": "minecraft:bell",
+      "short": "Find a village.",
+      "text": "Villages appear in plains, deserts, savannas, taigas and snowy plains. Look for paths, houses and farms.\n\nVillages are a great place to start: farms with crops, beds, chests and friendly villagers. Don't attack villagers - iron golems protect them.",
+      "goal": {
+        "type": "location",
+        "structure": "#minecraft:village"
+      }
+    },
+    {
+      "id": "vil_trade",
+      "kind": "main",
+      "title": "First Trade",
+      "icon": "minecraft:emerald",
+      "short": "Trade with a villager.",
+      "text": "Right click a villager with a job to see their trades. The job depends on the workstation next to their bed (lectern = librarian, composter = farmer...).\n\nVillagers without a job (no workstation) and nitwits (green coat) can't trade. Many villagers buy simple items like crops, coal or paper for emeralds.",
+      "requires": [
+        "vil_find"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/trade"
+      }
+    },
+    {
+      "id": "vil_emeralds",
+      "kind": "main",
+      "title": "Emerald Stash",
+      "icon": "minecraft:emerald_block",
+      "short": "Collect 10 emeralds.",
+      "text": "Emeralds are the villager currency. The easiest way: sell things villagers want, like crops to farmers or paper to librarians.\n\nTrading levels up a villager, unlocking better trades. Emerald ore exists too, but only in mountains.",
+      "requires": [
+        "vil_trade"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:emerald",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "vil_book",
+      "kind": "main",
+      "title": "Librarian",
+      "icon": "minecraft:enchanted_book",
+      "short": "Get an enchanted book.",
+      "text": "Librarians (villagers with a lectern) sell enchanted books. You can't change a librarian's trades once you traded with him, but before that, breaking and replacing his lectern rerolls his offer.\n\nLook for useful books like Mending or Unbreaking. Fishing and chest loot also give enchanted books.",
+      "requires": [
+        "vil_emeralds"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:enchanted_book",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "vil_omen",
+      "kind": "main",
+      "title": "Ominous Bottle",
+      "icon": "minecraft:ominous_bottle",
+      "short": "Get an ominous bottle.",
+      "text": "Pillager captains carry a banner on their back. Defeat one (patrols or outposts) and it may drop an ominous bottle.\n\nDrinking it gives you Bad Omen. Entering a village with Bad Omen starts a raid - waves of pillagers attack. Prepare before you drink it.",
+      "requires": [
+        "vil_book"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:ominous_bottle",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "vil_hero",
+      "kind": "main",
+      "title": "Hero of the Village",
+      "icon": "minecraft:white_banner",
+      "short": "Win a raid.",
+      "text": "Drink the ominous bottle and walk into a village to start a raid. A bar at the top shows the remaining raiders.\n\nWatch out for vindicators (axes), evokers (magic fangs and vexes) and ravagers. Fight near walls, block with your shield and keep villagers inside.\n\nWinning gives you Hero of the Village: villagers give you big discounts for a while.",
+      "requires": [
+        "vil_omen"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/hero_of_the_village"
+      }
+    },
+    {
+      "id": "vil_golem",
+      "kind": "side",
+      "title": "Iron Golem",
+      "icon": "minecraft:carved_pumpkin",
+      "short": "Build an iron golem.",
+      "text": "Place 4 iron blocks in a T shape and a carved pumpkin on top (carve a pumpkin with shears).\n\nThe golem protects you and villagers from monsters. Recommended before a raid.",
+      "requires": [
+        "vil_find"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/summon_iron_golem"
+      }
+    },
+    {
+      "id": "vil_doctor",
+      "kind": "side",
+      "title": "Zombie Doctor",
+      "icon": "minecraft:golden_apple",
+      "short": "Cure a zombie villager.",
+      "text": "Zombie villagers are zombies with villager faces. To cure one:\n1. Throw a splash potion of Weakness at it (or hit it with a tipped arrow of Weakness).\n2. Right click it with a golden apple.\n3. Keep it out of sunlight for a few minutes until it turns back.\n\nA cured villager gives you huge permanent discounts.",
+      "requires": [
+        "vil_trade"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:story/cure_zombie_villager"
+      }
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "title": "The End",
+  "description": "Find the stronghold, defeat the Ender Dragon, learn to fly.",
+  "group": "Power and Dimensions",
+  "icon": "minecraft:ender_eye",
+  "order": 15,
+  "requires": [
+    "n_potion"
+  ],
+  "quests": [
+    {
+      "id": "end_eyes",
+      "kind": "main",
+      "title": "Eyes of Ender",
+      "icon": "minecraft:ender_eye",
+      "short": "Craft 12 Eyes of Ender.",
+      "text": "Eye of Ender = 1 ender pearl + 1 blaze powder (from blaze rods).\n\nEnder pearls drop from endermen (tall black mobs - don't look at their eyes) and can be bartered from piglins or bought from clerics.\n\nThe End portal needs up to 12 eyes, and you'll lose a few while searching.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:ender_eye",
+            "count": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "end_stronghold",
+      "kind": "main",
+      "title": "Stronghold",
+      "icon": "minecraft:end_portal_frame",
+      "short": "Follow an Eye of Ender to a stronghold.",
+      "text": "Throw an Eye of Ender (right click). It flies toward the nearest stronghold. Follow it and throw again. When it flies down, the stronghold is underground below you.\n\nEyes sometimes break, so bring extra. Find the portal room with the silverfish spawner and fill the empty frames.",
+      "requires": [
+        "end_eyes"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:story/follow_ender_eye"
+      }
+    },
+    {
+      "id": "end_enter",
+      "kind": "main",
+      "title": "The End",
+      "icon": "minecraft:end_stone",
+      "short": "Enter the End.",
+      "text": "Jump into the activated portal. There's no way back until the dragon is defeated or you die.\n\nBring: your best armor and sword, a bow with many arrows, blocks, food, water bucket, and a carved pumpkin to wear (endermen ignore you then).",
+      "requires": [
+        "end_stronghold"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:story/enter_the_end"
+      }
+    },
+    {
+      "id": "end_dragon",
+      "kind": "main",
+      "title": "Free the End",
+      "icon": "minecraft:dragon_head",
+      "short": "Defeat the Ender Dragon.",
+      "text": "First destroy the end crystals on top of the obsidian pillars - they heal the dragon. Shoot them with arrows; some are protected by iron cages you have to climb up to.\n\nThen hit the dragon when it lands on the portal in the middle. Don't hit endermen. Avoid the purple dragon's breath.",
+      "requires": [
+        "end_enter"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:end/kill_dragon"
+      }
+    },
+    {
+      "id": "end_gateway",
+      "kind": "main",
+      "title": "End Gateway",
+      "icon": "minecraft:ender_pearl",
+      "short": "Travel through an end gateway.",
+      "text": "After the fight, a small gateway appears at the edge of the main island. Throw an ender pearl into it (it's too small to walk into).\n\nIt teleports you to the outer islands, where end cities are.",
+      "requires": [
+        "end_dragon"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:end/enter_end_gateway"
+      }
+    },
+    {
+      "id": "end_city",
+      "kind": "main",
+      "title": "End City",
+      "icon": "minecraft:purpur_block",
+      "short": "Find an end city.",
+      "text": "End cities are tall purple towers on the outer islands. Shulkers (box-like mobs) shoot projectiles that make you float - have a water bucket or slow falling ready.\n\nSome cities have an end ship floating next to them. That's where the elytra is.",
+      "requires": [
+        "end_gateway"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:end/find_end_city"
+      }
+    },
+    {
+      "id": "end_elytra",
+      "kind": "main",
+      "title": "Elytra",
+      "icon": "minecraft:elytra",
+      "short": "Get an elytra.",
+      "text": "The elytra hangs in an item frame inside the end ship, guarded by shulkers.\n\nWear it in the chestplate slot, jump and press jump again in the air to glide. Firework rockets boost you through the air.",
+      "requires": [
+        "end_city"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:end/elytra"
+      }
+    },
+    {
+      "id": "end_breath",
+      "kind": "side",
+      "title": "Dragon's Breath",
+      "icon": "minecraft:dragon_breath",
+      "short": "Collect dragon's breath in a bottle.",
+      "text": "During the fight, the dragon breathes purple clouds. Use an empty glass bottle on the cloud to collect it.\n\nDragon's breath turns splash potions into lingering potions.",
+      "requires": [
+        "end_enter"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:end/dragon_breath"
+      }
+    },
+    {
+      "id": "end_shulker",
+      "kind": "side",
+      "title": "Shulker Box",
+      "icon": "minecraft:shulker_box",
+      "short": "Craft a shulker box.",
+      "text": "Shulkers in end cities drop shulker shells. 2 shells with a chest in between make a shulker box.\n\nA shulker box keeps its items when you break it - like a backpack you can carry.",
+      "requires": [
+        "end_city"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#minecraft:shulker_boxes",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "end_chest",
+      "kind": "side",
+      "title": "Ender Chest",
+      "icon": "minecraft:ender_chest",
+      "short": "Craft an ender chest.",
+      "text": "8 obsidian around an Eye of Ender.\n\nAll ender chests share the same storage, wherever you place them. Items in it are safe even if you die.",
+      "requires": [
+        "end_eyes"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:ender_chest",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ]
+}

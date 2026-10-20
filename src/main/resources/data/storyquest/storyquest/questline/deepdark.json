@@ -1,0 +1,114 @@
+{
+  "title": "The Deep Dark",
+  "description": "Ancient cities deep underground - and the Warden.",
+  "group": "Depths",
+  "icon": "minecraft:sculk",
+  "order": 11,
+  "requires": [
+    "ench_level30"
+  ],
+  "quests": [
+    {
+      "id": "deep_city",
+      "kind": "main",
+      "title": "Ancient City",
+      "icon": "minecraft:sculk",
+      "short": "Find an ancient city.",
+      "text": "Ancient cities are deep underground (around Y=-51) in the deep dark biome, full of sculk (dark blue-black blocks).\n\nSculk sensors hear your steps. Sculk shriekers summon the Warden if they hear you too often. Sneak everywhere and never run. Wool blocks vibrations, so placing wool can help you move safely.",
+      "goal": {
+        "type": "location",
+        "structure": "minecraft:ancient_city"
+      }
+    },
+    {
+      "id": "deep_sneak",
+      "kind": "main",
+      "title": "Sneak 100",
+      "icon": "minecraft:sculk_sensor",
+      "short": "Sneak past a sculk sensor.",
+      "text": "Hold sneak (Shift) and walk next to a sculk sensor without triggering it.\n\nSneaking makes no vibrations. Opening chests, placing blocks and mining still make sound, so plan your moves.",
+      "requires": [
+        "deep_city"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/avoid_vibration"
+      }
+    },
+    {
+      "id": "deep_shards",
+      "kind": "main",
+      "title": "Echo Shards",
+      "icon": "minecraft:echo_shard",
+      "short": "Collect 8 echo shards.",
+      "text": "Echo shards are only found in ancient city chests. Search many chests - they also hold enchanted books like Swift Sneak and rare loot.",
+      "requires": [
+        "deep_sneak"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:echo_shard",
+            "count": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "deep_compass",
+      "kind": "main",
+      "title": "Recovery Compass",
+      "icon": "minecraft:recovery_compass",
+      "short": "Craft a recovery compass.",
+      "text": "8 echo shards around a compass.\n\nA recovery compass points to where you last died - so you can always find your lost items.",
+      "requires": [
+        "deep_shards"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:recovery_compass",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "deep_catalyst",
+      "kind": "side",
+      "title": "It Spreads",
+      "icon": "minecraft:sculk_catalyst",
+      "short": "Defeat a mob near a sculk catalyst.",
+      "text": "When a mob dies near a sculk catalyst, sculk spreads from that spot.\n\nYou can mine sculk catalysts with a Silk Touch hoe or pickaxe and use them for experience farms.",
+      "requires": [
+        "deep_city"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/kill_mob_near_sculk_catalyst"
+      }
+    },
+    {
+      "id": "deep_warden",
+      "kind": "side",
+      "title": "Defeat the Warden",
+      "icon": "minecraft:sculk_shrieker",
+      "short": "Defeat the Warden (very hard).",
+      "text": "The Warden is blind but hears and smells you. It has huge health and hits through armor, and its sonic boom goes through walls.\n\nIt's meant to be avoided, not fought. If you still want to: full netherite, strong enchantments, potions, and a safe position it can't reach. Optional.",
+      "requires": [
+        "deep_city"
+      ],
+      "goal": {
+        "type": "stat",
+        "stat": "killed",
+        "ids": [
+          "minecraft:warden"
+        ],
+        "count": 1
+      }
+    }
+  ]
+}

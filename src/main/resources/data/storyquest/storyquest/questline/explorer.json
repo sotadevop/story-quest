@@ -1,0 +1,185 @@
+{
+  "title": "Explorer",
+  "description": "Temples, ruins, trial chambers and the newest places.",
+  "group": "Overworld",
+  "icon": "minecraft:compass",
+  "order": 6,
+  "requires": [
+    "c1_sleep"
+  ],
+  "quests": [
+    {
+      "id": "exp_map",
+      "kind": "main",
+      "title": "Cartographer",
+      "icon": "minecraft:map",
+      "short": "Craft or find a map.",
+      "text": "Map: 8 paper around a compass (a compass is 4 iron ingots around redstone). Paper comes from 3 sugar cane.\n\nHold the map and right click to fill it with the area around you. Cartographer villagers also sell explorer maps leading to structures.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#storyquest:maps",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "exp_desert",
+      "kind": "main",
+      "title": "Desert Temple",
+      "icon": "minecraft:sandstone",
+      "short": "Find a desert temple.",
+      "text": "Desert temples are sandstone pyramids in deserts.\n\nWarning: in the center of the floor there's a blue block. Below it is a room with 4 chests - and a pressure plate connected to TNT. Don't step on the pressure plate! Dig down at the side and mine the plate carefully first.",
+      "requires": [
+        "exp_map"
+      ],
+      "goal": {
+        "type": "location",
+        "structure": "minecraft:desert_pyramid"
+      }
+    },
+    {
+      "id": "exp_jungle",
+      "kind": "main",
+      "title": "Jungle Temple",
+      "icon": "minecraft:mossy_cobblestone",
+      "short": "Find a jungle temple.",
+      "text": "Jungle temples are mossy stone buildings hidden in jungles.\n\nThey have traps: tripwires that trigger arrow dispensers, and a lever puzzle that opens a hidden chest. Look closely for tripwires (thin strings) and break them with shears or walk around them.",
+      "requires": [
+        "exp_desert"
+      ],
+      "goal": {
+        "type": "location",
+        "structure": "minecraft:jungle_pyramid"
+      }
+    },
+    {
+      "id": "exp_sherd",
+      "kind": "main",
+      "title": "Archaeology",
+      "icon": "minecraft:brush",
+      "short": "Brush up a pottery sherd.",
+      "text": "Craft a brush: a feather, a copper ingot and a stick, stacked vertically.\n\nSuspicious sand and suspicious gravel look slightly different from normal blocks. You find them in desert temples, desert wells, ocean ruins and trail ruins. Hold right click with the brush on them to uncover items - sometimes a pottery sherd.",
+      "requires": [
+        "exp_jungle"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/salvage_sherd"
+      }
+    },
+    {
+      "id": "exp_trial",
+      "kind": "main",
+      "title": "Trial Chambers",
+      "icon": "minecraft:trial_spawner",
+      "short": "Enter trial chambers.",
+      "text": "Trial chambers are big underground complexes of copper and tuff blocks. They're often found when exploring caves.\n\nTrial spawners release waves of mobs, including breezes (they jump and shoot wind charges). Beat a wave and the spawner drops loot and trial keys.",
+      "requires": [
+        "exp_sherd"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/minecraft_trials_edition"
+      }
+    },
+    {
+      "id": "exp_vault",
+      "kind": "main",
+      "title": "Vault",
+      "icon": "minecraft:trial_key",
+      "short": "Open a vault with a trial key.",
+      "text": "Defeating trial spawners gives trial keys. Use a key on a vault (the cage-like block) to get its reward.\n\nEach vault opens only once per player. Ominous vaults need ominous trial keys and have better loot, like the heavy core for the mace.",
+      "requires": [
+        "exp_trial"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/under_lock_and_key"
+      }
+    },
+    {
+      "id": "exp_camp",
+      "kind": "main",
+      "title": "Abandoned Camp",
+      "icon": "minecraft:campfire",
+      "short": "Find an abandoned camp.",
+      "text": "Abandoned camps (new in 26.3) are small campsites left in forests, taigas, swamps, meadows and many more biomes.\n\nThey have chests with useful supplies. Some cartographers sell maps that lead to them.",
+      "requires": [
+        "exp_vault"
+      ],
+      "goal": {
+        "type": "location",
+        "structure": "#minecraft:abandoned_camp"
+      }
+    },
+    {
+      "id": "exp_mansion",
+      "kind": "main",
+      "title": "Woodland Mansion",
+      "icon": "minecraft:dark_oak_log",
+      "short": "Find a woodland mansion.",
+      "text": "Woodland mansions are huge buildings deep in dark forests, often thousands of blocks away. Cartographers sell woodland explorer maps that show the way.\n\nVery dangerous: vindicators hit hard and evokers summon fangs and vexes. Evokers drop the Totem of Undying, which saves you from death once.",
+      "requires": [
+        "exp_camp"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "location",
+        "structure": "minecraft:mansion"
+      }
+    },
+    {
+      "id": "exp_spyglass",
+      "kind": "side",
+      "title": "Spyglass",
+      "icon": "minecraft:spyglass",
+      "short": "Craft a spyglass.",
+      "text": "2 copper ingots under 1 amethyst shard, all vertical. Amethyst grows in geodes deep underground.\n\nHold right click to zoom in very far - great for spotting structures.",
+      "requires": [
+        "exp_map"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:spyglass",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "exp_dappled",
+      "kind": "side",
+      "title": "Dappled Forest",
+      "icon": "minecraft:red_shrub",
+      "short": "Visit a dappled forest.",
+      "text": "The dappled forest (new in 26.3) is an autumn forest with red, orange and yellow poplar trees, shelf mushrooms and red shrubs.\n\nPoplar wood gives you a new wood set for building.",
+      "requires": [
+        "exp_map"
+      ],
+      "goal": {
+        "type": "location",
+        "biome": "minecraft:dappled_forest"
+      }
+    },
+    {
+      "id": "exp_outpost",
+      "kind": "side",
+      "title": "Pillager Outpost",
+      "icon": "minecraft:crossbow",
+      "short": "Find a pillager outpost.",
+      "text": "Pillager outposts are dark wooden towers full of pillagers with crossbows.\n\nThe chest at the top often has useful loot. The captain (with a banner) can drop an ominous bottle.",
+      "requires": [
+        "exp_desert"
+      ],
+      "goal": {
+        "type": "location",
+        "structure": "minecraft:pillager_outpost"
+      }
+    }
+  ]
+}
