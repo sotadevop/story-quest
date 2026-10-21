@@ -1,0 +1,666 @@
+{
+  "category": "biome",
+  "entries": [
+    {
+      "id": "minecraft:plains",
+      "icon": "minecraft:short_grass",
+      "hint": "The most common flat, grassy land with a few oak trees. Often the first biome you see.",
+      "what": "Flat, open grassland with flowers and the occasional oak tree. Easy to walk across and easy to build on.",
+      "where": "Everywhere in the temperate parts of the world, between forests, rivers and hills.",
+      "get": "Horses and donkeys to ride, sheep for wool, cows, pigs and chickens, flowers for dyes, oak wood, and villages.",
+      "todo": "1. Tame a horse: get on it again and again until hearts appear, then put a saddle on it.\n2. Build your first base: the flat ground saves a lot of work.\n3. Look for a village on the horizon.",
+      "dangers": "Nothing special, but there's no cover at night: monsters see you from far away."
+    },
+    {
+      "id": "minecraft:sunflower_plains",
+      "icon": "minecraft:sunflower",
+      "hint": "Plains covered in tall sunflowers that all face the same way.",
+      "what": "A rarer kind of plains, full of sunflowers. Sunflowers always face east, so they work as a compass.",
+      "where": "Mixed into normal plains.",
+      "get": "Sunflowers (yellow dye), plus everything plains have: horses, farm animals and villages.",
+      "todo": "1. Collect sunflowers for yellow dye.\n2. Use them to find east: the flower heads always point that way."
+    },
+    {
+      "id": "minecraft:meadow",
+      "icon": "minecraft:cornflower",
+      "hint": "A flowery grass field high up on mountain sides, below the snowy peaks.",
+      "what": "A high mountain meadow full of tall grass and flowers, with single oak or birch trees that often carry a bee nest.",
+      "where": "On the lower slopes of mountains, between forests and the snowy peaks.",
+      "get": "Bee nests (honey and honeycomb), many flowers, donkeys, sheep and rabbits. Emerald ore inside the mountain.",
+      "todo": "1. Harvest honey with a glass bottle, and honeycomb with shears, after placing a campfire under the nest so the bees stay calm.\n2. Move a bee nest home: mine it with a Silk Touch tool, the bees stay inside.\n3. Mine into the mountain for emerald ore.",
+      "dangers": "Bees attack if you take honey without a campfire below the nest.",
+      "related": "Farming and Animals: Beekeeper · Farms: More Bees, Beehive"
+    },
+    {
+      "id": "minecraft:cherry_grove",
+      "icon": "minecraft:cherry_sapling",
+      "hint": "A pink forest on mountain slopes, with falling petals.",
+      "what": "A mountain forest of cherry trees with pink leaves, pink petals on the ground and a calm soundtrack.",
+      "where": "On mountain slopes, usually next to meadows.",
+      "get": "Cherry wood (pink planks), pink petals, bees, pigs, sheep and rabbits. Emerald ore in the mountain below.",
+      "todo": "1. Collect cherry saplings and wood: it's one of the prettiest building woods.\n2. Pick up pink petals for pink dye and decoration."
+    },
+    {
+      "id": "minecraft:forest",
+      "icon": "minecraft:oak_log",
+      "hint": "A normal forest of oak and birch trees.",
+      "what": "The common forest: oak and birch trees, flowers, bushes, and leaf litter on the ground. Wolves live here.",
+      "where": "Everywhere in temperate areas.",
+      "get": "Oak and birch wood, apples from oak leaves, flowers, wolves (tame them with bones), mushrooms in the shade.",
+      "todo": "1. Collect wood: this is the fastest place to get a lot of it.\n2. Tame a wolf with bones: it fights for you.\n3. Break oak leaves for apples and saplings.",
+      "dangers": "Dark under the trees, so monsters can survive the morning in the shade."
+    },
+    {
+      "id": "minecraft:flower_forest",
+      "icon": "minecraft:allium",
+      "hint": "A forest with a carpet of colorful flowers of every kind.",
+      "what": "A forest with fewer trees and an enormous number of different flowers. The best place to collect dyes.",
+      "where": "A rarer variant of forests in temperate areas.",
+      "get": "Almost every flower type, so almost every dye color. Bees often live in the trees. Rabbits.",
+      "todo": "1. Collect one of each flower: bone meal on grass here grows the local flowers.\n2. Bring bees here or keep a bee farm close: flowers make them produce honey faster.",
+      "related": "Farming and Animals: Beekeeper · Farms: More Bees, Beehive"
+    },
+    {
+      "id": "minecraft:birch_forest",
+      "icon": "minecraft:birch_log",
+      "hint": "A bright forest of only white birch trees.",
+      "what": "A light forest of birch trees with wildflowers on the ground.",
+      "where": "In temperate areas, often next to forests and plains.",
+      "get": "Birch wood (pale planks), wildflowers, bees in some trees.",
+      "todo": "Collect birch wood: it's a straight-trunk tree that's quick to chop."
+    },
+    {
+      "id": "minecraft:old_growth_birch_forest",
+      "icon": "minecraft:birch_sapling",
+      "hint": "A birch forest with unusually tall birch trees.",
+      "what": "A rarer birch forest where the trees grow much taller than normal.",
+      "where": "Inside birch forest areas.",
+      "get": "Lots of birch wood per tree.",
+      "todo": "Chop the tall birches for big amounts of wood."
+    },
+    {
+      "id": "minecraft:dark_forest",
+      "icon": "minecraft:dark_oak_log",
+      "hint": "A thick, dark forest of dark oak trees and giant mushrooms.",
+      "what": "A forest so dense that hardly any light reaches the ground. Dark oak trees and huge red and brown mushrooms.",
+      "where": "In temperate areas. Woodland mansions are found only here and in pale gardens.",
+      "get": "Dark oak wood, giant mushroom blocks, mushrooms for stew, apples.",
+      "todo": "1. Search for a woodland mansion: it's very large, look above the canopy.\n2. Plant dark oak saplings in 2x2 squares: they only grow that way.",
+      "dangers": "It's dark enough that monsters spawn during the day."
+    },
+    {
+      "id": "minecraft:pale_garden",
+      "icon": "minecraft:pale_oak_log",
+      "hint": "A grey, silent forest of pale oak trees with hanging moss. No animals live here.",
+      "what": "A colorless forest of pale oak trees with pale moss and hanging moss. It is silent: no music and no animals. Creaking hearts are hidden in some trees.",
+      "where": "Rare, usually next to dark forests.",
+      "get": "Pale oak wood, pale moss, eyeblossoms (they open at night), resin clumps from creaking hearts, and creaking hearts themselves.",
+      "todo": "1. Find a creaking heart: a block in a pale oak trunk with orange eyes. At night it spawns a creaking.\n2. Collect resin: when you hit the creaking, the heart grows resin clumps on the trunk.\n3. Break the creaking heart to stop the creaking for good.",
+      "dangers": "At night creakings come out of creaking hearts. They only move when you don't look at them, and can't be killed while their heart exists."
+    },
+    {
+      "id": "minecraft:dappled_forest",
+      "icon": "minecraft:orange_poplar_leaves",
+      "hint": "A cool forest of poplar trees with red, orange and yellow leaves. New in 26.3.",
+      "what": "A cool forest of poplar trees with autumn-colored leaves in red, orange or yellow. Fallen poplar logs lie on the ground with shelf mushrooms growing on them, and red shrubs grow between the trees.",
+      "where": "Near cold biomes such as taigas.",
+      "get": "Poplar wood (grey planks), poplar saplings (each grows into a random leaf color), red shrubs (compost them for bone meal), shelf mushrooms, plus foxes, rabbits and farm animals in their cold variants.",
+      "todo": "1. Collect poplar wood and saplings from all three leaf colors.\n2. Jump on a shelf mushroom: it bounces you like a bed. They also go into stew.\n3. Use bone meal on a red shrub to spread more of them.\n4. Look for an abandoned camp: this biome has its own version.",
+      "related": "Explorer: Dappled Forest, Abandoned Camp"
+    },
+    {
+      "id": "minecraft:taiga",
+      "icon": "minecraft:spruce_log",
+      "hint": "A cool forest of tall spruce trees with ferns and berry bushes.",
+      "what": "A cool spruce forest with ferns and sweet berry bushes. Foxes and wolves live here.",
+      "where": "In cool areas, between snowy and temperate biomes.",
+      "get": "Spruce wood, sweet berries, ferns, foxes, wolves, rabbits, and taiga villages.",
+      "todo": "1. Collect sweet berries: they're food and you can plant them. Foxes love them.\n2. Feed two foxes sweet berries to breed them; the baby trusts you.",
+      "dangers": "Sweet berry bushes hurt you and slow you down when you walk through them."
+    },
+    {
+      "id": "minecraft:old_growth_pine_taiga",
+      "icon": "minecraft:podzol",
+      "hint": "A taiga with huge, thick spruce trees, moss boulders and podzol.",
+      "what": "An ancient taiga with giant 2x2 spruce trees, mossy cobblestone boulders, podzol and coarse dirt on the ground.",
+      "where": "Rare, inside taiga areas.",
+      "get": "Huge amounts of spruce wood, podzol (grows mushrooms in light), mossy cobblestone, sweet berries, large ferns.",
+      "todo": "1. Chop a giant spruce: one tree gives stacks of wood.\n2. Plant 4 spruce saplings in a 2x2 square at home to grow your own giant spruce."
+    },
+    {
+      "id": "minecraft:old_growth_spruce_taiga",
+      "icon": "minecraft:large_fern",
+      "hint": "Like the pine taiga, but the giant spruce trees are fuller, with leaves all the way up.",
+      "what": "An ancient spruce forest with giant 2x2 spruce trees, moss boulders and podzol.",
+      "where": "Rare, inside taiga areas.",
+      "get": "Stacks of spruce wood, podzol, mossy cobblestone, sweet berries, foxes and wolves.",
+      "todo": "Chop giant spruces for lots of wood, and bring home podzol with a Silk Touch shovel."
+    },
+    {
+      "id": "minecraft:snowy_taiga",
+      "icon": "minecraft:snow",
+      "hint": "A spruce forest covered in snow.",
+      "what": "A snowy spruce forest. Foxes here are white.",
+      "where": "In cold areas, next to snowy plains and taigas.",
+      "get": "Spruce wood, white foxes, wolves, rabbits, snow, sweet berries (rare), and igloos or snowy taiga villages.",
+      "todo": "1. Look for an igloo: about half of them have a hidden basement.\n2. Collect snow with a shovel to make snow blocks and snow golems.",
+      "dangers": "Water freezes and it snows instead of raining."
+    },
+    {
+      "id": "minecraft:grove",
+      "icon": "minecraft:powder_snow_bucket",
+      "hint": "A snowy spruce forest high up on mountain sides.",
+      "what": "A snow-covered spruce forest on mountain slopes, under the peaks.",
+      "where": "On the slopes of high mountains, below the frozen and jagged peaks.",
+      "get": "Spruce wood, snow, foxes, wolves and rabbits, emerald ore inside the mountain.",
+      "todo": "Bring a bucket: some snow is powder snow, which you can collect and use as a trap.",
+      "dangers": "Powder snow: you sink in and freeze unless you wear leather boots."
+    },
+    {
+      "id": "minecraft:snowy_plains",
+      "icon": "minecraft:snow_block",
+      "hint": "Flat white land covered in snow, with a few spruce trees.",
+      "what": "Flat, snow-covered land with frozen water and few trees.",
+      "where": "In cold areas.",
+      "get": "Snow, ice, polar bears, rabbits, and snowy villages and igloos.",
+      "todo": "1. Collect snowballs and pumpkins to build snow golems.\n2. Search for an igloo with a basement.",
+      "dangers": "Strays spawn here: skeletons that shoot arrows of slowness. Polar bears attack if you come close to their cubs."
+    },
+    {
+      "id": "minecraft:ice_spikes",
+      "icon": "minecraft:packed_ice",
+      "hint": "A snowy plain with tall towers of packed ice.",
+      "what": "A rare snowy plain with huge spikes of packed ice reaching into the sky.",
+      "where": "Rare, inside snowy plains.",
+      "get": "Packed ice, a lot of it. Packed ice doesn't melt and is very slippery; 9 packed ice make blue ice, the fastest ice for boat roads.",
+      "todo": "Mine packed ice with a pickaxe and build an ice boat road: boats on ice travel very fast.",
+      "dangers": "Strays and polar bears, like in snowy plains."
+    },
+    {
+      "id": "minecraft:snowy_slopes",
+      "icon": "minecraft:powder_snow_bucket",
+      "hint": "Steep snowy mountain sides with no trees.",
+      "what": "Steep, snowy mountain slopes without trees, often with powder snow.",
+      "where": "On high mountains, between groves and the peaks.",
+      "get": "Goats (goat horns, milk), snow, powder snow, emerald ore inside the mountain.",
+      "todo": "Watch goats: when one rams into stone, logs, ore or packed ice, it can drop a goat horn.",
+      "dangers": "Powder snow traps and freezes you, and goats can ram you off the slope."
+    },
+    {
+      "id": "minecraft:frozen_peaks",
+      "icon": "minecraft:packed_ice",
+      "hint": "The icy top of a high mountain.",
+      "what": "The icy, snowy tops of the highest mountains, with packed ice.",
+      "where": "At the top of high mountains.",
+      "get": "Packed ice, goats, emerald ore inside the mountain, and a view over the whole area.",
+      "todo": "Climb up to find new places: you can see very far from here.",
+      "dangers": "Falling is the main danger. Goats ram you."
+    },
+    {
+      "id": "minecraft:jagged_peaks",
+      "icon": "minecraft:snow_block",
+      "hint": "Sharp, rocky, snow-covered mountain tops.",
+      "what": "Very high, sharp mountain tops covered in snow.",
+      "where": "At the top of high mountains.",
+      "get": "Goats, snow, emerald ore inside the mountain.",
+      "todo": "Mine into the mountain: emerald ore and iron are common in mountains.",
+      "dangers": "Long falls, goats that ram you, and powder snow."
+    },
+    {
+      "id": "minecraft:stony_peaks",
+      "icon": "minecraft:calcite",
+      "hint": "A rocky mountain top without snow, with bands of calcite.",
+      "what": "A warm mountain top of bare stone with calcite, gravel and patches of granite.",
+      "where": "At the top of mountains in warmer areas.",
+      "get": "Stone, calcite, emerald ore inside the mountain.",
+      "todo": "Mine into the mountain for emerald ore.",
+      "dangers": "Long falls."
+    },
+    {
+      "id": "minecraft:snowy_beach",
+      "icon": "minecraft:snow",
+      "hint": "A beach covered in snow.",
+      "what": "The cold version of a beach, where snowy land meets the sea.",
+      "where": "Along the coasts of snowy areas.",
+      "get": "Sand under the snow, and shipwrecks nearby.",
+      "todo": "Look along the coast for shipwrecks."
+    },
+    {
+      "id": "minecraft:frozen_river",
+      "icon": "minecraft:ice",
+      "hint": "A river with a frozen surface.",
+      "what": "A river in a cold area, covered with ice.",
+      "where": "In snowy areas.",
+      "get": "Ice, salmon under the ice, clay at the bottom.",
+      "todo": "Walk or boat along it: ice is fast to slide on, and the river leads to the ocean.",
+      "dangers": "Breaking the ice and swimming under it: it's easy to lose the hole you came from."
+    },
+    {
+      "id": "minecraft:desert",
+      "icon": "minecraft:sand",
+      "hint": "Endless sand with cacti and no trees.",
+      "what": "A hot, dry sea of sand and sandstone with cacti, dead bushes and dry grass. It never rains here.",
+      "where": "In hot areas, often next to savannas and badlands.",
+      "get": "Sand (for glass), sandstone, cacti (green dye), camels to ride, rabbits, desert wells, fossils underground, desert villages and temples.",
+      "todo": "1. Find a desert temple, but read its entry before you go into the treasure room.\n2. Tame a camel: two players can ride one, and it can dash.\n3. Collect sand for glass.\n4. Look for desert wells: some have suspicious sand to brush.",
+      "dangers": "Husks (zombies that don't burn in the sun and make you hungry) and parched (skeletons that shoot weakness arrows). Camel husks, undead camels, can appear with riders. Cacti hurt.",
+      "related": "Explorer: Desert Temple · Mounts and Riders: Camel"
+    },
+    {
+      "id": "minecraft:savanna",
+      "icon": "minecraft:acacia_log",
+      "hint": "Dry grassland with flat-topped acacia trees.",
+      "what": "Warm, dry grassland with umbrella-shaped acacia trees. It never rains here.",
+      "where": "In hot areas, between deserts and jungles.",
+      "get": "Acacia wood (orange planks), horses, donkeys, armadillos (armadillo scutes for wolf armor), and savanna villages.",
+      "todo": "1. Brush an armadillo for scutes, or wait until it sheds them. 5 scutes make wolf armor.\n2. Tame horses here, there are many."
+    },
+    {
+      "id": "minecraft:savanna_plateau",
+      "icon": "minecraft:acacia_sapling",
+      "hint": "A flat-topped savanna raised high above the land around it.",
+      "what": "A raised plateau of savanna, with acacia trees and grass.",
+      "where": "In savanna areas.",
+      "get": "Llamas, wolves, horses, armadillos and acacia wood.",
+      "todo": "Tame llamas: put a chest on one and lead it with a lead, the others follow in a caravan."
+    },
+    {
+      "id": "minecraft:windswept_savanna",
+      "icon": "minecraft:coarse_dirt",
+      "hint": "A wild, broken savanna with strange cliffs and floating hills.",
+      "what": "A rare savanna with jagged, stretched-out terrain, overhangs and coarse dirt.",
+      "where": "Rare, inside savanna areas.",
+      "get": "Acacia wood, horses, armadillos, and great views.",
+      "todo": "Explore the cliffs: the strange terrain often opens up caves.",
+      "dangers": "Steep drops everywhere."
+    },
+    {
+      "id": "minecraft:badlands",
+      "icon": "minecraft:terracotta",
+      "hint": "A dry, red land with layered stripes of colored clay.",
+      "what": "A dry, red land of red sand and bands of colored terracotta. Mineshafts here reach up to the surface.",
+      "where": "Rare, in hot areas.",
+      "get": "Terracotta in many colors, red sand, extra gold ore (it appears much higher up than elsewhere), armadillos, and surface mineshafts.",
+      "todo": "1. Mine gold: there's extra gold ore here, close to the surface.\n2. Look for mineshafts sticking out of the hills: they're full of rails and chest minecarts.",
+      "dangers": "Few trees, little food and open terrain."
+    },
+    {
+      "id": "minecraft:eroded_badlands",
+      "icon": "minecraft:red_sand",
+      "hint": "Badlands with tall, thin pillars of terracotta.",
+      "what": "A badlands variant with tall spires of colored terracotta.",
+      "where": "Inside badlands areas.",
+      "get": "Terracotta, red sand, extra gold ore, armadillos.",
+      "todo": "Mine gold and collect terracotta in many colors."
+    },
+    {
+      "id": "minecraft:wooded_badlands",
+      "icon": "minecraft:coarse_dirt",
+      "hint": "Badlands with oak trees on top of the plateaus.",
+      "what": "A badlands plateau with grass, coarse dirt and oak trees on top.",
+      "where": "Inside badlands areas.",
+      "get": "Terracotta, oak wood, extra gold ore, armadillos and wolves.",
+      "todo": "Use the trees here for wood: the rest of the badlands has almost none."
+    },
+    {
+      "id": "minecraft:jungle",
+      "icon": "minecraft:jungle_log",
+      "hint": "A thick, tall rainforest with vines, cocoa and huge trees.",
+      "what": "A hot, wet rainforest with huge jungle trees, vines, cocoa pods, melons and bamboo.",
+      "where": "In hot, wet areas.",
+      "get": "Jungle wood, cocoa beans (brown dye, cookies), melons, bamboo, parrots, ocelots, pandas, and jungle temples.",
+      "todo": "1. Collect cocoa beans from jungle tree trunks.\n2. Tame a parrot with seeds: it sits on your shoulder.\n3. Gain an ocelot's trust with raw fish.\n4. Find a jungle temple.",
+      "dangers": "It's easy to get lost. Monsters hide in the dark under the trees.",
+      "related": "Explorer: Jungle Temple"
+    },
+    {
+      "id": "minecraft:bamboo_jungle",
+      "icon": "minecraft:bamboo",
+      "hint": "A jungle full of tall bamboo.",
+      "what": "A jungle where bamboo grows everywhere, home of the pandas.",
+      "where": "Inside jungle areas.",
+      "get": "Bamboo (scaffolding, bamboo wood, fuel), pandas, parrots, cocoa.",
+      "todo": "1. Collect bamboo for scaffolding: the best building tool for tall builds.\n2. Feed pandas bamboo to breed them; a panda's personality decides how it behaves."
+    },
+    {
+      "id": "minecraft:sparse_jungle",
+      "icon": "minecraft:melon",
+      "hint": "A jungle with fewer trees and more open grass.",
+      "what": "An open version of the jungle with fewer trees.",
+      "where": "At the edges of jungles.",
+      "get": "Jungle wood, cocoa, melons, wolves.",
+      "todo": "Look for melons here: they're easier to spot than in the thick jungle."
+    },
+    {
+      "id": "minecraft:swamp",
+      "icon": "minecraft:lily_pad",
+      "hint": "Flat, muddy land with dark water, lily pads and vines on trees.",
+      "what": "A wet, flat swamp with dark green water, oak trees with vines, lily pads and blue orchids.",
+      "where": "In temperate areas, often near jungles and forests.",
+      "get": "Clay, lily pads, blue orchids, frogs, slimes (slime balls), fossils underground, and witch huts.",
+      "todo": "1. Collect slime balls: slimes spawn here at night, mostly when the moon is bright.\n2. Lead frogs to warm or cold biomes to breed new frog colors.\n3. Find a witch hut.",
+      "dangers": "Slimes, witches and bogged (skeletons that shoot poison arrows).",
+      "related": "Monster Hunter: Witch"
+    },
+    {
+      "id": "minecraft:mangrove_swamp",
+      "icon": "minecraft:mangrove_propagule",
+      "hint": "A warm swamp of mangrove trees with roots above muddy water.",
+      "what": "A warm swamp with mangrove trees standing on their roots, lots of mud and shallow water.",
+      "where": "In hot areas, often next to deserts and jungles.",
+      "get": "Mangrove wood (red planks), mud (dries into packed mud for mud bricks), mangrove roots, frogs, fireflies.",
+      "todo": "1. Collect mud, or make your own by using a water bottle on dirt. Mud + wheat makes packed mud, and packed mud makes mud bricks.\n2. Breed frogs here: warm biomes give white frogs.",
+      "dangers": "Bogged (poison arrows) and slimes."
+    },
+    {
+      "id": "minecraft:mushroom_fields",
+      "icon": "minecraft:red_mushroom_block",
+      "hint": "A rare island far out at sea, covered in mycelium and giant mushrooms.",
+      "what": "A rare island biome with mycelium, giant mushrooms and mooshrooms. No hostile monsters spawn on the surface here.",
+      "where": "Far out in the ocean.",
+      "get": "Mooshrooms (milk them with a bowl for mushroom stew, shear them for mushrooms), mycelium, mushrooms. One of the safest places to live.",
+      "todo": "1. Build a base here: monsters don't spawn on the surface.\n2. Milk mooshrooms with a bowl for free mushroom stew.\n3. Bring two mooshrooms home in a boat or by lead.",
+      "dangers": "Caves under the island can belong to other biomes, where monsters spawn as usual."
+    },
+    {
+      "id": "minecraft:windswept_hills",
+      "icon": "minecraft:stone",
+      "hint": "High, grassy hills and cliffs, often with snow on top.",
+      "what": "Tall, rocky hills with cliffs, a few trees and snow on the high parts.",
+      "where": "In temperate and cool areas.",
+      "get": "Llamas, emerald ore inside the hills, and great views.",
+      "todo": "Mine into the hills for emerald ore.",
+      "dangers": "Long falls, and infested stone: some stone blocks hide silverfish."
+    },
+    {
+      "id": "minecraft:windswept_gravelly_hills",
+      "icon": "minecraft:gravel",
+      "hint": "Rocky hills with a lot of gravel.",
+      "what": "Windswept hills where much of the ground is gravel.",
+      "where": "Rare, inside windswept hills.",
+      "get": "Gravel (flint), emerald ore inside the hills, llamas.",
+      "todo": "Dig gravel for flint: you need it for arrows and flint and steel.",
+      "dangers": "Gravel falls when you dig under it, and infested stone hides silverfish."
+    },
+    {
+      "id": "minecraft:windswept_forest",
+      "icon": "minecraft:spruce_sapling",
+      "hint": "Windswept hills covered in spruce and oak trees.",
+      "what": "Windswept hills with a forest of spruce and oak trees.",
+      "where": "Inside windswept hills.",
+      "get": "Spruce and oak wood, llamas, emerald ore inside the hills.",
+      "todo": "Chop wood and mine for emeralds in the same trip.",
+      "dangers": "Long falls, and infested stone."
+    },
+    {
+      "id": "minecraft:river",
+      "icon": "minecraft:water_bucket",
+      "hint": "A long, narrow stream of water across the land.",
+      "what": "A river that winds through the land and connects to the ocean.",
+      "where": "Everywhere, between other biomes.",
+      "get": "Clay and sand at the bottom, salmon, squid, sugar cane on the banks.",
+      "todo": "1. Collect clay for bricks and flower pots.\n2. Travel by boat: rivers are natural highways.",
+      "dangers": "Drowned at night."
+    },
+    {
+      "id": "minecraft:beach",
+      "icon": "minecraft:sand",
+      "hint": "A strip of sand along the ocean.",
+      "what": "Sand where land meets the ocean. Turtles come here to lay eggs.",
+      "where": "Along warm and temperate coasts.",
+      "get": "Sand, sugar cane, turtles (turtle eggs, and scutes from baby turtles for a turtle shell), shipwrecks and buried treasure nearby.",
+      "todo": "1. Breed turtles with seagrass: they lay eggs on the beach where they hatched.\n2. Collect the scutes baby turtles drop when they grow up: 5 make a turtle shell helmet with water breathing.\n3. Dig at a treasure map's X here.",
+      "dangers": "Zombies and other monsters like to trample turtle eggs."
+    },
+    {
+      "id": "minecraft:stony_shore",
+      "icon": "minecraft:cobblestone",
+      "hint": "A rocky coast where cliffs meet the ocean.",
+      "what": "A coast of bare stone where mountains or hills reach the sea.",
+      "where": "Along coasts next to hills and mountains.",
+      "get": "Stone, and coastal caves.",
+      "todo": "Look for cave openings in the cliffs.",
+      "dangers": "Cliffs drop straight into the sea."
+    },
+    {
+      "id": "minecraft:ocean",
+      "icon": "minecraft:kelp",
+      "hint": "Open ocean of normal temperature.",
+      "what": "Open sea with kelp and seagrass. Dolphins and squid live here.",
+      "where": "Between the continents.",
+      "get": "Kelp (food when dried, and fuel as dried kelp blocks), seagrass, cod, squid ink, dolphins, nautiluses, shipwrecks and ocean ruins.",
+      "todo": "1. Feed a dolphin raw fish: it leads you to a shipwreck or ruin.\n2. Swim next to dolphins for the Dolphin's Grace speed boost.\n3. Tame a nautilus to ride it underwater.",
+      "dangers": "Drowned, and running out of air.",
+      "related": "The Deep Ocean"
+    },
+    {
+      "id": "minecraft:deep_ocean",
+      "icon": "minecraft:prismarine",
+      "hint": "Ocean so deep you can't see the bottom from a boat.",
+      "what": "The deep version of the ocean. Ocean monuments only appear in deep oceans.",
+      "where": "Far from land.",
+      "get": "Everything the ocean has, plus ocean monuments with guardians, prismarine and gold.",
+      "todo": "Look for the glow of sea lanterns at night: that's a monument.",
+      "dangers": "Guardians near monuments, drowned, and deep dives without air.",
+      "related": "The Deep Ocean: Ocean Monument"
+    },
+    {
+      "id": "minecraft:warm_ocean",
+      "icon": "minecraft:brain_coral_block",
+      "hint": "Shallow, clear, warm water with colorful coral reefs.",
+      "what": "A warm, clear sea with coral reefs, sea pickles and tropical fish. The floor is sand instead of gravel.",
+      "where": "In hot areas, next to deserts and jungles.",
+      "get": "Coral and coral blocks (use Silk Touch, they die out of water), sea pickles (light), tropical fish, pufferfish, warm ocean ruins with sniffer eggs.",
+      "todo": "1. Collect coral with Silk Touch and keep it in water.\n2. Catch a tropical fish in a water bucket to bring it home.\n3. Brush suspicious sand in warm ocean ruins for a sniffer egg.",
+      "dangers": "Pufferfish poison you if you swim too close.",
+      "related": "Explorer: Archaeology"
+    },
+    {
+      "id": "minecraft:lukewarm_ocean",
+      "icon": "minecraft:seagrass",
+      "hint": "Slightly warm ocean with lots of fish.",
+      "what": "A mild ocean between warm and normal waters, with tropical fish and dolphins.",
+      "where": "Between warm and normal oceans.",
+      "get": "Tropical fish, pufferfish, cod, kelp, seagrass, dolphins.",
+      "todo": "Catch pufferfish for water breathing potions (brewing)."
+    },
+    {
+      "id": "minecraft:deep_lukewarm_ocean",
+      "icon": "minecraft:tropical_fish",
+      "hint": "A deep, slightly warm ocean.",
+      "what": "The deep version of the lukewarm ocean. Monuments can appear here.",
+      "where": "Far from land, between warm and normal waters.",
+      "get": "Fish of many kinds, dolphins, ocean monuments.",
+      "todo": "Search for an ocean monument.",
+      "dangers": "Guardians and drowned."
+    },
+    {
+      "id": "minecraft:cold_ocean",
+      "icon": "minecraft:salmon",
+      "hint": "A cold ocean with gravel floor and salmon.",
+      "what": "A cold ocean with a gravel floor, kelp and salmon.",
+      "where": "Between temperate and frozen oceans.",
+      "get": "Salmon, cod, kelp, cold ocean ruins and shipwrecks.",
+      "todo": "Explore cold ocean ruins: stone brick ruins with chests and suspicious gravel.",
+      "dangers": "Drowned."
+    },
+    {
+      "id": "minecraft:deep_cold_ocean",
+      "icon": "minecraft:gravel",
+      "hint": "A deep, cold ocean.",
+      "what": "The deep version of the cold ocean. Monuments can appear here.",
+      "where": "Far from land in cooler areas.",
+      "get": "Salmon, cod, ocean monuments, ruins and shipwrecks.",
+      "todo": "Search for an ocean monument.",
+      "dangers": "Guardians and drowned."
+    },
+    {
+      "id": "minecraft:frozen_ocean",
+      "icon": "minecraft:ice",
+      "hint": "An ocean covered with ice, with icebergs.",
+      "what": "An ice-covered ocean with icebergs of packed and blue ice. Polar bears walk on the ice.",
+      "where": "In snowy areas.",
+      "get": "Ice, packed ice and blue ice from icebergs (the fastest ice for boat roads), salmon, polar bears.",
+      "todo": "Mine blue ice from icebergs for an ice boat road.",
+      "dangers": "Polar bears attack near their cubs. Drowned swim in the water."
+    },
+    {
+      "id": "minecraft:deep_frozen_ocean",
+      "icon": "minecraft:blue_ice",
+      "hint": "A deep ocean with ice and icebergs.",
+      "what": "The deep version of the frozen ocean, with icebergs and monuments.",
+      "where": "Far from land in cold areas.",
+      "get": "Blue ice, packed ice, ocean monuments.",
+      "todo": "Look for monuments under the ice.",
+      "dangers": "Guardians, drowned and very cold water."
+    },
+    {
+      "id": "minecraft:lush_caves",
+      "icon": "minecraft:glow_berries",
+      "hint": "A green cave full of moss, glow berries and hanging plants. Look for azalea trees on the surface above.",
+      "what": "A cave full of life: moss, hanging glow berry vines, dripleaf plants, spore blossoms and clay pools with axolotls.",
+      "where": "Underground, often below azalea trees on the surface.",
+      "get": "Glow berries (food, light), moss (spreads with bone meal), azalea, dripleaves, clay, axolotls.",
+      "todo": "1. Catch an axolotl in a water bucket: it fights drowned and guardians for you.\n2. Take glow berries home: plant them on the bottom of a block.\n3. Collect moss: bone meal on moss spreads it, useful for sniffer farms and decoration.",
+      "dangers": "Big dripleaf tilts when you stand on it, dropping you into water or holes.",
+      "related": "Underground Wonders: Lush Caves, Axolotl"
+    },
+    {
+      "id": "minecraft:dripstone_caves",
+      "icon": "minecraft:pointed_dripstone",
+      "hint": "A cave full of stone spikes hanging from the ceiling and growing from the floor.",
+      "what": "A cave filled with dripstone blocks and pointed dripstone, stalactites and stalagmites. Copper ore is especially common here.",
+      "where": "Underground, often near the edge of continents.",
+      "get": "Pointed dripstone, dripstone blocks, and large veins of copper ore.",
+      "todo": "1. Mine the big copper veins.\n2. Place a mud block on top of a block with pointed dripstone hanging under it: the mud slowly dries into clay.\n3. Put a lava source above a block with pointed dripstone under it, and a cauldron below the tip: the cauldron slowly fills with lava, a renewable lava source.",
+      "dangers": "Falling on a stalagmite hurts a lot more than a normal fall. Stalactites fall when hit by a projectile or when the block holding them breaks.",
+      "related": "Underground Wonders: Dripstone Caves"
+    },
+    {
+      "id": "minecraft:sulfur_caves",
+      "icon": "minecraft:sulfur",
+      "hint": "A yellow cave of sulfur and red cinnabar. On the surface, sulfur springs and geysers are a sign one is below.",
+      "what": "A cave biome of yellow sulfur and deep red cinnabar with sulfur spikes. Home of the sulfur cube.",
+      "where": "Underground, usually under flat land, often near swamps and deserts. Small ponds ringed with sulfur on the surface (sulfur springs) sit above them: dig down below one.",
+      "get": "Sulfur and cinnabar for building (both have full block sets on the stonecutter), sulfur spikes, potent sulfur, and sulfur cubes. Mineshafts that cross a sulfur cave can hold music disc \"Bounce\".",
+      "todo": "1. Catch a large sulfur cube with an empty bucket.\n2. Feed a sulfur cube a block: it changes how it moves, bounces or slides.\n3. Craft potent sulfur from 9 sulfur and place it on a magma block under water to build a geyser that launches you up.",
+      "dangers": "Sulfur pools give you Nausea while you swim in them (milk removes it). Ores are rare here because sulfur replaces the stone. Normal cave monsters and cave spiders spawn here.",
+      "related": "Underground Wonders: Sulfur Caves, Sulfur Cube, Cinnabar"
+    },
+    {
+      "id": "minecraft:deep_dark",
+      "icon": "minecraft:sculk",
+      "hint": "The darkest part of the underground, deep below mountains. Covered in sculk. Nothing spawns here on its own.",
+      "what": "A completely dark cave deep underground, covered in sculk. No mobs spawn here naturally, but the Warden can be called. Ancient cities are found only here.",
+      "where": "Deep underground, around the deepslate level, usually below mountains.",
+      "get": "Sculk, sculk sensors, sculk catalysts, sculk shriekers (all need Silk Touch), and ancient cities.",
+      "todo": "1. Sneak: sculk sensors can't hear you while sneaking.\n2. Find an ancient city.\n3. Take sculk sensors home with Silk Touch for redstone.",
+      "dangers": "Sculk shriekers call the Warden after three warnings. The Warden is the strongest mob in the game.",
+      "related": "The Deep Dark"
+    },
+    {
+      "id": "minecraft:nether_wastes",
+      "icon": "minecraft:netherrack",
+      "hint": "The red, rocky main land of the Nether.",
+      "what": "The classic Nether: netherrack, lava, fire, glowstone on the ceilings and quartz in the walls.",
+      "where": "In the Nether, all over.",
+      "get": "Netherrack, nether quartz ore, nether gold ore, glowstone, magma cream from magma cubes, ghast tears, and Nether fortresses and bastions.",
+      "todo": "1. Mine nether quartz for experience and redstone parts.\n2. Barter with piglins: drop a gold ingot near one (while wearing gold).\n3. Find a fortress for blaze rods.",
+      "dangers": "Ghasts shoot fireballs, lava is everywhere, and beds explode in the Nether.",
+      "related": "The Nether"
+    },
+    {
+      "id": "minecraft:crimson_forest",
+      "icon": "minecraft:crimson_nylium",
+      "hint": "A red Nether forest of huge crimson fungi.",
+      "what": "A red forest of giant crimson fungi with weeping vines. Piglins and hoglins live here.",
+      "where": "In the Nether.",
+      "get": "Crimson stems (Nether wood that doesn't burn), nether wart blocks, shroomlights, weeping vines, crimson fungi, hoglins (pork).",
+      "todo": "1. Collect crimson stems: Nether wood is fireproof.\n2. Hunt hoglins for food, or breed them with crimson fungi (warped fungi scare them away).\n3. Collect shroomlights, a bright light block.",
+      "dangers": "Hoglins charge and knock you back. Piglins attack without gold armor.",
+      "related": "The Nether: Bartering"
+    },
+    {
+      "id": "minecraft:warped_forest",
+      "icon": "minecraft:warped_nylium",
+      "hint": "A blue-green Nether forest. The safest place in the Nether.",
+      "what": "A teal forest of giant warped fungi with twisting vines. Mostly endermen spawn here, so it's calm.",
+      "where": "In the Nether.",
+      "get": "Warped stems (fireproof wood), warped wart blocks, shroomlights, twisting vines, warped fungi (to ride striders and repel hoglins), ender pearls from endermen.",
+      "todo": "1. Collect warped fungi: on a stick, they steer a strider across lava.\n2. Hunt endermen for ender pearls: they're common here.",
+      "dangers": "Endermen attack when you look at them.",
+      "related": "Mounts and Riders: Strider"
+    },
+    {
+      "id": "minecraft:soul_sand_valley",
+      "icon": "minecraft:soul_sand",
+      "hint": "A blue-lit Nether valley of soul sand and bone.",
+      "what": "A wide Nether valley of soul sand and soul soil with blue soul fire, basalt pillars and giant fossils.",
+      "where": "In the Nether.",
+      "get": "Soul sand (for nether wart, bubble columns and the Wither), soul soil, bone blocks from Nether fossils, ghast tears.",
+      "todo": "1. Collect soul sand: nether wart only grows on it, and 4 are needed for the Wither.\n2. Mine bone blocks from fossils for bone meal.",
+      "dangers": "Many skeletons and ghasts, and soul sand slows you down."
+    },
+    {
+      "id": "minecraft:basalt_deltas",
+      "icon": "minecraft:basalt",
+      "hint": "A grey, jagged Nether area of basalt and blackstone with ash in the air.",
+      "what": "A rough Nether landscape of basalt columns, blackstone and small lava pools, with falling ash. Magma cubes are common.",
+      "where": "In the Nether.",
+      "get": "Basalt, blackstone (stone-like tools and building), magma cream from magma cubes.",
+      "todo": "Collect blackstone: it works like cobblestone for tools, furnaces and brewing stands.",
+      "dangers": "Uneven ground with lava hidden between the columns. Lots of magma cubes and ghasts."
+    },
+    {
+      "id": "minecraft:the_end",
+      "icon": "minecraft:end_stone",
+      "hint": "The main island of the End, reached through the End portal in a stronghold.",
+      "what": "The central island of the End, where the Ender Dragon lives. Obsidian pillars with End crystals stand on it.",
+      "where": "Through the End portal in a stronghold.",
+      "get": "End stone, obsidian, ender pearls from endermen, the dragon egg and lots of experience from the Ender Dragon.",
+      "todo": "1. Destroy the End crystals on the pillars first: they heal the dragon.\n2. Defeat the Ender Dragon.\n3. Throw an ender pearl into a gateway to reach the outer islands.",
+      "dangers": "The Ender Dragon, endermen everywhere, and the void below the island.",
+      "related": "The End"
+    },
+    {
+      "id": "minecraft:end_highlands",
+      "icon": "minecraft:chorus_flower",
+      "hint": "The high parts of the outer End islands, covered in chorus plants.",
+      "what": "The higher terrain of the outer End islands, with chorus plants. End cities appear here.",
+      "where": "On the outer End islands, after defeating the dragon.",
+      "get": "Chorus fruit (teleports you when eaten, popped chorus fruit makes purpur), chorus flowers, End cities.",
+      "todo": "1. Collect chorus flowers and plant them on end stone at home.\n2. Search for an End city and an End ship.",
+      "dangers": "The void, and endermen."
+    },
+    {
+      "id": "minecraft:end_midlands",
+      "icon": "minecraft:end_stone",
+      "hint": "The slopes of the outer End islands.",
+      "what": "The lower slopes of the outer End islands, between the highlands and the edges.",
+      "where": "On the outer End islands.",
+      "get": "End stone, endermen.",
+      "todo": "Cross it to reach the highlands and End cities.",
+      "dangers": "The void."
+    },
+    {
+      "id": "minecraft:end_barrens",
+      "icon": "minecraft:end_stone",
+      "hint": "The bare edges of the outer End islands.",
+      "what": "The empty edges of the outer End islands.",
+      "where": "On the outer End islands.",
+      "get": "End stone.",
+      "todo": "Bridge carefully to the next island.",
+      "dangers": "The void."
+    },
+    {
+      "id": "minecraft:small_end_islands",
+      "icon": "minecraft:end_stone",
+      "hint": "Tiny floating islands of end stone in the void.",
+      "what": "Small floating bits of end stone scattered between the large outer islands.",
+      "where": "Between the outer End islands.",
+      "get": "End stone.",
+      "todo": "Use them as stepping stones.",
+      "dangers": "The void below."
+    }
+  ]
+}

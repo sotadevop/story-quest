@@ -25,8 +25,35 @@ TEXT_FIELDS = ["what", "where", "there", "get", "todo", "dangers", "related"]
 FIELDS = {"id", "name", "icon", "matches", "loot", "hint", *TEXT_FIELDS}
 
 
+def quest_names() -> dict[str, set[str]]:
+    """Questline title -> quest titles, to check the 'related' fields."""
+    with (ROOT / "quests" / "quests.toml").open("rb") as f:
+        data = tomllib.load(f)
+    titles = {line["id"]: line["title"] for line in data["lines"]}
+    names = {title: set() for title in titles.values()}
+    for quest in data["quests"]:
+        names[titles[quest["line"]]].add(quest["title"])
+    return names
+
+
+def check_related(text: str, names: dict[str, set[str]]) -> list[str]:
+    """'Line: Quest, Quest · Line' -> problems with names that don't exist."""
+    problems = []
+    for part in text.split("·"):
+        line, _, quests = part.partition(":")
+        line = line.strip()
+        if line not in names:
+            problems.append(f"unknown questline '{line}'")
+            continue
+        for quest in filter(None, (q.strip() for q in quests.split(","))):
+            if quest not in names[line]:
+                problems.append(f"no quest '{quest}' in '{line}'")
+    return problems
+
+
 def main() -> int:
     check = "--check" in sys.argv
+    names = quest_names()
     errors = []
     files = {}
     counts = {}
@@ -52,6 +79,8 @@ def main() -> int:
                         errors.append(f"{path.name} {eid}: structures need '{required}'")
             elif ":" not in eid:
                 errors.append(f"{path.name} {eid}: id must be a game id like minecraft:plains")
+            for problem in check_related(e.get("related", ""), names) if e.get("related") else []:
+                errors.append(f"{path.name} {eid}: related: {problem}")
             entries.append({k: (v.strip() if isinstance(v, str) else v) for k, v in e.items()})
         counts[path.stem] = len(entries)
         files[OUT / f"{path.stem}.json"] = json.dumps({"category": category, "entries": entries},

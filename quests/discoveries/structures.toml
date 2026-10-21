@@ -31,11 +31,12 @@ matches = ["#minecraft:abandoned_camp"]
 loot = ["chests/abandoned_camp_", "barrels/abandoned_camp"]
 hint = "A small campsite in wooded biomes: forests, taigas, jungles, swamps, savannas, meadows and more."
 what = "A small campsite that someone left behind, new in 26.3. Tents, a campfire, barrels and chests. Every wooded biome has its own version."
-there = "Barrels with camping supplies, a common chest, and a hidden secret chest. Look around the camp carefully: the secret chest is the reason to come here."
-get = "Barrels: cushions, straw beds, bundles, candles, food. Common chest: copper gear, saddle, lead, spyglass, compass, an abandoned camp map. Secret chest: diamonds, iron gear, and explorer maps that lead to trial chambers, ancient cities, mineshafts, temples, warm ocean ruins or a woodland mansion."
+there = "Tents with straw beds and cushions, barrels with camping supplies, a common chest, and in some camps an oxidized copper chest with the rarer loot. Parts of the camp are broken, with cobwebs where wool used to be."
+get = "Barrels: cushions, straw beds, bundles, candles, food. Common chest: copper gear, saddle, lead, spyglass, compass, an abandoned camp map. Oxidized copper chest: diamonds, iron gear, and explorer maps that lead to trial chambers, ancient cities, mineshafts, temples, warm ocean ruins or a woodland mansion."
 todo = """1. Empty the barrels and the common chest.
-2. Search for the secret chest: it is hidden somewhere near the camp, not out in the open.
-3. Read the maps you find: they point to the next structure to explore."""
+2. Look for an oxidized (green) copper chest: not every camp has one, but it holds the best loot.
+3. Read the maps you find: they point to the next structure to explore.
+4. Straw beds skip the night but break when you wake up, and they do not change your spawn point."""
 dangers = "Nothing guards a camp, but it's in the wild: watch out for monsters at night."
 related = "Explorer: Abandoned Camp"
 
@@ -48,7 +49,7 @@ loot = ["chests/abandoned_mineshaft"]
 hint = "Underground in almost every Overworld biome. Wooden beams and rails in a cave are the sign. In badlands they reach up to the surface."
 what = "An old, abandoned mine: long tunnels with wooden supports, rails, and crossing corridors over many levels. In badlands it's made of dark oak and can reach the surface."
 there = "Rails and minecarts, chest minecarts, cobwebs, and cave spider spawners in rooms full of cobwebs. Ores are easy to spot in the tunnel walls."
-get = "Chest minecarts: golden apples (rarely an enchanted golden apple), name tags, enchanted books, diamonds, iron, gold, redstone, lapis, seeds, rails of all kinds, music disc \"Bounce\". Breaking the rails gives you a free rail network."
+get = "Chest minecarts: golden apples (rarely an enchanted golden apple), name tags, enchanted books, diamonds, iron, gold, redstone, lapis, seeds, rails of all kinds, music disc \"Bounce\" (only in mineshafts that cross a sulfur cave). Breaking the rails gives you a free rail network."
 todo = """1. Bring torches and place them as you go, so you find your way back.
 2. Break chest minecarts' chests from a safe spot, or ride them.
 3. Destroy or disable the cave spider spawners (break the spawner with a pickaxe, or surround it with torches).
@@ -97,7 +98,7 @@ loot = ["chests/buried_treasure"]
 hint = "Buried under beaches and shallow sea floor. A buried treasure map (from shipwrecks and ocean ruins) shows the spot with a red X."
 what = "A single chest buried a few blocks under sand or gravel, marked on buried treasure maps."
 there = "Just the chest, hidden underground. You count as having found it when you dig down to it."
-get = "Always a Heart of the Sea, the core of a conduit. Also iron, gold, emeralds, diamonds, TNT, prismarine crystals, an iron sword or spear, cooked fish, potions of water breathing and nautilus armor."
+get = "Always a Heart of the Sea, the core of a conduit. Also iron, gold, emeralds, diamonds, TNT, prismarine crystals, an iron sword or spear, cooked fish, a potion and nautilus armor."
 todo = """1. Get a buried treasure map from a shipwreck or ocean ruin and open it.
 2. Walk to the red X. The map shows your position as a white marker.
 3. Dig straight down at the X: the chest is usually 2 to 5 blocks deep, under sand or gravel.
@@ -165,7 +166,7 @@ loot = ["chests/igloo_chest"]
 hint = "In snowy plains and snowy taigas. A small dome of snow blocks."
 what = "A small snow dome with a bed, a furnace and a crafting table. About half of all igloos hide a basement under a carpet."
 there = "The basement, if there is one: a trapdoor under the carpet leads down a ladder to a lab with a brewing stand, a chest, a cauldron, and two cells with a villager and a zombie villager."
-get = "The basement chest always has a golden apple, plus coal, wheat, emeralds and gold nuggets. The brewing stand holds a splash potion of weakness."
+get = "The basement chest always has a golden apple, plus things like coal, wheat, apples, emeralds and gold nuggets. The brewing stand holds a splash potion of weakness."
 todo = """1. Break the carpet in the middle of the igloo floor to check for a trapdoor.
 2. Climb down and take the chest and the potion.
 3. Cure the zombie villager: throw the splash potion of weakness at it, then use the golden apple on it. Keep it out of the sun until it turns back into a villager. That's the Zombie Doctor quest."""
@@ -277,7 +278,7 @@ loot = ["chests/woodland_mansion"]
 hint = "Only in dark forests and pale gardens, usually very far from spawn. Cartographers sell a woodland explorer map at their highest level (master)."
 what = "A huge dark oak mansion with three floors and dozens of rooms, home of the illagers."
 there = "Vindicators (axes), evokers (fangs and vexes), many rooms with different themes, secret rooms behind walls, allays locked in cells, and chests everywhere."
-get = "Chests: enchanted golden apples, golden apples, diamond chestplates, diamond hoes, enchanted books, music discs, resin, and the Vex armor trim. Evokers drop the Totem of Undying, which saves you from death once."
+get = "Chests: enchanted golden apples, golden apples, diamond chestplates, diamond hoes, enchanted books, music disc \"Cat\", resin clumps, and the Vex armor trim. Evokers drop the Totem of Undying, which saves you from death once."
 todo = """1. Light up every room you clear, so you know where you've been.
 2. Defeat the evokers for Totems of Undying.
 3. Search for secret rooms: some walls hide chests, one rare room has a diamond block.
@@ -311,7 +312,7 @@ loot = ["chests/stronghold_"]
 hint = "Deep underground. Throw an Eye of Ender: it flies towards the nearest stronghold."
 what = "An underground maze of stone brick corridors, prisons and libraries. One room holds the End portal."
 there = "The portal room with a silverfish spawner and 12 End portal frames (some already have eyes in them), libraries with bookshelves, fountains, prison cells and many corridors."
-get = "Ender pearls, diamonds, iron gear, golden apples, horse armor, enchanted books (the library has many), and the Eye armor trim. Bookshelves in the libraries."
+get = "Ender pearls, diamonds, iron gear, golden apples, horse armor, enchanted books (the library has many), music disc \"Otherside\", and the Eye armor trim. Bookshelves in the libraries."
 todo = """1. Follow thrown Eyes of Ender until they fly down. Dig down in a staircase there.
 2. Find the portal room: the silverfish spawner is next to the stairs.
 3. Break the spawner, then fill the empty frames with Eyes of Ender.
