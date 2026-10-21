@@ -1,0 +1,399 @@
+{
+  "category": "structure",
+  "entries": [
+    {
+      "id": "village",
+      "name": "Village",
+      "icon": "minecraft:bell",
+      "matches": [
+        "#minecraft:village"
+      ],
+      "loot": [
+        "chests/village/"
+      ],
+      "hint": "On the surface of plains, meadows, deserts, savannas, taigas and snowy plains. Look for roofs, paths and fields.",
+      "what": "A settlement of villagers with houses, farms, paths and a bell in the middle. Its style depends on the biome: wood in plains and taigas, sandstone in deserts, acacia in savannas, snow-covered spruce in snowy plains.",
+      "there": "Villagers with jobs (each one has a workstation next to it), an iron golem that protects them, cats, crop farms ready to harvest, beds, and chests in many houses (blacksmith, cartographer, temple...).",
+      "get": "Free wheat, carrots, potatoes and beetroot from the farms. Chests can hold iron, tools, armor, bread and emeralds. The real treasure are the villagers: they trade emeralds for almost anything, including enchanted books and diamond gear.",
+      "todo": "1. Harvest the farms and replant, so the village keeps its food.\n2. Sleep in a bed (it sets your spawn point).\n3. Trade with villagers to earn emeralds.\n4. Protect the village at night: light it up with torches so zombies can't turn villagers into zombie villagers.\n5. Later: breed villagers and give them jobs (see the Farms questline).",
+      "dangers": "Hitting a villager makes the iron golem attack you. Zombies attack villages at night, and a Bad Omen effect starts a raid when you walk in.",
+      "related": "Villages and Trading: Village, First Trade · Farms: Growing Village, Job Center"
+    },
+    {
+      "id": "abandoned_camp",
+      "name": "Abandoned Camp",
+      "icon": "minecraft:campfire",
+      "matches": [
+        "#minecraft:abandoned_camp"
+      ],
+      "loot": [
+        "chests/abandoned_camp_",
+        "barrels/abandoned_camp"
+      ],
+      "hint": "A small campsite in wooded biomes: forests, taigas, jungles, swamps, savannas, meadows and more.",
+      "what": "A small campsite that someone left behind, new in 26.3. Tents, a campfire, barrels and chests. Every wooded biome has its own version.",
+      "there": "Barrels with camping supplies, a common chest, and a hidden secret chest. Look around the camp carefully: the secret chest is the reason to come here.",
+      "get": "Barrels: cushions, straw beds, bundles, candles, food. Common chest: copper gear, saddle, lead, spyglass, compass, an abandoned camp map. Secret chest: diamonds, iron gear, and explorer maps that lead to trial chambers, ancient cities, mineshafts, temples, warm ocean ruins or a woodland mansion.",
+      "todo": "1. Empty the barrels and the common chest.\n2. Search for the secret chest: it is hidden somewhere near the camp, not out in the open.\n3. Read the maps you find: they point to the next structure to explore.",
+      "dangers": "Nothing guards a camp, but it's in the wild: watch out for monsters at night.",
+      "related": "Explorer: Abandoned Camp"
+    },
+    {
+      "id": "mineshaft",
+      "name": "Mineshaft",
+      "icon": "minecraft:rail",
+      "matches": [
+        "#minecraft:mineshaft"
+      ],
+      "loot": [
+        "chests/abandoned_mineshaft"
+      ],
+      "hint": "Underground in almost every Overworld biome. Wooden beams and rails in a cave are the sign. In badlands they reach up to the surface.",
+      "what": "An old, abandoned mine: long tunnels with wooden supports, rails, and crossing corridors over many levels. In badlands it's made of dark oak and can reach the surface.",
+      "there": "Rails and minecarts, chest minecarts, cobwebs, and cave spider spawners in rooms full of cobwebs. Ores are easy to spot in the tunnel walls.",
+      "get": "Chest minecarts: golden apples (rarely an enchanted golden apple), name tags, enchanted books, diamonds, iron, gold, redstone, lapis, seeds, rails of all kinds, music disc \"Bounce\". Breaking the rails gives you a free rail network.",
+      "todo": "1. Bring torches and place them as you go, so you find your way back.\n2. Break chest minecarts' chests from a safe spot, or ride them.\n3. Destroy or disable the cave spider spawners (break the spawner with a pickaxe, or surround it with torches).\n4. Collect the rails to build your own minecart tracks.",
+      "dangers": "Cave spiders are small, fast and poisonous. Cobwebs slow you down a lot: cut them with a sword or shears. Tunnels can cross lava and drop into deep caves."
+    },
+    {
+      "id": "ruined_portal",
+      "name": "Ruined Portal",
+      "icon": "minecraft:crying_obsidian",
+      "matches": [
+        "#minecraft:ruined_portal"
+      ],
+      "loot": [
+        "chests/ruined_portal"
+      ],
+      "hint": "Anywhere in the Overworld and the Nether, often half buried. Look for purple-black obsidian and netherrack on the ground.",
+      "what": "The broken remains of a Nether portal: an obsidian frame with blocks missing, crying obsidian, netherrack, magma and gold blocks around it. Some are buried, sunk in swamps or under the ocean.",
+      "there": "A partly broken portal frame, a chest, and often gold blocks built into the ruin.",
+      "get": "Obsidian (enough to finish the portal), flint and steel, fire charges, golden tools and armor, golden carrots, glistering melons, a clock, a lodestone, rarely an enchanted golden apple, and gold blocks.",
+      "todo": "1. Open the chest.\n2. Count the missing obsidian blocks: with a few more (from the chest or your own) you can repair the portal and light it.\n3. Mine the gold blocks for 9 gold ingots each.\n4. A repaired ruined portal works like any Nether portal.",
+      "dangers": "Lava and magma blocks are often part of the ruin, and some portals are set on fire. Ruined portals in the Nether are surrounded by its usual dangers.",
+      "related": "The Nether: Obsidian, Flint and Steel"
+    },
+    {
+      "id": "shipwreck",
+      "name": "Shipwreck",
+      "icon": "minecraft:spruce_boat",
+      "matches": [
+        "#minecraft:shipwreck"
+      ],
+      "loot": [
+        "chests/shipwreck_"
+      ],
+      "hint": "On the ocean floor and on beaches. Travel by boat over shallow water and look down for dark wood.",
+      "what": "A sunken or stranded wooden ship. Many lie upside down or broken in half, some are beached on the shore.",
+      "there": "Up to three chests: the map room at the back, the treasure chest in the middle, and the supply chest at the front. Drowned often swim nearby.",
+      "get": "Map chest: a buried treasure map, compass, clock, paper, Coast armor trim. Treasure chest: iron, gold, emeralds, diamonds, lapis, experience bottles. Supply chest: food, TNT, leather armor. All three can hold nautilus armor.",
+      "todo": "1. Find all three chests: the ship may be upside down, so look below the deck too.\n2. Open the buried treasure map and follow the red X to dig up a Heart of the Sea.\n3. Bring a door or blocks to make an air pocket if you dive deep.",
+      "dangers": "Drowned attack underwater and some throw tridents. You run out of air quickly in deep water: watch the bubbles above your hunger bar.",
+      "related": "The Deep Ocean: Shipwreck, Buried Treasure"
+    },
+    {
+      "id": "buried_treasure",
+      "name": "Buried Treasure",
+      "icon": "minecraft:heart_of_the_sea",
+      "matches": [
+        "minecraft:buried_treasure"
+      ],
+      "loot": [
+        "chests/buried_treasure"
+      ],
+      "hint": "Buried under beaches and shallow sea floor. A buried treasure map (from shipwrecks and ocean ruins) shows the spot with a red X.",
+      "what": "A single chest buried a few blocks under sand or gravel, marked on buried treasure maps.",
+      "there": "Just the chest, hidden underground. You count as having found it when you dig down to it.",
+      "get": "Always a Heart of the Sea, the core of a conduit. Also iron, gold, emeralds, diamonds, TNT, prismarine crystals, an iron sword or spear, cooked fish, potions of water breathing and nautilus armor.",
+      "todo": "1. Get a buried treasure map from a shipwreck or ocean ruin and open it.\n2. Walk to the red X. The map shows your position as a white marker.\n3. Dig straight down at the X: the chest is usually 2 to 5 blocks deep, under sand or gravel.\n4. Take the Heart of the Sea home: with 8 nautilus shells it becomes a conduit.",
+      "dangers": "Digging down on a beach can open into water or a cave below. Gravel and sand fall when you dig under them.",
+      "related": "The Deep Ocean: Buried Treasure, Conduit"
+    },
+    {
+      "id": "ocean_ruin",
+      "name": "Ocean Ruins",
+      "icon": "minecraft:suspicious_sand",
+      "matches": [
+        "#minecraft:ocean_ruin"
+      ],
+      "loot": [
+        "chests/underwater_ruin_",
+        "archaeology/ocean_ruin_"
+      ],
+      "hint": "On the ocean floor in all oceans. Warm oceans have sandstone ruins, cold oceans stone brick ruins.",
+      "what": "The remains of old stone buildings on the sea floor. Warm oceans have sandstone ruins, colder oceans have stone and prismarine bricks with moss. Some are large, multi-building sites.",
+      "there": "Chests, suspicious sand or gravel for archaeology, magma blocks and lots of drowned.",
+      "get": "Chests: emeralds, gold, buried treasure maps, fishing rods, golden helmets, nautilus armor. Suspicious sand and gravel (brush them): pottery sherds, emeralds, and in warm ruins a sniffer egg, the only way to get a sniffer.",
+      "todo": "1. Open the chests, and take the buried treasure maps.\n2. Brush suspicious sand and gravel with a brush (feather + copper ingot + stick).\n3. In warm ocean ruins, look for a sniffer egg in the suspicious sand: place it on moss to hatch an ancient mob.",
+      "dangers": "Drowned gather in ruins, especially at night. Magma blocks under water pull you down with bubbles and burn you.",
+      "related": "Explorer: Archaeology"
+    },
+    {
+      "id": "desert_pyramid",
+      "name": "Desert Temple",
+      "icon": "minecraft:chiseled_sandstone",
+      "matches": [
+        "minecraft:desert_pyramid"
+      ],
+      "loot": [
+        "chests/desert_pyramid",
+        "archaeology/desert_pyramid"
+      ],
+      "hint": "Only in deserts. A large sandstone pyramid with two towers, easy to spot from far away.",
+      "what": "A sandstone pyramid with two towers and a colored floor. Under the middle of the floor is a hidden treasure room.",
+      "there": "A hidden room with 4 chests below the blue terracotta block in the middle, a TNT trap under the room's floor, and suspicious sand in the basement chambers.",
+      "get": "Chests: diamonds, emeralds, iron, gold, enchanted books, golden apples (rarely enchanted golden apples), horse armor, and the Dune armor trim. Suspicious sand: pottery sherds, diamonds, emeralds.",
+      "todo": "1. Stand on the blue block in the middle, then dig down at the side of the room, not straight down.\n2. Find the stone pressure plate in the middle of the treasure room and break it first.\n3. Open the 4 chests.\n4. Take the TNT from under the floor: 9 blocks of free TNT.\n5. Brush the suspicious sand in the side rooms for sherds.",
+      "dangers": "A stone pressure plate in the treasure room sets off 9 TNT. Never jump down the hole into the room. Husks spawn in deserts at night.",
+      "related": "Explorer: Desert Temple, Archaeology"
+    },
+    {
+      "id": "jungle_pyramid",
+      "name": "Jungle Temple",
+      "icon": "minecraft:mossy_cobblestone",
+      "matches": [
+        "minecraft:jungle_pyramid"
+      ],
+      "loot": [
+        "chests/jungle_temple"
+      ],
+      "hint": "In jungles and bamboo jungles, hidden between the trees. Cartographers from desert, savanna and swamp villages can sell a map.",
+      "what": "A small mossy stone temple, overgrown and hard to see in the jungle. It has traps and a simple puzzle.",
+      "there": "Two chests: one behind tripwire traps with arrow dispensers, one behind a hidden door opened by a lever puzzle in the basement.",
+      "get": "Diamonds, emeralds, iron, gold, enchanted books, horse armor, bamboo, and the Wild armor trim. The dispensers hold arrows.",
+      "todo": "1. Look for the thin tripwire strings on the floor in the lower corridor. Break them with shears, or step over them.\n2. Solve the lever puzzle in the basement: try the 3 levers until the hidden chest room opens.\n3. Open both chests.\n4. Take the dispensers and arrows.",
+      "dangers": "Tripwires fire arrows from dispensers. Jungles are full of tall trees and vines, so it's easy to get lost: write down the coordinates.",
+      "related": "Explorer: Jungle Temple"
+    },
+    {
+      "id": "igloo",
+      "name": "Igloo",
+      "icon": "minecraft:snow_block",
+      "matches": [
+        "minecraft:igloo"
+      ],
+      "loot": [
+        "chests/igloo_chest"
+      ],
+      "hint": "In snowy plains and snowy taigas. A small dome of snow blocks.",
+      "what": "A small snow dome with a bed, a furnace and a crafting table. About half of all igloos hide a basement under a carpet.",
+      "there": "The basement, if there is one: a trapdoor under the carpet leads down a ladder to a lab with a brewing stand, a chest, a cauldron, and two cells with a villager and a zombie villager.",
+      "get": "The basement chest always has a golden apple, plus coal, wheat, emeralds and gold nuggets. The brewing stand holds a splash potion of weakness.",
+      "todo": "1. Break the carpet in the middle of the igloo floor to check for a trapdoor.\n2. Climb down and take the chest and the potion.\n3. Cure the zombie villager: throw the splash potion of weakness at it, then use the golden apple on it. Keep it out of the sun until it turns back into a villager. That's the Zombie Doctor quest.",
+      "dangers": "Snowy biomes have strays, skeletons that shoot slowness arrows. Powder snow can freeze you if you fall in.",
+      "related": "Villages and Trading: Zombie Doctor"
+    },
+    {
+      "id": "swamp_hut",
+      "name": "Witch Hut",
+      "icon": "minecraft:cauldron",
+      "matches": [
+        "minecraft:swamp_hut"
+      ],
+      "loot": [],
+      "hint": "In swamps, standing on stilts above the water. Cartographers from taiga, snowy and jungle villages can sell a map.",
+      "what": "A small wooden hut on stilts in a swamp, home of a witch and her black cat.",
+      "there": "A witch, a black cat, a cauldron, a crafting table and a flower pot with a mushroom. Witches keep spawning in and around the hut, so it's a natural witch farm spot.",
+      "get": "No chest. The cauldron and the black cat (tame it with raw cod or salmon) are the souvenirs. Witches drop glowstone, redstone, sugar, spider eyes, glass bottles and sometimes potions.",
+      "todo": "1. Defeat the witch: close the distance fast, she drinks healing potions when hurt.\n2. Tame the black cat with raw fish.\n3. Take the cauldron.",
+      "dangers": "Witches throw splash potions of poison, slowness and harming. Swamps also spawn slimes at night.",
+      "related": "Monster Hunter: Witch"
+    },
+    {
+      "id": "pillager_outpost",
+      "name": "Pillager Outpost",
+      "icon": "minecraft:crossbow",
+      "matches": [
+        "minecraft:pillager_outpost"
+      ],
+      "loot": [
+        "chests/pillager_outpost"
+      ],
+      "hint": "In deserts, plains, savannas, snowy plains, taigas, groves and mountains. A tall dark wooden tower with a banner.",
+      "what": "A dark oak watchtower where pillagers live. Pillagers keep spawning around it.",
+      "there": "Pillagers with crossbows, a captain with a banner on his back, a chest at the top of the tower, and sometimes cages with an iron golem or an allay, plus tents and targets around the tower.",
+      "get": "Chest: crossbows, arrows, food, experience bottles, enchanted books, goat horn, the Sentry armor trim. The captain can drop an ominous bottle. Free the caged allay to get a helper that collects items for you.",
+      "todo": "1. Fight the pillagers from cover: their crossbows hit hard from a distance.\n2. Climb the tower for the chest.\n3. Break the cages: a freed iron golem fights the pillagers for you, and an allay follows whoever gives it an item.\n4. Think twice before defeating the captain: his ominous bottle gives you Bad Omen when you drink it, which starts a raid in the next village.",
+      "dangers": "Many pillagers at once, and they keep coming back. Don't stand in the open.",
+      "related": "Explorer: Pillager Outpost · Villages and Trading: Ominous Bottle"
+    },
+    {
+      "id": "trail_ruins",
+      "name": "Trail Ruins",
+      "icon": "minecraft:suspicious_gravel",
+      "matches": [
+        "minecraft:trail_ruins"
+      ],
+      "loot": [
+        "archaeology/trail_ruins_"
+      ],
+      "hint": "Buried in taigas, snowy taigas, birch forests, jungles and old growth forests. Only the top shows: a bit of terracotta or mud brick in the ground.",
+      "what": "The buried ruins of an old town, mostly underground. Only a few blocks stick out of the ground.",
+      "there": "Terracotta, mud bricks and colored glass, and lots of suspicious gravel. Digging around the visible blocks uncovers buildings and paths.",
+      "get": "Only by brushing suspicious gravel: rare pottery sherds, the Wayfinder, Raiser, Shaper and Host armor trims, music disc \"Relic\", plus candles, dyes, glass panes and emeralds.",
+      "todo": "1. Bring a brush (feather + copper ingot + stick) and a shovel.\n2. Dig carefully around the visible blocks: suspicious gravel breaks if you mine it normally, so look for its slightly different texture.\n3. Hold right click with the brush on each suspicious block.\n4. The rare finds are deep in the ruin: keep digging down.",
+      "dangers": "Hardly any, it's quiet. Mining suspicious gravel with a shovel destroys the loot in it.",
+      "related": "Explorer: Archaeology"
+    },
+    {
+      "id": "trial_chambers",
+      "name": "Trial Chambers",
+      "icon": "minecraft:trial_key",
+      "matches": [
+        "minecraft:trial_chambers"
+      ],
+      "loot": [
+        "chests/trial_chambers/",
+        "spawners/trial_chamber/",
+        "pots/trial_chambers/"
+      ],
+      "hint": "Underground in almost every Overworld biome. Look for tuff and copper blocks in cave walls. Cartographers sell a map from their third level (journeyman).",
+      "what": "A large underground complex of corridors and rooms, built from tuff bricks, chiseled tuff and waxed copper, lit by copper bulbs. It works like a training ground: trial spawners in its rooms release waves of monsters, and beating them earns you keys for the vaults, where the best rewards are.",
+      "where": "Underground in almost every Overworld biome. Exploring large caves often leads you to one: look for tuff and copper in the cave walls. A cartographer villager sells a trial chambers map from their third level (journeyman).",
+      "there": "- Trial spawner: a cage block with a small mob spinning inside. Wakes up when you come close and sends a wave. More players means bigger waves.\n- Monsters: zombies, baby zombies, husks, spiders, cave spiders, skeletons, strays, bogged, slimes, silverfish and breezes.\n- Breeze: a wind mob only found here. Jumps around and shoots wind charges that knock you back. Drops breeze rods.\n- Vault: a locked cage with a keyhole. Opens with a trial key and gives every player one reward.\n- Ominous vault: darker. Needs an ominous trial key and has the rarest rewards.\n- Chests, barrels and decorated pots with supplies. Dispensers in some rooms are traps.",
+      "get": "- Beaten spawner: a trial key, plus food (bread, baked potato, cooked chicken) or a potion.\n- Vault, common: arrows, tipped arrows, emeralds, diamonds, iron ingots, wind charges, honey bottle, ominous bottle.\n- Vault, rare: enchanted book, bow, crossbow, shield, iron or diamond chestplate, diamond axe, golden carrots.\n- Vault, very rare: golden apple, trident, Bolt armor trim, Guster banner pattern, music disc \"Precipice\".\n- Ominous vault, very rare: enchanted golden apple, Flow armor trim, Flow banner pattern, music disc \"Creator\", heavy core.\nHeavy core + breeze rod = Mace, one of the strongest weapons. Heavy cores only come from ominous vaults, and only rarely.",
+      "todo": "1. Bring armor, a shield, food and blocks.\n2. Walk up to a trial spawner. When the wave is beaten, pick up the trial key.\n3. Use the key on a vault for your reward. Each vault opens once per player.\n4. Spawners wake up again after a cooldown, so you can come back for more keys.\n5. Ominous mode: drink an ominous bottle (from vaults or pillager captains), then enter. Spawners near you turn ominous: harder waves, but they drop ominous keys for the ominous vaults.",
+      "dangers": "Breezes knock you back, also off ledges. Bogged shoot poison arrows, strays shoot slowness arrows. Ominous spawners also drop arrows, fire charges, lingering potions and wind charges on you. Dispenser traps in some corridors.",
+      "related": "Explorer: Trial Chambers, Vault · Monster Hunter: Breeze"
+    },
+    {
+      "id": "monument",
+      "name": "Ocean Monument",
+      "icon": "minecraft:prismarine_bricks",
+      "matches": [
+        "minecraft:monument"
+      ],
+      "loot": [],
+      "hint": "Only in deep oceans. Cartographers sell an ocean explorer map from their third level (journeyman).",
+      "what": "A huge underwater temple of prismarine, glowing with sea lanterns, guarded by guardians.",
+      "there": "Guardians (they shoot laser beams), 3 elder guardians (top room and two wings), sponge rooms, and a treasure room in the middle with 8 gold blocks hidden in dark prismarine.",
+      "get": "8 gold blocks in the treasure room. Lots of prismarine, sea lanterns and wet sponges. Elder guardians drop wet sponges and prismarine, guardians drop prismarine shards, crystals and fish.",
+      "todo": "1. Prepare water breathing (turtle shell or potion), night vision helps a lot.\n2. Defeat the 3 elder guardians first: as long as they live, they keep giving you Mining Fatigue.\n3. Break into the treasure room in the center and mine the 8 gold blocks.\n4. Dry the wet sponges in a furnace and use them to drain water.",
+      "dangers": "Mining Fatigue from elder guardians makes mining almost impossible. Guardian lasers hurt through water. Drowning is the biggest danger: always know where the next air is.",
+      "related": "The Deep Ocean: Ocean Monument, Elder Guardian, Sponge"
+    },
+    {
+      "id": "mansion",
+      "name": "Woodland Mansion",
+      "icon": "minecraft:dark_oak_planks",
+      "matches": [
+        "minecraft:mansion"
+      ],
+      "loot": [
+        "chests/woodland_mansion"
+      ],
+      "hint": "Only in dark forests and pale gardens, usually very far from spawn. Cartographers sell a woodland explorer map at their highest level (master).",
+      "what": "A huge dark oak mansion with three floors and dozens of rooms, home of the illagers.",
+      "there": "Vindicators (axes), evokers (fangs and vexes), many rooms with different themes, secret rooms behind walls, allays locked in cells, and chests everywhere.",
+      "get": "Chests: enchanted golden apples, golden apples, diamond chestplates, diamond hoes, enchanted books, music discs, resin, and the Vex armor trim. Evokers drop the Totem of Undying, which saves you from death once.",
+      "todo": "1. Light up every room you clear, so you know where you've been.\n2. Defeat the evokers for Totems of Undying.\n3. Search for secret rooms: some walls hide chests, one rare room has a diamond block.\n4. Free the allays from their cells.",
+      "dangers": "Vindicators hit very hard. Evokers summon fangs from the ground and vexes that fly through walls. Rooms are dark, so monsters spawn inside too.",
+      "related": "Explorer: Woodland Mansion · Netherite and Bosses: Totem of Undying"
+    },
+    {
+      "id": "ancient_city",
+      "name": "Ancient City",
+      "icon": "minecraft:sculk_catalyst",
+      "matches": [
+        "minecraft:ancient_city"
+      ],
+      "loot": [
+        "chests/ancient_city"
+      ],
+      "hint": "Deep underground in the deep dark biome, around Y=-51, often beneath mountains. Sculk on cave walls means you are close.",
+      "what": "A huge ruined city deep underground, covered in sculk, with a giant portal-like frame in the middle. The Warden lives here.",
+      "there": "Sculk sensors that hear vibrations, sculk shriekers that call the Warden, soul lanterns, ice boxes, and many chests spread through the city.",
+      "get": "Chests: enchanted golden apples, echo shards (only here), Swift Sneak enchanted books, diamond leggings and hoes, music disc \"Otherside\", disc fragments, sculk catalysts, and the Ward and Silence armor trims, the rarest trim in the game.",
+      "todo": "1. Sneak everywhere: sneaking makes no vibrations.\n2. Place wool on sculk sensors' paths, or break sensors carefully: wool blocks vibrations.\n3. Count the shrieker warnings: the third one calls the Warden.\n4. Collect echo shards for a recovery compass.",
+      "dangers": "The Warden: blind, but it hears and smells you, hits through armor and fires a sonic boom through walls. Don't fight it. Darkness from shriekers makes it hard to see.",
+      "related": "The Deep Dark: Ancient City, Echo Shards, Recovery Compass"
+    },
+    {
+      "id": "stronghold",
+      "name": "Stronghold",
+      "icon": "minecraft:ender_eye",
+      "matches": [
+        "minecraft:stronghold"
+      ],
+      "loot": [
+        "chests/stronghold_"
+      ],
+      "hint": "Deep underground. Throw an Eye of Ender: it flies towards the nearest stronghold.",
+      "what": "An underground maze of stone brick corridors, prisons and libraries. One room holds the End portal.",
+      "there": "The portal room with a silverfish spawner and 12 End portal frames (some already have eyes in them), libraries with bookshelves, fountains, prison cells and many corridors.",
+      "get": "Ender pearls, diamonds, iron gear, golden apples, horse armor, enchanted books (the library has many), and the Eye armor trim. Bookshelves in the libraries.",
+      "todo": "1. Follow thrown Eyes of Ender until they fly down. Dig down in a staircase there.\n2. Find the portal room: the silverfish spawner is next to the stairs.\n3. Break the spawner, then fill the empty frames with Eyes of Ender.\n4. Search the libraries for books and enchanted books.",
+      "dangers": "Silverfish swarm out of stone blocks when you mine them. Strongholds are mazes: mark your way.",
+      "related": "The End: Stronghold, The End"
+    },
+    {
+      "id": "fortress",
+      "name": "Nether Fortress",
+      "icon": "minecraft:nether_bricks",
+      "matches": [
+        "minecraft:fortress"
+      ],
+      "loot": [
+        "chests/nether_bridge"
+      ],
+      "hint": "In the Nether. Long dark red brick bridges and towers, visible from far away over lava oceans.",
+      "what": "A huge structure of nether bricks with bridges, corridors, stair rooms and towers.",
+      "there": "Blaze spawners on balconies, wither skeletons, magma cubes, nether wart growing on soul sand in the stair rooms, and chests.",
+      "get": "Blaze rods (from blazes), wither skeleton skulls (rare, from wither skeletons), nether wart, and chests with diamonds, iron, gold, saddles, horse armor, obsidian and the Rib armor trim.",
+      "todo": "1. Collect blaze rods: they are needed for brewing and Eyes of Ender.\n2. Harvest nether wart and take some home to plant.\n3. Hunt wither skeletons for 3 skulls to summon the Wither.",
+      "dangers": "Blazes shoot fireballs, wither skeletons cause the wither effect, and the bridges have no railings over lava.",
+      "related": "The Nether: Fortress, Blaze Hunter, Nether Wart · Netherite and Bosses: Wither Skulls"
+    },
+    {
+      "id": "bastion_remnant",
+      "name": "Bastion Remnant",
+      "icon": "minecraft:gilded_blackstone",
+      "matches": [
+        "minecraft:bastion_remnant"
+      ],
+      "loot": [
+        "chests/bastion_"
+      ],
+      "hint": "In the Nether, in all biomes except basalt deltas. A huge castle of dark blackstone.",
+      "what": "A giant blackstone castle where piglins live. It comes in four types: bridge, hoglin stables, housing units and a treasure room.",
+      "there": "Piglins, piglin brutes (always hostile), hoglins in the stables, magma cubes, gold blocks, gilded blackstone and lava.",
+      "get": "The best Nether loot: ancient debris, netherite scrap, rarely a netherite ingot, diamond gear, enchanted golden apples, lots of gold, crying obsidian, lodestones, the Snout armor trim, music disc \"Pigstep\", and the netherite upgrade template, which you need to make netherite gear.",
+      "todo": "1. Wear at least one piece of golden armor so normal piglins stay calm.\n2. Clear the piglin brutes first, they always attack.\n3. Find all chests; the treasure room type has the best one at its center, above a lava pool.\n4. Take every netherite upgrade template you find: you need one per netherite item (they can be copied with diamonds).",
+      "dangers": "Piglin brutes hit very hard and ignore gold. Opening chests or mining gold near piglins makes them angry. Hoglins charge and knock you back.",
+      "related": "The Nether: Bastion · Netherite and Bosses: Upgrade Template"
+    },
+    {
+      "id": "nether_fossil",
+      "name": "Nether Fossil",
+      "icon": "minecraft:bone_block",
+      "matches": [
+        "minecraft:nether_fossil"
+      ],
+      "loot": [],
+      "hint": "Only in soul sand valleys in the Nether. Large white bone shapes in the ground.",
+      "what": "The giant skeleton of an ancient creature, made of bone blocks, half buried in soul sand.",
+      "there": "Only bone blocks.",
+      "get": "Bone blocks: each one crafts into 9 bone meal. A quick way to get a lot of bone meal for farms.",
+      "todo": "Mine the bone blocks with a pickaxe and take them home for bone meal.",
+      "dangers": "Soul sand valleys are full of skeletons and ghasts, and soul sand slows you down."
+    },
+    {
+      "id": "end_city",
+      "name": "End City",
+      "icon": "minecraft:purpur_block",
+      "matches": [
+        "minecraft:end_city"
+      ],
+      "loot": [
+        "chests/end_city_treasure"
+      ],
+      "hint": "On the outer islands of the End, reached through an End gateway after defeating the Ender Dragon.",
+      "what": "Tall towers of purpur and end stone bricks on the outer End islands. Some cities have a ship floating next to them.",
+      "there": "Shulkers on the walls, chests on many floors, and on End ships: the elytra in an item frame, a dragon head on the bow, and two chests.",
+      "get": "The elytra (only on End ships), shulker shells (2 make a shulker box with a chest), enchanted diamond and iron gear, horse armor, and the Spire armor trim. The dragon head on End ships can be worn or placed.",
+      "todo": "1. Climb the towers with blocks: there are no stairs on the outside.\n2. Fight shulkers carefully, their bullets make you float.\n3. Look for an End ship: that's where the elytra is.\n4. Collect shulker shells for shulker boxes.",
+      "dangers": "Shulker bullets give you Levitation: you float up and take fall damage when it ends. Bring a water bucket or slow falling potions. Falling off an island into the void kills you.",
+      "related": "The End: End City, Elytra, Shulker Box"
+    }
+  ]
+}

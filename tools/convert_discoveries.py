@@ -1,0 +1,85 @@
+"""Converts the written Discoveries entries (quests/discoveries/*.toml) into the JSON the mod loads.
+
+One TOML file per category (structures.toml, biomes.toml, mobs.toml, items.toml), each with
+[[entries]]. Writes src/main/resources/data/storyquest/storyquest/discovery/<file>.json.
+
+Facts like loot, spawn biomes and recipes are NOT written here: the mod reads them from the game
+data. These files only hold what a player can't get from data: explanations and advice.
+
+Usage:
+  python3 tools/convert_discoveries.py           write the files
+  python3 tools/convert_discoveries.py --check   only check that the committed files are up to date
+"""
+
+import json
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = ROOT / "quests" / "discoveries"
+OUT = ROOT / "src" / "main" / "resources" / "data" / "storyquest" / "storyquest" / "discovery"
+
+CATEGORIES = {"structures": "structure", "biomes": "biome", "mobs": "mob", "items": "item"}
+TEXT_FIELDS = ["what", "where", "there", "get", "todo", "dangers", "related"]
+FIELDS = {"id", "name", "icon", "matches", "loot", "hint", *TEXT_FIELDS}
+
+
+def main() -> int:
+    check = "--check" in sys.argv
+    errors = []
+    files = {}
+    counts = {}
+    for path in sorted(SOURCE.glob("*.toml")):
+        category = CATEGORIES.get(path.stem)
+        if category is None:
+            errors.append(f"{path.name}: unknown file, expected one of {list(CATEGORIES)}")
+            continue
+        with path.open("rb") as f:
+            data = tomllib.load(f)
+        seen = set()
+        entries = []
+        for e in data.get("entries", []):
+            eid = e.get("id", "?")
+            for key in e.keys() - FIELDS:
+                errors.append(f"{path.name} {eid}: unknown field '{key}'")
+            if eid in seen:
+                errors.append(f"{path.name} {eid}: duplicate id")
+            seen.add(eid)
+            if category == "structure":
+                for required in ("name", "matches", "hint"):
+                    if not e.get(required):
+                        errors.append(f"{path.name} {eid}: structures need '{required}'")
+            elif ":" not in eid:
+                errors.append(f"{path.name} {eid}: id must be a game id like minecraft:plains")
+            entries.append({k: (v.strip() if isinstance(v, str) else v) for k, v in e.items()})
+        counts[path.stem] = len(entries)
+        files[OUT / f"{path.stem}.json"] = json.dumps({"category": category, "entries": entries},
+                                                      indent=2, ensure_ascii=False) + "\n"
+
+    for msg in errors:
+        print(f"ERROR: {msg}")
+    if errors:
+        return 1
+
+    existing = set(OUT.glob("*.json"))
+    if check:
+        stale = [p for p, t in files.items() if not p.exists() or p.read_text("utf-8") != t]
+        stale += list(existing - files.keys())
+        for p in stale:
+            print(f"OUT OF DATE: {p.relative_to(ROOT)}")
+        if stale:
+            print("Run python3 tools/convert_discoveries.py and commit the result.")
+            return 1
+    else:
+        for p in existing - files.keys():
+            p.unlink()
+        OUT.mkdir(parents=True, exist_ok=True)
+        for p, t in files.items():
+            p.write_text(t, encoding="utf-8")
+    print(", ".join(f"{n} {k}" for k, n in counts.items()) + (" - up to date" if check else " written"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

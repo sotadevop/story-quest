@@ -33,10 +33,8 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class QuestJournalScreen extends Screen {
 
-	private static final int MAX_WIDTH = 440;
-	private static final int MAX_HEIGHT = 260;
-	private static final int PAD = 6;
-	private static final int HEADER = 18;
+	private static final int PAD = JournalTabs.PAD;
+	private static final int HEADER = JournalTabs.HEADER;
 	private static final int LINE_ROW = 24;
 	private static final int QUEST_ROW = 13;
 	private static final int SCROLL_STEP = 12;
@@ -91,6 +89,9 @@ public final class QuestJournalScreen extends Screen {
 
 	@Override
 	protected void init() {
+		for (Button tab : JournalTabs.create(JournalTabs.panel(width, height), true)) {
+			addRenderableWidget(tab);
+		}
 		// Positioned every frame in drawDetail, because it follows the details column.
 		trackButton = addRenderableWidget(Button.builder(Component.literal("Track quest"), button -> {
 			if (trackButtonQuest != null) {
@@ -144,10 +145,11 @@ public final class QuestJournalScreen extends Screen {
 		QuestBook book = ClientQuests.book();
 		QuestProgress progress = ClientQuests.progress();
 
-		int w = Math.min(width - 16, MAX_WIDTH);
-		int h = Math.min(height - 16, MAX_HEIGHT);
-		int x0 = (width - w) / 2;
-		int y0 = (height - h) / 2;
+		JournalTabs.Panel panel = JournalTabs.panel(width, height);
+		int w = panel.w();
+		int h = panel.h();
+		int x0 = panel.x();
+		int y0 = panel.y();
 
 		g.outline(x0 - 1, y0 - 1, w + 2, h + 2, OUTLINE);
 		raised(g, x0, y0, w, h, t.panel(), t.panelLight(), t.panelDark());
@@ -185,12 +187,11 @@ public final class QuestJournalScreen extends Screen {
 
 	private void drawHeader(GuiGraphicsExtractor g, JournalTheme t, Optional<QuestBook.Line> line,
 			QuestProgress progress, int x0, int y0, int w) {
-		g.text(font, getTitle().getString(), x0 + PAD + 1, y0 + PAD + 2, t.heading(), false);
-
+		// The title is shown by the tabs; the line's progress sits on the right, level with them.
 		line.ifPresent(l -> {
 			long done = l.data().quests().stream().filter(q -> progress.isDone(q.id())).count();
 			String summary = done + " / " + l.data().quests().size() + " complete";
-			g.text(font, summary, x0 + w - PAD - font.width(summary), y0 + PAD + 2, t.secondary(), false);
+			g.text(font, summary, x0 + w - PAD - font.width(summary), y0 + PAD + 5, t.secondary(), false);
 		});
 	}
 
@@ -435,7 +436,7 @@ public final class QuestJournalScreen extends Screen {
 
 	// ------------------------------------------------------------------ shapes
 
-	private static void raised(GuiGraphicsExtractor g, int x, int y, int w, int h, int fill, int light, int dark) {
+	static void raised(GuiGraphicsExtractor g, int x, int y, int w, int h, int fill, int light, int dark) {
 		g.fill(x, y, x + w, y + h, fill);
 		g.fill(x, y, x + w - 1, y + 1, light);
 		g.fill(x, y, x + 1, y + h - 1, light);
@@ -444,16 +445,16 @@ public final class QuestJournalScreen extends Screen {
 	}
 
 	/** Sunken box like an inventory slot: dark top-left edge, light bottom-right edge. */
-	private static void sunken(GuiGraphicsExtractor g, int x, int y, int w, int h, JournalTheme t) {
+	static void sunken(GuiGraphicsExtractor g, int x, int y, int w, int h, JournalTheme t) {
 		raised(g, x, y, w, h, t.inset(), t.insetDark(), t.insetLight());
 	}
 
-	private static void divider(GuiGraphicsExtractor g, JournalTheme t, int x, int top, int bottom) {
+	static void divider(GuiGraphicsExtractor g, JournalTheme t, int x, int top, int bottom) {
 		g.fill(x, top, x + 1, bottom, t.insetDark());
 		g.fill(x + 1, top, x + 2, bottom, t.insetLight());
 	}
 
-	private static void selectedRow(GuiGraphicsExtractor g, JournalTheme t, int x, int y, int w, int h) {
+	static void selectedRow(GuiGraphicsExtractor g, JournalTheme t, int x, int y, int w, int h) {
 		g.fill(x, y, x + w, y + h, t.selected());
 		g.outline(x, y, w, h, 0xFFFFFFFF);
 	}
