@@ -18,6 +18,8 @@ import net.minecraft.stats.StatType;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -138,7 +140,19 @@ public final class GoalChecker {
 
 	private static boolean near(ServerPlayer player, Goal.Near goal) {
 		return !player.level().getEntities(player, player.getBoundingBox().inflate(goal.distance()),
-			entity -> isType(entity, goal.entity())).isEmpty();
+			entity -> isType(entity, goal.entity()) && matchesFilters(entity, goal)).isEmpty();
+	}
+
+	private static boolean matchesFilters(Entity entity, Goal.Near goal) {
+		if (goal.baby().isPresent()) {
+			if (!(entity instanceof LivingEntity living) || living.isBaby() != goal.baby().get()) {
+				return false;
+			}
+		}
+		if (goal.profession().isPresent()) {
+			return entity instanceof Villager villager && villager.getVillagerData().profession().is(goal.profession().get());
+		}
+		return true;
 	}
 
 	private static boolean isType(Entity entity, Identifier type) {

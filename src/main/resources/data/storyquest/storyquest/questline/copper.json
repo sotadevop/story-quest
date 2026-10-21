@@ -3,7 +3,7 @@
   "description": "Copper tools, copper chests and the copper golem.",
   "group": "Overworld",
   "icon": "minecraft:copper_ingot",
-  "order": 7,
+  "order": 8,
   "requires": [
     "c2_smelt"
   ],

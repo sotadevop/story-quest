@@ -1,8 +1,10 @@
 package io.github.sotadevop.storyquest.client;
 
 import io.github.sotadevop.storyquest.StoryQuest;
+import io.github.sotadevop.storyquest.mixin.ToastManagerAccessor;
 import io.github.sotadevop.storyquest.progress.GoalChecker;
 import io.github.sotadevop.storyquest.quest.Quest;
+import java.util.BitSet;
 import java.util.Optional;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -27,8 +29,12 @@ public final class QuestHud implements HudElement {
 
 	private static final int WIDTH = 150;
 	private static final int MARGIN = 4;
-	// Below the toasts (32 high) and both rows of status effect icons (good and bad effects).
+	// Below one toast (32 high) and both rows of status effect icons (good and bad effects).
 	private static final int TOP = 56;
+	// Height of one toast row; vanilla toasts are 32 pixels high and stack downward.
+	private static final int TOAST_ROW = 32;
+	// How fast the tracker follows the toasts: fraction of the remaining distance per millisecond.
+	private static final float SLIDE_SPEED = 0.012f;
 	private static final int PAD = 4;
 	private static final int ICON = 16;
 	private static final int TEXT_X = PAD + ICON + 4;
@@ -39,6 +45,9 @@ public final class QuestHud implements HudElement {
 	private static final int GRAY = 0xFFC8C8C8;
 	private static final int BAR_TRACK = 0x40FFFFFF;
 	private static final int BAR_FILL = 0xFF6FD23A;
+
+	private float shownTop = TOP;
+	private long lastFrameNanos = System.nanoTime();
 
 	private QuestHud() {
 	}
@@ -52,8 +61,8 @@ public final class QuestHud implements HudElement {
 	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
 		Minecraft minecraft = Minecraft.getInstance();
 		Optional<Quest> main = ClientQuests.shownMain();
-		if (minecraft.player == null || main.isEmpty()) {
-			return; // nothing loaded yet, or every quest is done
+		if (!ClientConfig.showTracker() || minecraft.player == null || main.isEmpty()) {
+			return; // turned off in the settings, nothing loaded yet, or every quest is done
 		}
 		Optional<Quest> side = ClientQuests.shownSide(main);
 		Font font = minecraft.font;
@@ -64,8 +73,8 @@ public final class QuestHud implements HudElement {
 		int height = mainHeight + sideHeight + hintHeight;
 
 		int x = graphics.guiWidth() - WIDTH - MARGIN;
-		int y = TOP;
-		graphics.fill(x, y, x + WIDTH, y + height, BACKGROUND);
+		int y = Math.round(slideTowards(targetTop(minecraft)));
+		background(graphics, x, y, WIDTH, height, ClientConfig.roundedTracker());
 
 		int lineY = y + PAD;
 		lineY = quest(graphics, font, main.get(), x, lineY, YELLOW, WHITE, true);
@@ -75,6 +84,44 @@ public final class QuestHud implements HudElement {
 
 		String hint = "[" + JournalKey.keyName().getString() + "] Journal";
 		graphics.text(font, hint, x + WIDTH - PAD - font.width(hint), y + height - PAD - 9, GRAY, true);
+	}
+
+	/**
+	 * Where the tracker should be: below the lowest toast row in use, or at its normal spot.
+	 * Toasts (advancements, recipes, quests) stack from the top right, the same corner as the tracker.
+	 */
+	private static int targetTop(Minecraft minecraft) {
+		BitSet slots = ((ToastManagerAccessor) minecraft.gui.toastManager()).storyquest$getOccupiedSlots();
+		// length() = index of the highest used row + 1, so a gap in the middle still counts.
+		return Math.max(TOP, slots.length() * TOAST_ROW + MARGIN);
+	}
+
+	/** Moves smoothly towards the target instead of jumping, independent of the frame rate. */
+	private float slideTowards(int target) {
+		long now = System.nanoTime();
+		float millis = Math.min((now - lastFrameNanos) / 1_000_000f, 100f);
+		lastFrameNanos = now;
+		shownTop += (target - shownTop) * Math.min(1f, millis * SLIDE_SPEED);
+		if (Math.abs(target - shownTop) < 0.5f) {
+			shownTop = target;
+		}
+		return shownTop;
+	}
+
+	/**
+	 * The semi-transparent background. Rounded cuts the corner pixels the way vanilla tooltips do,
+	 * so it stays pixel-sharp. The rectangles never overlap, otherwise the overlap would be darker.
+	 */
+	private static void background(GuiGraphicsExtractor graphics, int x, int y, int w, int h, boolean rounded) {
+		if (!rounded) {
+			graphics.fill(x, y, x + w, y + h, BACKGROUND);
+			return;
+		}
+		graphics.fill(x + 2, y, x + w - 2, y + 1, BACKGROUND);
+		graphics.fill(x + 1, y + 1, x + w - 1, y + 2, BACKGROUND);
+		graphics.fill(x, y + 2, x + w, y + h - 2, BACKGROUND);
+		graphics.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, BACKGROUND);
+		graphics.fill(x + 2, y + h - 1, x + w - 2, y + h, BACKGROUND);
 	}
 
 	/** Draws one quest block and returns the y below it. */

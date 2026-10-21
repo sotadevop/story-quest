@@ -12,16 +12,21 @@ import net.fabricmc.loader.api.FabricLoader;
 
 /**
  * Client settings, saved as config/storyquest.json in the game folder.
- * Client-only on purpose: dark mode is a personal display choice, not part of the world.
+ * Client-only on purpose: these are personal display choices, not part of the world.
  */
 public final class ClientConfig {
 
 	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("storyquest.json");
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
-	/** The saved values. Fields are read and written by Gson, so names are the JSON keys. */
+	/**
+	 * The saved values. Fields are read and written by Gson, so names are the JSON keys.
+	 * A setting missing from an older file keeps the default given here.
+	 */
 	private static final class Values {
 		boolean darkMode = false;
+		boolean showTracker = true;
+		boolean roundedTracker = false;
 	}
 
 	private static Values values = new Values();
@@ -58,6 +63,24 @@ public final class ClientConfig {
 
 	public static void setDarkMode(boolean darkMode) {
 		values.darkMode = darkMode;
+		save();
+	}
+
+	public static boolean showTracker() {
+		return values.showTracker;
+	}
+
+	public static void setShowTracker(boolean show) {
+		values.showTracker = show;
+		save();
+	}
+
+	public static boolean roundedTracker() {
+		return values.roundedTracker;
+	}
+
+	public static void setRoundedTracker(boolean rounded) {
+		values.roundedTracker = rounded;
 		save();
 	}
 }

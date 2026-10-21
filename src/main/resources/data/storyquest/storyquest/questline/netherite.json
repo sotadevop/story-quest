@@ -3,7 +3,7 @@
   "description": "The strongest gear, the Wither and the beacon.",
   "group": "Power and Dimensions",
   "icon": "minecraft:netherite_ingot",
-  "order": 14,
+  "order": 16,
   "requires": [
     "n_potion"
   ],

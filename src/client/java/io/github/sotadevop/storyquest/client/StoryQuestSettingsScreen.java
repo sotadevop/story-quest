@@ -8,12 +8,13 @@ import net.minecraft.network.chat.Component;
 
 /**
  * StoryQuest's settings, opened from Mod Menu. Uses vanilla buttons so it looks like the
- * game's own options screens.
+ * game's own options screens. Every change is saved right away.
  */
 public final class StoryQuestSettingsScreen extends Screen {
 
 	private static final int BUTTON_WIDTH = 200;
 	private static final int BUTTON_HEIGHT = 20;
+	private static final int ROW = 24;
 
 	private final Screen parent;
 
@@ -27,8 +28,18 @@ public final class StoryQuestSettingsScreen extends Screen {
 		int x = (width - BUTTON_WIDTH) / 2;
 		int y = height / 4 + 24;
 
+		addRenderableWidget(CycleButton.onOffBuilder(ClientConfig.showTracker())
+			.create(x, y, BUTTON_WIDTH, BUTTON_HEIGHT, Component.literal("Show quest tracker"),
+				(button, value) -> ClientConfig.setShowTracker(value)));
+
+		addRenderableWidget(CycleButton.<Boolean>builder(
+				rounded -> Component.literal(rounded ? "Rounded" : "Square"), ClientConfig.roundedTracker())
+			.withValues(false, true)
+			.create(x, y + ROW, BUTTON_WIDTH, BUTTON_HEIGHT, Component.literal("Tracker corners"),
+				(button, value) -> ClientConfig.setRoundedTracker(value)));
+
 		addRenderableWidget(CycleButton.onOffBuilder(ClientConfig.darkMode())
-			.create(x, y, BUTTON_WIDTH, BUTTON_HEIGHT, Component.literal("Journal dark mode"),
+			.create(x, y + 2 * ROW, BUTTON_WIDTH, BUTTON_HEIGHT, Component.literal("Journal dark mode"),
 				(button, value) -> ClientConfig.setDarkMode(value)));
 
 		addRenderableWidget(Button.builder(Component.literal("Done"), button -> onClose())

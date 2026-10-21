@@ -77,7 +77,11 @@ def convert_goal(q: dict, p: Problems) -> dict | None:
     if kind == "riding":
         return {"type": "riding", "entity": value}
     if kind == "near":
-        return {"type": "near", "entity": value["entity"], "distance": value.get("distance", 8)}
+        goal = {"type": "near", "entity": value["entity"], "distance": value.get("distance", 8)}
+        for key in ("baby", "profession"):
+            if key in value:
+                goal[key] = value[key]
+        return goal
     return None
 
 

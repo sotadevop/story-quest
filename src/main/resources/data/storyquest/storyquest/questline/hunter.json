@@ -3,7 +3,7 @@
   "description": "Learn how to fight every common monster.",
   "group": "Overworld",
   "icon": "minecraft:iron_sword",
-  "order": 4,
+  "order": 5,
   "requires": [
     "c1_sleep"
   ],

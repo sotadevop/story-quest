@@ -3,7 +3,7 @@
   "description": "Lush caves, dripstone, geodes and the new sulfur caves.",
   "group": "Depths",
   "icon": "minecraft:amethyst_shard",
-  "order": 9,
+  "order": 11,
   "requires": [
     "c2_depths"
   ],

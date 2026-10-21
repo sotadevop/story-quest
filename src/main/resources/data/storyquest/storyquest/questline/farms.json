@@ -1,0 +1,220 @@
+{
+  "title": "Farms",
+  "description": "Trees, sugar cane, bees, villagers and experience that keep coming.",
+  "group": "Overworld",
+  "icon": "minecraft:beehive",
+  "order": 3,
+  "requires": [
+    "c1_sleep"
+  ],
+  "quests": [
+    {
+      "id": "fm_sapling",
+      "kind": "main",
+      "title": "Replant",
+      "icon": "minecraft:oak_sapling",
+      "short": "Plant a sapling.",
+      "text": "Leaves drop saplings when they break or decay. Place one on dirt or grass with free space above it, and it grows into a new tree.\n\nMost trees need light to grow. Dark oak needs 4 saplings in a 2x2 square.\n\nReplant every tree you cut down, and your wood never runs out.",
+      "goal": {
+        "type": "event",
+        "trigger": "minecraft:placed_block"
+      }
+    },
+    {
+      "id": "fm_bonemeal",
+      "kind": "main",
+      "title": "Bone Meal",
+      "icon": "minecraft:bone_meal",
+      "short": "Use bone meal.",
+      "text": "Put a bone into any crafting grid to get 3 bone meal. Skeletons drop bones.\n\nRight click a sapling or a crop with bone meal and it grows instantly, or after a few tries. It also makes grass and flowers sprout on grass blocks.",
+      "requires": [
+        "fm_sapling"
+      ],
+      "goal": {
+        "type": "stat",
+        "stat": "used",
+        "ids": [
+          "minecraft:bone_meal"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "fm_logs",
+      "kind": "main",
+      "title": "Tree Farm",
+      "icon": "minecraft:birch_log",
+      "short": "Collect 64 logs.",
+      "text": "Plant saplings in a row with 2 blocks of space between them and light the area with torches, so monsters don't spawn there.\n\nBirch and spruce grow straight and are easy to chop. Cut the whole tree, replant the sapling, and come back later. Bone meal speeds it up.\n\n64 logs are enough for a lot of planks, chests and tools.",
+      "requires": [
+        "fm_bonemeal"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#minecraft:logs",
+            "count": 64
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_cane",
+      "kind": "main",
+      "title": "Sugar Cane Farm",
+      "icon": "minecraft:sugar_cane",
+      "short": "Collect 64 sugar cane.",
+      "text": "Sugar cane only grows on sand, dirt or grass that touches water directly at its side.\n\nA simple farm: dig a straight line of water, plant sugar cane on both sides of it. It grows up to 3 blocks tall.\n\nHarvest by breaking the second block from the bottom. The bottom block stays and keeps growing, so you never have to replant.\n\nSugar cane makes paper (books, maps) and sugar (cake, potions).",
+      "where": "Sugar cane grows next to water: riverbanks, lakes and beaches.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:sugar_cane",
+            "count": 64
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_bees",
+      "kind": "main",
+      "title": "More Bees",
+      "icon": "minecraft:honeycomb",
+      "short": "Breed two bees.",
+      "text": "Bees follow you while you hold a flower in your hand. Any flower works, for example a poppy or a dandelion.\n\nLead two bees to your base, then right click each of them with a flower. A baby bee appears.\n\nPlant flowers near your base: bees pollinate them, and that is how their nest fills with honey.",
+      "where": "Bees live in nests on trees, most often in plains, sunflower plains, flower forests and meadows.",
+      "goal": {
+        "type": "event",
+        "trigger": "minecraft:bred_animals"
+      }
+    },
+    {
+      "id": "fm_beehive",
+      "kind": "main",
+      "title": "Beehive",
+      "icon": "minecraft:beehive",
+      "short": "Craft a beehive.",
+      "text": "Top row: 3 planks. Middle row: 3 honeycomb. Bottom row: 3 planks.\n\nA beehive is a nest you build yourself, and holds up to 3 bees. Place it near flowers. Bees without a home move into a free hive nearby.\n\nGet honeycomb by using shears on a full nest with a campfire below it.",
+      "requires": [
+        "fm_bees"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:beehive",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_honey_block",
+      "kind": "main",
+      "title": "Honey Supply",
+      "icon": "minecraft:honey_block",
+      "short": "Craft a honey block.",
+      "text": "When a hive is full, honey drips from it. Put a campfire under it, then use an empty glass bottle on the hive to get a honey bottle.\n\n4 honey bottles in a 2x2 square make a honey block. Mobs and players stick to it and walk slowly, and it slows your fall.\n\nWith a few hives and lots of flowers you never run out of honey.",
+      "requires": [
+        "fm_beehive"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:honey_block",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_silk_nest",
+      "kind": "side",
+      "title": "Moving Day",
+      "icon": "minecraft:bee_nest",
+      "short": "Move a bee nest with Silk Touch.",
+      "text": "Mine a bee nest with a Silk Touch tool and the bees stay inside. Place it at your base and the whole colony moves with you.\n\nThis needs a nest with 3 bees inside. Do it at night or in the rain, when all bees are home.\n\nSilk Touch comes from the enchanting table or from enchanted books.",
+      "recommended_before": "fm_bees",
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:husbandry/silk_touch_nest"
+      }
+    },
+    {
+      "id": "fm_candle",
+      "kind": "side",
+      "title": "Candles",
+      "icon": "minecraft:candle",
+      "short": "Craft a candle.",
+      "text": "A candle is a string above a honeycomb. Up to 4 candles fit on one block, and they can be dyed in any color.\n\nLight them with flint and steel. Candles are also used on a cake: right click a whole cake with a candle.",
+      "requires": [
+        "fm_beehive"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#minecraft:candles",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_villager_baby",
+      "kind": "main",
+      "title": "Growing Village",
+      "icon": "minecraft:bread",
+      "short": "Breed villagers.",
+      "text": "Villagers have babies when they have enough food and there is a free bed nearby.\n\n1. Make sure there is at least one bed that no villager uses yet.\n2. Throw each villager 3 bread, or 12 carrots, potatoes or beetroot.\n3. Wait a moment: hearts appear and a baby villager is born.\n\nThe quest completes when you are near a baby villager.",
+      "where": "In any village, or with two villagers you bring to your base by boat or minecart.",
+      "goal": {
+        "type": "near",
+        "entity": "minecraft:villager",
+        "distance": 8,
+        "baby": true
+      }
+    },
+    {
+      "id": "fm_librarian",
+      "kind": "main",
+      "title": "Job Center",
+      "icon": "minecraft:lectern",
+      "short": "Give a villager the librarian job.",
+      "text": "A villager without a job takes one when it finds a free workstation. The workstation decides the job: lectern = librarian, composter = farmer, blast furnace = armorer, and so on.\n\nPlace a lectern next to a villager without a job. A lectern is 4 wooden slabs around a bookshelf.\n\nBefore you trade with a new librarian, you can break the lectern and place it again to change its trades. Do this until it sells the enchanted book you want.\n\nMany players build a trading hall: one small room per villager with its workstation, so all trades are in one place.",
+      "requires": [
+        "fm_villager_baby"
+      ],
+      "where": "Near a villager without a job: plain brown robe, no apron or hat.",
+      "goal": {
+        "type": "near",
+        "entity": "minecraft:villager",
+        "distance": 8,
+        "profession": "minecraft:librarian"
+      }
+    },
+    {
+      "id": "fm_xp",
+      "kind": "main",
+      "title": "Experience Farm",
+      "icon": "minecraft:spawner",
+      "short": "Collect 64 bones from a skeleton spawner.",
+      "text": "A spawner (the cage block) keeps creating mobs while a player is near. That makes it a source of experience and items.\n\nThe simplest farm:\n1. Light up the cave around the dungeon, so monsters only come from the spawner.\n2. Close the room with walls and leave a 1 block wide doorway.\n3. Stand outside the doorway. Skeletons come through one at a time, and you fight them one by one.\n\nDon't place torches right next to the spawner: too much light can stop it.\n\nBigger farms use water to push the mobs to a drop, so they arrive almost dead. This simple version works and teaches the idea.",
+      "where": "Skeleton spawners are in dungeons: small mossy cobblestone rooms with a cage block and chests, found while exploring caves.",
+      "warning": "Spawners keep spawning while you are within 16 blocks. Don't stand in the open next to one: build walls first.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:bone",
+            "count": 64
+          }
+        ]
+      }
+    }
+  ]
+}

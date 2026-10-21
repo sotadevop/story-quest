@@ -3,7 +3,7 @@
   "description": "Find the stronghold, defeat the Ender Dragon, learn to fly.",
   "group": "Power and Dimensions",
   "icon": "minecraft:ender_eye",
-  "order": 15,
+  "order": 17,
   "requires": [
     "n_potion"
   ],

@@ -127,11 +127,18 @@ public sealed interface Goal {
 		}
 	}
 
-	/** {"type": "near"}: be within a distance of an entity of this type. */
-	record Near(Identifier entity, int distance) implements Goal {
+	/**
+	 * {"type": "near"}: be within a distance of an entity of this type.
+	 * Optional filters: "baby" (true = only babies) and "profession" (villagers with this job,
+	 * e.g. "minecraft:librarian"). The game's advancement predicates can't check a villager's job,
+	 * so the mod does it itself.
+	 */
+	record Near(Identifier entity, int distance, Optional<Boolean> baby, Optional<Identifier> profession) implements Goal {
 		static final MapCodec<Near> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			Identifier.CODEC.fieldOf("entity").forGetter(Near::entity),
-			Codec.intRange(1, 64).optionalFieldOf("distance", 8).forGetter(Near::distance)
+			Codec.intRange(1, 64).optionalFieldOf("distance", 8).forGetter(Near::distance),
+			Codec.BOOL.optionalFieldOf("baby").forGetter(Near::baby),
+			Identifier.CODEC.optionalFieldOf("profession").forGetter(Near::profession)
 		).apply(i, Near::new));
 
 		@Override

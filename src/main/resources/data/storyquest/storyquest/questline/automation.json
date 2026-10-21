@@ -1,0 +1,66 @@
+{
+  "title": "Automation",
+  "description": "Farms and furnaces that work while you do something else.",
+  "group": "Overworld",
+  "icon": "minecraft:hopper",
+  "order": 10,
+  "requires": [
+    "rs_hopper"
+  ],
+  "quests": [
+    {
+      "id": "au_smelter",
+      "kind": "main",
+      "title": "Automatic Furnace",
+      "icon": "minecraft:furnace",
+      "short": "Smelt 64 glass.",
+      "text": "Hoppers move items into and out of a furnace by themselves:\n- hopper on top of the furnace: what to smelt (sand)\n- hopper on the side: fuel (coal)\n- hopper under it, pointing into a chest: the result\n\nPut 64 sand into the top hopper and some coal into the side one. The glass collects in the chest while you do something else.\n\nSeveral furnaces in a row, each with its own hoppers, smelt much faster.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:glass",
+            "count": 64
+          }
+        ]
+      }
+    },
+    {
+      "id": "au_pumpkins",
+      "kind": "main",
+      "title": "Automatic Pumpkin Farm",
+      "icon": "minecraft:pumpkin",
+      "short": "Collect 32 pumpkins.",
+      "text": "Pumpkin stems grow a pumpkin on a free block next to them. Pistons break grown pumpkins, and that is the trick.\n\nThe simplest automatic farm, for each stem:\n1. Plant the seed on farmland near water. Leave one free dirt block next to it for the pumpkin.\n2. Put a piston behind the free block, pointing at it.\n3. Put an observer looking at the free block, and connect its back (the side with the red dot) to the piston, directly or with redstone dust.\n4. When a pumpkin grows, the observer sends a signal, the piston fires and the pumpkin breaks.\n5. Hoppers under the pumpkin spot (or a hopper minecart under the floor) collect it into a chest.\n\nMelons work exactly the same way.",
+      "where": "Pumpkin seeds: put a pumpkin into a crafting grid. Wild pumpkins grow in patches on grass in many biomes.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:pumpkin",
+            "count": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "au_iron",
+      "kind": "main",
+      "title": "Iron Farm",
+      "icon": "minecraft:iron_block",
+      "short": "Collect 64 iron ingots.",
+      "text": "Iron golems appear when at least 3 villagers within 10 blocks are scared and have slept in a bed recently, and no golem is already near them. Each golem drops 3 to 5 iron ingots.\n\nThe simplest farm:\n1. Put 3 villagers in a small room where they can't escape, each with a bed they can reach.\n2. Trap a zombie where the villagers can see it but it can't reach them, for example behind glass. Name it with a name tag so it never despawns, and keep it under a roof so the sun doesn't burn it.\n3. Leave an open floor next to the villagers where golems can appear.\n4. Make that floor lead into a 1 block wide spot with lava 2 blocks above the floor (place it on a sign so it doesn't flow down). It touches the golems but not the dropped items, which fall into hoppers and a chest.\n\nIt takes a while: one golem every few minutes.",
+      "warning": "Build it away from a real village. Golems spawn near any group of scared villagers, and an open zombie can attack villagers.",
+      "milestone": true,
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 64
+          }
+        ]
+      }
+    }
+  ]
+}

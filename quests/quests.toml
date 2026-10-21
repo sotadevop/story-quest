@@ -85,6 +85,14 @@ description = "Crops, animals, bees - food that never runs out."
 requires = ["c1_sleep"]
 
 [[lines]]
+id = "farms"
+group = "Overworld"
+title = "Farms"
+icon = "minecraft:beehive"
+description = "Trees, sugar cane, bees, villagers and experience that keep coming."
+requires = ["c1_sleep"]
+
+[[lines]]
 id = "villages"
 group = "Overworld"
 title = "Villages and Trading"
@@ -131,6 +139,14 @@ title = "Redstone"
 icon = "minecraft:redstone"
 description = "Power, pistons and automatic machines."
 requires = ["c2_iron_pickaxe"]
+
+[[lines]]
+id = "automation"
+group = "Overworld"
+title = "Automation"
+icon = "minecraft:hopper"
+description = "Farms and furnaces that work while you do something else."
+requires = ["rs_hopper"]
 
 [[lines]]
 id = "underground"
@@ -2264,3 +2280,257 @@ short = "Collect cinnabar."
 icon = "minecraft:cinnabar"
 items = [{ item = "minecraft:cinnabar", count = 1 }]
 long = """Cinnabar is a red stone found in sulfur caves. It comes with a full set of building blocks: polished, bricks, chiseled, stairs, slabs and walls."""
+
+# ================================================================ Farms
+# Note for all farm quests: the game can't tell a farm from manual work, so they check the
+# farm's output. The text teaches the simplest farm that works.
+
+[[quests]]
+id = "fm_sapling"
+line = "farms"
+kind = "main"
+title = "Replant"
+short = "Plant a sapling."
+icon = "minecraft:oak_sapling"
+event = "minecraft:placed_block"
+event_conditions = { location = { type = "minecraft:match_block", blocks = "#minecraft:saplings" } }
+long = """Leaves drop saplings when they break or decay. Place one on dirt or grass with free space above it, and it grows into a new tree.
+
+Most trees need light to grow. Dark oak needs 4 saplings in a 2x2 square.
+
+Replant every tree you cut down, and your wood never runs out."""
+
+[[quests]]
+id = "fm_bonemeal"
+line = "farms"
+kind = "main"
+requires = ["fm_sapling"]
+title = "Bone Meal"
+short = "Use bone meal."
+icon = "minecraft:bone_meal"
+stat = { type = "used", ids = ["minecraft:bone_meal"], count = 1 }
+long = """Put a bone into any crafting grid to get 3 bone meal. Skeletons drop bones.
+
+Right click a sapling or a crop with bone meal and it grows instantly, or after a few tries. It also makes grass and flowers sprout on grass blocks."""
+
+[[quests]]
+id = "fm_logs"
+line = "farms"
+kind = "main"
+requires = ["fm_bonemeal"]
+title = "Tree Farm"
+short = "Collect 64 logs."
+icon = "minecraft:birch_log"
+items = [{ item = "#minecraft:logs", count = 64 }]
+long = """Plant saplings in a row with 2 blocks of space between them and light the area with torches, so monsters don't spawn there.
+
+Birch and spruce grow straight and are easy to chop. Cut the whole tree, replant the sapling, and come back later. Bone meal speeds it up.
+
+64 logs are enough for a lot of planks, chests and tools."""
+
+[[quests]]
+id = "fm_cane"
+line = "farms"
+kind = "main"
+title = "Sugar Cane Farm"
+short = "Collect 64 sugar cane."
+icon = "minecraft:sugar_cane"
+items = [{ item = "minecraft:sugar_cane", count = 64 }]
+where = "Sugar cane grows next to water: riverbanks, lakes and beaches."
+long = """Sugar cane only grows on sand, dirt or grass that touches water directly at its side.
+
+A simple farm: dig a straight line of water, plant sugar cane on both sides of it. It grows up to 3 blocks tall.
+
+Harvest by breaking the second block from the bottom. The bottom block stays and keeps growing, so you never have to replant.
+
+Sugar cane makes paper (books, maps) and sugar (cake, potions)."""
+
+[[quests]]
+id = "fm_bees"
+line = "farms"
+kind = "main"
+title = "More Bees"
+short = "Breed two bees."
+icon = "minecraft:honeycomb"
+event = "minecraft:bred_animals"
+event_conditions = { child = { type = "minecraft:entity_properties", entity = "this", predicate = { "minecraft:entity_type" = "minecraft:bee" } } }
+where = "Bees live in nests on trees, most often in plains, sunflower plains, flower forests and meadows."
+long = """Bees follow you while you hold a flower in your hand. Any flower works, for example a poppy or a dandelion.
+
+Lead two bees to your base, then right click each of them with a flower. A baby bee appears.
+
+Plant flowers near your base: bees pollinate them, and that is how their nest fills with honey."""
+
+[[quests]]
+id = "fm_beehive"
+line = "farms"
+kind = "main"
+requires = ["fm_bees"]
+title = "Beehive"
+short = "Craft a beehive."
+icon = "minecraft:beehive"
+items = [{ item = "minecraft:beehive", count = 1 }]
+long = """Top row: 3 planks. Middle row: 3 honeycomb. Bottom row: 3 planks.
+
+A beehive is a nest you build yourself, and holds up to 3 bees. Place it near flowers. Bees without a home move into a free hive nearby.
+
+Get honeycomb by using shears on a full nest with a campfire below it."""
+
+[[quests]]
+id = "fm_honey_block"
+line = "farms"
+kind = "main"
+requires = ["fm_beehive"]
+milestone = true
+title = "Honey Supply"
+short = "Craft a honey block."
+icon = "minecraft:honey_block"
+items = [{ item = "minecraft:honey_block", count = 1 }]
+long = """When a hive is full, honey drips from it. Put a campfire under it, then use an empty glass bottle on the hive to get a honey bottle.
+
+4 honey bottles in a 2x2 square make a honey block. Mobs and players stick to it and walk slowly, and it slows your fall.
+
+With a few hives and lots of flowers you never run out of honey."""
+
+[[quests]]
+id = "fm_silk_nest"
+line = "farms"
+kind = "side"
+recommended_before = "fm_bees"
+title = "Moving Day"
+short = "Move a bee nest with Silk Touch."
+icon = "minecraft:bee_nest"
+advancement = "minecraft:husbandry/silk_touch_nest"
+long = """Mine a bee nest with a Silk Touch tool and the bees stay inside. Place it at your base and the whole colony moves with you.
+
+This needs a nest with 3 bees inside. Do it at night or in the rain, when all bees are home.
+
+Silk Touch comes from the enchanting table or from enchanted books."""
+
+[[quests]]
+id = "fm_candle"
+line = "farms"
+kind = "side"
+requires = ["fm_beehive"]
+title = "Candles"
+short = "Craft a candle."
+icon = "minecraft:candle"
+items = [{ item = "#minecraft:candles", count = 1 }]
+long = """A candle is a string above a honeycomb. Up to 4 candles fit on one block, and they can be dyed in any color.
+
+Light them with flint and steel. Candles are also used on a cake: right click a whole cake with a candle."""
+
+[[quests]]
+id = "fm_villager_baby"
+line = "farms"
+kind = "main"
+title = "Growing Village"
+short = "Breed villagers."
+icon = "minecraft:bread"
+near = { entity = "minecraft:villager", distance = 8, baby = true }
+where = "In any village, or with two villagers you bring to your base by boat or minecart."
+long = """Villagers have babies when they have enough food and there is a free bed nearby.
+
+1. Make sure there is at least one bed that no villager uses yet.
+2. Throw each villager 3 bread, or 12 carrots, potatoes or beetroot.
+3. Wait a moment: hearts appear and a baby villager is born.
+
+The quest completes when you are near a baby villager."""
+
+[[quests]]
+id = "fm_librarian"
+line = "farms"
+kind = "main"
+requires = ["fm_villager_baby"]
+title = "Job Center"
+short = "Give a villager the librarian job."
+icon = "minecraft:lectern"
+near = { entity = "minecraft:villager", distance = 8, profession = "minecraft:librarian" }
+where = "Near a villager without a job: plain brown robe, no apron or hat."
+long = """A villager without a job takes one when it finds a free workstation. The workstation decides the job: lectern = librarian, composter = farmer, blast furnace = armorer, and so on.
+
+Place a lectern next to a villager without a job. A lectern is 4 wooden slabs around a bookshelf.
+
+Before you trade with a new librarian, you can break the lectern and place it again to change its trades. Do this until it sells the enchanted book you want.
+
+Many players build a trading hall: one small room per villager with its workstation, so all trades are in one place."""
+
+[[quests]]
+id = "fm_xp"
+line = "farms"
+kind = "main"
+title = "Experience Farm"
+short = "Collect 64 bones from a skeleton spawner."
+icon = "minecraft:spawner"
+items = [{ item = "minecraft:bone", count = 64 }]
+where = "Skeleton spawners are in dungeons: small mossy cobblestone rooms with a cage block and chests, found while exploring caves."
+warning = "Spawners keep spawning while you are within 16 blocks. Don't stand in the open next to one: build walls first."
+long = """A spawner (the cage block) keeps creating mobs while a player is near. That makes it a source of experience and items.
+
+The simplest farm:
+1. Light up the cave around the dungeon, so monsters only come from the spawner.
+2. Close the room with walls and leave a 1 block wide doorway.
+3. Stand outside the doorway. Skeletons come through one at a time, and you fight them one by one.
+
+Don't place torches right next to the spawner: too much light can stop it.
+
+Bigger farms use water to push the mobs to a drop, so they arrive almost dead. This simple version works and teaches the idea."""
+
+# ================================================================ Automation
+
+[[quests]]
+id = "au_smelter"
+line = "automation"
+kind = "main"
+title = "Automatic Furnace"
+short = "Smelt 64 glass."
+icon = "minecraft:furnace"
+items = [{ item = "minecraft:glass", count = 64 }]
+long = """Hoppers move items into and out of a furnace by themselves:
+- hopper on top of the furnace: what to smelt (sand)
+- hopper on the side: fuel (coal)
+- hopper under it, pointing into a chest: the result
+
+Put 64 sand into the top hopper and some coal into the side one. The glass collects in the chest while you do something else.
+
+Several furnaces in a row, each with its own hoppers, smelt much faster."""
+
+[[quests]]
+id = "au_pumpkins"
+line = "automation"
+kind = "main"
+title = "Automatic Pumpkin Farm"
+short = "Collect 32 pumpkins."
+icon = "minecraft:pumpkin"
+items = [{ item = "minecraft:pumpkin", count = 32 }]
+where = "Pumpkin seeds: put a pumpkin into a crafting grid. Wild pumpkins grow in patches on grass in many biomes."
+long = """Pumpkin stems grow a pumpkin on a free block next to them. Pistons break grown pumpkins, and that is the trick.
+
+The simplest automatic farm, for each stem:
+1. Plant the seed on farmland near water. Leave one free dirt block next to it for the pumpkin.
+2. Put a piston behind the free block, pointing at it.
+3. Put an observer looking at the free block, and connect its back (the side with the red dot) to the piston, directly or with redstone dust.
+4. When a pumpkin grows, the observer sends a signal, the piston fires and the pumpkin breaks.
+5. Hoppers under the pumpkin spot (or a hopper minecart under the floor) collect it into a chest.
+
+Melons work exactly the same way."""
+
+[[quests]]
+id = "au_iron"
+line = "automation"
+kind = "main"
+milestone = true
+title = "Iron Farm"
+short = "Collect 64 iron ingots."
+icon = "minecraft:iron_block"
+items = [{ item = "minecraft:iron_ingot", count = 64 }]
+warning = "Build it away from a real village. Golems spawn near any group of scared villagers, and an open zombie can attack villagers."
+long = """Iron golems appear when at least 3 villagers within 10 blocks are scared and have slept in a bed recently, and no golem is already near them. Each golem drops 3 to 5 iron ingots.
+
+The simplest farm:
+1. Put 3 villagers in a small room where they can't escape, each with a bed they can reach.
+2. Trap a zombie where the villagers can see it but it can't reach them, for example behind glass. Name it with a name tag so it never despawns, and keep it under a roof so the sun doesn't burn it.
+3. Leave an open floor next to the villagers where golems can appear.
+4. Make that floor lead into a 1 block wide spot with lava 2 blocks above the floor (place it on a sign so it doesn't flow down). It touches the golems but not the dropped items, which fall into hoppers and a chest.
+
+It takes a while: one golem every few minutes."""
