@@ -1,0 +1,180 @@
+package io.github.sotadevop.storyquest.discovery;
+
+import io.github.sotadevop.storyquest.network.DiscoveryPayloads;
+import io.github.sotadevop.storyquest.network.DiscoveryPayloads.Icon;
+import io.github.sotadevop.storyquest.network.DiscoveryPayloads.Row;
+import io.github.sotadevop.storyquest.network.DiscoveryPayloads.Section;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
+
+/**
+ * Builds the content of one Discoveries entry: the written sections from data, then the facts
+ * from the game data. A locked entry only gets its hint, so the tab never spoils what you
+ * haven't found yet.
+ */
+public final class DiscoveryInfo {
+
+	/** Long lists (loot, used in) are cut here, so an entry stays readable. */
+	private static final int MAX_ICONS = 36;
+	private static final int MAX_SOURCES = 12;
+	private static final int MAX_RECIPES = 4;
+
+	private DiscoveryInfo() {
+	}
+
+	public static DiscoveryPayloads.Info build(MinecraftServer server, DiscoveryBook book, String key, boolean unlocked) {
+		Optional<Category> category = Category.ofKey(key);
+		if (category.isEmpty()) {
+			return new DiscoveryPayloads.Info(key, false, List.of());
+		}
+		Optional<DiscoveryEntry> entry = book.entry(key);
+		FactIndex facts = FactIndex.get(server, book);
+		String id = Category.idOf(key);
+		List<Section> sections = new ArrayList<>();
+
+		if (!unlocked) {
+			if (category.get() == Category.ITEM) {
+				parseItem(id).ifPresent(item -> sources(sections, facts, item, true));
+			}
+			entry.flatMap(DiscoveryEntry::hint).ifPresent(hint -> sections.add(text("Hint", hint)));
+			if (sections.isEmpty()) {
+				sections.add(text("Hint", "Keep exploring."));
+			}
+			return new DiscoveryPayloads.Info(key, false, sections);
+		}
+
+		entry.ifPresent(e -> written(sections, e, category.get()));
+		switch (category.get()) {
+			case STRUCTURE -> structureFacts(sections, facts, id);
+			case BIOME -> biomeFacts(sections, facts, book, Identifier.parse(id));
+			case MOB -> Catalog.mobById(id).ifPresent(type -> mobFacts(sections, facts, type));
+			case ITEM -> parseItem(id).ifPresent(item -> itemFacts(sections, facts, item));
+		}
+		entry.flatMap(DiscoveryEntry::related).ifPresent(related -> sections.add(text("Related quests", related)));
+		return new DiscoveryPayloads.Info(key, true, sections);
+	}
+
+	private static void written(List<Section> sections, DiscoveryEntry e, Category category) {
+		e.what().ifPresent(t -> sections.add(text(category == Category.ITEM ? "What it's for" : "What it is", t)));
+		e.where().ifPresent(t -> sections.add(text("Where to find it", t)));
+		e.there().ifPresent(t -> sections.add(text(category == Category.MOB ? "How it behaves" : "What's there", t)));
+		e.get().ifPresent(t -> sections.add(text("What you can get", t)));
+		e.todo().ifPresent(t -> sections.add(text(category == Category.STRUCTURE ? "What to do there" : "What to do", t)));
+		e.dangers().ifPresent(t -> sections.add(new Section("Dangers", Component.literal(t), List.of(), true)));
+	}
+
+	private static void structureFacts(List<Section> sections, FactIndex facts, String id) {
+		Set<Item> loot = facts.structureLoot.getOrDefault(id, Set.of());
+		if (!loot.isEmpty()) {
+			sections.add(new Section("Loot found here", Component.empty(), List.of(iconRow(loot)), false));
+		}
+		Set<Identifier> biomes = facts.structureBiomes.getOrDefault(id, Set.of());
+		if (!biomes.isEmpty()) {
+			sections.add(new Section("Appears in", join(biomes.stream().map(DiscoveryTracker::biomeName).toList()), List.of(), false));
+		}
+	}
+
+	private static void biomeFacts(List<Section> sections, FactIndex facts, DiscoveryBook book, Identifier biome) {
+		Set<EntityType<?>> mobs = facts.biomeMobs.getOrDefault(biome, Set.of());
+		List<EntityType<?>> shown = mobs.stream().filter(Catalog::isDiscoverableMob).toList();
+		if (!shown.isEmpty()) {
+			List<Icon> icons = shown.stream().map(t -> new Icon(Catalog.mobIcon(t), 1)).toList();
+			sections.add(new Section("Mobs living here", join(shown.stream().map(EntityType::getDescription).toList()),
+				List.of(new Row(icons, Component.empty())), false));
+		}
+		Set<String> structures = facts.biomeStructures.getOrDefault(biome, Set.of());
+		if (!structures.isEmpty()) {
+			List<Component> names = structures.stream()
+				.map(s -> (Component) Component.literal(book.entry(Category.STRUCTURE.key(s)).flatMap(DiscoveryEntry::name).orElse(s)))
+				.toList();
+			sections.add(new Section("Structures here", join(names), List.of(), false));
+		}
+	}
+
+	private static void mobFacts(List<Section> sections, FactIndex facts, EntityType<?> type) {
+		Set<Item> drops = facts.mobDrops.getOrDefault(type, Set.of());
+		if (!drops.isEmpty()) {
+			sections.add(new Section("Drops", Component.empty(), List.of(iconRow(drops)), false));
+		}
+		Set<Identifier> biomes = facts.mobBiomes.getOrDefault(type, Set.of());
+		if (!biomes.isEmpty()) {
+			sections.add(new Section("Spawns naturally in", join(biomes.stream().map(DiscoveryTracker::biomeName).toList()), List.of(), false));
+		}
+	}
+
+	private static void itemFacts(List<Section> sections, FactIndex facts, Item item) {
+		List<FactIndex.Recipe> recipes = facts.makes.getOrDefault(item, List.of());
+		if (!recipes.isEmpty()) {
+			List<Row> rows = new ArrayList<>();
+			for (FactIndex.Recipe recipe : recipes.subList(0, Math.min(MAX_RECIPES, recipes.size()))) {
+				List<Icon> icons = recipe.inputs().stream().map(i -> new Icon(i.item(), i.count())).toList();
+				String makes = recipe.count() > 1 ? " - makes " + recipe.count() : "";
+				rows.add(new Row(icons, Component.literal(recipe.station() + makes)));
+			}
+			sections.add(new Section("How to make it", Component.empty(), rows, false));
+		}
+		sources(sections, facts, item, false);
+		Set<Item> uses = facts.usedIn.getOrDefault(item, Set.of());
+		if (!uses.isEmpty()) {
+			sections.add(new Section("Used to make", Component.empty(), List.of(iconRow(uses)), false));
+		}
+		if (sections.isEmpty()) {
+			sections.add(text("How to get it", "Found in the world: mine it, collect it or get it from a mob."));
+		}
+	}
+
+	/** "Where it comes from": loot, drops, trades. For locked items this is the only thing shown. */
+	private static void sources(List<Section> sections, FactIndex facts, Item item, boolean locked) {
+		Map<String, Component> found = facts.sources.getOrDefault(item, Map.of());
+		List<Row> rows = new ArrayList<>();
+		found.values().stream().limit(MAX_SOURCES).forEach(label -> rows.add(new Row(List.of(), label)));
+		if (found.size() > MAX_SOURCES) {
+			rows.add(new Row(List.of(), Component.literal("... and " + (found.size() - MAX_SOURCES) + " more")));
+		}
+		if (locked && !facts.makes.getOrDefault(item, List.of()).isEmpty()) {
+			rows.add(new Row(List.of(), Component.literal("Can be crafted")));
+		}
+		if (!rows.isEmpty()) {
+			sections.add(new Section("Where it comes from", Component.empty(), rows, false));
+		}
+	}
+
+	private static Row iconRow(Collection<Item> items) {
+		return new Row(items.stream().limit(MAX_ICONS).map(i -> new Icon(i, 1)).toList(),
+			items.size() > MAX_ICONS ? Component.literal("+" + (items.size() - MAX_ICONS) + " more") : Component.empty());
+	}
+
+	private static Section text(String title, String text) {
+		return new Section(title, Component.literal(text), List.of(), false);
+	}
+
+	private static Component join(List<Component> parts) {
+		MutableComponent out = Component.empty();
+		for (int i = 0; i < parts.size(); i++) {
+			if (i > 0) {
+				out.append(", ");
+			}
+			out.append(parts.get(i));
+		}
+		return out;
+	}
+
+	private static Optional<Item> parseItem(String id) {
+		try {
+			return BuiltInRegistries.ITEM.getOptional(Identifier.parse(id));
+		} catch (RuntimeException e) {
+			return Optional.empty();
+		}
+	}
+}

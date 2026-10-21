@@ -1,5 +1,8 @@
 package io.github.sotadevop.storyquest.progress;
 
+import io.github.sotadevop.storyquest.discovery.DiscoveryBook;
+import io.github.sotadevop.storyquest.discovery.DiscoveryLoader;
+import io.github.sotadevop.storyquest.discovery.DiscoveryTracker;
 import io.github.sotadevop.storyquest.network.QuestCompletedPayload;
 import io.github.sotadevop.storyquest.quest.Quest;
 import io.github.sotadevop.storyquest.quest.QuestBook;
@@ -34,12 +37,14 @@ public final class QuestTracker {
 
 	private static void tick(MinecraftServer server) {
 		QuestBook book = server.getOrThrow(QuestLoader.BOOK);
+		DiscoveryBook discoveries = server.getOrThrow(DiscoveryLoader.BOOK);
 		int tick = server.getTickCount();
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			if ((tick + player.getId()) % CHECK_INTERVAL_TICKS != 0 || player.isSpectator()) {
 				continue;
 			}
 			check(player, book);
+			DiscoveryTracker.check(player, discoveries);
 		}
 	}
 

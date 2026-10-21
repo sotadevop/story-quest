@@ -1,0 +1,75 @@
+package io.github.sotadevop.storyquest.discovery;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.levelgen.structure.Structure;
+
+/**
+ * All written Discoveries entries, loaded from data. Biomes, mobs and items without a written
+ * entry still exist in the Discoveries tab; they just show the automatic facts only.
+ */
+public final class DiscoveryBook {
+
+	public static final DiscoveryBook EMPTY = new DiscoveryBook(List.of(), Map.of());
+
+	private final List<DiscoveryEntry> structures;
+	private final Map<String, DiscoveryEntry> byKey;
+
+	private DiscoveryBook(List<DiscoveryEntry> structures, Map<String, DiscoveryEntry> byKey) {
+		this.structures = structures;
+		this.byKey = byKey;
+	}
+
+	public static DiscoveryBook build(List<DiscoveryEntry.File> files) {
+		List<DiscoveryEntry> structures = new ArrayList<>();
+		Map<String, DiscoveryEntry> byKey = new LinkedHashMap<>();
+		for (DiscoveryEntry.File file : files) {
+			for (DiscoveryEntry entry : file.entries()) {
+				byKey.put(file.category().key(entry.id()), entry);
+				if (file.category() == Category.STRUCTURE) {
+					structures.add(entry);
+				}
+			}
+		}
+		return new DiscoveryBook(List.copyOf(structures), Map.copyOf(byKey));
+	}
+
+	/** Structure entries in the order they are written in the data file. */
+	public List<DiscoveryEntry> structures() {
+		return structures;
+	}
+
+	public Optional<DiscoveryEntry> entry(String key) {
+		return Optional.ofNullable(byKey.get(key));
+	}
+
+	/** Icons set by written entries, by key. Biomes have no item of their own, so they need this. */
+	public Map<String, Item> icons() {
+		Map<String, Item> icons = new LinkedHashMap<>();
+		byKey.forEach((key, entry) -> entry.icon().ifPresent(icon -> icons.put(key, icon)));
+		return icons;
+	}
+
+	/** The structure entry covering a generated structure (e.g. village_plains -> "village"). */
+	public Optional<DiscoveryEntry> structureFor(Holder<Structure> structure) {
+		for (DiscoveryEntry entry : structures) {
+			for (String match : entry.matches()) {
+				boolean hit = match.startsWith("#")
+					? structure.is(TagKey.create(Registries.STRUCTURE, Identifier.parse(match.substring(1))))
+					: structure.is(Identifier.parse(match));
+				if (hit) {
+					return Optional.of(entry);
+				}
+			}
+		}
+		return Optional.empty();
+	}
+}

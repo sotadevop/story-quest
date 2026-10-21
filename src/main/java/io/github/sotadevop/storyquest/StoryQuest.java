@@ -1,5 +1,9 @@
 package io.github.sotadevop.storyquest;
 
+import io.github.sotadevop.storyquest.discovery.Discoveries;
+import io.github.sotadevop.storyquest.discovery.DiscoveryLoader;
+import io.github.sotadevop.storyquest.discovery.DiscoveryNetwork;
+import io.github.sotadevop.storyquest.discovery.DiscoveryTracker;
 import io.github.sotadevop.storyquest.network.QuestBookPayload;
 import io.github.sotadevop.storyquest.network.QuestCompletedPayload;
 import io.github.sotadevop.storyquest.network.TrackQuestPayload;
@@ -32,6 +36,10 @@ public final class StoryQuest implements ModInitializer {
 		QuestCompletedPayload.register();
 		TrackQuestPayload.register();
 		DataResourceLoader.get().registerReloadListener(QuestLoader.ID, new QuestLoader());
+		Discoveries.register();
+		DataResourceLoader.get().registerReloadListener(DiscoveryLoader.ID, new DiscoveryLoader());
+		DiscoveryNetwork.register();
+		DiscoveryTracker.register();
 		QuestTracker.register();
 		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) ->
 			StoryQuestCommand.register(dispatcher));
