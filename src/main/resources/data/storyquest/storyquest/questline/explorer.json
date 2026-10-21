@@ -50,7 +50,7 @@
       "short": "Find a jungle temple.",
       "text": "Jungle temples are mossy stone buildings hidden in jungles.\n\nThey have traps: tripwires that trigger arrow dispensers, and a lever puzzle that opens a hidden chest.",
       "requires": [
-        "exp_desert"
+        "exp_map"
       ],
       "where": "In jungles and bamboo jungles, often hidden between the trees. Cartographers (map makers) from desert, savanna and swamp villages can sell a map to one.",
       "warning": "Tripwires (thin strings) trigger arrow dispensers. Break them with shears or walk around them.",
@@ -67,7 +67,7 @@
       "short": "Brush up a pottery sherd.",
       "text": "Craft a brush: a feather, a copper ingot and a stick, stacked vertically.\n\nSuspicious sand and suspicious gravel look slightly different from normal blocks. You find them in desert temples, desert wells, ocean ruins and trail ruins. Hold right click with the brush on them to uncover items - sometimes a pottery sherd.",
       "requires": [
-        "exp_jungle"
+        "exp_map"
       ],
       "goal": {
         "type": "advancement",
@@ -82,7 +82,7 @@
       "short": "Enter trial chambers.",
       "text": "Trial chambers are big underground complexes of copper and tuff blocks. They're often found when exploring caves.\n\nTrial spawners release waves of mobs, including breezes (they jump and shoot wind charges). Beat a wave and the spawner drops loot and trial keys.",
       "requires": [
-        "exp_sherd"
+        "exp_map"
       ],
       "where": "Underground in almost every Overworld biome, so exploring large caves often leads to one. Cartographers sell a trial chambers map from their third level (journeyman).",
       "goal": {
@@ -113,7 +113,7 @@
       "short": "Find an abandoned camp.",
       "text": "Abandoned camps (new in 26.3) are small campsites left in forests, taigas, swamps, meadows and many more biomes.\n\nThey have chests with useful supplies.",
       "requires": [
-        "exp_vault"
+        "exp_map"
       ],
       "where": "In wooded biomes: forests, birch, flower and dappled forests, taigas, jungles, swamps, savannas, meadows, cherry groves, pale gardens and wooded badlands. No villager sells a map to camps, so explore through the trees.",
       "goal": {
@@ -129,7 +129,7 @@
       "short": "Find a woodland mansion.",
       "text": "Woodland mansions are huge buildings deep in dark forests and pale gardens, often thousands of blocks away.\n\nVery dangerous: vindicators hit hard and evokers summon fangs and vexes. Evokers drop the Totem of Undying, which saves you from death once.",
       "requires": [
-        "exp_camp"
+        "exp_map"
       ],
       "where": "Only in dark forests and pale gardens, usually very far away. Cartographers sell a woodland explorer map at their highest level (master).",
       "milestone": true,
@@ -182,7 +182,7 @@
       "short": "Find a pillager outpost.",
       "text": "Pillager outposts are dark wooden towers full of pillagers with crossbows.\n\nThe chest at the top often has useful loot. The captain (with a banner) can drop an ominous bottle.",
       "requires": [
-        "exp_desert"
+        "exp_map"
       ],
       "where": "In deserts, plains, savannas, snowy plains, taigas, groves and mountains. The tall dark wooden tower is visible from far away.",
       "goal": {

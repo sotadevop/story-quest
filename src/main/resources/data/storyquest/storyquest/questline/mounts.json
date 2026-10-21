@@ -49,7 +49,7 @@
       "short": "Ride a camel.",
       "text": "Camels live in deserts, often near villages. They don't need taming - just put a saddle on them.\n\nCamels are tall, so most mobs can't reach you, and they can dash forward. Two players can ride one camel.",
       "requires": [
-        "ride_horse"
+        "ride_saddle"
       ],
       "where": "In deserts. Desert villages often have a camel as well.",
       "goal": {
@@ -65,7 +65,7 @@
       "short": "Ride a nautilus.",
       "text": "Nautiluses swim in oceans. Tame one and it becomes an underwater mount that can dash. While riding, you get Breath of the Nautilus, which pauses your oxygen use.\n\nNautilus armor exists in copper, gold, iron, diamond and netherite.",
       "requires": [
-        "ride_camel"
+        "ride_saddle"
       ],
       "where": "In all oceans, swimming at different depths.",
       "goal": {
@@ -81,6 +81,8 @@
       "short": "Ride a happy ghast.",
       "text": "Get a dried ghast block, place it in water in the Overworld and wait until it hatches into a ghastling. Feed it snowballs to make it grow.\n\nPut a harness on the grown happy ghast (crafted from leather, glass and wool) and ride it through the sky. Up to 4 players fit on one.",
       "requires": [
+        "ride_horse",
+        "ride_camel",
         "ride_nautilus"
       ],
       "where": "Craft a dried ghast from 8 ghast tears around a block of soul sand (ghasts in the Nether drop the tears), or barter for one: piglins sometimes give one for gold.",

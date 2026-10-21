@@ -43,9 +43,6 @@
       "icon": "minecraft:pointed_dripstone",
       "short": "Find dripstone caves.",
       "text": "Dripstone caves are full of pointed stalactites and stalagmites. Careful: falling onto pointed dripstone hurts a lot, and stalactites fall when broken.\n\nLots of copper ore here.",
-      "requires": [
-        "ug_axolotl"
-      ],
       "where": "Underground in the Overworld. Explore big caves: dripstone caves are recognizable by the pointed spikes hanging from the ceiling.",
       "goal": {
         "type": "location",
@@ -59,9 +56,6 @@
       "icon": "minecraft:amethyst_shard",
       "short": "Mine an amethyst shard.",
       "text": "Geodes are round structures with an outer layer of smooth basalt and purple amethyst inside. Mine fully grown amethyst clusters to get shards.\n\nDon't break the budding amethyst blocks (they can't be moved) - they keep growing new crystals.",
-      "requires": [
-        "ug_dripstone"
-      ],
       "goal": {
         "type": "items",
         "items": [
@@ -79,9 +73,6 @@
       "icon": "minecraft:sulfur",
       "short": "Find sulfur caves.",
       "text": "Sulfur caves (new in 26.2) have bands of yellow sulfur and red cinnabar and sulfur spikes.\n\nHazards: water in noxious pools gives you Nausea, geysers erupt where potent sulfur sits above magma, and cave spiders spawn here. Geysers on the surface can hint at sulfur caves below.",
-      "requires": [
-        "ug_amethyst"
-      ],
       "where": "Underground in the Overworld. Geysers on the surface can be a hint that a sulfur cave is below.",
       "goal": {
         "type": "location",
