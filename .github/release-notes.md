@@ -1,14 +1,17 @@
-First release of StoryQuest for Minecraft 26.3 (Fabric).
+StoryQuest 1.1.0 for Minecraft 26.3 (Fabric).
 
-## Features
-- 147 quests in 16 questlines, from your first tree to the Ender Dragon, with main quests and recommended side quests
-- Quest tracker on the right side of the screen with live progress
-- "Quest complete!" toast in vanilla style
-- Quest journal (J): questlines, quests, details with where-to-find hints and warnings, Track button
-- Light and dark mode for the journal (Mod Menu > StoryQuest > Configure)
-- Progress is saved per player and per world
+## New
+- **Farms** questline: tree farm, sugar cane farm, a full bee farm (breeding, beehive, honey), villager breeding and jobs, a skeleton spawner experience farm
+- **Automation** questline (after the Redstone quest "Hopper"): automatic furnace, automatic pumpkin farm, iron farm
+- Settings (Mod Menu > StoryQuest > Configure): hide the quest tracker, rounded or square tracker corners
+
+## Changed
+- Monster Hunter: all monster quests are open at the same time; the final quest needs all of them
+- Explorer, Mounts and Riders, Underground Wonders: places and mounts can be done in any order
+- The quest tracker slides below advancement, recipe and quest popups instead of being covered by them
 
 ## Requirements
 - Minecraft 26.3, Fabric Loader 0.19.5 or newer, Fabric API
 - Optional: Mod Menu, for the settings screen
 - Multiplayer: the server and every player need the mod
+- Progress from 1.0.0 is kept

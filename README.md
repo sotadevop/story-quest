@@ -16,8 +16,12 @@ Requires Java 25.
 
 - The tracker on the right shows your next main quest (and a recommended side quest, if there is one).
 - `J` opens the quest journal (change it under Options > Controls > Key Binds). Select a quest and press Track to pin it to the tracker; press again to unpin.
-- Dark mode for the journal: Mods (Mod Menu) > StoryQuest > Configure. The choice is saved in `config/storyquest.json`.
+- Settings: Mods (Mod Menu) > StoryQuest > Configure: show or hide the tracker, rounded or square tracker corners, journal dark mode. Saved in `config/storyquest.json`.
 - `/storyquest progress` lists your progress in chat. With cheats on, `/storyquest reset` and `/storyquest complete <quest>` help with testing.
+
+## Releasing
+
+Change `mod_version` in `gradle.properties`, update `.github/release-notes.md`, push, then Actions > Release > Run workflow. It builds the jar, tags `v<version>` and publishes the GitHub release.
 
 ## Editing quests
 
