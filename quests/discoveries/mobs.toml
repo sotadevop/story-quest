@@ -1,0 +1,824 @@
+# Written Discoveries entries for mobs. Converted by tools/convert_discoveries.py.
+# The mod adds drops (from the loot tables) and the biomes a mob spawns in from the game data.
+# A mob unlocks when you see it within 8 blocks or kill it.
+
+# ---------------------------------------------------------------- Farm animals
+
+[[entries]]
+id = "minecraft:cow"
+hint = "A common farm animal in grassy biomes."
+what = "A passive farm animal. Comes in temperate, warm and cold variants depending on the biome."
+there = "Follows you when you hold wheat. Breed two cows with wheat."
+get = "Leather (books, armor, item frames), raw beef, and milk with a bucket. Milk removes all effects."
+todo = """1. Lead two cows home with wheat and fence them in.
+2. Breed them for a steady supply of leather and beef.
+3. Keep a bucket of milk handy against poison or Bad Omen."""
+related = "Farming and Animals: Breeding"
+
+[[entries]]
+id = "minecraft:pig"
+hint = "A pink farm animal in grassy biomes."
+what = "A passive farm animal with temperate, warm and cold variants."
+there = "Follows carrots, potatoes and beetroot, and breeds with them. Can be ridden with a saddle and steered with a carrot on a stick."
+get = "Raw porkchop. Struck by lightning, a pig turns into a zombified piglin."
+todo = "Breed pigs with carrots, or saddle one and ride it with a carrot on a stick."
+
+[[entries]]
+id = "minecraft:sheep"
+hint = "A woolly farm animal in grassy biomes."
+what = "A passive farm animal. Most are white, some are black, grey, brown or pink."
+there = "Eats grass to regrow its wool after shearing. Breeds with wheat. You can dye a sheep, and its wool stays that color."
+get = "Wool with shears (1 to 3 each time, and it grows back), mutton. Wool means beds, carpets and banners."
+todo = """1. Shear sheep instead of killing them: the wool grows back.
+2. Dye a sheep and breed it: lambs inherit the color.
+3. Make a bed from 3 wool to skip the night."""
+related = "Getting Started I: The First Day: Wool for a Bed · Farming and Animals: Shepherd"
+
+[[entries]]
+id = "minecraft:chicken"
+hint = "A small farm bird in grassy biomes."
+what = "A passive bird with temperate, warm and cold variants. It lays an egg every few minutes."
+there = "Lays eggs on its own. Breeds with seeds. Falls slowly, so it never takes fall damage."
+get = "Eggs (cake, and throw them for a chance at a chick), feathers (arrows), raw chicken."
+todo = """1. Collect eggs: you need one for a cake.
+2. Put chickens over a hopper to collect the eggs automatically."""
+related = "Farming and Animals: Cake"
+
+[[entries]]
+id = "minecraft:rabbit"
+hint = "A small, fast animal in deserts, snowy biomes, taigas and flower forests."
+what = "A small, jumpy passive animal. Its fur matches the biome: brown, white, golden and more."
+there = "Runs away from you and wolves. Eats carrot crops. Breeds with carrots, golden carrots or dandelions."
+get = "Rabbit hide (4 make leather), raw rabbit, and sometimes a rabbit's foot for Potions of Leaping."
+todo = "Hunt rabbits for a rabbit's foot: it brews into a Potion of Leaping."
+
+[[entries]]
+id = "minecraft:mooshroom"
+hint = "A red, mushroom-covered cow. Lives only on the rare mushroom fields islands."
+what = "A cow covered in mushrooms. Red ones turn brown when struck by lightning, and back again."
+there = "Breeds with wheat like a cow. Shearing it turns it into a normal cow."
+get = "Mushroom stew with a bowl, milk with a bucket, mushrooms with shears. A brown mooshroom fed a flower gives suspicious stew."
+todo = "Milk it with a bowl for free mushroom stew, again and again."
+
+[[entries]]
+id = "minecraft:goat"
+hint = "A white animal with horns, high up on snowy mountain slopes and peaks."
+what = "A neutral mountain animal that jumps very high. Some are screaming goats."
+there = "Rams mobs and players from time to time, knocking them back. Breeds with wheat. Can be milked."
+get = "Milk with a bucket. When a goat rams into stone, logs, ore or packed ice, it can drop a goat horn, which plays a sound when used."
+todo = "Stand in front of a solid block and let a goat ram at you; dodge, and it hits the block and drops a horn."
+dangers = "Its ram can push you off a cliff."
+
+[[entries]]
+id = "minecraft:turtle"
+hint = "A green sea turtle on warm beaches."
+what = "A passive sea animal that always swims back to the beach where it hatched."
+there = "Breeds with seagrass. The parent goes back to its home beach and lays eggs there. Eggs hatch faster at night."
+get = "Babies drop a turtle scute when they grow up. 5 scutes make a turtle shell helmet (water breathing). Scutes also brew into Potions of the Turtle Master."
+todo = """1. Breed turtles with seagrass and protect the eggs.
+2. Collect the scutes from the grown-up babies.
+3. Craft a turtle shell for 10 extra seconds of air."""
+dangers = "Zombies, other monsters and foxes destroy turtle eggs."
+related = "The Deep Ocean: Turtle Shell"
+
+# ---------------------------------------------------------------- Riding animals
+
+[[entries]]
+id = "minecraft:horse"
+hint = "A fast animal in plains and savannas."
+what = "A rideable animal. Every horse has its own speed, jump strength and health."
+there = "Tame it by riding it until hearts appear; feeding it sugar, apples or wheat makes this faster. Breed tamed horses with golden apples or golden carrots."
+get = "A fast mount. With horse armor it's well protected."
+todo = """1. Tame a horse and put a saddle on it.
+2. Give it horse armor.
+3. Breed two good horses with golden carrots for a better foal."""
+related = "Mounts and Riders: Saddle, Horse Rider"
+
+[[entries]]
+id = "minecraft:donkey"
+hint = "A grey, long-eared animal in plains, savannas and meadows."
+what = "A slower relative of the horse that can carry a chest."
+there = "Tamed like a horse. Breeding a horse with a donkey gives a mule."
+get = "A mount with a chest for 15 stacks of storage."
+todo = "Tame it and put a chest on it to carry your loot home."
+
+[[entries]]
+id = "minecraft:mule"
+hint = "Only born from a horse and a donkey."
+what = "The child of a horse and a donkey. Can't breed."
+there = "Tamed and ridden like a horse, and can carry a chest."
+get = "A mount with chest storage."
+todo = "Breed a tamed horse with a tamed donkey to get one."
+
+[[entries]]
+id = "minecraft:llama"
+hint = "A woolly animal in savanna plateaus and windswept hills."
+what = "A neutral animal that can carry chests and travel in caravans."
+there = "Spits at you if you hit it, and spits at wolves. Leading one llama makes others follow in a line. Can wear a carpet."
+get = "Storage on legs: put a chest on it. Leather when killed."
+todo = "Tame two llamas by riding them, add chests, and lead a caravan."
+
+[[entries]]
+id = "minecraft:trader_llama"
+hint = "A llama in colorful blankets, walking with a wandering trader."
+what = "The llamas that guard the wandering trader."
+there = "Attacks anything that attacks the trader. Works like a normal llama once the trader is gone."
+get = "A free llama after the trader leaves (leash it before)."
+todo = "Leash a trader llama to keep it."
+
+[[entries]]
+id = "minecraft:camel"
+hint = "A tall two-seated animal in deserts."
+what = "A tall, slow mount with room for two players."
+there = "No taming needed: just saddle it. Breeds with cactus. Its height keeps you away from most melee monsters. Press jump to dash."
+get = "A two-player mount that can dash over gaps."
+todo = """1. Saddle it right away.
+2. Dash with the jump key: it crosses gaps of several blocks."""
+related = "Mounts and Riders: Camel"
+
+[[entries]]
+id = "minecraft:camel_husk"
+hint = "An undead camel that walks the desert at night, with two riders."
+what = "An undead camel that doesn't burn in the sun. It spawns in deserts in the dark, carrying a husk with a spear and a parched."
+there = "Hostile while a hostile mob rides it, passive without one. Can't be bred. Its favorite food is a rabbit's foot."
+get = "A desert mount once its riders are gone. The husk riding it has a chance to drop a rabbit's foot."
+todo = """1. Defeat both riders.
+2. Saddle the camel husk and ride it: once you ride it, it no longer despawns."""
+dangers = "Its riders: a husk with a spear and a parched that shoots weakness arrows."
+
+[[entries]]
+id = "minecraft:skeleton_horse"
+hint = "Appears during thunderstorms, when lightning strikes near a horse trap."
+what = "An undead horse. Lightning can create a skeleton trap: four skeleton horsemen appear when you come close."
+there = "Swims well and doesn't drown. Can be ridden after the skeleton rider is gone. Can't be bred."
+get = "A mount that's fast underwater."
+todo = "Defeat the skeleton riders from a trap and saddle one of the horses."
+dangers = "A skeleton trap releases four skeletons with enchanted bows and helmets."
+
+[[entries]]
+id = "minecraft:zombie_horse"
+hint = "Walks plains and savannas at night, sometimes with a zombie rider holding a spear."
+what = "An undead horse that spawns at night in plains and savannas, sometimes ridden by a zombie with a spear."
+there = "Hostile with a hostile rider, neutral without one. Tamed like a normal horse. Avoids sunlight. Can't be bred. Its favorite food is a red mushroom."
+get = "A mount after taming."
+todo = "Defeat the rider, then tame and saddle the horse."
+related = "Mounts and Riders: Zombie Horse"
+
+[[entries]]
+id = "minecraft:strider"
+hint = "A red, long-legged mob that walks on lava in the Nether."
+what = "A passive Nether mob that walks over lava. It shivers and turns purple when it's out of lava."
+there = "Breeds with warped fungus. Saddle it and steer it with a warped fungus on a stick."
+get = "A ride across lava oceans, and string."
+todo = """1. Put a saddle on a strider.
+2. Craft a warped fungus on a stick and ride across the lava."""
+related = "Mounts and Riders: Strider"
+
+[[entries]]
+id = "minecraft:happy_ghast"
+hint = "A friendly, white ghast. Grows from a dried ghast block placed in water."
+what = "A large, friendly ghast that can carry up to four players through the air."
+there = "Put a harness on it to ride it. Floats where you look. Won't move while a player stands on top of it."
+get = "A flying mount for up to four players, long before you find an elytra."
+todo = """1. Craft a dried ghast from ghast tears and soul sand.
+2. Place it in water: after a while it becomes a ghastling.
+3. Feed the ghastling snowballs to make it grow faster.
+4. Put a harness on the grown happy ghast and fly."""
+related = "Mounts and Riders: Happy Ghast"
+
+[[entries]]
+id = "minecraft:nautilus"
+hint = "A shelled sea creature in all oceans, at mid depth."
+what = "A neutral sea creature that can be tamed and ridden underwater."
+there = "Tame it with pufferfish. Saddled, you can ride it; press jump to dash. While riding, you don't lose air. Dashes at you if attacked."
+get = "An underwater mount, which can wear nautilus armor. Drops a nautilus shell if killed, but taming it is worth more."
+todo = """1. Feed a nautilus pufferfish until it's tamed.
+2. Saddle it and explore the ocean without running out of air."""
+related = "Mounts and Riders: Nautilus"
+
+[[entries]]
+id = "minecraft:zombie_nautilus"
+hint = "An undead nautilus, often with a drowned rider holding a trident."
+what = "An undead nautilus that spawns with a drowned rider. Warm oceans have a coral-covered version."
+there = "Hostile while its rider is, neutral without one. Tamed with pufferfish and ridden like a nautilus. Can't be bred."
+get = "An underwater mount, and the drowned rider's trident if you're lucky."
+todo = "Defeat the drowned rider, then tame the nautilus with pufferfish."
+dangers = "The rider throws tridents."
+
+# ---------------------------------------------------------------- Pets and helpers
+
+[[entries]]
+id = "minecraft:wolf"
+hint = "A grey animal in forests, taigas and savanna plateaus."
+what = "A neutral animal that becomes a loyal pet. There are several wolf variants, one for each kind of forest."
+there = "Tame it with bones. A tamed wolf follows you, sits on command, and attacks whatever you attack. Dye its collar."
+get = "A fighter on your side. Give it wolf armor (6 armadillo scutes) to protect it."
+todo = """1. Tame a wolf with bones.
+2. Feed it meat to heal it, and breed tamed wolves with meat.
+3. Craft wolf armor from armadillo scutes."""
+dangers = "Hitting one wild wolf makes the whole pack attack."
+related = "Farming and Animals: Best Friend"
+
+[[entries]]
+id = "minecraft:cat"
+hint = "Lives in villages, and a black cat lives in each witch hut."
+what = "A passive pet with many fur patterns."
+there = "Tame it with raw cod or raw salmon. Creepers and phantoms are scared of cats. A tamed cat sleeping on your bed may leave you a gift in the morning."
+get = "A pet that keeps creepers and phantoms away, and gifts like string, feathers, rabbit hide or phantom membrane."
+todo = "Tame a cat and let it sleep on your bed."
+
+[[entries]]
+id = "minecraft:ocelot"
+hint = "A spotted wild cat in jungles."
+what = "A shy jungle cat. It can't be tamed, but it can learn to trust you."
+there = "Hold raw fish and stand still: it comes closer. Feed it and it trusts you and stops running away. Creepers are scared of it."
+get = "A creeper guard if you lead it home."
+todo = "Feed an ocelot raw cod or salmon until it trusts you."
+
+
+[[entries]]
+id = "minecraft:parrot"
+hint = "A colorful bird in jungles."
+what = "A passive bird in five colors that imitates the sounds of nearby monsters."
+there = "Tame it with seeds. A tamed parrot sits on your shoulder until you jump or fall. Dances next to a playing jukebox."
+get = "A warning system: it makes monster sounds when monsters are close."
+todo = "Tame a parrot with seeds. Never feed it cookies: they're poisonous to parrots."
+
+[[entries]]
+id = "minecraft:fox"
+hint = "An orange or white animal in taigas, groves and dappled forests. Active at night."
+what = "A shy, sneaky animal that hunts chickens, rabbits and fish at night and sleeps during the day."
+there = "Picks up items and holds them in its mouth. Runs from you. Breed two foxes with sweet berries or glow berries: the baby trusts you and follows you."
+get = "Whatever it has in its mouth (sometimes an emerald, egg or feather)."
+todo = "Breed two foxes with sweet berries to get a fox that trusts you."
+
+[[entries]]
+id = "minecraft:axolotl"
+hint = "A small pink, brown, gold, cyan or rare blue creature in the water of lush caves."
+what = "A passive water animal that hunts underwater monsters."
+there = "Attacks drowned, guardians and fish. Plays dead to heal when hurt. When you kill a mob it is fighting, it gives you Regeneration. Breeds with a bucket of tropical fish."
+get = "An underwater helper. Catch it with a water bucket to carry it."
+todo = "Catch an axolotl in a water bucket and take it on ocean monument trips."
+related = "Underground Wonders: Axolotl"
+
+[[entries]]
+id = "minecraft:allay"
+hint = "A small blue flying spirit, locked in pillager outpost cages and woodland mansion cells."
+what = "A small helper spirit that collects items."
+there = "Give it an item: it collects every matching item it finds and brings them to you, or to a note block that was played nearby. Dances to jukeboxes; give a dancing allay an amethyst shard and it duplicates."
+get = "An automatic item collector."
+todo = """1. Free an allay from its cage.
+2. Hand it an item, like a crop, and let it gather all of that item for you."""
+
+[[entries]]
+id = "minecraft:iron_golem"
+hint = "A big iron guard that protects villages. Or build one: 4 iron blocks and a carved pumpkin."
+what = "A strong neutral guard. Villages spawn their own; you can also build one."
+there = "Attacks monsters near it. Attacks you if you hit it or a villager. Repair it with iron ingots. Sometimes gives villager children a poppy."
+get = "Iron ingots and poppies when it dies. Villages create new ones, which is how iron farms work."
+todo = """1. Build one at your base: 4 iron blocks in a T shape and a carved pumpkin on top.
+2. Learn how iron farms work in the Automation questline."""
+dangers = "Hits very hard and throws you into the air."
+related = "Villages and Trading: Iron Golem · Automation: Iron Farm"
+
+[[entries]]
+id = "minecraft:snow_golem"
+hint = "Built from 2 snow blocks with a carved pumpkin on top."
+what = "A helper made of snow that throws snowballs at monsters."
+there = "Leaves a trail of snow where it walks in cold enough biomes. Melts in hot biomes and in the rain. Shear it to remove the pumpkin."
+get = "Snowballs when it dies, and an endless supply of snow."
+todo = "Build one and put it in a pen to make a snow farm."
+
+[[entries]]
+id = "minecraft:copper_golem"
+hint = "Built from a copper block with a carved pumpkin on top."
+what = "A small copper helper that sorts items."
+there = "Takes items from copper chests and puts them into normal chests that already hold the same items. Slowly oxidizes and finally turns into a statue unless you wax it with honeycomb. Scrape it with an axe to undo oxidation."
+get = "An automatic item sorter for your storage room."
+todo = """1. Build a copper golem.
+2. Put a copper chest next to normal chests: drop items into the copper chest and the golem sorts them.
+3. Wax it so it never turns into a statue."""
+related = "The Copper Age: Copper Golem, Copper Chest"
+
+[[entries]]
+id = "minecraft:villager"
+hint = "Lives in villages."
+what = "A villager with a profession, decided by the workstation it claims: lectern = librarian, composter = farmer, and so on."
+there = "Trades with you for emeralds. Gets better trades as it levels up. Sleeps in beds, breeds when there are free beds and food. Villagers without a job take any free workstation."
+get = "Enchanted books, diamond gear, maps, food, bottles of experience and much more, all for emeralds."
+todo = """1. Trade with every profession to see what they offer.
+2. Place a lectern next to a jobless villager to make a librarian, and check its enchanted book.
+3. Cure zombie villagers: they give huge discounts afterwards."""
+dangers = "Zombies turn villagers into zombie villagers."
+related = "Villages and Trading: First Trade, Librarian · Farms: Growing Village, Job Center"
+
+[[entries]]
+id = "minecraft:wandering_trader"
+hint = "A trader in a blue robe who appears near players from time to time, with two llamas."
+what = "A traveling merchant who appears near you, stays for a while, and leaves."
+there = "Sells rare items from other biomes for emeralds: saplings, flowers, coral, sand, pointed dripstone and more. Drinks invisibility at night and milk in the morning."
+get = "Items that are hard to find, like other biomes' saplings and plants. Two trader llamas."
+todo = "Buy saplings from biomes you haven't visited."
+
+# ---------------------------------------------------------------- Wild animals
+
+[[entries]]
+id = "minecraft:panda"
+hint = "A black and white animal in bamboo jungles and jungles."
+what = "A neutral animal with a personality: lazy, worried, playful, aggressive, weak, brown or normal."
+there = "Eats bamboo and breeds with it, if there's bamboo nearby. Sneezes sometimes, and a baby's sneeze can drop a slime ball."
+get = "Bamboo when killed, and slime balls from sneezing babies."
+todo = "Breed pandas with bamboo and watch their personalities."
+dangers = "Aggressive pandas hit back."
+
+[[entries]]
+id = "minecraft:polar_bear"
+hint = "A white bear in snowy plains, ice spikes and frozen oceans."
+what = "A neutral bear. Adults with cubs attack anyone who comes close."
+there = "Swims well. Can't be tamed or bred."
+get = "Raw cod and salmon."
+dangers = "Hits hard, especially when it has cubs."
+
+[[entries]]
+id = "minecraft:armadillo"
+hint = "A small armored animal in savannas and badlands."
+what = "A passive animal that rolls into a ball when it feels threatened."
+there = "Rolls up when a player runs near it or it gets hurt. Breeds with spider eyes. Sheds a scute from time to time."
+get = "Armadillo scutes: brush it or wait for it to shed. 6 scutes make wolf armor."
+todo = "Brush armadillos for scutes and craft wolf armor."
+
+[[entries]]
+id = "minecraft:bee"
+hint = "A buzzing insect near bee nests in meadows, plains, forests, flower forests, cherry groves and sunflower plains."
+what = "A neutral insect that collects pollen from flowers and makes honey in its nest or hive."
+there = "Pollinates flowers and grows crops it flies over. Returns to its nest at night and in the rain. Stings when angry, then dies."
+get = "Honey bottles and honeycomb from full nests and hives."
+todo = """1. Put a campfire under a nest so the bees stay calm.
+2. Use a glass bottle for honey, shears for honeycomb.
+3. Breed bees with flowers."""
+dangers = "Taking from a nest without a campfire makes the whole nest angry. Stings poison you."
+related = "Farming and Animals: Beekeeper · Farms: More Bees, Beehive, Honey Supply"
+
+[[entries]]
+id = "minecraft:frog"
+hint = "Lives in swamps and mangrove swamps."
+what = "A passive animal that comes in three colors: orange (temperate), white (warm) and green (cold). The color depends on where the tadpole grew up."
+there = "Breeds with slime balls and lays frogspawn in water. Eats small slimes and magma cubes."
+get = "Froglights: when a frog eats a small magma cube, it drops a froglight in the frog's color."
+todo = """1. Lead frogs with slime balls to breed them.
+2. Raise tadpoles in different climates to get all three colors.
+3. Lead them to the Nether to make froglights from magma cubes."""
+
+[[entries]]
+id = "minecraft:tadpole"
+hint = "Hatches from frogspawn in water."
+what = "The baby form of a frog."
+there = "Grows into a frog after a while. Feed it slime balls to grow it faster. Catch it in a water bucket."
+get = "A frog of the climate it grows up in."
+todo = "Carry tadpoles in a bucket to a warm or cold biome before they grow up."
+
+[[entries]]
+id = "minecraft:sniffer"
+hint = "An ancient mob. Hatches from a sniffer egg found in warm ocean ruins."
+what = "A huge, slow, ancient animal that sniffs out seeds of long-lost plants."
+there = "Sniffs and digs up seeds from grass, dirt, moss and similar blocks. Breeds with torchflower seeds and lays a new egg."
+get = "Torchflower seeds and pitcher pods, plants that don't grow anywhere else."
+todo = """1. Brush suspicious sand in warm ocean ruins for a sniffer egg.
+2. Place the egg on moss: it hatches faster there.
+3. Let the sniffer dig on grass and plant its seeds."""
+related = "Explorer: Archaeology"
+
+[[entries]]
+id = "minecraft:bat"
+hint = "A small flying mob in dark caves."
+what = "A harmless flying mob that hangs from cave ceilings."
+there = "Flies around randomly in the dark. Does nothing else."
+get = "Nothing. A sign that you're in a dark cave."
+
+[[entries]]
+id = "minecraft:squid"
+hint = "Swims in oceans and rivers."
+what = "A passive sea creature that releases a cloud of ink when hurt."
+get = "Ink sacs (black dye, book and quill)."
+todo = "Hunt squid for ink sacs."
+
+[[entries]]
+id = "minecraft:glow_squid"
+hint = "A glowing blue squid in dark underground water."
+what = "A glowing squid that lives in dark water underground."
+get = "Glow ink sacs: they make signs glow, and with an item frame make glow item frames."
+todo = "Use a glow ink sac on a sign to make its text glow."
+
+[[entries]]
+id = "minecraft:dolphin"
+hint = "A playful mob in warm and temperate oceans."
+what = "A neutral sea mammal that needs to come up for air."
+there = "Swim next to it for Dolphin's Grace (fast swimming). Feed it raw fish and it swims to the nearest shipwreck, ruin or buried treasure."
+get = "A guide to treasure and a speed boost."
+todo = "Feed a dolphin raw cod and follow it."
+dangers = "Hitting one makes the whole pod attack."
+
+[[entries]]
+id = "minecraft:cod"
+hint = "A fish in temperate and cold oceans."
+what = "A common fish."
+get = "Raw cod (food, tames cats and ocelots). Catch it alive with a water bucket."
+todo = "Catch one with a fishing rod or kill it with a sword."
+
+[[entries]]
+id = "minecraft:salmon"
+hint = "A fish in rivers and cold oceans."
+what = "A common fish in small, medium and large sizes."
+get = "Raw salmon, more filling than cod when cooked."
+todo = "Catch salmon in rivers."
+
+[[entries]]
+id = "minecraft:tropical_fish"
+hint = "A colorful fish in warm oceans, lukewarm oceans and lush caves."
+what = "A small fish with thousands of color and pattern combinations."
+get = "Tropical fish. A bucket of tropical fish breeds axolotls."
+todo = "Collect different patterns in water buckets for an aquarium."
+
+[[entries]]
+id = "minecraft:pufferfish"
+hint = "A fish in warm and lukewarm oceans."
+what = "A fish that puffs up when something comes close."
+there = "Poisons you when you touch it while it's puffed up."
+get = "Pufferfish: brews into Potions of Water Breathing, and tames nautiluses."
+todo = "Catch pufferfish for water breathing potions and to tame a nautilus."
+dangers = "Eating it raw gives you poison, nausea and hunger."
+
+# ---------------------------------------------------------------- Common monsters
+
+[[entries]]
+id = "minecraft:zombie"
+hint = "A common monster. Appears in the dark, almost everywhere in the Overworld."
+what = "The most common hostile mob. Burns in sunlight unless it wears a helmet."
+there = "Walks toward you and hits you. Breaks wooden doors on Hard difficulty. Attacks villagers and turns some into zombie villagers. Under water too long, it becomes a drowned. Some carry spears."
+get = "Rotten flesh, and rarely iron ingots, carrots or potatoes."
+todo = "Light up your area: zombies only spawn in the dark."
+related = "Monster Hunter: Zombie"
+
+[[entries]]
+id = "minecraft:husk"
+hint = "A zombie of the desert."
+what = "The desert zombie. It doesn't burn in sunlight."
+there = "Its hit makes you hungry. Turns into a normal zombie if it stays under water too long."
+get = "Rotten flesh, sometimes iron, carrots or potatoes."
+dangers = "Active in the desert even in daylight."
+
+[[entries]]
+id = "minecraft:drowned"
+hint = "An underwater zombie in oceans and rivers."
+what = "A zombie that lives underwater."
+there = "Swims toward you. Some throw tridents, some hold a nautilus shell or a fishing rod. Can ride a zombie nautilus."
+get = "Rotten flesh, copper ingots, and rarely a trident or a nautilus shell."
+todo = "Hunt drowned with tridents for your own trident, and those holding shells for nautilus shells."
+dangers = "Trident throwers hurt a lot. Out of the water, their hits knock you into the air."
+related = "The Deep Ocean: Nautilus Shells, Trident"
+
+[[entries]]
+id = "minecraft:zombie_villager"
+hint = "A villager turned into a zombie. Appears with normal zombies, and in igloo basements."
+what = "A villager infected by a zombie. It can be cured."
+there = "Burns in sunlight. Behaves like a zombie."
+get = "A cured villager, with big discounts on its trades."
+todo = """1. Throw a splash potion of weakness at it.
+2. Use a golden apple on it.
+3. Keep it out of the sun until it shakes and turns back into a villager."""
+related = "Villages and Trading: Zombie Doctor"
+
+[[entries]]
+id = "minecraft:skeleton"
+hint = "A common monster with a bow. Appears in the dark."
+what = "A hostile mob that shoots arrows. Burns in sunlight."
+there = "Keeps its distance and shoots. Runs away from wolves. When frozen in powder snow it turns into a stray."
+get = "Bones (bone meal, taming wolves), arrows, sometimes its bow."
+todo = "Fight from behind a shield, or close the distance fast."
+related = "Monster Hunter: Skeleton"
+
+[[entries]]
+id = "minecraft:stray"
+hint = "A skeleton of the frozen biomes: snowy plains and ice spikes."
+what = "A cold skeleton that shoots arrows of slowness."
+get = "Bones, arrows, and tipped arrows of slowness."
+dangers = "Slowness makes it hard to escape."
+
+[[entries]]
+id = "minecraft:bogged"
+hint = "A mossy skeleton in swamps, mangrove swamps and trial chambers."
+what = "A swamp skeleton covered in mushrooms that shoots poison arrows."
+there = "Shoots more slowly than a normal skeleton. Shear it for its mushrooms."
+get = "Bones, arrows, tipped arrows of poison, and mushrooms with shears."
+dangers = "Poison arrows."
+
+[[entries]]
+id = "minecraft:parched"
+hint = "A dried-out skeleton of the desert, out at night."
+what = "A desert skeleton that doesn't burn in sunlight and shoots arrows of weakness."
+there = "Shoots more slowly than a normal skeleton. Doesn't spawn in caves. Can ride spiders, and rides camel husks."
+get = "Bones and tipped arrows of weakness."
+dangers = "Weakness lowers your attack damage."
+related = "Monster Hunter: Parched"
+
+[[entries]]
+id = "minecraft:spider"
+hint = "A common monster. Appears in the dark."
+what = "A hostile mob that climbs walls. Neutral during the day if you don't attack it."
+there = "Jumps at you and climbs over walls. Some spiders carry a skeleton rider."
+get = "String (bows, wool, fishing rods) and spider eyes (potions)."
+todo = "Hunt spiders for string: 4 string make wool."
+related = "Monster Hunter: Spider"
+
+[[entries]]
+id = "minecraft:cave_spider"
+hint = "A small blue spider in mineshafts and sulfur caves."
+what = "A smaller, poisonous spider that spawns from mineshaft spawners."
+there = "Fits through 1-block gaps. Its bite poisons you on Normal and Hard."
+get = "String and spider eyes."
+dangers = "Poison, and they come in large numbers from spawners."
+
+[[entries]]
+id = "minecraft:creeper"
+hint = "A green, silent monster that explodes. Appears in the dark."
+what = "A hostile mob that sneaks up and explodes. Lightning turns it into a charged creeper with a stronger blast."
+there = "Hisses before it explodes. Runs from cats and ocelots."
+get = "Gunpowder (TNT, fireworks), and a music disc if a skeleton's arrow kills it. A charged creeper's explosion makes mobs drop their heads."
+todo = "Hit it and step back: hitting interrupts its fuse."
+dangers = "The explosion destroys blocks and hurts a lot."
+related = "Monster Hunter: Creeper"
+
+[[entries]]
+id = "minecraft:enderman"
+hint = "A tall black monster in all three dimensions. Most common in the End and the warped forest."
+what = "A neutral mob that teleports. Attacks you when you look at its face."
+there = "Picks up some blocks and moves them. Hates water and rain. Can't be hit by arrows; it teleports away."
+get = "Ender pearls: throw one to teleport, or craft eyes of ender."
+todo = """1. Wear a carved pumpkin to look at endermen safely.
+2. Fight them under a 2-block-high roof: they're 3 blocks tall and can't follow."""
+dangers = "Hits hard and teleports behind you."
+related = "Monster Hunter: Enderman · The End: Eyes of Ender"
+
+[[entries]]
+id = "minecraft:slime"
+hint = "A green bouncing cube in swamps at night and in slime chunks deep underground."
+what = "A hostile cube that splits into smaller slimes when killed."
+there = "Only spawns in swamps, or in certain chunks (slime chunks) below a low height. Large slimes split into medium and small ones."
+get = "Slime balls from small slimes: sticky pistons, slime blocks, frog breeding."
+todo = "Find a slime chunk in caves, or visit a swamp on a bright moon night."
+
+[[entries]]
+id = "minecraft:witch"
+hint = "Lives in witch huts in swamps, and appears in the dark like other monsters."
+what = "A hostile mob that throws harmful splash potions and drinks potions to heal and protect itself."
+there = "Throws poison, slowness, weakness and harming potions. Villagers struck by lightning become witches."
+get = "Glowstone dust, redstone, sugar, spider eyes, sticks, glass bottles, gunpowder, and sometimes the potion it was drinking."
+todo = "Rush it: it drinks healing potions while you wait."
+related = "Monster Hunter: Witch"
+
+[[entries]]
+id = "minecraft:silverfish"
+hint = "Hides in infested stone in mountains and strongholds, and comes from stronghold spawners."
+what = "A tiny bug-like monster that hides in stone blocks."
+there = "When one gets hurt, it wakes other silverfish hidden in nearby stone."
+get = "Nothing. Only experience."
+dangers = "Mining infested stone releases them, often many at once."
+
+[[entries]]
+id = "minecraft:endermite"
+hint = "Sometimes appears when you throw an ender pearl."
+what = "A tiny purple monster that can appear where a thrown ender pearl lands."
+there = "Endermen attack endermites."
+get = "Nothing."
+
+[[entries]]
+id = "minecraft:phantom"
+hint = "A flying monster that appears at night when you haven't slept for several days."
+what = "A flying undead mob that attacks players who haven't slept in a long time."
+there = "Swoops down from the sky. Burns in sunlight. Scared of cats."
+get = "Phantom membrane: repairs elytra and brews Potions of Slow Falling."
+todo = "Sleep regularly to keep phantoms away, or skip sleep on purpose to farm membranes."
+
+[[entries]]
+id = "minecraft:sulfur_cube"
+hint = "A pale, bouncing cube that only lives in sulfur caves."
+what = "A passive cube that bounces around sulfur caves and can swallow blocks."
+there = "Give it a block, or drop one near it: it absorbs it and moves differently, depending on the block (wood makes it bouncy, ice makes it slide, wool makes it float, TNT makes it explosive, magma makes it hot). While holding a block it's almost impossible to hurt; hitting it launches it. Shears take the block out again."
+get = "Its absorbed block when it dies. A large cube splits into two small ones, which grow up after a while (slime balls speed this up). Catch a large one in a bucket."
+todo = """1. Catch a large sulfur cube with an empty bucket.
+2. Try different blocks on it and watch how it moves.
+3. Feed small cubes slime balls to grow them up faster."""
+dangers = "A cube with TNT explodes when ignited, and one with magma burns what it touches."
+related = "Underground Wonders: Sulfur Cube"
+
+# ---------------------------------------------------------------- Illagers
+
+[[entries]]
+id = "minecraft:pillager"
+hint = "Carries a crossbow. Lives at pillager outposts and travels in patrols."
+what = "A hostile illager with a crossbow. Patrols wander the Overworld, and pillagers come in raids."
+there = "Shoots from a distance. Patrol captains carry a banner on their back."
+get = "Arrows, sometimes its crossbow. A captain drops an ominous bottle."
+dangers = "Patrols attack in groups."
+related = "Villages and Trading: Ominous Bottle"
+
+[[entries]]
+id = "minecraft:vindicator"
+hint = "Lives in woodland mansions and comes in raids."
+what = "A hostile illager with an iron axe."
+there = "Runs straight at you."
+get = "Emeralds, sometimes its axe."
+dangers = "Very strong hits, can disable your shield."
+
+[[entries]]
+id = "minecraft:evoker"
+hint = "Lives in woodland mansions and comes in larger raids."
+what = "A spellcasting illager in a robe."
+there = "Summons fangs from the ground and vexes that fly through walls."
+get = "A Totem of Undying every time, and emeralds."
+todo = "Rush it between spells, and kill the vexes quickly."
+dangers = "Fangs and vexes."
+related = "Netherite and Bosses: Totem of Undying"
+
+[[entries]]
+id = "minecraft:vex"
+hint = "Summoned by evokers."
+what = "A small flying spirit with a sword that flies through walls."
+there = "Dies on its own after a while."
+get = "Nothing."
+dangers = "Fast and hard to hit."
+
+[[entries]]
+id = "minecraft:ravager"
+hint = "A huge beast that comes in raids."
+what = "A large raid beast that tramples crops and breaks leaves."
+there = "Charges and roars, knocking you back. Stunned for a moment when you block its attack with a shield."
+get = "A saddle."
+dangers = "Very high damage and health."
+
+# ---------------------------------------------------------------- Ocean and dungeon monsters
+
+[[entries]]
+id = "minecraft:guardian"
+hint = "A spiky fish-like mob that guards ocean monuments."
+what = "A hostile mob that lives in and around ocean monuments."
+there = "Charges a laser beam and fires it at you. Its spikes hurt when you hit it."
+get = "Prismarine shards and crystals, raw cod."
+dangers = "Lasers hurt through water."
+related = "The Deep Ocean: Ocean Monument"
+
+[[entries]]
+id = "minecraft:elder_guardian"
+hint = "Three of them live in every ocean monument."
+what = "A large, grey guardian. Each ocean monument has three."
+there = "Gives every player nearby Mining Fatigue, again and again."
+get = "Wet sponges, prismarine, and rarely a tide armor trim."
+todo = "Defeat all three to stop the Mining Fatigue."
+related = "The Deep Ocean: Elder Guardian, Sponge"
+
+[[entries]]
+id = "minecraft:breeze"
+hint = "A wind mob. Only spawns from trial spawners in trial chambers."
+what = "A hostile wind spirit that jumps around and shoots wind charges."
+there = "Wind charges knock you and other mobs back. Arrows and tridents are deflected by it."
+get = "Breeze rods: wind charges, and together with a heavy core, the mace."
+todo = "Fight it in melee: projectiles don't hit it."
+dangers = "Knockback, sometimes off a ledge."
+related = "Monster Hunter: Breeze"
+
+[[entries]]
+id = "minecraft:creaking"
+hint = "Comes out of a creaking heart in a pale garden at night."
+what = "A hostile tree creature tied to a creaking heart."
+there = "Only moves when nobody is looking at it. Can't be killed while its heart exists: hitting it makes the heart grow resin. Disappears at sunrise."
+get = "Resin clumps, from the heart when you hit the creaking."
+todo = """1. Find its creaking heart in a pale oak trunk.
+2. Break the heart: the creaking falls apart."""
+dangers = "It sneaks up while you look away."
+
+[[entries]]
+id = "minecraft:warden"
+hint = "Called by sculk shriekers in the deep dark."
+what = "The strongest mob in the game. Blind, but it hears vibrations and smells you."
+there = "Follows sounds. Hits through armor, and fires a sonic boom through walls if it can't reach you. Digs back underground if it doesn't notice anything for a while."
+get = "A sculk catalyst."
+todo = "Avoid it. Distract it by throwing snowballs or arrows somewhere else."
+dangers = "Kills most players in two or three hits."
+related = "The Deep Dark: Defeat the Warden"
+
+# ---------------------------------------------------------------- Nether
+
+[[entries]]
+id = "minecraft:piglin"
+hint = "Lives in nether wastes, crimson forests and bastions."
+what = "A neutral pig-like Nether creature that loves gold."
+there = "Attacks players without golden armor. Trades items for gold ingots (bartering). Gets angry if you open a chest or mine gold near it. Turns into a zombified piglin in the Overworld."
+get = "Bartering: ender pearls, fire resistance potions, obsidian, crying obsidian, soul sand, string, leather and more."
+todo = """1. Wear one piece of golden armor.
+2. Throw gold ingots to piglins and see what they give back."""
+related = "The Nether: Bartering, Golden Armor"
+
+[[entries]]
+id = "minecraft:piglin_brute"
+hint = "Guards bastions."
+what = "An elite piglin with a golden axe."
+there = "Always hostile, even when you wear gold."
+get = "Its golden axe sometimes."
+dangers = "Very strong hits."
+related = "The Nether: Bastion"
+
+[[entries]]
+id = "minecraft:zombified_piglin"
+hint = "Walks in groups in nether wastes and crimson forests. Also appears near Nether portals."
+what = "An undead piglin with a golden sword. Neutral until you hit one."
+there = "Hitting one makes all nearby zombified piglins attack."
+get = "Rotten flesh, gold nuggets, and sometimes a golden sword or a gold ingot."
+dangers = "A whole group attacks if you hit one by accident."
+
+[[entries]]
+id = "minecraft:hoglin"
+hint = "Lives in crimson forests and bastion stables."
+what = "A large hostile Nether beast."
+there = "Charges and throws you into the air. Scared of warped fungi, portals and respawn anchors. Breeds with crimson fungi. Turns into a zoglin in the Overworld."
+get = "Raw porkchops and leather. A renewable food source in the Nether."
+todo = "Breed hoglins with crimson fungi for a Nether food farm."
+dangers = "Strong knockback."
+
+[[entries]]
+id = "minecraft:zoglin"
+hint = "A hoglin that turned undead in the Overworld or the End."
+what = "An undead hoglin that attacks everything."
+there = "Attacks all mobs except creepers and other zoglins. Can't be bred."
+get = "Rotten flesh."
+dangers = "Strong knockback."
+
+[[entries]]
+id = "minecraft:ghast"
+hint = "A huge white floating mob in the open areas of the Nether."
+what = "A large floating Nether mob that shoots exploding fireballs."
+there = "Cries and shoots fireballs from far away. You can hit a fireball back."
+get = "Ghast tears (regeneration potions, end crystals, dried ghasts), gunpowder."
+todo = "Hit its fireball back at it."
+dangers = "Fireballs destroy blocks and set things on fire."
+
+[[entries]]
+id = "minecraft:blaze"
+hint = "A fiery mob that comes from spawners in Nether fortresses."
+what = "A hostile fire spirit."
+there = "Floats and shoots three fireballs at a time. Snowballs hurt it."
+get = "Blaze rods: blaze powder for brewing and eyes of ender, brewing stands."
+todo = "Collect at least 7 blaze rods: brewing, and enough powder for eyes of ender."
+dangers = "Fireballs set you on fire: a fire resistance potion helps."
+related = "The Nether: Blaze Hunter"
+
+[[entries]]
+id = "minecraft:wither_skeleton"
+hint = "A tall black skeleton in Nether fortresses."
+what = "A hostile skeleton with a stone sword."
+there = "Its hits give you the Wither effect."
+get = "Coal, bones, and rarely a wither skeleton skull. 3 skulls summon the Wither."
+todo = "Hunt them with a Looting sword for skulls."
+dangers = "Wither drains your health."
+related = "Netherite and Bosses: Wither Skulls"
+
+[[entries]]
+id = "minecraft:magma_cube"
+hint = "A fiery cube in basalt deltas, nether wastes and fortresses."
+what = "The Nether's version of the slime."
+there = "Splits into smaller cubes when killed. Doesn't take fall damage."
+get = "Magma cream (fire resistance potions, magma blocks). Frogs eating small ones make froglights."
+dangers = "Large ones jump high and hit hard."
+
+# ---------------------------------------------------------------- End and bosses
+
+[[entries]]
+id = "minecraft:shulker"
+hint = "Hides in a purple shell on the walls of End cities."
+what = "A hostile mob that hides in a shell and shoots homing bullets."
+there = "Bullets give you Levitation. Teleports when hurt."
+get = "Shulker shells: 2 shells and a chest make a shulker box, which keeps its items when broken."
+todo = "Collect shells for shulker boxes."
+dangers = "Levitation, then fall damage. Bring slow falling or a water bucket."
+related = "The End: Shulker Box"
+
+[[entries]]
+id = "minecraft:ender_dragon"
+hint = "The boss of the End."
+what = "The boss of the End. It flies around the central island and is healed by End crystals."
+there = "Breathes acid, charges at you and lands on the portal in the middle."
+get = "A huge amount of experience, the dragon egg (first kill), access to the End gateways, and dragon's breath bottles."
+todo = """1. Destroy all End crystals (shoot the high ones, climb the caged ones).
+2. Hit the dragon when it lands on the portal.
+3. Collect dragon's breath in glass bottles for lingering potions."""
+related = "The End: The End, Free the End, Dragon's Breath"
+
+[[entries]]
+id = "minecraft:wither"
+hint = "Built from 4 soul sand and 3 wither skeleton skulls."
+what = "A three-headed boss that you build yourself."
+there = "Shoots exploding skulls and destroys blocks. At half health it gets armor that blocks arrows."
+get = "A nether star: crafts a beacon."
+todo = """1. Build it underground or in a safe arena.
+2. Fight with a strong sword, healing potions and milk against the wither effect."""
+dangers = "Destroys almost everything around it."
+related = "Netherite and Bosses: Summon the Wither, Defeat the Wither, Beacon"

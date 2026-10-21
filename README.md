@@ -17,6 +17,7 @@ Requires Java 25.
 - The tracker on the right shows your next main quest (and a recommended side quest, if there is one).
 - `J` opens the quest journal (change it under Options > Controls > Key Binds). Select a quest and press Track to pin it to the tracker; press again to unpin.
 - Settings: Mods (Mod Menu) > StoryQuest > Configure: show or hide the tracker, rounded or square tracker corners, journal dark mode. Saved in `config/storyquest.json`.
+- The journal's Discoveries tab collects structures, biomes, mobs and items you have found, with a written guide for each and facts (loot, drops, recipes, spawn biomes) read from the game data.
 - `/storyquest progress` lists your progress in chat. With cheats on, `/storyquest reset` and `/storyquest complete <quest>` help with testing.
 
 ## Releasing
@@ -26,3 +27,7 @@ Change `mod_version` in `gradle.properties`, update `.github/release-notes.md`, 
 ## Editing quests
 
 Quests are written in `quests/quests.toml`. After a change, run `python3 tools/convert_quests.py` (Python 3.11+) and commit the regenerated files under `src/main/resources/data/`. CI fails if they are out of date. In game, `/reload` picks up changed quest files and `/storyquest info` lists what was loaded.
+
+## Editing discoveries
+
+The written Discoveries entries are in `quests/discoveries/` (`structures.toml`, `biomes.toml`, `mobs.toml`, `items.toml`). After a change, run `python3 tools/convert_discoveries.py` and commit the regenerated files under `src/main/resources/data/storyquest/storyquest/discovery/`. The script checks field names and that every "related" quest exists. Loot, drops, recipes and spawn biomes are not written by hand: the mod reads them from the game data.

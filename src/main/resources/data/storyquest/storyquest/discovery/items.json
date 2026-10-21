@@ -1,0 +1,373 @@
+{
+  "category": "item",
+  "entries": [
+    {
+      "id": "minecraft:coal",
+      "what": "Fuel for furnaces (one coal smelts 8 items) and the base of torches.",
+      "where": "Coal ore is common in stone everywhere above the deep caves, often visible in cliffs.",
+      "todo": "Turn coal and sticks into torches right away: light keeps monsters away."
+    },
+    {
+      "id": "minecraft:iron_ingot",
+      "what": "The most useful metal: tools, armor, buckets, shields, rails, hoppers, anvils, iron golems and much more.",
+      "where": "Smelt raw iron from iron ore, found in stone and in mountains. Iron golems drop it too.",
+      "todo": "Get 3 for an iron pickaxe first: it can mine diamonds.",
+      "related": "Getting Started II: The Iron Age: Iron Hunt, Smelting, Iron Pickaxe"
+    },
+    {
+      "id": "minecraft:copper_ingot",
+      "what": "Copper tools and armor (between stone and iron), lightning rods, copper chests, copper golems, copper bulbs, spyglasses and brushes. Copper blocks turn green over time unless waxed.",
+      "where": "Smelt raw copper from copper ore. Very common in dripstone caves.",
+      "todo": "Make a brush (feather, copper ingot, stick) for archaeology, and a spyglass with amethyst.",
+      "related": "The Copper Age: Copper Ore, Copper Tools"
+    },
+    {
+      "id": "minecraft:gold_ingot",
+      "what": "Golden armor (keeps piglins calm), golden apples, golden carrots, clocks, powered rails, and currency for piglin bartering.",
+      "where": "Gold ore deep underground, much more in badlands. Nether gold ore and gold nuggets in the Nether. Lots in bastion remnants.",
+      "todo": "Wear one piece of golden armor in the Nether.",
+      "related": "The Nether: Golden Armor, Bartering"
+    },
+    {
+      "id": "minecraft:diamond",
+      "what": "The best tools and armor before netherite. Also the enchanting table and jukebox.",
+      "where": "Diamond ore deep underground, most common near the very bottom (deepslate level). Mine it with an iron pickaxe or better. Also in many structure chests.",
+      "todo": "1. Mine deep: strip mining in the deepslate layer finds the most.\n2. Make a diamond pickaxe first, it's needed for obsidian and ancient debris.\n3. Save 2 diamonds for an enchanting table.",
+      "related": "Getting Started II: The Iron Age: Diamonds!, Diamond Pickaxe"
+    },
+    {
+      "id": "minecraft:emerald",
+      "what": "The villager currency. Every trade uses emeralds.",
+      "where": "Emerald ore inside mountains only. Mostly you earn emeralds by selling things to villagers.",
+      "todo": "Sell crops, paper, sticks or coal to villagers to collect emeralds fast.",
+      "related": "Villages and Trading: First Trade, Emerald Stash"
+    },
+    {
+      "id": "minecraft:redstone",
+      "what": "The wire of Minecraft: carries power for doors, lamps, pistons, farms and machines. Also compasses, clocks and potion upgrades.",
+      "where": "Redstone ore deep underground. Witches drop it, and villagers sell it.",
+      "todo": "Start with a lever and a redstone lamp.",
+      "related": "Redstone: Redstone Dust, Lamp and Lever"
+    },
+    {
+      "id": "minecraft:lapis_lazuli",
+      "what": "Needed for every enchantment at the enchanting table, and blue dye.",
+      "where": "Lapis ore deep underground.",
+      "todo": "Keep a stack next to your enchanting table.",
+      "related": "Enchanting: First Enchantment"
+    },
+    {
+      "id": "minecraft:amethyst_shard",
+      "what": "Spyglasses, tinted glass, calibrated sculk sensors, and duplicating allays.",
+      "where": "Amethyst geodes underground: a ball of smooth basalt and calcite with purple crystals inside. Mine fully grown clusters.",
+      "todo": "Don't break the budding amethyst blocks: they can't be picked up and keep growing new crystals.",
+      "related": "Underground Wonders: Amethyst Geode"
+    },
+    {
+      "id": "minecraft:obsidian",
+      "what": "Nether portals, enchanting tables, ender chests and beacons. Explosions can't break it.",
+      "where": "Forms where water touches a lava source. Mine it with a diamond pickaxe.",
+      "todo": "Pour water on a lava pool and mine the obsidian: 10 blocks make a portal frame (14 with corners).",
+      "related": "The Nether: Obsidian"
+    },
+    {
+      "id": "minecraft:ancient_debris",
+      "hint": "Very rare, deep in the Nether, low down near the lava oceans. Explosions don't destroy it.",
+      "what": "The only source of netherite. Smelt it into netherite scrap.",
+      "where": "Deep in the Nether, low down. Hidden in netherrack, almost never visible from outside. Beds and TNT clear netherrack fast without destroying debris.",
+      "todo": "1. Mine with a diamond pickaxe or better.\n2. Smelt it into netherite scrap. 4 scrap + 4 gold = 1 netherite ingot.",
+      "dangers": "Lava is everywhere at that height. Beds explode in the Nether, keep your distance when using them.",
+      "related": "Netherite and Bosses: Ancient Debris"
+    },
+    {
+      "id": "minecraft:netherite_ingot",
+      "what": "Upgrades diamond gear to netherite at a smithing table: stronger, longer-lasting, and it doesn't burn in lava.",
+      "where": "Craft from 4 netherite scrap and 4 gold ingots.",
+      "todo": "Upgrade your diamond sword or pickaxe first, with a netherite upgrade template at a smithing table.",
+      "related": "Netherite and Bosses: Netherite Ingot, Netherite Tool"
+    },
+    {
+      "id": "minecraft:netherite_upgrade_smithing_template",
+      "hint": "Found in bastion remnants in the Nether.",
+      "what": "Needed for every netherite upgrade: diamond item + template + netherite ingot at a smithing table. Used up each time.",
+      "where": "Chests in bastion remnants. Copy one with 7 diamonds and a block of netherrack.",
+      "todo": "Copy your template before using it, so you never run out.",
+      "related": "Netherite and Bosses: Upgrade Template"
+    },
+    {
+      "id": "minecraft:echo_shard",
+      "hint": "Only in chests of ancient cities in the deep dark.",
+      "what": "Crafts the recovery compass, which points to where you last died.",
+      "where": "Only in ancient city chests.",
+      "todo": "Collect 8 for a recovery compass.",
+      "related": "The Deep Dark: Echo Shards, Recovery Compass"
+    },
+    {
+      "id": "minecraft:sulfur",
+      "what": "A building block with its own block set, and potent sulfur (9 sulfur) for geysers.",
+      "where": "Sulfur caves, and around sulfur springs on the surface.",
+      "todo": "Craft potent sulfur and put it on a magma block under water to make a geyser.",
+      "related": "Underground Wonders: Sulfur Caves"
+    },
+    {
+      "id": "minecraft:potent_sulfur",
+      "what": "The heart of a geyser. Under water on a magma block, it shoots a water jet that launches you up. Without magma, it makes noxious gas that gives Nausea.",
+      "where": "Craft from 9 sulfur. Also found at the bottom of sulfur springs.",
+      "todo": "Build a geyser: magma block, potent sulfur on top, and 1 to 4 blocks of water above. More water launches you higher."
+    },
+    {
+      "id": "minecraft:cinnabar",
+      "what": "A deep red building stone with its own block set (stairs, slabs, walls, bricks, polished and chiseled).",
+      "where": "Sulfur caves and the rims of sulfur springs.",
+      "todo": "Use the stonecutter to turn it into all its variants.",
+      "related": "Underground Wonders: Cinnabar"
+    },
+    {
+      "id": "minecraft:ender_pearl",
+      "what": "Throw it to teleport. Crafts eyes of ender, ender chests and end crystals.",
+      "where": "Endermen drop them. Piglins barter them, and cleric villagers sell them.",
+      "todo": "Collect at least 12: eyes of ender lead you to a stronghold and fill its portal.",
+      "related": "The End: Eyes of Ender"
+    },
+    {
+      "id": "minecraft:ender_eye",
+      "what": "Thrown, it flies toward the nearest stronghold. 12 of them, placed in the portal frames, open the End portal.",
+      "where": "Craft from an ender pearl and blaze powder.",
+      "todo": "Throw one, follow it, and pick it up again when it falls. It sometimes breaks.",
+      "related": "The End: Eyes of Ender, Stronghold"
+    },
+    {
+      "id": "minecraft:blaze_rod",
+      "what": "Blaze powder (brewing fuel, eyes of ender) and brewing stands.",
+      "where": "Blazes in Nether fortresses drop them.",
+      "todo": "Get at least 7: one for a brewing stand, the rest for powder.",
+      "related": "The Nether: Blaze Hunter, Brewing Stand"
+    },
+    {
+      "id": "minecraft:nether_wart",
+      "what": "The base of almost every potion: water bottle + nether wart = awkward potion.",
+      "where": "Grows on soul sand in Nether fortresses and bastions. Plant it on soul sand at home.",
+      "todo": "Take some home and farm it on soul sand.",
+      "related": "The Nether: Nether Wart"
+    },
+    {
+      "id": "minecraft:slime_ball",
+      "what": "Sticky pistons, slime blocks, magma cream and frog breeding.",
+      "where": "Small slimes in swamps and slime chunks. Baby pandas sometimes sneeze one out. Wandering traders sell them.",
+      "todo": "Use them for sticky pistons: a piston with a slime ball on top grabs blocks back."
+    },
+    {
+      "id": "minecraft:breeze_rod",
+      "hint": "Breezes in trial chambers drop it.",
+      "what": "Crafts wind charges, and together with a heavy core, the mace.",
+      "where": "Only from breezes, which only come from trial spawners.",
+      "todo": "Keep one for a mace.",
+      "related": "Monster Hunter: Breeze"
+    },
+    {
+      "id": "minecraft:wind_charge",
+      "what": "A throwable burst of wind that knocks back mobs and you. Throw it at your feet to jump high, and it cancels fall damage from your jump.",
+      "where": "Craft from a breeze rod (makes 4), or find them in trial chamber vaults.",
+      "todo": "Throw one at the ground and jump: a wind charge jump goes much higher."
+    },
+    {
+      "id": "minecraft:shulker_shell",
+      "hint": "Shulkers in End cities drop it.",
+      "what": "2 shells and a chest make a shulker box: a portable chest that keeps its items when you break it.",
+      "where": "Shulkers on End city walls.",
+      "todo": "Make shulker boxes for big trips and moving storage.",
+      "related": "The End: Shulker Box"
+    },
+    {
+      "id": "minecraft:phantom_membrane",
+      "what": "Repairs elytra at an anvil and brews Potions of Slow Falling.",
+      "where": "Phantoms drop it. Cats sometimes bring one as a morning gift.",
+      "todo": "Keep a few for elytra repairs."
+    },
+    {
+      "id": "minecraft:armadillo_scute",
+      "what": "6 of them make wolf armor. They also repair it.",
+      "where": "Brush an armadillo, or wait until it sheds one.",
+      "todo": "Make wolf armor for your dog."
+    },
+    {
+      "id": "minecraft:turtle_scute",
+      "what": "5 make a turtle shell helmet (water breathing). Also brews Potions of the Turtle Master.",
+      "where": "Baby turtles drop one when they grow up.",
+      "todo": "Breed turtles on the beach with seagrass.",
+      "related": "The Deep Ocean: Turtle Shell"
+    },
+    {
+      "id": "minecraft:nautilus_shell",
+      "what": "8 shells around a Heart of the Sea make a conduit.",
+      "where": "Drowned sometimes hold one, fishing finds them, nautiluses drop them, and wandering traders sell them.",
+      "todo": "Collect 8 for a conduit.",
+      "related": "The Deep Ocean: Nautilus Shells, Conduit"
+    },
+    {
+      "id": "minecraft:honeycomb",
+      "what": "Waxes copper blocks so they stop turning green. Crafts beehives and candles.",
+      "where": "Shear a full bee nest or beehive (put a campfire under it first).",
+      "todo": "Wax your copper builds and copper golems.",
+      "related": "Farms: Candles · The Copper Age: Waxing"
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "what": "Grows crops and saplings instantly, and grows flowers and grass. Also white dye.",
+      "where": "Craft from bones (3 each) or bone blocks, or from a full composter.",
+      "todo": "Put extra seeds and plants into a composter for free bone meal.",
+      "related": "Farms: Bone Meal"
+    },
+    {
+      "id": "minecraft:heart_of_the_sea",
+      "hint": "Always in buried treasure chests. Buried treasure maps come from shipwrecks and ocean ruins.",
+      "what": "Crafts the conduit with 8 nautilus shells. A conduit gives water breathing, night vision and faster mining underwater, and attacks nearby monsters.",
+      "where": "Only in buried treasure.",
+      "related": "The Deep Ocean: Buried Treasure, Conduit"
+    },
+    {
+      "id": "minecraft:trident",
+      "hint": "Drowned holding a trident sometimes drop it.",
+      "what": "A melee and throwing weapon. With Loyalty it returns, with Riptide it launches you through rain and water, with Channeling it calls lightning.",
+      "where": "Only from drowned that carry one, and rarely from trial chamber vaults.",
+      "related": "The Deep Ocean: Trident"
+    },
+    {
+      "id": "minecraft:mace",
+      "what": "A heavy weapon: the further you fall before hitting, the more damage it deals. A hit also stops your fall damage.",
+      "where": "Craft from a heavy core and a breeze rod.",
+      "todo": "Jump with a wind charge, then hit a mob on the way down."
+    },
+    {
+      "id": "minecraft:heavy_core",
+      "hint": "A rare reward from ominous vaults in trial chambers.",
+      "what": "Together with a breeze rod, it crafts the mace.",
+      "where": "Only from ominous vaults, and only rarely.",
+      "related": "Explorer: Vault"
+    },
+    {
+      "id": "minecraft:trial_key",
+      "what": "Opens a vault in trial chambers once per player.",
+      "where": "Dropped by a trial spawner when you beat its wave.",
+      "related": "Explorer: Trial Chambers, Vault"
+    },
+    {
+      "id": "minecraft:ominous_trial_key",
+      "what": "Opens an ominous vault, with the best trial chamber rewards.",
+      "where": "Dropped by ominous trial spawners: enter trial chambers with Trial Omen (drink an ominous bottle).",
+      "related": "Explorer: Vault"
+    },
+    {
+      "id": "minecraft:ominous_bottle",
+      "what": "Drinking it gives Bad Omen. Bad Omen turns into Raid Omen in a village (a raid starts) or Trial Omen in trial chambers (ominous spawners).",
+      "where": "Pillager captains drop it. Also in trial chamber vaults.",
+      "dangers": "Don't drink it by accident: milk removes Bad Omen.",
+      "related": "Villages and Trading: Ominous Bottle, Hero of the Village"
+    },
+    {
+      "id": "minecraft:totem_of_undying",
+      "hint": "Evokers drop it: woodland mansions and raids.",
+      "what": "Held in your hand or offhand, it saves you from death once and gives you regeneration, absorption and fire resistance.",
+      "where": "Evokers always drop one.",
+      "todo": "Keep one in your offhand on dangerous trips.",
+      "related": "Netherite and Bosses: Totem of Undying"
+    },
+    {
+      "id": "minecraft:elytra",
+      "hint": "Hangs in an item frame on End ships, next to some End cities.",
+      "what": "Wings that let you glide. With firework rockets you can fly.",
+      "where": "Only on End ships, in the outer End islands.",
+      "todo": "1. Jump off something high and press jump again to open the wings.\n2. Use firework rockets to gain speed and height.\n3. Repair with phantom membranes or Mending.",
+      "related": "The End: Elytra"
+    },
+    {
+      "id": "minecraft:nether_star",
+      "hint": "The Wither drops it.",
+      "what": "Crafts the beacon, which gives powerful effects to everyone nearby.",
+      "where": "Only from the Wither.",
+      "todo": "Build a beacon on a pyramid of iron, gold, emerald, diamond or netherite blocks.",
+      "related": "Netherite and Bosses: Defeat the Wither, Beacon"
+    },
+    {
+      "id": "minecraft:dragon_breath",
+      "hint": "Collected with glass bottles from the Ender Dragon's breath attack.",
+      "what": "Turns splash potions into lingering potions, which leave a cloud on the ground.",
+      "where": "Use a glass bottle on the dragon's purple breath cloud.",
+      "related": "The End: Dragon's Breath"
+    },
+    {
+      "id": "minecraft:enchanted_golden_apple",
+      "hint": "Only in chests: dungeons, mineshafts, desert temples, ancient cities, woodland mansions, bastions, ruined portals, and ominous vaults.",
+      "what": "The strongest food: Regeneration, Absorption, Resistance and Fire Resistance for a long time. Can't be crafted.",
+      "where": "Only in structure chests and ominous vaults."
+    },
+    {
+      "id": "minecraft:golden_apple",
+      "what": "Regeneration and Absorption. Also cures zombie villagers together with a splash potion of weakness.",
+      "where": "Craft from an apple and 8 gold ingots, or find them in chests.",
+      "related": "Villages and Trading: Zombie Doctor"
+    },
+    {
+      "id": "minecraft:sniffer_egg",
+      "hint": "Brushed out of suspicious sand in warm ocean ruins.",
+      "what": "Hatches into a sniffer. Hatches faster when placed on moss.",
+      "where": "Suspicious sand in warm ocean ruins.",
+      "related": "Explorer: Archaeology"
+    },
+    {
+      "id": "minecraft:brush",
+      "what": "Brushes suspicious sand and gravel for archaeology loot, and armadillos for scutes.",
+      "where": "Craft from a feather, a copper ingot and a stick.",
+      "todo": "Hold right click on suspicious sand or gravel.",
+      "related": "Explorer: Archaeology"
+    },
+    {
+      "id": "minecraft:spyglass",
+      "what": "Zooms in to see far away.",
+      "where": "Craft from 2 copper ingots and an amethyst shard.",
+      "related": "Explorer: Spyglass"
+    },
+    {
+      "id": "minecraft:recovery_compass",
+      "what": "Points to the place where you last died, so you can get your items back.",
+      "where": "Craft from 8 echo shards and a compass.",
+      "related": "The Deep Dark: Recovery Compass"
+    },
+    {
+      "id": "minecraft:name_tag",
+      "what": "Names a mob at an anvil first. Named mobs never despawn.",
+      "where": "Chests in mineshafts and other structures, fishing, and wandering traders.",
+      "todo": "Name your pets and important villagers."
+    },
+    {
+      "id": "minecraft:saddle",
+      "what": "Lets you ride horses, donkeys, mules, pigs, striders, camels and nautiluses.",
+      "where": "Craft from leather and an iron ingot, or find one in chests. Ravagers drop one.",
+      "related": "Mounts and Riders: Saddle"
+    },
+    {
+      "id": "minecraft:lead",
+      "what": "Leads animals behind you and ties them to fences.",
+      "where": "Craft from 5 string (makes 2), or find them in chests.",
+      "related": "Farming and Animals: Lead"
+    },
+    {
+      "id": "minecraft:white_harness",
+      "what": "Put it on a happy ghast to ride it. Comes in all 16 colors.",
+      "where": "Craft from leather, glass and wool.",
+      "related": "Mounts and Riders: Happy Ghast"
+    },
+    {
+      "id": "minecraft:dried_ghast",
+      "what": "Place it in water and it slowly turns into a ghastling, which grows into a happy ghast.",
+      "where": "Craft from ghast tears and soul sand.",
+      "related": "Mounts and Riders: Happy Ghast"
+    },
+    {
+      "id": "minecraft:iron_spear",
+      "what": "A long-reach weapon. A quick press jabs and hits several mobs; holding it charges, and the damage depends on your speed. Can knock riders off their mounts.",
+      "where": "Craft from iron and sticks. Every material has its own spear, from wood to netherite.",
+      "related": "Monster Hunter: Spear"
+    }
+  ]
+}

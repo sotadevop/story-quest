@@ -40,11 +40,13 @@ def check_related(text: str, names: dict[str, set[str]]) -> list[str]:
     """'Line: Quest, Quest · Line' -> problems with names that don't exist."""
     problems = []
     for part in text.split("·"):
-        line, _, quests = part.partition(":")
-        line = line.strip()
-        if line not in names:
-            problems.append(f"unknown questline '{line}'")
+        part = part.strip()
+        # Line titles can contain ':' themselves ("Getting Started I: The First Day").
+        line = max((t for t in names if part == t or part.startswith(t + ":")), key=len, default=None)
+        if line is None:
+            problems.append(f"unknown questline in '{part}'")
             continue
+        quests = part[len(line) + 1:]
         for quest in filter(None, (q.strip() for q in quests.split(","))):
             if quest not in names[line]:
                 problems.append(f"no quest '{quest}' in '{line}'")

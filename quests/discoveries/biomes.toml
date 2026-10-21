@@ -285,7 +285,7 @@ hint = "Dry grassland with flat-topped acacia trees."
 what = "Warm, dry grassland with umbrella-shaped acacia trees. It never rains here."
 where = "In hot areas, between deserts and jungles."
 get = "Acacia wood (orange planks), horses, donkeys, armadillos (armadillo scutes for wolf armor), and savanna villages."
-todo = """1. Brush an armadillo for scutes, or wait until it sheds them. 5 scutes make wolf armor.
+todo = """1. Brush an armadillo for scutes, or wait until it sheds them. 6 scutes make wolf armor.
 2. Tame horses here, there are many."""
 
 [[entries]]

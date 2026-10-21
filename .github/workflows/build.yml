@@ -26,6 +26,9 @@ jobs:
       - name: Check generated quest files are up to date
         run: python3 tools/convert_quests.py --check
 
+      - name: Check generated discovery files are up to date
+        run: python3 tools/convert_discoveries.py --check
+
       - name: Set up JDK
         uses: actions/setup-java@v5
         with:
@@ -70,7 +73,13 @@ jobs:
                    assets/storyquest/lang/en_us.json \
                    data/storyquest/storyquest/questline/start.json \
                    data/storyquest/tags/item/torches.json \
-                   data/storyquest/advancement/event/c1_sleep.json; do
+                   data/storyquest/advancement/event/c1_sleep.json \
+                   io/github/sotadevop/storyquest/discovery/DiscoveryLoader.class \
+                   io/github/sotadevop/storyquest/client/DiscoveriesScreen.class \
+                   data/storyquest/storyquest/discovery/structures.json \
+                   data/storyquest/storyquest/discovery/biomes.json \
+                   data/storyquest/storyquest/discovery/mobs.json \
+                   data/storyquest/storyquest/discovery/items.json; do
             grep -qx "$f" contents.txt || { echo "::error title=Jar check::missing $f"; exit 1; }
           done
           echo "$(wc -l < contents.txt) entries, all required files present"

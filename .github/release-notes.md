@@ -1,7 +1,17 @@
-StoryQuest 1.1.0 for Minecraft 26.3 (Fabric).
+StoryQuest 1.2.0 for Minecraft 26.3 (Fabric).
 
-## New
-- **Farms** questline: tree farm, sugar cane farm, a full bee farm (breeding, beehive, honey), villager breeding and jobs, a skeleton spawner experience farm
+## New: Discoveries
+A second tab in the journal (`J`, then "Discoveries"): a collection of everything you have found.
+- **Structures** (22), **Biomes** (66), **Mobs** (88) and **Items** (every obtainable item)
+- Unlocks when you enter a structure or biome, see a mob within 8 blocks or kill it, or have an item in your inventory. Structures, biomes and mobs show a "New discovery!" popup
+- Every structure, biome and mob has a written entry: what it is, where to find it, what's there, what you can get, what to do, dangers and related quests
+- Facts are read from the game data, so they always match your version: loot per structure, mobs and structures per biome, mob drops and spawn biomes, item recipes, sources (loot, drops, trades) and what an item is used for
+- Locked entries show "???" and a hint; locked items show where they come from
+- Search (finds unlocked entries), and click an item icon to jump to its entry
+- Creative and spectator mode unlock nothing
+
+## New since 1.0.0 (1.1.0 was not released separately)
+- **Farms** questline: tree farm, sugar cane farm, a full bee farm, villager breeding and jobs, a skeleton spawner experience farm
 - **Automation** questline (after the Redstone quest "Hopper"): automatic furnace, automatic pumpkin farm, iron farm
 - Settings (Mod Menu > StoryQuest > Configure): hide the quest tracker, rounded or square tracker corners
 
@@ -14,4 +24,4 @@ StoryQuest 1.1.0 for Minecraft 26.3 (Fabric).
 - Minecraft 26.3, Fabric Loader 0.19.5 or newer, Fabric API
 - Optional: Mod Menu, for the settings screen
 - Multiplayer: the server and every player need the mod
-- Progress from 1.0.0 is kept
+- Progress from 1.0.0 is kept; discoveries start empty
