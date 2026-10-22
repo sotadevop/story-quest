@@ -17,7 +17,8 @@ Requires Java 25.
 - The tracker on the right shows your next main quest (and a recommended side quest, if there is one).
 - `J` opens the quest journal (change it under Options > Controls > Key Binds). Select a quest and press Track to pin it to the tracker; press again to unpin.
 - Settings: Mods (Mod Menu) > StoryQuest > Configure: show or hide the tracker, rounded or square tracker corners, journal dark mode. Saved in `config/storyquest.json`.
-- The journal's Discoveries tab collects structures, biomes, mobs and items you have found, with a written guide for each and facts (loot, drops, recipes, spawn biomes) read from the game data.
+- The journal's Discoveries tab collects structures, biomes, underground features, mobs and items you have found, with a written guide for each and facts (loot sorted by chance, drops, recipes, spawn biomes, where blocks generate) read from the game data.
+- The Quests tab has a search box that finds quests in every questline.
 - `/storyquest progress` lists your progress in chat. With cheats on, `/storyquest reset` and `/storyquest complete <quest>` help with testing.
 
 ## Releasing
@@ -30,4 +31,4 @@ Quests are written in `quests/quests.toml`. After a change, run `python3 tools/c
 
 ## Editing discoveries
 
-The written Discoveries entries are in `quests/discoveries/` (`structures.toml`, `biomes.toml`, `mobs.toml`, `items.toml`). After a change, run `python3 tools/convert_discoveries.py` and commit the regenerated files under `src/main/resources/data/storyquest/storyquest/discovery/`. The script checks field names and that every "related" quest exists. Loot, drops, recipes and spawn biomes are not written by hand: the mod reads them from the game data.
+The written Discoveries entries are in `quests/discoveries/` (`structures.toml`, `underground.toml`, `biomes.toml`, `mobs.toml`, `items.toml`). After a change, run `python3 tools/convert_discoveries.py` and commit the regenerated files under `src/main/resources/data/storyquest/storyquest/discovery/`. The script checks field names and that every "related" quest exists. Loot, drops, recipes and spawn biomes are not written by hand: the mod reads them from the game data.
