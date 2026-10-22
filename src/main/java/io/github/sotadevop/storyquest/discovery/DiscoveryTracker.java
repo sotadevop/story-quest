@@ -176,7 +176,7 @@ public final class DiscoveryTracker {
 
 	private static void addMob(Map<String, Found> found, EntityType<?> type) {
 		found.put(Category.MOB.key(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString()),
-			new Found(type.getDescription(), Catalog.mobIcon(type)));
+			new Found(Component.translatable(type.getDescriptionId()), Catalog.mobIcon(type)));
 	}
 
 	public static Component biomeName(Identifier id) {

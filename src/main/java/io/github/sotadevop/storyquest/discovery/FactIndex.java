@@ -503,7 +503,7 @@ public final class FactIndex {
 			case "blocks" -> BuiltInRegistries.BLOCK.getOptional(Identifier.fromNamespaceAndPath(id.getNamespace(), rest))
 				.map(block -> Component.literal("Mined from: ").append(Component.translatable(((Block) block).getDescriptionId())));
 			case "entities" -> BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.fromNamespaceAndPath(id.getNamespace(), parts[1]))
-				.map(type -> Component.literal("Dropped by: ").append(((EntityType<?>) type).getDescription()));
+				.map(type -> Component.literal("Dropped by: ").append(Component.translatable(((EntityType<?>) type).getDescriptionId())));
 			case "chests" -> Optional.of(Component.literal(rest.startsWith("trial_chambers/reward_ominous") ? "Ominous vault (trial chambers)"
 				: rest.startsWith("trial_chambers/reward") ? "Vault (trial chambers)" : "Chest: " + pretty(rest)));
 			case "archaeology" -> Optional.of(Component.literal("Brushing suspicious blocks: " + pretty(rest)));

@@ -106,8 +106,8 @@ public final class ClientDiscoveries {
 			}
 			case MOB -> {
 				for (EntityType<?> type : Catalog.mobs()) {
-					out.add(new ListEntry(Category.MOB.key(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString()),
-						type.getDescription(), Catalog.mobIcon(type)));
+					Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+					out.add(new ListEntry(Category.MOB.key(id.toString()), mobName(type, id), Catalog.mobIcon(type)));
 				}
 			}
 			case ITEM -> {
@@ -121,6 +121,25 @@ public final class ClientDiscoveries {
 			out.sort(Comparator.comparing(e -> e.name().getString()));
 		}
 		return List.copyOf(out);
+	}
+
+	/**
+	 * A mob's name as plain text, made once. Uses a new component instead of the type's shared
+	 * description object, and falls back to the id ("Brown Bear" from minecraft:brown_bear) if the
+	 * translation comes back empty, so a discovered mob always shows a name.
+	 */
+	private static Component mobName(EntityType<?> type, Identifier id) {
+		String name = Component.translatable(type.getDescriptionId()).getString();
+		if (name.isBlank()) {
+			StringBuilder out = new StringBuilder();
+			for (String word : id.getPath().split("_")) {
+				if (!word.isEmpty()) {
+					out.append(out.isEmpty() ? "" : " ").append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
+				}
+			}
+			name = out.toString();
+		}
+		return Component.literal(name);
 	}
 
 	public static int total(Category category) {

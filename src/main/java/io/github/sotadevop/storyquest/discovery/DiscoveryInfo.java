@@ -117,7 +117,7 @@ public final class DiscoveryInfo {
 		List<EntityType<?>> shown = mobs.stream().filter(Catalog::isDiscoverableMob).toList();
 		if (!shown.isEmpty()) {
 			List<Icon> icons = shown.stream().map(t -> new Icon(Catalog.mobIcon(t), 1)).toList();
-			sections.add(new Section("Mobs living here", join(shown.stream().map(EntityType::getDescription).toList()),
+			sections.add(new Section("Mobs living here", join(shown.stream().map(t -> (Component) Component.translatable(t.getDescriptionId())).toList()),
 				List.of(new Row(icons, Component.empty())), false));
 		}
 		Set<String> structures = facts.biomeStructures.getOrDefault(biome, Set.of());
