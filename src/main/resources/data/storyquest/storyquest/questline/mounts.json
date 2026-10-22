@@ -63,7 +63,7 @@
       "title": "Nautilus",
       "icon": "minecraft:nautilus_shell",
       "short": "Ride a nautilus.",
-      "text": "Nautiluses swim in oceans. Tame one and it becomes an underwater mount that can dash. While riding, you get Breath of the Nautilus, which pauses your oxygen use.\n\nNautilus armor exists in copper, gold, iron, diamond and netherite.",
+      "text": "Nautiluses swim in oceans at mid depth. Tame one by feeding it pufferfish (catch them in warm and lukewarm oceans or by fishing), then saddle it. It becomes an underwater mount that dashes when you press jump. While riding, you get Breath of the Nautilus, which pauses your oxygen use.\n\nNautilus armor exists in copper, gold, iron, diamond and netherite.",
       "requires": [
         "ride_saddle"
       ],

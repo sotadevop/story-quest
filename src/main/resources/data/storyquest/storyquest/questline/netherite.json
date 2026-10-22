@@ -86,7 +86,7 @@
       "title": "Wither Skulls",
       "icon": "minecraft:wither_skeleton_skull",
       "short": "Collect 3 wither skeleton skulls.",
-      "text": "Wither skeletons in Nether fortresses sometimes drop their skull (rare). Looting on your sword helps a lot.\n\nTheir hits cause the wither effect. A smite sword deals extra damage to them.",
+      "text": "Wither skeletons in Nether fortresses sometimes drop their skull: about 1 in 40 kills without Looting. Looting on your sword raises the chance, so expect to fight many of them.\n\nTheir hits cause the wither effect. A smite sword deals extra damage to them.",
       "requires": [
         "nite_tool"
       ],

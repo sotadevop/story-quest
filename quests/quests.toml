@@ -989,8 +989,8 @@ short = "Cure a zombie villager."
 icon = "minecraft:golden_apple"
 advancement = "minecraft:story/cure_zombie_villager"
 long = """Zombie villagers are zombies with villager faces. To cure one:
-1. Throw a splash potion of Weakness at it (or hit it with a tipped arrow of Weakness).
-2. Right click it with a golden apple.
+1. Throw a splash potion of Weakness at it. Brew it from a water bottle and a fermented spider eye (no nether wart needed), then add gunpowder to make it splash. A tipped arrow of Weakness (parched drop them) works too, and igloo basements have a ready-made splash potion.
+2. Right click it with a golden apple (an apple surrounded by 8 gold ingots).
 3. Keep it out of sunlight for a few minutes until it turns back.
 
 A cured villager gives you huge permanent discounts."""
@@ -1198,6 +1198,7 @@ short = "Collect 8 nautilus shells."
 icon = "minecraft:nautilus_shell"
 items = [{ item = "minecraft:nautilus_shell", count = 8 }]
 long = """Nautilus shells come from:
+- nautiluses (shelled sea creatures in all oceans) when killed - though taming one is worth more
 - fishing (as treasure)
 - drowned that hold a shell in their offhand
 - wandering traders
@@ -1290,7 +1291,7 @@ title = "Trident"
 short = "Get a trident."
 icon = "minecraft:trident"
 items = [{ item = "minecraft:trident", count = 1 }]
-long = """Tridents can't be crafted. Only drowned that already hold a trident can drop one, and only sometimes.
+long = """Tridents can't be crafted. Drowned that already hold a trident sometimes drop it, and very rarely a trial chambers vault gives one.
 
 A trident can be thrown or used in melee. Enchanted with Loyalty it returns to you, with Riptide it launches you through water and rain."""
 
@@ -1582,7 +1583,7 @@ title = "Wither Skulls"
 short = "Collect 3 wither skeleton skulls."
 icon = "minecraft:wither_skeleton_skull"
 items = [{ item = "minecraft:wither_skeleton_skull", count = 3 }]
-long = """Wither skeletons in Nether fortresses sometimes drop their skull (rare). Looting on your sword helps a lot.
+long = """Wither skeletons in Nether fortresses sometimes drop their skull: about 1 in 40 kills without Looting. Looting on your sword raises the chance, so expect to fight many of them.
 
 Their hits cause the wither effect. A smite sword deals extra damage to them."""
 
@@ -2019,7 +2020,7 @@ title = "Nautilus"
 short = "Ride a nautilus."
 icon = "minecraft:nautilus_shell"
 riding = "minecraft:nautilus"
-long = """Nautiluses swim in oceans. Tame one and it becomes an underwater mount that can dash. While riding, you get Breath of the Nautilus, which pauses your oxygen use.
+long = """Nautiluses swim in oceans at mid depth. Tame one by feeding it pufferfish (catch them in warm and lukewarm oceans or by fishing), then saddle it. It becomes an underwater mount that dashes when you press jump. While riding, you get Breath of the Nautilus, which pauses your oxygen use.
 
 Nautilus armor exists in copper, gold, iron, diamond and netherite."""
 
@@ -2275,7 +2276,7 @@ icon = "minecraft:sulfur_cube_bucket"
 items = [{ item = "minecraft:sulfur_cube_bucket", count = 1 }]
 long = """Sulfur cubes are passive, slime-like mobs in sulfur caves. They absorb blocks, and the absorbed block changes how they move. When defeated, they split into smaller cubes.
 
-Use a bucket on a small sulfur cube to carry it with you."""
+Use an empty bucket on a large sulfur cube to carry it with you (small ones can't be caught; they grow up after a while, faster if you feed them slime balls)."""
 
 [[quests]]
 id = "ug_cinnabar"

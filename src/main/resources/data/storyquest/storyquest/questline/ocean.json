@@ -67,7 +67,7 @@
       "title": "Nautilus Shells",
       "icon": "minecraft:nautilus_shell",
       "short": "Collect 8 nautilus shells.",
-      "text": "Nautilus shells come from:\n- fishing (as treasure)\n- drowned that hold a shell in their offhand\n- wandering traders\n\nA conduit needs 8 shells around the Heart of the Sea.",
+      "text": "Nautilus shells come from:\n- nautiluses (shelled sea creatures in all oceans) when killed - though taming one is worth more\n- fishing (as treasure)\n- drowned that hold a shell in their offhand\n- wandering traders\n\nA conduit needs 8 shells around the Heart of the Sea.",
       "requires": [
         "ocean_heart"
       ],
@@ -187,7 +187,7 @@
       "title": "Trident",
       "icon": "minecraft:trident",
       "short": "Get a trident.",
-      "text": "Tridents can't be crafted. Only drowned that already hold a trident can drop one, and only sometimes.\n\nA trident can be thrown or used in melee. Enchanted with Loyalty it returns to you, with Riptide it launches you through water and rain.",
+      "text": "Tridents can't be crafted. Drowned that already hold a trident sometimes drop it, and very rarely a trial chambers vault gives one.\n\nA trident can be thrown or used in melee. Enchanted with Loyalty it returns to you, with Riptide it launches you through water and rain.",
       "requires": [
         "ocean_wreck"
       ],

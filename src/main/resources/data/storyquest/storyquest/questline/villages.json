@@ -135,7 +135,7 @@
       "title": "Zombie Doctor",
       "icon": "minecraft:golden_apple",
       "short": "Cure a zombie villager.",
-      "text": "Zombie villagers are zombies with villager faces. To cure one:\n1. Throw a splash potion of Weakness at it (or hit it with a tipped arrow of Weakness).\n2. Right click it with a golden apple.\n3. Keep it out of sunlight for a few minutes until it turns back.\n\nA cured villager gives you huge permanent discounts.",
+      "text": "Zombie villagers are zombies with villager faces. To cure one:\n1. Throw a splash potion of Weakness at it. Brew it from a water bottle and a fermented spider eye (no nether wart needed), then add gunpowder to make it splash. A tipped arrow of Weakness (parched drop them) works too, and igloo basements have a ready-made splash potion.\n2. Right click it with a golden apple (an apple surrounded by 8 gold ingots).\n3. Keep it out of sunlight for a few minutes until it turns back.\n\nA cured villager gives you huge permanent discounts.",
       "requires": [
         "vil_trade"
       ],

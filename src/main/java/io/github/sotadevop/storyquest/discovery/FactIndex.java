@@ -197,11 +197,10 @@ public final class FactIndex {
 	}
 
 	private void readLootTable(Identifier id, JsonObject json, DiscoveryBook book, LootChances chances) {
+		// Items named directly in this table; a vault's table only points to other tables, so the
+		// chances (which follow those) can have items even when this is empty.
 		Set<Item> items = new LinkedHashSet<>();
 		collectLootItems(json, items);
-		if (items.isEmpty()) {
-			return;
-		}
 		String path = id.getPath();
 		// Tables pulled in by another table (vault reward tiers...) are counted as part of their parent.
 		boolean root = !chances.referenced.contains(id);

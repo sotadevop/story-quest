@@ -85,7 +85,7 @@
       "title": "Sulfur Cube",
       "icon": "minecraft:sulfur_cube_bucket",
       "short": "Catch a sulfur cube in a bucket.",
-      "text": "Sulfur cubes are passive, slime-like mobs in sulfur caves. They absorb blocks, and the absorbed block changes how they move. When defeated, they split into smaller cubes.\n\nUse a bucket on a small sulfur cube to carry it with you.",
+      "text": "Sulfur cubes are passive, slime-like mobs in sulfur caves. They absorb blocks, and the absorbed block changes how they move. When defeated, they split into smaller cubes.\n\nUse an empty bucket on a large sulfur cube to carry it with you (small ones can't be caught; they grow up after a while, faster if you feed them slime balls).",
       "requires": [
         "ug_sulfur"
       ],
