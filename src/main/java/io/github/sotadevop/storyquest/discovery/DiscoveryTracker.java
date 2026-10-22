@@ -1,9 +1,12 @@
 package io.github.sotadevop.storyquest.discovery;
 
 import io.github.sotadevop.storyquest.network.DiscoveryPayloads;
+import io.github.sotadevop.storyquest.progress.QuestTracker;
+import io.github.sotadevop.storyquest.quest.QuestLoader;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -38,7 +41,7 @@ public final class DiscoveryTracker {
 	/** At most this many popups per check, so finding a lot at once doesn't flood the screen. */
 	private static final int MAX_POPUPS = 3;
 
-	/** What the popup shows for a new discovery. Items get no popup: there would be too many. */
+	/** What the popup shows for a new discovery. Null means no popup (items: too many; backfill: old news). */
 	private record Found(Component name, Item icon) {
 	}
 
@@ -52,6 +55,14 @@ public final class DiscoveryTracker {
 				addMob(found, entity.getType());
 				unlock(player, found);
 			}
+		});
+		// Things done before Discoveries existed (or while it was off) unlock quietly on join.
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			ServerPlayer player = handler.getPlayer();
+			Map<String, Found> found = new LinkedHashMap<>();
+			DiscoveryBackfill.keysFor(player, server.getOrThrow(DiscoveryLoader.BOOK), server.getOrThrow(QuestLoader.BOOK),
+				QuestTracker.progressOf(player)).forEach(key -> found.put(key, null));
+			unlock(player, found);
 		});
 	}
 

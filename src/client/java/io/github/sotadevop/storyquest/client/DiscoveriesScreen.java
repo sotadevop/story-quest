@@ -40,6 +40,9 @@ public final class DiscoveriesScreen extends Screen {
 	private static final int ICON = 18;
 	private static final int SEARCH_HEIGHT = 16;
 	private static final int SCROLL_STEP = 12;
+	/** Scroll bar width, and the smallest the thumb gets so it stays easy to grab in the long item list. */
+	private static final int BAR = 6;
+	private static final int MIN_THUMB = 12;
 	private static final int OUTLINE = 0xFF000000;
 
 	private static final int CATEGORIES = 0;
@@ -73,6 +76,10 @@ public final class DiscoveriesScreen extends Screen {
 	private final int[] scroll = new int[3];
 	private final int[] maxScroll = new int[3];
 	private final Area[] columns = new Area[3];
+	/** Scroll bar tracks of the entry list and the detail column (null when nothing to scroll). */
+	private final Area[] bars = new Area[3];
+	private int dragging = -1;
+	private double dragOffset;
 	private final List<Hit> hits = new ArrayList<>();
 	private EditBox search;
 
@@ -130,8 +137,9 @@ public final class DiscoveriesScreen extends Screen {
 		search.setX(midX);
 		search.setY(top);
 		search.setWidth(midWidth);
-		columns[ENTRIES] = new Area(midX, top + SEARCH_HEIGHT + 4, midX + midWidth, bottom);
-		columns[DETAIL] = new Area(midX + midWidth + 7, top, x0 + w - PAD, bottom);
+		// Both scrolling columns keep room for a scroll bar on their right edge.
+		columns[ENTRIES] = new Area(midX, top + SEARCH_HEIGHT + 4, midX + midWidth - BAR - 1, bottom);
+		columns[DETAIL] = new Area(midX + midWidth + 7, top, x0 + w - PAD - BAR - 1, bottom);
 		divider(g, t, columns[CATEGORIES].x1() + 3, top, bottom);
 		divider(g, t, columns[ENTRIES].x1() + 3, top, bottom);
 
@@ -222,6 +230,7 @@ public final class DiscoveriesScreen extends Screen {
 		g.disableScissor();
 		maxScroll[ENTRIES] = Math.max(0, entries.size() * ENTRY_ROW - area.height());
 		scroll[ENTRIES] = Math.clamp(scroll[ENTRIES], 0, maxScroll[ENTRIES]);
+		scrollBar(g, t, ENTRIES);
 	}
 
 	private void select(String key) {
@@ -268,6 +277,7 @@ public final class DiscoveriesScreen extends Screen {
 		g.disableScissor();
 		maxScroll[DETAIL] = Math.max(0, y + scroll[DETAIL] - area.y1());
 		scroll[DETAIL] = Math.clamp(scroll[DETAIL], 0, maxScroll[DETAIL]);
+		scrollBar(g, t, DETAIL);
 	}
 
 	private static String singular(Category c) {
@@ -354,6 +364,46 @@ public final class DiscoveriesScreen extends Screen {
 		}
 	}
 
+	// ------------------------------------------------------------------ scroll bars
+
+	/** A vanilla-style bar: sunken track, raised thumb sized to how much of the column is visible. */
+	private void scrollBar(GuiGraphicsExtractor g, JournalTheme t, int column) {
+		Area area = columns[column];
+		if (maxScroll[column] <= 0) {
+			bars[column] = null;
+			return;
+		}
+		Area track = new Area(area.x1() + 1, area.y0(), area.x1() + 1 + BAR, area.y1());
+		bars[column] = track;
+		sunken(g, track.x0(), track.y0(), BAR, track.height(), t);
+		int thumb = thumbHeight(column);
+		int thumbY = thumbY(column, thumb);
+		raised(g, track.x0(), thumbY, BAR, thumb, t.panel(), t.panelLight(), t.panelDark());
+	}
+
+	private int thumbHeight(int column) {
+		int view = columns[column].height();
+		int content = view + maxScroll[column];
+		return Math.clamp((long) view * view / content, MIN_THUMB, view);
+	}
+
+	private int thumbY(int column, int thumb) {
+		Area track = bars[column];
+		return track.y0() + (int) ((long) (track.height() - thumb) * scroll[column] / maxScroll[column]);
+	}
+
+	/** Moves the thumb so its top (minus where it was grabbed) is at mouse y. */
+	private void dragTo(int column, double mouseY) {
+		Area track = bars[column];
+		if (track == null) {
+			return;
+		}
+		int thumb = thumbHeight(column);
+		double free = track.height() - thumb;
+		double ratio = free <= 0 ? 0 : (mouseY - dragOffset - track.y0()) / free;
+		scroll[column] = Math.clamp(Math.round(ratio * maxScroll[column]), 0, maxScroll[column]);
+	}
+
 	// ------------------------------------------------------------------ input
 
 	private void addHit(Area area, int x0, int y0, int x1, int y1, Runnable action) {
@@ -370,6 +420,18 @@ public final class DiscoveriesScreen extends Screen {
 			return true; // tabs and the search box first
 		}
 		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+			for (int column = 0; column < bars.length; column++) {
+				Area track = bars[column];
+				if (track != null && track.contains(event.x(), event.y())) {
+					int thumb = thumbHeight(column);
+					int thumbY = thumbY(column, thumb);
+					// Grabbing the thumb keeps its offset; clicking the track centers the thumb there.
+					dragOffset = event.y() >= thumbY && event.y() < thumbY + thumb ? event.y() - thumbY : thumb / 2.0;
+					dragging = column;
+					dragTo(column, event.y());
+					return true;
+				}
+			}
 			for (Hit hit : List.copyOf(hits)) {
 				if (hit.contains(event.x(), event.y())) {
 					hit.action().run();
@@ -381,10 +443,31 @@ public final class DiscoveriesScreen extends Screen {
 	}
 
 	@Override
+	public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
+		if (dragging >= 0) {
+			dragTo(dragging, event.y());
+			return true;
+		}
+		return super.mouseDragged(event, dragX, dragY);
+	}
+
+	@Override
+	public boolean mouseReleased(MouseButtonEvent event) {
+		if (dragging >= 0) {
+			dragging = -1;
+			return true;
+		}
+		return super.mouseReleased(event);
+	}
+
+	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
 		for (int i = 0; i < columns.length; i++) {
-			if (columns[i] != null && columns[i].contains(mouseX, mouseY)) {
-				scroll[i] = Math.clamp(scroll[i] - (int) Math.round(scrollY * SCROLL_STEP), 0, maxScroll[i]);
+			boolean over = columns[i] != null && columns[i].contains(mouseX, mouseY)
+				|| bars[i] != null && bars[i].contains(mouseX, mouseY);
+			if (over) {
+				int step = i == ENTRIES ? ENTRY_ROW * 3 : SCROLL_STEP;
+				scroll[i] = Math.clamp(scroll[i] - (int) Math.round(scrollY * step), 0, maxScroll[i]);
 				return true;
 			}
 		}
