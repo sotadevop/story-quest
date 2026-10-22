@@ -504,10 +504,12 @@ public final class FactIndex {
 				.map(block -> Component.literal("Mined from: ").append(Component.translatable(((Block) block).getDescriptionId())));
 			case "entities" -> BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.fromNamespaceAndPath(id.getNamespace(), parts[1]))
 				.map(type -> Component.literal("Dropped by: ").append(((EntityType<?>) type).getDescription()));
-			case "chests" -> Optional.of(Component.literal("Chest: " + pretty(rest)));
+			case "chests" -> Optional.of(Component.literal(rest.startsWith("trial_chambers/reward_ominous") ? "Ominous vault (trial chambers)"
+				: rest.startsWith("trial_chambers/reward") ? "Vault (trial chambers)" : "Chest: " + pretty(rest)));
 			case "archaeology" -> Optional.of(Component.literal("Brushing suspicious blocks: " + pretty(rest)));
 			case "shearing" -> Optional.of(Component.literal("Shearing: " + pretty(rest)));
-			case "spawners" -> Optional.of(Component.literal("Trial spawner reward"));
+			case "spawners" -> rest.contains("items_to_drop_when_ominous") ? Optional.empty()
+				: Optional.of(Component.literal(rest.startsWith("ominous") ? "Ominous trial spawner reward" : "Trial spawner reward"));
 			case "pots" -> Optional.of(Component.literal("Decorated pot: " + pretty(rest)));
 			case "gameplay" -> Optional.of(Component.literal(gameplayLabel(rest)));
 			case "equipment", "dispensers" -> Optional.empty(); // mob gear and trap ammo, not real sources
