@@ -27,23 +27,26 @@ public final class DiscoveryPayloads {
 
 	private static final StreamCodec<RegistryFriendlyByteBuf, Item> ITEM = ByteBufCodecs.registry(Registries.ITEM);
 
-	/** A structure in the list: the game has no names for structures, so the server sends them. */
-	public record Listing(String id, String name, Item icon) {
+	/**
+	 * A structure or underground feature in the list, by its key ("structure/village"): the game has
+	 * no names for these, so the server sends them.
+	 */
+	public record Listing(String key, String name, Item icon) {
 		static final StreamCodec<RegistryFriendlyByteBuf, Listing> CODEC = StreamCodec.composite(
-			ByteBufCodecs.STRING_UTF8, Listing::id,
+			ByteBufCodecs.STRING_UTF8, Listing::key,
 			ByteBufCodecs.STRING_UTF8, Listing::name,
 			ITEM, Listing::icon,
 			Listing::new);
 	}
 
 	/**
-	 * Server -> client on join and /reload: the structure entries, plus icons that written entries
-	 * set for biomes (biomes have no item of their own).
+	 * Server -> client on join and /reload: the structure and feature entries, plus icons that
+	 * written entries set for biomes (biomes have no item of their own).
 	 */
-	public record Index(List<Listing> structures, Map<String, Item> icons) implements CustomPacketPayload {
+	public record Index(List<Listing> named, Map<String, Item> icons) implements CustomPacketPayload {
 		public static final Type<Index> TYPE = new Type<>(id("discovery_index"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Index> CODEC = StreamCodec.composite(
-			Listing.CODEC.apply(ByteBufCodecs.list()), Index::structures,
+			Listing.CODEC.apply(ByteBufCodecs.list()), Index::named,
 			ByteBufCodecs.<RegistryFriendlyByteBuf, String, Item, Map<String, Item>>map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, ITEM), Index::icons,
 			Index::new);
 
@@ -65,16 +68,29 @@ public final class DiscoveryPayloads {
 		}
 	}
 
-	public record Icon(Item item, int count) {
+	/** An item icon; {@code chance} is 0..1 per chest/kill for loot, or negative when not known. */
+	public record Icon(Item item, int count, float chance) {
+		public Icon(Item item, int count) {
+			this(item, count, -1);
+		}
+
 		static final StreamCodec<RegistryFriendlyByteBuf, Icon> CODEC = StreamCodec.composite(
-			ITEM, Icon::item, ByteBufCodecs.VAR_INT, Icon::count, Icon::new);
+			ITEM, Icon::item, ByteBufCodecs.VAR_INT, Icon::count, ByteBufCodecs.FLOAT, Icon::chance, Icon::new);
 	}
 
-	/** A line in an entry: optional item icons, then a label. */
-	public record Row(List<Icon> icons, Component label) {
+	/**
+	 * A line in an entry: optional item icons, then a label. {@code preview} > 0 shows only that many
+	 * icons until the player clicks "Show all"; 0 shows everything.
+	 */
+	public record Row(List<Icon> icons, Component label, int preview) {
+		public Row(List<Icon> icons, Component label) {
+			this(icons, label, 0);
+		}
+
 		static final StreamCodec<RegistryFriendlyByteBuf, Row> CODEC = StreamCodec.composite(
 			Icon.CODEC.apply(ByteBufCodecs.list()), Row::icons,
 			ComponentSerialization.STREAM_CODEC, Row::label,
+			ByteBufCodecs.VAR_INT, Row::preview,
 			Row::new);
 	}
 

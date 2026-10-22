@@ -207,6 +207,24 @@ todo = "Breed turtles on the beach with seagrass."
 related = "The Deep Ocean: Turtle Shell"
 
 [[entries]]
+id = "minecraft:turtle_egg"
+hint = "Laid by turtles on the beach where they hatched, after you feed two of them seagrass."
+what = "Hatches into baby turtles, which drop a turtle scute when they grow up."
+where = "Turtles lay 1 to 4 eggs in the sand of their home beach after breeding. Picked up with Silk Touch, eggs can be moved; they only hatch on sand."
+todo = """1. Leave the eggs on sand and stay close: they only grow while you are nearby.
+2. Don't sleep: eggs crack almost only at night, a few times, then hatch.
+3. Protect them with a fence and light. Don't walk or jump on them.
+4. Feed the babies seagrass to make them grow up faster."""
+dangers = "Zombies, other monsters and players walking on them break eggs."
+related = "The Deep Ocean: Turtle Shell"
+
+[[entries]]
+id = "minecraft:seagrass"
+what = "Turtle food: two turtles fed seagrass breed, and baby turtles fed seagrass grow up faster. Also a decoration for aquariums."
+where = "On the bottom of oceans, rivers and swamps. Break it with shears; by hand it drops nothing. Bone meal on sand, dirt or gravel underwater grows new seagrass."
+related = "The Deep Ocean: Turtle Shell"
+
+[[entries]]
 id = "minecraft:nautilus_shell"
 what = "8 shells around a Heart of the Sea make a conduit."
 where = "Drowned sometimes hold one, fishing finds them, nautiluses drop them, and wandering traders sell them."

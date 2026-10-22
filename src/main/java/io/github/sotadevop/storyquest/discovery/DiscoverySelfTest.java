@@ -32,6 +32,7 @@ public final class DiscoverySelfTest {
 
 		List<String> keys = new ArrayList<>();
 		book.structures().forEach(e -> keys.add(Category.STRUCTURE.key(e.id())));
+		book.features().forEach(e -> keys.add(Category.FEATURE.key(e.id())));
 		server.registryAccess().lookupOrThrow(Registries.BIOME).keySet().stream()
 			.filter(Catalog::isDiscoverableBiome)
 			.forEach(id -> keys.add(Category.BIOME.key(id.toString())));
@@ -56,7 +57,8 @@ public final class DiscoverySelfTest {
 		// Written entries must point at things that exist in this version.
 		for (String key : keys) {
 			book.entry(key).ifPresent(e -> {
-				if (Category.ofKey(key).orElseThrow() != Category.STRUCTURE && e.what().isEmpty()) {
+				Category c = Category.ofKey(key).orElseThrow();
+				if (c != Category.STRUCTURE && c != Category.FEATURE && e.what().isEmpty()) {
 					problems.add("written entry without 'what': " + key);
 				}
 			});
@@ -71,10 +73,15 @@ public final class DiscoverySelfTest {
 		expect(problems, "item sources", !facts.sources.getOrDefault(Items.DIAMOND, Map.of()).isEmpty());
 		expect(problems, "villager trades", facts.sources.values().stream()
 			.flatMap(m -> m.keySet().stream()).anyMatch(label -> label.startsWith("Sold by")));
-		expect(problems, "structure loot", !facts.structureLoot.getOrDefault("trial_chambers", Set.of()).isEmpty());
+		expect(problems, "vault loot", facts.structureLoot.getOrDefault("trial_chambers", Map.of()).containsKey("Ominous vault"));
+		expect(problems, "dungeon loot", !facts.structureLoot.getOrDefault("dungeon", Map.of()).isEmpty());
+		expect(problems, "world generation (seagrass in oceans)", !facts.generatesIn.getOrDefault(Items.SEAGRASS, Set.of()).isEmpty());
+		expect(problems, "tool requirements (seagrass needs shears)", "shears".equals(facts.toolNeeded.get(Items.SEAGRASS)));
+		expect(problems, "loot chances (heavy core is rare)", facts.structureLoot.getOrDefault("trial_chambers", Map.of())
+			.getOrDefault("Ominous vault", Map.of()).getOrDefault(Items.HEAVY_CORE, 1.0) < 0.2);
 		expect(problems, "biome mobs", !facts.biomeMobs.getOrDefault(Identifier.fromNamespaceAndPath("minecraft", "plains"), Set.of()).isEmpty());
 		expect(problems, "mob drops", Catalog.mobById("minecraft:zombie")
-			.map(zombie -> !facts.mobDrops.getOrDefault(zombie, Set.of()).isEmpty()).orElse(false));
+			.map(zombie -> !facts.mobDrops.getOrDefault(zombie, Map.of()).isEmpty()).orElse(false));
 
 		long written = keys.stream().filter(k -> book.entry(k).isPresent()).count();
 		summary.add(keys.size() + " entries (" + written + " written), " + sections + " sections, "

@@ -88,8 +88,9 @@ public final class ClientDiscoveries {
 	private static List<ListEntry> build(Category category) {
 		List<ListEntry> out = new ArrayList<>();
 		switch (category) {
-			case STRUCTURE -> index.structures().forEach(s ->
-				out.add(new ListEntry(Category.STRUCTURE.key(s.id()), Component.literal(s.name()), s.icon())));
+			case STRUCTURE, FEATURE -> index.named().stream()
+				.filter(s -> Category.ofKey(s.key()).orElse(null) == category)
+				.forEach(s -> out.add(new ListEntry(s.key(), Component.literal(s.name()), s.icon())));
 			case BIOME -> {
 				Minecraft minecraft = Minecraft.getInstance();
 				if (minecraft.level != null) {
@@ -116,7 +117,7 @@ public final class ClientDiscoveries {
 				}
 			}
 		}
-		if (category != Category.STRUCTURE) {
+		if (category != Category.STRUCTURE && category != Category.FEATURE) {
 			out.sort(Comparator.comparing(e -> e.name().getString()));
 		}
 		return List.copyOf(out);

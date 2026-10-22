@@ -1,0 +1,65 @@
+# Written Discoveries entries for underground features: places that are neither biomes nor
+# structures. Converted by tools/convert_discoveries.py.
+#
+# The mod detects them itself (see DiscoveryTracker): the deepslate layer by height, the others
+# by blocks within a few blocks of the player. The id decides which check is used.
+# Fields as in structures.toml; "loot" lists loot table prefixes whose items the mod shows.
+
+[[entries]]
+id = "deepslate_layer"
+name = "Deepslate Layer"
+icon = "minecraft:deepslate"
+hint = "Deep underground, below height 0. The stone turns dark grey and gets harder to mine."
+what = "The deepest part of the Overworld, from height 0 down to the bedrock at -64. Stone is replaced by deepslate, a darker, harder stone. Ores here are deepslate ores."
+where = "Everywhere in the Overworld, below height 0 (press F3 to see your height). Big caves, aquifers and lava lakes are common down here."
+there = "Deepslate and tuff instead of stone, deepslate ores, large lava lakes near the bottom, and the deep dark biome with ancient cities."
+get = "Diamonds (most common close to the bottom, around -58), redstone, lapis, gold. Cobbled deepslate is a good, dark building block with its own block set."
+todo = """1. Strip mine for diamonds around height -58: dig 2-high tunnels with gaps of 2 blocks between them.
+2. Bring a better pickaxe: deepslate takes about twice as long to mine as stone.
+3. Watch for sculk: it means the deep dark and an ancient city are close."""
+dangers = "Lava lakes at the bottom, so never dig straight down. The deep dark and its Warden. Monsters spawn everywhere in the dark."
+related = "Getting Started II: The Iron Age: Into the Depths, Diamonds!"
+
+[[entries]]
+id = "dungeon"
+name = "Dungeon"
+icon = "minecraft:mossy_cobblestone"
+loot = ["chests/simple_dungeon"]
+hint = "A small room of mossy cobblestone with a monster spawner, hidden in caves. Listen for many zombies, skeletons or spiders in one spot."
+what = "A small room of cobblestone and mossy cobblestone, built around a monster spawner. It has one or two chests."
+where = "Underground in almost every Overworld biome, often next to caves. A cave full of the same monster, or cobblestone walls in a cave, are signs of one."
+there = "A spawner (zombies, skeletons or spiders) in the middle, one or two chests against the walls."
+get = "The chests can hold saddles, name tags, horse armor, golden apples, enchanted books, music discs and rarely an enchanted golden apple. The spawner itself can become a monster farm for experience."
+todo = """1. Place torches around and on top of the spawner: a brightly lit spawner stops spawning.
+2. Open the chests.
+3. Keep the spawner for an experience farm, or break it with a pickaxe. Mined spawners drop nothing."""
+dangers = "Monsters keep coming from the spawner until you light it up or break it. Skeleton spawners are dangerous in small spaces."
+related = "Farms: Experience Farm"
+
+[[entries]]
+id = "amethyst_geode"
+name = "Amethyst Geode"
+icon = "minecraft:amethyst_cluster"
+hint = "A round, hollow ball of stone underground with purple crystals inside. Look for smooth basalt and calcite in cave walls."
+what = "A hollow stone ball with three layers: smooth basalt outside, calcite in the middle, and amethyst inside, where crystals grow."
+where = "Underground in every Overworld biome, mostly below height 30. The smooth basalt shell often shows in cave walls."
+there = "Amethyst blocks, budding amethyst (it grows new crystals) and amethyst buds and clusters in four growth stages."
+get = "Amethyst shards from fully grown clusters: spyglasses, tinted glass, calibrated sculk sensors, duplicating allays. Smooth basalt and calcite for building."
+todo = """1. Only mine fully grown amethyst clusters; younger buds give nothing.
+2. Leave the budding amethyst: it can't be picked up, not even with Silk Touch, but keeps growing new crystals.
+3. Mark the geode on your map and come back for more shards."""
+dangers = "Breaking budding amethyst destroys it for good. Geodes are often next to caves with monsters."
+related = "Underground Wonders: Amethyst Geode"
+
+[[entries]]
+id = "fossil"
+name = "Fossil"
+icon = "minecraft:bone_block"
+hint = "Bone shapes buried in deserts and swamps. Deep ones contain coal or diamonds."
+what = "The buried skeleton of an ancient creature: a spine or a skull made of bone blocks. Fossils close to the surface have coal ore in them, deep ones diamond ore."
+where = "Buried in deserts, swamps and mangrove swamps, sometimes sticking out of the ground. Deep fossils sit near the deepslate level."
+there = "Bone blocks, and coal ore or diamond ore built into the bones."
+get = "Bone blocks (9 bone meal each) and sometimes diamonds or coal."
+todo = """1. Mine the bone blocks with a pickaxe: lots of bone meal for farms.
+2. Check deep fossils for diamond ore."""
+dangers = "Desert husks and swamp slimes nearby. Digging for buried fossils in sand can collapse."

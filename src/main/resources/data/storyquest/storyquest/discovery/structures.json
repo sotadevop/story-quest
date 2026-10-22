@@ -245,6 +245,7 @@
       "loot": [
         "chests/trial_chambers/",
         "spawners/trial_chamber/",
+        "spawners/ominous/trial_chamber/",
         "pots/trial_chambers/"
       ],
       "hint": "Underground in almost every Overworld biome. Look for tuff and copper blocks in cave walls. Cartographers sell a map from their third level (journeyman).",

@@ -5,7 +5,7 @@ import io.github.sotadevop.storyquest.network.DiscoveryPayloads.Icon;
 import io.github.sotadevop.storyquest.network.DiscoveryPayloads.Row;
 import io.github.sotadevop.storyquest.network.DiscoveryPayloads.Section;
 import java.util.ArrayList;
-import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -25,9 +25,12 @@ import net.minecraft.world.item.Item;
  */
 public final class DiscoveryInfo {
 
-	/** Long lists (loot, used in) are cut here, so an entry stays readable. */
-	private static final int MAX_ICONS = 36;
+	/** "Used to make" can list hundreds of items; it shows this many until "Show all" is clicked. */
+	private static final int USED_IN_PREVIEW = 36;
 	private static final int MAX_SOURCES = 12;
+	private static final int MAX_BIOMES = 15;
+	/** Generating in more Overworld biomes than this reads as "almost everywhere". */
+	private static final int MOST_BIOMES = 40;
 	private static final int MAX_RECIPES = 4;
 
 	private DiscoveryInfo() {
@@ -57,6 +60,7 @@ public final class DiscoveryInfo {
 		entry.ifPresent(e -> written(sections, e, category.get()));
 		switch (category.get()) {
 			case STRUCTURE -> structureFacts(sections, facts, id);
+			case FEATURE -> lootSections(sections, facts, id);
 			case BIOME -> biomeFacts(sections, facts, book, Identifier.parse(id));
 			case MOB -> Catalog.mobById(id).ifPresent(type -> mobFacts(sections, facts, type));
 			case ITEM -> parseItem(id).ifPresent(item -> itemFacts(sections, facts, item));
@@ -75,14 +79,37 @@ public final class DiscoveryInfo {
 	}
 
 	private static void structureFacts(List<Section> sections, FactIndex facts, String id) {
-		Set<Item> loot = facts.structureLoot.getOrDefault(id, Set.of());
-		if (!loot.isEmpty()) {
-			sections.add(new Section("Loot found here", Component.empty(), List.of(iconRow(loot)), false));
-		}
+		lootSections(sections, facts, id);
 		Set<Identifier> biomes = facts.structureBiomes.getOrDefault(id, Set.of());
 		if (!biomes.isEmpty()) {
 			sections.add(new Section("Appears in", join(biomes.stream().map(DiscoveryTracker::biomeName).toList()), List.of(), false));
 		}
+	}
+
+	/**
+	 * One section per loot source ("Loot: Vault", "Loot: Chest: Supply"), the rarest source first,
+	 * and inside each the rarest item first. The chance shows in the item's tooltip.
+	 */
+	private static void lootSections(List<Section> sections, FactIndex facts, String id) {
+		Map<String, Map<Item, Double>> groups = facts.structureLoot.getOrDefault(id, Map.of());
+		List<Map.Entry<String, Map<Item, Double>>> sorted = new ArrayList<>(groups.entrySet());
+		sorted.removeIf(e -> e.getValue().isEmpty());
+		sorted.sort(Comparator.comparingDouble(e -> rarest(e.getValue())));
+		for (Map.Entry<String, Map<Item, Double>> group : sorted) {
+			sections.add(new Section("Loot: " + group.getKey(), Component.empty(),
+				List.of(new Row(byRarity(group.getValue()), Component.empty())), false));
+		}
+	}
+
+	private static double rarest(Map<Item, Double> chances) {
+		return chances.values().stream().mapToDouble(Double::doubleValue).min().orElse(1);
+	}
+
+	/** Rarest first; equal chances keep the data order. */
+	private static List<Icon> byRarity(Map<Item, Double> chances) {
+		List<Map.Entry<Item, Double>> list = new ArrayList<>(chances.entrySet());
+		list.sort(Comparator.comparingDouble(Map.Entry::getValue));
+		return list.stream().map(e -> new Icon(e.getKey(), 1, (float) (double) e.getValue())).toList();
 	}
 
 	private static void biomeFacts(List<Section> sections, FactIndex facts, DiscoveryBook book, Identifier biome) {
@@ -103,9 +130,9 @@ public final class DiscoveryInfo {
 	}
 
 	private static void mobFacts(List<Section> sections, FactIndex facts, EntityType<?> type) {
-		Set<Item> drops = facts.mobDrops.getOrDefault(type, Set.of());
+		Map<Item, Double> drops = facts.mobDrops.getOrDefault(type, Map.of());
 		if (!drops.isEmpty()) {
-			sections.add(new Section("Drops", Component.empty(), List.of(iconRow(drops)), false));
+			sections.add(new Section("Drops", Component.empty(), List.of(new Row(byRarity(drops), Component.empty())), false));
 		}
 		Set<Identifier> biomes = facts.mobBiomes.getOrDefault(type, Set.of());
 		if (!biomes.isEmpty()) {
@@ -125,9 +152,15 @@ public final class DiscoveryInfo {
 			sections.add(new Section("How to make it", Component.empty(), rows, false));
 		}
 		sources(sections, facts, item, false);
+		Set<Identifier> biomes = facts.generatesIn.getOrDefault(item, Set.of());
+		if (!biomes.isEmpty()) {
+			sections.add(new Section("Found naturally in", biomeList(biomes), List.of(), false));
+		}
 		Set<Item> uses = facts.usedIn.getOrDefault(item, Set.of());
 		if (!uses.isEmpty()) {
-			sections.add(new Section("Used to make", Component.empty(), List.of(iconRow(uses)), false));
+			List<Icon> icons = uses.stream().map(i -> new Icon(i, 1)).toList();
+			int preview = icons.size() > USED_IN_PREVIEW ? USED_IN_PREVIEW : 0;
+			sections.add(new Section("Used to make", Component.empty(), List.of(new Row(icons, Component.empty(), preview)), false));
 		}
 		if (sections.isEmpty()) {
 			sections.add(text("How to get it", "Found in the world: mine it, collect it or get it from a mob."));
@@ -138,6 +171,12 @@ public final class DiscoveryInfo {
 	private static void sources(List<Section> sections, FactIndex facts, Item item, boolean locked) {
 		Map<String, Component> found = facts.sources.getOrDefault(item, Map.of());
 		List<Row> rows = new ArrayList<>();
+		String tool = facts.toolNeeded.get(item);
+		if (tool != null) {
+			rows.add(new Row(List.of(), Component.literal(tool.equals("shears")
+				? "Only drops when you break it with shears"
+				: "Only drops when you break it with a Silk Touch tool")));
+		}
 		found.values().stream().limit(MAX_SOURCES).forEach(label -> rows.add(new Row(List.of(), label)));
 		if (found.size() > MAX_SOURCES) {
 			rows.add(new Row(List.of(), Component.literal("... and " + (found.size() - MAX_SOURCES) + " more")));
@@ -150,9 +189,16 @@ public final class DiscoveryInfo {
 		}
 	}
 
-	private static Row iconRow(Collection<Item> items) {
-		return new Row(items.stream().limit(MAX_ICONS).map(i -> new Icon(i, 1)).toList(),
-			items.size() > MAX_ICONS ? Component.literal("+" + (items.size() - MAX_ICONS) + " more") : Component.empty());
+	/** Biome names, or "almost every Overworld biome" when it's in most of them. */
+	private static Component biomeList(Set<Identifier> biomes) {
+		if (biomes.size() > MOST_BIOMES) {
+			return Component.literal("Almost every Overworld biome");
+		}
+		List<Component> names = new ArrayList<>(biomes.stream().limit(MAX_BIOMES).map(DiscoveryTracker::biomeName).toList());
+		if (biomes.size() > MAX_BIOMES) {
+			names.add(Component.literal("and " + (biomes.size() - MAX_BIOMES) + " more"));
+		}
+		return join(names);
 	}
 
 	private static Section text(String title, String text) {

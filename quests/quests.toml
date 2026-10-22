@@ -1257,7 +1257,14 @@ title = "Turtle Shell"
 short = "Craft a turtle shell."
 icon = "minecraft:turtle_helmet"
 items = [{ item = "minecraft:turtle_helmet", count = 1 }]
-long = """When baby turtles grow up, they drop turtle scutes. Protect turtle eggs on beaches and breed turtles with seagrass.
+warning = "Don't walk or jump on turtle eggs: they can break. Zombies and other monsters go for them too."
+long = """Turtle shells come from baby turtles: when one grows up, it drops a turtle scute.
+
+1. Get seagrass: it grows on the bottom of oceans and rivers. Break it with shears, by hand it drops nothing. (Bone meal on underwater sand or dirt grows more.)
+2. Feed seagrass to two turtles. One swims back to the beach where it hatched and lays eggs in the sand.
+3. Wait for the eggs to hatch. They crack almost only at night, so don't sleep through the night, and stay close: they only grow while you are nearby. Eggs need sand under them.
+4. Fence the nest in and light it up so monsters can't trample the eggs.
+5. Feed the babies seagrass: it makes them grow up faster. Each grown-up baby drops one scute.
 
 5 scutes in a helmet shape make a turtle shell. Wearing it gives you extra time to breathe underwater."""
 

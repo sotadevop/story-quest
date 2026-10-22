@@ -65,10 +65,10 @@
       "id": "minecraft:turtle",
       "hint": "A green sea turtle on warm beaches.",
       "what": "A passive sea animal that always swims back to the beach where it hatched.",
-      "there": "Breeds with seagrass. The parent goes back to its home beach and lays eggs there. Eggs hatch faster at night.",
-      "get": "Babies drop a turtle scute when they grow up. 5 scutes make a turtle shell helmet (water breathing). Scutes also brew into Potions of the Turtle Master.",
-      "todo": "1. Breed turtles with seagrass and protect the eggs.\n2. Collect the scutes from the grown-up babies.\n3. Craft a turtle shell for 10 extra seconds of air.",
-      "dangers": "Zombies, other monsters and foxes destroy turtle eggs.",
+      "there": "Breeds with seagrass (break seagrass with shears to collect it). The parent swims back to its home beach and lays eggs in the sand. Eggs crack almost only at night and only while a player is nearby, so sleeping through the night slows them down a lot.",
+      "get": "Babies drop a turtle scute when they grow up; feeding them seagrass makes them grow up faster. 5 scutes make a turtle shell helmet (water breathing). Scutes also brew into Potions of the Turtle Master.",
+      "todo": "1. Collect seagrass with shears from the ocean or river floor.\n2. Breed two turtles with it.\n3. Stay near the eggs at night instead of sleeping, and fence and light the nest.\n4. Feed the babies seagrass and collect the scutes when they grow up.\n5. Craft a turtle shell for 10 extra seconds of air.",
+      "dangers": "Zombies and other monsters trample turtle eggs. Walking or jumping on eggs can break them.",
       "related": "The Deep Ocean: Turtle Shell"
     },
     {

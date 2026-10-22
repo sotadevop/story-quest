@@ -5,12 +5,14 @@ import java.util.Locale;
 import java.util.Optional;
 
 /**
- * The four Discoveries categories. A discovery is stored as a key "category/id", for example
- * "structure/trial_chambers", "biome/minecraft:plains", "mob/minecraft:zombie", "item/minecraft:stone".
+ * The Discoveries categories. A discovery is stored as a key "category/id", for example
+ * "structure/trial_chambers", "feature/dungeon", "biome/minecraft:plains", "mob/minecraft:zombie", "item/minecraft:stone".
  */
 public enum Category {
 	STRUCTURE("Structures"),
 	BIOME("Biomes"),
+	/** Places that are neither biomes nor structures: the deepslate layer, dungeons, geodes, fossils. */
+	FEATURE("Underground"),
 	MOB("Mobs"),
 	ITEM("Items");
 

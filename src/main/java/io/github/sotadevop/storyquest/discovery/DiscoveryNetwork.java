@@ -43,9 +43,11 @@ public final class DiscoveryNetwork {
 		}
 		DiscoveryBook book = player.level().getServer().getOrThrow(DiscoveryLoader.BOOK);
 		List<DiscoveryPayloads.Listing> structures = new ArrayList<>();
-		for (DiscoveryEntry entry : book.structures()) {
-			structures.add(new DiscoveryPayloads.Listing(entry.id(), entry.name().orElse(entry.id()),
-				entry.icon().orElse(Items.COMPASS)));
+		for (Category category : new Category[] {Category.STRUCTURE, Category.FEATURE}) {
+			for (DiscoveryEntry entry : book.named(category)) {
+				structures.add(new DiscoveryPayloads.Listing(category.key(entry.id()), entry.name().orElse(entry.id()),
+					entry.icon().orElse(Items.COMPASS)));
+			}
 		}
 		Map<String, Item> icons = new HashMap<>(book.icons());
 		ServerPlayNetworking.send(player, new DiscoveryPayloads.Index(structures, icons));

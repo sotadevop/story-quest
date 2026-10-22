@@ -7,6 +7,7 @@ import io.github.sotadevop.storyquest.StoryQuest;
 import java.io.Reader;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -56,12 +57,18 @@ public final class FactIndex {
 	final Map<Item, List<Recipe>> makes = new HashMap<>();
 	final Map<Item, Set<Item>> usedIn = new HashMap<>();
 	final Map<Item, Map<String, Component>> sources = new HashMap<>();
-	final Map<String, Set<Item>> structureLoot = new HashMap<>();
+	/** Structure (or underground feature) entry id -> loot group ("Vault", "Chest: Supply") -> item -> chance. */
+	final Map<String, Map<String, Map<Item, Double>>> structureLoot = new HashMap<>();
 	final Map<String, Set<Identifier>> structureBiomes = new HashMap<>();
 	final Map<Identifier, Set<String>> biomeStructures = new HashMap<>();
 	final Map<Identifier, Set<EntityType<?>>> biomeMobs = new HashMap<>();
 	final Map<EntityType<?>, Set<Identifier>> mobBiomes = new HashMap<>();
-	final Map<EntityType<?>, Set<Item>> mobDrops = new HashMap<>();
+	/** Mob -> item -> chance per kill. */
+	final Map<EntityType<?>, Map<Item, Double>> mobDrops = new HashMap<>();
+	/** Items you only get with a certain tool: "shears" or "Silk Touch". */
+	final Map<Item, String> toolNeeded = new HashMap<>();
+	/** Items whose block generates in the world (ores, plants, trees...) -> biomes it generates in. */
+	final Map<Item, Set<Identifier>> generatesIn = new HashMap<>();
 
 	private FactIndex() {
 	}
@@ -87,9 +94,13 @@ public final class FactIndex {
 	private void build(MinecraftServer server, DiscoveryBook book) {
 		ResourceManager resources = server.getResourceManager();
 		forEachJson(resources, "recipe", (id, json) -> readRecipe(json));
-		forEachJson(resources, "loot_table", (id, json) -> readLootTable(id, json, book));
+		Map<Identifier, JsonObject> lootTables = new LinkedHashMap<>();
+		forEachJson(resources, "loot_table", lootTables::put);
+		LootChances chances = new LootChances(lootTables, FactIndex::tagItems, FactIndex::item);
+		lootTables.forEach((id, json) -> readLootTable(id, json, book, chances));
 		forEachJson(resources, "villager_trade", this::readTrade);
 		forEachJson(resources, "worldgen/biome", this::readBiome);
+		readGeneration(resources);
 		readStructures(server, book);
 	}
 
@@ -185,25 +196,41 @@ public final class FactIndex {
 		}
 	}
 
-	private void readLootTable(Identifier id, JsonObject json, DiscoveryBook book) {
+	private void readLootTable(Identifier id, JsonObject json, DiscoveryBook book, LootChances chances) {
 		Set<Item> items = new LinkedHashSet<>();
 		collectLootItems(json, items);
 		if (items.isEmpty()) {
 			return;
 		}
 		String path = id.getPath();
+		// Tables pulled in by another table (vault reward tiers...) are counted as part of their parent.
+		boolean root = !chances.referenced.contains(id);
 
-		for (DiscoveryEntry entry : book.structures()) {
-			for (String prefix : entry.loot()) {
-				if (path.startsWith(prefix)) {
-					structureLoot.computeIfAbsent(entry.id(), k -> new LinkedHashSet<>()).addAll(items);
+		if (root) {
+			for (DiscoveryEntry entry : book.named()) {
+				for (String prefix : entry.loot()) {
+					if (path.startsWith(prefix)) {
+						groupLabel(path).ifPresent(group -> merge(
+							structureLoot.computeIfAbsent(entry.id(), k -> new LinkedHashMap<>())
+								.computeIfAbsent(group, k -> new LinkedHashMap<>()),
+							chances.of(id)));
+					}
 				}
 			}
 		}
-		if (path.startsWith("entities/")) {
+		if (path.startsWith("entities/") && root) {
 			String mob = path.substring("entities/".length()).split("/")[0];
 			BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.fromNamespaceAndPath(id.getNamespace(), mob))
-				.ifPresent(type -> mobDrops.computeIfAbsent(type, k -> new LinkedHashSet<>()).addAll(items));
+				.ifPresent(type -> merge(mobDrops.computeIfAbsent(type, k -> new LinkedHashMap<>()), chances.of(id)));
+		}
+		if (path.startsWith("blocks/")) {
+			String block = path.substring("blocks/".length());
+			item(id.getNamespace() + ":" + block).ifPresent(own -> {
+				String tool = toolFor(json, own);
+				if (tool != null) {
+					toolNeeded.put(own, tool);
+				}
+			});
 		}
 
 		Optional<Component> label = lootLabel(id);
@@ -216,6 +243,97 @@ public final class FactIndex {
 			}
 			sources.computeIfAbsent(item, k -> new LinkedHashMap<>()).putIfAbsent(label.get().getString(), label.get());
 		}
+	}
+
+	private static void merge(Map<Item, Double> into, Map<Item, Double> from) {
+		from.forEach((item, p) -> into.merge(item, p, (a, b) -> 1 - (1 - a) * (1 - b)));
+	}
+
+	/**
+	 * Names for loot groups inside a structure. Vaults and spawners get their in-game names;
+	 * everything else "Chest: Supply", "Brushing: Desert Pyramid". Empty for tables that aren't loot
+	 * (what an ominous spawner throws at you).
+	 */
+	static Optional<String> groupLabel(String path) {
+		switch (path) {
+			case "chests/trial_chambers/reward":
+				return Optional.of("Vault");
+			case "chests/trial_chambers/reward_ominous":
+				return Optional.of("Ominous vault");
+			case "spawners/trial_chamber/key", "spawners/trial_chamber/consumables":
+				return Optional.of("Trial spawner (beaten)");
+			case "spawners/ominous/trial_chamber/key", "spawners/ominous/trial_chamber/consumables":
+				return Optional.of("Ominous trial spawner (beaten)");
+			case "spawners/trial_chamber/items_to_drop_when_ominous":
+				return Optional.empty();
+			default:
+				break;
+		}
+		String[] parts = path.split("/");
+		String kind = switch (parts[0]) {
+			case "chests" -> "Chest";
+			case "barrels" -> "Barrel";
+			case "archaeology" -> "Brushing";
+			case "pots" -> "Decorated pot";
+			case "spawners" -> "Spawner";
+			default -> pretty(parts[0]);
+		};
+		return Optional.of(kind + ": " + pretty(parts[parts.length - 1]));
+	}
+
+	/**
+	 * The tool a block's own item needs ("shears", "Silk Touch"), or null when it drops without one
+	 * (or not at all). Looks at every way the table can give the item and the conditions above it.
+	 */
+	private static String toolFor(JsonObject table, Item own) {
+		Set<String> ways = new HashSet<>();
+		findTool(table, own, null, ways);
+		if (ways.isEmpty() || ways.contains("")) {
+			return null;
+		}
+		return ways.contains("shears") ? "shears" : ways.iterator().next();
+	}
+
+	private static void findTool(JsonElement json, Item own, String tool, Set<String> ways) {
+		if (json.isJsonArray()) {
+			json.getAsJsonArray().forEach(child -> findTool(child, own, tool, ways));
+			return;
+		}
+		if (!json.isJsonObject()) {
+			return;
+		}
+		JsonObject object = json.getAsJsonObject();
+		String here = tool;
+		for (String field : new String[] {"condition", "conditions"}) {
+			String found = toolCondition(object.get(field));
+			if (found != null) {
+				here = found;
+			}
+		}
+		if ("minecraft:item".equals(string(object, "type").orElse(""))
+				&& string(object, "name").flatMap(FactIndex::item).filter(i -> i == own).isPresent()) {
+			ways.add(here == null ? "" : here);
+		}
+		for (Map.Entry<String, JsonElement> child : object.entrySet()) {
+			if (!child.getKey().equals("condition") && !child.getKey().equals("conditions")) {
+				findTool(child.getValue(), own, here, ways);
+			}
+		}
+	}
+
+	private static String toolCondition(JsonElement condition) {
+		if (condition == null || condition.isJsonObject()
+				&& "minecraft:inverted".equals(string(condition.getAsJsonObject(), "type").orElse(""))) {
+			return null; // "without Silk Touch" is the opposite of a requirement
+		}
+		String text = condition.toString();
+		if (text.contains("can_shear") || text.contains("minecraft:shears")) {
+			return "shears";
+		}
+		if (text.contains("silk_touch")) {
+			return "Silk Touch";
+		}
+		return null;
 	}
 
 	private static boolean blockDropsItself(String block, String namespace, Item item) {
@@ -245,7 +363,13 @@ public final class FactIndex {
 
 	private static final String[] LEVELS = {"novice", "apprentice", "journeyman", "expert", "master"};
 
+	/** Biome id -> its "features" list, for {@link #readGeneration}. */
+	private final Map<Identifier, JsonElement> biomeFeatures = new LinkedHashMap<>();
+
 	private void readBiome(Identifier biome, JsonObject json) {
+		if (json.has("features")) {
+			biomeFeatures.put(biome, json.get("features"));
+		}
 		forEachObject(json, object -> {
 			if (object.has("spawns_by_category") && object.get("spawns_by_category").isJsonObject()) {
 				for (Map.Entry<String, JsonElement> category : object.getAsJsonObject("spawns_by_category").entrySet()) {
@@ -265,6 +389,99 @@ public final class FactIndex {
 				}
 			}
 		});
+	}
+
+	/**
+	 * Which blocks the biomes' world generation places: biome -> placed features -> features ->
+	 * block states ({"id": ...} in 26.3, "Name" before) and block state providers. Covers ores,
+	 * plants, trees, seagrass... Surface blocks like grass and sand come from surface rules, not
+	 * features, so they aren't listed.
+	 */
+	private void readGeneration(ResourceManager resources) {
+		Map<String, JsonObject> features = new HashMap<>();
+		forEachJson(resources, "worldgen/placed_feature", (id, json) -> features.put("placed:" + id, json));
+		// 26.3 keeps configured features in worldgen/feature; older versions in worldgen/configured_feature.
+		forEachJson(resources, "worldgen/feature", (id, json) -> features.put("configured:" + id, json));
+		forEachJson(resources, "worldgen/configured_feature", (id, json) -> features.put("configured:" + id, json));
+		forEachJson(resources, "worldgen/block_state_provider", (id, json) -> features.put("provider:" + id, json));
+		Map<String, Set<Item>> memo = new HashMap<>();
+		biomeFeatures.forEach((biome, list) -> {
+			Set<Item> placed = new LinkedHashSet<>();
+			generatedItems(list, "features", features, memo, new HashSet<>(), placed);
+			placed.forEach(item -> generatesIn.computeIfAbsent(item, k -> new LinkedHashSet<>()).add(biome));
+		});
+	}
+
+	/** Keys whose string values are blocks the feature places. */
+	private static final Set<String> PLACED_BLOCK_KEYS = Set.of("Name", "id", "state", "states", "data", "block",
+		"base_block", "pointed_block", "decor_state", "hat_state", "stem_state", "high_states", "low_states",
+		"output_state", "default_state", "contents", "rim");
+	/** Keys whose string values point to other (placed) features. */
+	private static final Set<String> FEATURE_KEYS = Set.of("feature", "features", "default", "feature_true",
+		"feature_false", "vegetation_feature", "placed_feature");
+
+	/**
+	 * Walks a feature's JSON. The key decides what a string means, because the same id can be a block
+	 * in one place ("state": "minecraft:cave_vines") and a block filter in another ("blocks": [...]).
+	 */
+	private static void generatedItems(JsonElement json, String key, Map<String, JsonObject> features,
+			Map<String, Set<Item>> memo, Set<String> visiting, Set<Item> out) {
+		if (json.isJsonArray()) {
+			json.getAsJsonArray().forEach(child -> generatedItems(child, key, features, memo, visiting, out));
+		} else if (json.isJsonObject()) {
+			for (Map.Entry<String, JsonElement> child : json.getAsJsonObject().entrySet()) {
+				if (child.getKey().equals("type") && child.getValue().isJsonPrimitive()) {
+					// Features that place a fixed block without naming it in the data.
+					Item fixed = HARDCODED_FEATURES.get(child.getValue().getAsString());
+					if (fixed != null) {
+						out.add(fixed);
+					}
+				} else {
+					generatedItems(child.getValue(), child.getKey(), features, memo, visiting, out);
+				}
+			}
+		} else if (json.isJsonPrimitive() && json.getAsJsonPrimitive().isString() && key != null) {
+			String value = json.getAsString();
+			if (PLACED_BLOCK_KEYS.contains(key)) {
+				blockItem(value).ifPresent(out::add);
+			}
+			String kind = FEATURE_KEYS.contains(key) ? "feature" : key.endsWith("provider") ? "provider" : null;
+			Identifier id = kind == null ? null : Identifier.tryParse(value);
+			if (id == null) {
+				return;
+			}
+			for (String prefix : kind.equals("provider") ? new String[] {"provider:"} : new String[] {"placed:", "configured:"}) {
+				String ref = prefix + id;
+				JsonObject feature = features.get(ref);
+				if (feature == null) {
+					continue;
+				}
+				Set<Item> known = memo.get(ref);
+				if (known == null && visiting.add(ref)) {
+					known = new LinkedHashSet<>();
+					generatedItems(feature, null, features, memo, visiting, known);
+					memo.put(ref, known);
+					visiting.remove(ref);
+				}
+				if (known != null) {
+					out.addAll(known);
+				}
+			}
+		}
+	}
+
+	private static final Map<String, Item> HARDCODED_FEATURES = Map.of(
+		"minecraft:kelp", Items.KELP,
+		"minecraft:sea_pickle", Items.SEA_PICKLE,
+		"minecraft:bamboo", Items.BAMBOO,
+		"minecraft:vines", Items.VINE);
+
+	private static Optional<Item> blockItem(String blockId) {
+		Identifier id = Identifier.tryParse(blockId);
+		if (id == null) {
+			return Optional.empty();
+		}
+		return BuiltInRegistries.BLOCK.getOptional(id).map(block -> ((Block) block).asItem()).filter(item -> item != Items.AIR);
 	}
 
 	private void readStructures(MinecraftServer server, DiscoveryBook book) {

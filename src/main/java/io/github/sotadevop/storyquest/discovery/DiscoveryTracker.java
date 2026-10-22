@@ -24,6 +24,9 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
 /**
@@ -38,6 +41,10 @@ public final class DiscoveryTracker {
 
 	/** Mobs closer than this (and in line of sight) count as met. */
 	private static final double MOB_RANGE = 8;
+	/** Blocks around the player searched for underground features (an 11x11x11 cube, once a second). */
+	private static final int SCAN_RADIUS = 5;
+	/** Bone blocks needed nearby to count as a fossil. */
+	private static final int FOSSIL_BONES = 6;
 	/** At most this many popups per check, so finding a lot at once doesn't flood the screen. */
 	private static final int MAX_POPUPS = 3;
 
@@ -99,6 +106,18 @@ public final class DiscoveryTracker {
 			}
 		});
 
+		// Underground features: the deepslate layer by height, the rest by the blocks around you.
+		if (level.dimension() == Level.OVERWORLD) {
+			Discoveries known = player.getAttachedOrElse(Discoveries.ATTACHMENT, Discoveries.EMPTY);
+			if (pos.getY() < 0) {
+				addFeature(found, book, "deepslate_layer");
+			}
+			if (!known.has(Category.FEATURE.key("dungeon")) || !known.has(Category.FEATURE.key("amethyst_geode"))
+					|| !known.has(Category.FEATURE.key("fossil"))) {
+				scanFeatures(level, pos, book, found);
+			}
+		}
+
 		// Mobs close by and visible
 		for (Entity entity : level.getEntities(player, player.getBoundingBox().inflate(MOB_RANGE),
 				e -> e instanceof LivingEntity && Catalog.isDiscoverableMob(e.getType()) && player.hasLineOfSight(e))) {
@@ -115,6 +134,44 @@ public final class DiscoveryTracker {
 		}
 
 		unlock(player, found);
+	}
+
+	/**
+	 * Looks at the blocks within {@link #SCAN_RADIUS}: a spawner standing on cobblestone is a
+	 * dungeon (other spawners stand on nether bricks, stone bricks or wood); budding amethyst only
+	 * exists in geodes; several bone blocks close together are a fossil (one placed bone block isn't).
+	 */
+	private static void scanFeatures(ServerLevel level, BlockPos center, DiscoveryBook book, Map<String, Found> found) {
+		int bones = 0;
+		boolean dungeon = false;
+		boolean geode = false;
+		for (BlockPos p : BlockPos.betweenClosed(center.offset(-SCAN_RADIUS, -SCAN_RADIUS, -SCAN_RADIUS),
+				center.offset(SCAN_RADIUS, SCAN_RADIUS, SCAN_RADIUS))) {
+			BlockState state = level.getBlockState(p);
+			if (state.is(Blocks.SPAWNER)) {
+				BlockState below = level.getBlockState(p.below());
+				dungeon |= below.is(Blocks.COBBLESTONE) || below.is(Blocks.MOSSY_COBBLESTONE);
+			} else if (state.is(Blocks.BUDDING_AMETHYST)) {
+				geode = true;
+			} else if (state.is(Blocks.BONE_BLOCK)) {
+				bones++;
+			}
+		}
+		if (dungeon) {
+			addFeature(found, book, "dungeon");
+		}
+		if (geode) {
+			addFeature(found, book, "amethyst_geode");
+		}
+		if (bones >= FOSSIL_BONES) {
+			addFeature(found, book, "fossil");
+		}
+	}
+
+	private static void addFeature(Map<String, Found> found, DiscoveryBook book, String id) {
+		String key = Category.FEATURE.key(id);
+		book.entry(key).ifPresent(entry ->
+			found.put(key, new Found(Component.literal(entry.name().orElse(id)), entry.icon().orElse(Items.STONE))));
 	}
 
 	private static void addMob(Map<String, Found> found, EntityType<?> type) {

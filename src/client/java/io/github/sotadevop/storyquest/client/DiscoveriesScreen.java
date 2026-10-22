@@ -10,9 +10,12 @@ import io.github.sotadevop.storyquest.discovery.Category;
 import io.github.sotadevop.storyquest.discovery.Discoveries;
 import io.github.sotadevop.storyquest.network.DiscoveryPayloads;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -40,9 +43,7 @@ public final class DiscoveriesScreen extends Screen {
 	private static final int ICON = 18;
 	private static final int SEARCH_HEIGHT = 16;
 	private static final int SCROLL_STEP = 12;
-	/** Scroll bar width, and the smallest the thumb gets so it stays easy to grab in the long item list. */
-	private static final int BAR = 6;
-	private static final int MIN_THUMB = 12;
+	private static final int BAR = ScrollBars.WIDTH;
 	private static final int OUTLINE = 0xFF000000;
 
 	private static final int CATEGORIES = 0;
@@ -73,13 +74,10 @@ public final class DiscoveriesScreen extends Screen {
 	private static Category category = Category.STRUCTURE;
 	private static String selected;
 
-	private final int[] scroll = new int[3];
-	private final int[] maxScroll = new int[3];
+	private final ScrollBars bars = new ScrollBars(3);
 	private final Area[] columns = new Area[3];
-	/** Scroll bar tracks of the entry list and the detail column (null when nothing to scroll). */
-	private final Area[] bars = new Area[3];
-	private int dragging = -1;
-	private double dragOffset;
+	/** Icon rows the player expanded with "Show all", by entry key + position. */
+	private final Set<String> expanded = new HashSet<>();
 	private final List<Hit> hits = new ArrayList<>();
 	private EditBox search;
 
@@ -100,7 +98,7 @@ public final class DiscoveriesScreen extends Screen {
 		}
 		search = addRenderableWidget(new EditBox(font, 0, 0, 100, SEARCH_HEIGHT, Component.literal("Search")));
 		search.setHint(Component.literal("Search..."));
-		search.setResponder(text -> scroll[ENTRIES] = 0);
+		search.setResponder(text -> bars.reset(ENTRIES));
 	}
 
 	// ------------------------------------------------------------------ drawing
@@ -169,8 +167,8 @@ public final class DiscoveriesScreen extends Screen {
 			Category target = c;
 			addHit(area, area.x0(), y, area.x1(), y + CATEGORY_ROW, () -> {
 				category = target;
-				scroll[ENTRIES] = 0;
-				scroll[DETAIL] = 0;
+				bars.reset(ENTRIES);
+				bars.reset(DETAIL);
 				search.setValue("");
 			});
 			y += CATEGORY_ROW + 2;
@@ -181,6 +179,7 @@ public final class DiscoveriesScreen extends Screen {
 		return switch (c) {
 			case STRUCTURE -> Items.MOSSY_STONE_BRICKS;
 			case BIOME -> Items.GRASS_BLOCK;
+			case FEATURE -> Items.DEEPSLATE;
 			case MOB -> Items.ZOMBIE_HEAD;
 			case ITEM -> Items.CHEST;
 		};
@@ -208,12 +207,12 @@ public final class DiscoveriesScreen extends Screen {
 	private void drawEntries(GuiGraphicsExtractor g, JournalTheme t, List<ClientDiscoveries.ListEntry> entries, Discoveries found) {
 		Area area = columns[ENTRIES];
 		// Only the rows that are on screen are drawn; the item list has over 1,500 entries.
-		int first = Math.max(0, scroll[ENTRIES] / ENTRY_ROW);
+		int first = Math.max(0, bars.offset(ENTRIES) / ENTRY_ROW);
 		int visible = area.height() / ENTRY_ROW + 2;
 		g.enableScissor(area.x0(), area.y0(), area.x1(), area.y1());
 		for (int i = first; i < Math.min(entries.size(), first + visible); i++) {
 			ClientDiscoveries.ListEntry entry = entries.get(i);
-			int y = area.y0() + i * ENTRY_ROW - scroll[ENTRIES];
+			int y = area.y0() + i * ENTRY_ROW - bars.offset(ENTRIES);
 			boolean unlocked = found.has(entry.key());
 			if (entry.key().equals(selected)) {
 				selectedRow(g, t, area.x0(), y, area.width(), ENTRY_ROW);
@@ -228,14 +227,13 @@ public final class DiscoveriesScreen extends Screen {
 			g.text(font, "Nothing found", area.x0() + 2, area.y0() + 2, t.secondary(), false);
 		}
 		g.disableScissor();
-		maxScroll[ENTRIES] = Math.max(0, entries.size() * ENTRY_ROW - area.height());
-		scroll[ENTRIES] = Math.clamp(scroll[ENTRIES], 0, maxScroll[ENTRIES]);
-		scrollBar(g, t, ENTRIES);
+		bars.content(ENTRIES, entries.size() * ENTRY_ROW, area.height());
+		bars.draw(g, t, ENTRIES, area.x1() + 1, area.y0(), area.y1());
 	}
 
 	private void select(String key) {
 		selected = key;
-		scroll[DETAIL] = 0;
+		bars.reset(DETAIL);
 	}
 
 	/** Item icon; locked ones are covered with the slot color so only a dim shape shows through. */
@@ -257,7 +255,7 @@ public final class DiscoveriesScreen extends Screen {
 		int x = area.x0() + 2;
 		int width = area.width() - 4;
 		g.enableScissor(area.x0(), area.y0(), area.x1(), area.y1());
-		int y = area.y0() - scroll[DETAIL];
+		int y = area.y0() - bars.offset(DETAIL);
 
 		sunken(g, x, y, 22, 22, t);
 		icon(g, t, entry.icon(), x + 3, y + 3, unlocked);
@@ -270,26 +268,26 @@ public final class DiscoveriesScreen extends Screen {
 			g.text(font, "Loading...", x, y, t.secondary(), false);
 			y += 12;
 		} else {
-			for (DiscoveryPayloads.Section section : info.sections()) {
-				y = section(g, t, section, x, y, width, area, mouseX, mouseY) + 8;
+			for (int i = 0; i < info.sections().size(); i++) {
+				y = section(g, t, info.sections().get(i), selected + "#" + i, x, y, width, area, mouseX, mouseY) + 8;
 			}
 		}
 		g.disableScissor();
-		maxScroll[DETAIL] = Math.max(0, y + scroll[DETAIL] - area.y1());
-		scroll[DETAIL] = Math.clamp(scroll[DETAIL], 0, maxScroll[DETAIL]);
-		scrollBar(g, t, DETAIL);
+		bars.content(DETAIL, y + bars.offset(DETAIL) - area.y0(), area.height());
+		bars.draw(g, t, DETAIL, area.x1() + 1, area.y0(), area.y1());
 	}
 
 	private static String singular(Category c) {
 		return switch (c) {
 			case STRUCTURE -> "Structure";
 			case BIOME -> "Biome";
+			case FEATURE -> "Underground";
 			case MOB -> "Mob";
 			case ITEM -> "Item";
 		};
 	}
 
-	private int section(GuiGraphicsExtractor g, JournalTheme t, DiscoveryPayloads.Section section, int x, int y,
+	private int section(GuiGraphicsExtractor g, JournalTheme t, DiscoveryPayloads.Section section, String id, int x, int y,
 			int width, Area area, int mouseX, int mouseY) {
 		int start = y;
 		int inner = section.warning() ? 4 : 0;
@@ -303,8 +301,8 @@ public final class DiscoveriesScreen extends Screen {
 				y += 10;
 			}
 		}
-		for (DiscoveryPayloads.Row row : section.rows()) {
-			y = row(g, t, row, x + inner, y, width - 2 * inner, area, mouseX, mouseY);
+		for (int i = 0; i < section.rows().size(); i++) {
+			y = row(g, t, section.rows().get(i), id + "#" + i, x + inner, y, width - 2 * inner, area, mouseX, mouseY);
 		}
 		if (section.warning()) {
 			g.outline(x, start, width, y - start + 3, t.warning());
@@ -314,12 +312,15 @@ public final class DiscoveriesScreen extends Screen {
 	}
 
 	/** Icons wrap into lines; the label follows below them. Icons link to the item's own entry. */
-	private int row(GuiGraphicsExtractor g, JournalTheme t, DiscoveryPayloads.Row row, int x, int y, int width,
+	private int row(GuiGraphicsExtractor g, JournalTheme t, DiscoveryPayloads.Row row, String id, int x, int y, int width,
 			Area area, int mouseX, int mouseY) {
 		if (!row.icons().isEmpty()) {
 			int perLine = Math.max(1, width / ICON);
+			boolean collapsible = row.preview() > 0 && row.icons().size() > row.preview();
+			boolean open = expanded.contains(id);
+			List<DiscoveryPayloads.Icon> shown = collapsible && !open ? row.icons().subList(0, row.preview()) : row.icons();
 			int i = 0;
-			for (DiscoveryPayloads.Icon icon : row.icons()) {
+			for (DiscoveryPayloads.Icon icon : shown) {
 				int ix = x + (i % perLine) * ICON;
 				int iy = y + (i / perLine) * ICON;
 				ItemStack stack = new ItemStack(icon.item(), Math.max(1, icon.count()));
@@ -330,7 +331,7 @@ public final class DiscoveriesScreen extends Screen {
 				}
 				boolean hover = mouseX >= ix && mouseX < ix + ICON && mouseY >= iy && mouseY < iy + ICON && area.contains(mouseX, mouseY);
 				if (hover) {
-					g.setTooltipForNextFrame(font, stack, mouseX, mouseY);
+					tooltip(g, stack, icon.chance(), mouseX, mouseY);
 				}
 				String key = Category.ITEM.key(BuiltInRegistries.ITEM.getKey(icon.item()).toString());
 				addHit(area, ix, iy, ix + ICON, iy + ICON, () -> {
@@ -341,7 +342,17 @@ public final class DiscoveriesScreen extends Screen {
 				});
 				i++;
 			}
-			y += ((row.icons().size() + perLine - 1) / perLine) * ICON + 2;
+			y += ((shown.size() + perLine - 1) / perLine) * ICON + 2;
+			if (collapsible) {
+				String toggle = open ? "Show less" : "Show all (" + (row.icons().size() - row.preview()) + " more)";
+				g.text(font, toggle, x, y + 1, t.accent(), false);
+				addHit(area, x, y, x + font.width(toggle), y + 10, () -> {
+					if (!expanded.remove(id)) {
+						expanded.add(id);
+					}
+				});
+				y += 12;
+			}
 		}
 		if (!row.label().getString().isEmpty()) {
 			String bullet = row.icons().isEmpty() ? "- " : "";
@@ -353,55 +364,38 @@ public final class DiscoveriesScreen extends Screen {
 		return y + 2;
 	}
 
+	/** The item's normal tooltip, plus how likely it is when it comes from loot. */
+	private void tooltip(GuiGraphicsExtractor g, ItemStack stack, float chance, int mouseX, int mouseY) {
+		if (chance < 0) {
+			g.setTooltipForNextFrame(font, stack, mouseX, mouseY);
+			return;
+		}
+		List<Component> lines = new ArrayList<>(Screen.getTooltipFromItem(minecraft, stack));
+		lines.add(Component.literal(chanceText(chance)).withStyle(ChatFormatting.GRAY));
+		g.setComponentTooltipForNextFrame(font, lines, mouseX, mouseY);
+	}
+
+	/** "about 7.5% each time": an estimate from the loot tables, so it is rounded on purpose. */
+	static String chanceText(float chance) {
+		if (chance >= 0.995f) {
+			return "Chance: always";
+		}
+		if (chance < 0.01f) {
+			return "Chance: less than 1% each time";
+		}
+		String number = chance < 0.1f ? String.format(Locale.ROOT, "%.1f", chance * 100) : String.valueOf(Math.round(chance * 100));
+		return "Chance: about " + number + "% each time";
+	}
+
 	/** After jumping to an item from an icon, scroll the list so the item is visible. */
 	private void scrollTo(String key) {
 		List<ClientDiscoveries.ListEntry> all = ClientDiscoveries.list(Category.ITEM);
 		for (int i = 0; i < all.size(); i++) {
 			if (all.get(i).key().equals(key)) {
-				scroll[ENTRIES] = Math.max(0, i * ENTRY_ROW - ENTRY_ROW * 3);
+				bars.set(ENTRIES, i * ENTRY_ROW - ENTRY_ROW * 3);
 				return;
 			}
 		}
-	}
-
-	// ------------------------------------------------------------------ scroll bars
-
-	/** A vanilla-style bar: sunken track, raised thumb sized to how much of the column is visible. */
-	private void scrollBar(GuiGraphicsExtractor g, JournalTheme t, int column) {
-		Area area = columns[column];
-		if (maxScroll[column] <= 0) {
-			bars[column] = null;
-			return;
-		}
-		Area track = new Area(area.x1() + 1, area.y0(), area.x1() + 1 + BAR, area.y1());
-		bars[column] = track;
-		sunken(g, track.x0(), track.y0(), BAR, track.height(), t);
-		int thumb = thumbHeight(column);
-		int thumbY = thumbY(column, thumb);
-		raised(g, track.x0(), thumbY, BAR, thumb, t.panel(), t.panelLight(), t.panelDark());
-	}
-
-	private int thumbHeight(int column) {
-		int view = columns[column].height();
-		int content = view + maxScroll[column];
-		return Math.clamp((long) view * view / content, MIN_THUMB, view);
-	}
-
-	private int thumbY(int column, int thumb) {
-		Area track = bars[column];
-		return track.y0() + (int) ((long) (track.height() - thumb) * scroll[column] / maxScroll[column]);
-	}
-
-	/** Moves the thumb so its top (minus where it was grabbed) is at mouse y. */
-	private void dragTo(int column, double mouseY) {
-		Area track = bars[column];
-		if (track == null) {
-			return;
-		}
-		int thumb = thumbHeight(column);
-		double free = track.height() - thumb;
-		double ratio = free <= 0 ? 0 : (mouseY - dragOffset - track.y0()) / free;
-		scroll[column] = Math.clamp(Math.round(ratio * maxScroll[column]), 0, maxScroll[column]);
 	}
 
 	// ------------------------------------------------------------------ input
@@ -420,17 +414,8 @@ public final class DiscoveriesScreen extends Screen {
 			return true; // tabs and the search box first
 		}
 		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
-			for (int column = 0; column < bars.length; column++) {
-				Area track = bars[column];
-				if (track != null && track.contains(event.x(), event.y())) {
-					int thumb = thumbHeight(column);
-					int thumbY = thumbY(column, thumb);
-					// Grabbing the thumb keeps its offset; clicking the track centers the thumb there.
-					dragOffset = event.y() >= thumbY && event.y() < thumbY + thumb ? event.y() - thumbY : thumb / 2.0;
-					dragging = column;
-					dragTo(column, event.y());
-					return true;
-				}
+			if (bars.click(event.x(), event.y())) {
+				return true;
 			}
 			for (Hit hit : List.copyOf(hits)) {
 				if (hit.contains(event.x(), event.y())) {
@@ -444,30 +429,20 @@ public final class DiscoveriesScreen extends Screen {
 
 	@Override
 	public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-		if (dragging >= 0) {
-			dragTo(dragging, event.y());
-			return true;
-		}
-		return super.mouseDragged(event, dragX, dragY);
+		return bars.drag(event.y()) || super.mouseDragged(event, dragX, dragY);
 	}
 
 	@Override
 	public boolean mouseReleased(MouseButtonEvent event) {
-		if (dragging >= 0) {
-			dragging = -1;
-			return true;
-		}
-		return super.mouseReleased(event);
+		return bars.release() || super.mouseReleased(event);
 	}
 
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
 		for (int i = 0; i < columns.length; i++) {
-			boolean over = columns[i] != null && columns[i].contains(mouseX, mouseY)
-				|| bars[i] != null && bars[i].contains(mouseX, mouseY);
+			boolean over = columns[i] != null && columns[i].contains(mouseX, mouseY) || bars.over(i, mouseX, mouseY);
 			if (over) {
-				int step = i == ENTRIES ? ENTRY_ROW * 3 : SCROLL_STEP;
-				scroll[i] = Math.clamp(scroll[i] - (int) Math.round(scrollY * step), 0, maxScroll[i]);
+				bars.wheel(i, scrollY, i == ENTRIES ? ENTRY_ROW * 3 : SCROLL_STEP);
 				return true;
 			}
 		}

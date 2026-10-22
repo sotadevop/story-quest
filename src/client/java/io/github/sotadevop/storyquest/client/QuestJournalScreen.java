@@ -9,11 +9,13 @@ import io.github.sotadevop.storyquest.quest.Quest;
 import io.github.sotadevop.storyquest.quest.QuestBook;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -40,6 +42,8 @@ public final class QuestJournalScreen extends Screen {
 	private static final int SCROLL_STEP = 12;
 	private static final int OUTLINE = 0xFF000000;
 	private static final int TRACK_BUTTON_HEIGHT = 20;
+	private static final int SEARCH_HEIGHT = 16;
+	private static final int BAR = ScrollBars.WIDTH;
 
 	private static final int LINES = 0;
 	private static final int QUESTS = 1;
@@ -69,9 +73,10 @@ public final class QuestJournalScreen extends Screen {
 
 	private Identifier selectedLine;
 	private String selectedQuest;
-	private final int[] scroll = new int[3];
-	private final int[] maxScroll = new int[3];
+	private final ScrollBars bars = new ScrollBars(3);
 	private final Area[] columns = new Area[3];
+	/** Searches quest titles and summaries in every questline. */
+	private EditBox search;
 	private final List<Hit> hits = new ArrayList<>();
 
 	/** A real vanilla button: hover border, click sound, Tab focus and narration come for free. */
@@ -99,6 +104,9 @@ public final class QuestJournalScreen extends Screen {
 			}
 		}).bounds(0, 0, 100, TRACK_BUTTON_HEIGHT).build());
 		trackButton.visible = false;
+		search = addRenderableWidget(new EditBox(font, 0, 0, 100, SEARCH_HEIGHT, Component.literal("Search quests")));
+		search.setHint(Component.literal("Search quests..."));
+		search.setResponder(text -> bars.reset(QUESTS));
 	}
 
 	// ------------------------------------------------------------------ selection
@@ -121,13 +129,14 @@ public final class QuestJournalScreen extends Screen {
 		selectedQuest = quests.stream().filter(ClientQuests::isAvailable).findFirst()
 			.or(() -> quests.stream().findFirst())
 			.map(Quest::id).orElse(null);
-		scroll[QUESTS] = 0;
-		scroll[DETAIL] = 0;
+		bars.reset(QUESTS);
+		bars.reset(DETAIL);
 	}
 
 	private void selectQuest(Quest quest) {
 		selectedQuest = quest.id();
-		scroll[DETAIL] = 0;
+		ClientQuests.book().lineOf(quest.id()).ifPresent(line -> selectedLine = line);
+		bars.reset(DETAIL);
 	}
 
 	private Optional<QuestBook.Line> currentLine(QuestBook book) {
@@ -171,14 +180,23 @@ public final class QuestJournalScreen extends Screen {
 		// Proportional widths with small minimums, so the details column keeps room on small windows.
 		int leftWidth = Math.max(80, w * 27 / 100);
 		int midWidth = Math.max(90, w * 29 / 100);
-		columns[LINES] = new Area(x0 + PAD, top, x0 + PAD + leftWidth, bottom);
-		columns[QUESTS] = new Area(columns[LINES].x1() + 7, top, columns[LINES].x1() + 7 + midWidth, bottom);
-		columns[DETAIL] = new Area(columns[QUESTS].x1() + 7, top, x0 + w - PAD, bottom);
-		divider(g, t, columns[LINES].x1() + 3, top, bottom);
-		divider(g, t, columns[QUESTS].x1() + 3, top, bottom);
+		// Every column keeps room for its scroll bar on the right; the search box sits above the quests.
+		columns[LINES] = new Area(x0 + PAD, top, x0 + PAD + leftWidth - BAR - 1, bottom);
+		int midX = x0 + PAD + leftWidth + 7;
+		search.setX(midX);
+		search.setY(top);
+		search.setWidth(midWidth);
+		columns[QUESTS] = new Area(midX, top + SEARCH_HEIGHT + 4, midX + midWidth - BAR - 1, bottom);
+		columns[DETAIL] = new Area(midX + midWidth + 7, top, x0 + w - PAD - BAR - 1, bottom);
+		divider(g, t, x0 + PAD + leftWidth + 3, top, bottom);
+		divider(g, t, midX + midWidth + 3, top, bottom);
 
 		drawLines(g, t, book, progress);
-		line.ifPresent(l -> drawQuests(g, t, book, progress, l));
+		if (!search.getValue().isBlank()) {
+			drawResults(g, t, book, progress, search.getValue().trim().toLowerCase(Locale.ROOT));
+		} else {
+			line.ifPresent(l -> drawQuests(g, t, book, progress, l));
+		}
 		Optional<Quest> quest = Optional.ofNullable(selectedQuest).flatMap(book::quest);
 		quest.ifPresent(q -> drawDetail(g, t, book, progress, q));
 
@@ -198,7 +216,7 @@ public final class QuestJournalScreen extends Screen {
 	private void drawLines(GuiGraphicsExtractor g, JournalTheme t, QuestBook book, QuestProgress progress) {
 		Area area = columns[LINES];
 		g.enableScissor(area.x0(), area.y0(), area.x1(), area.y1());
-		int y = area.y0() - scroll[LINES];
+		int y = area.y0() - bars.offset(LINES);
 		String group = null;
 
 		for (QuestBook.Line line : book.lines()) {
@@ -226,14 +244,15 @@ public final class QuestJournalScreen extends Screen {
 			y += LINE_ROW;
 		}
 		g.disableScissor();
-		setContentHeight(LINES, y + scroll[LINES] - area.y0());
+		setContentHeight(LINES, y + bars.offset(LINES) - area.y0());
+		bars.draw(g, t, LINES, area.x1() + 1, area.y0(), area.y1());
 	}
 
 	private void drawQuests(GuiGraphicsExtractor g, JournalTheme t, QuestBook book, QuestProgress progress,
 			QuestBook.Line line) {
 		Area area = columns[QUESTS];
 		g.enableScissor(area.x0(), area.y0(), area.x1(), area.y1());
-		int y = area.y0() - scroll[QUESTS];
+		int y = area.y0() - bars.offset(QUESTS);
 
 		if (!Unlocks.isLineUnlocked(line, progress)) {
 			y = paragraph(g, "Locked. Finish first: " + titles(book, line.data().requires()),
@@ -255,7 +274,36 @@ public final class QuestJournalScreen extends Screen {
 			}
 		}
 		g.disableScissor();
-		setContentHeight(QUESTS, y + scroll[QUESTS] - area.y0());
+		setContentHeight(QUESTS, y + bars.offset(QUESTS) - area.y0());
+		bars.draw(g, t, QUESTS, area.x1() + 1, area.y0(), area.y1());
+	}
+
+	/** Search results from every questline: title or short description contains the text. */
+	private void drawResults(GuiGraphicsExtractor g, JournalTheme t, QuestBook book, QuestProgress progress, String query) {
+		Area area = columns[QUESTS];
+		g.enableScissor(area.x0(), area.y0(), area.x1(), area.y1());
+		int y = area.y0() - bars.offset(QUESTS);
+		int count = 0;
+		for (QuestBook.Line line : book.lines()) {
+			for (Quest quest : line.data().quests()) {
+				if (quest.title().toLowerCase(Locale.ROOT).contains(query)
+						|| quest.summary().toLowerCase(Locale.ROOT).contains(query)) {
+					if (count == 0) {
+						g.text(font, "Results", area.x0() + 2, y + 2, t.secondary(), false);
+						y += 13;
+					}
+					y = questRow(g, t, line, progress, quest, "-", area, y);
+					count++;
+				}
+			}
+		}
+		if (count == 0) {
+			g.text(font, "No quest found", area.x0() + 2, y + 2, t.secondary(), false);
+			y += 13;
+		}
+		g.disableScissor();
+		setContentHeight(QUESTS, y + bars.offset(QUESTS) - area.y0());
+		bars.draw(g, t, QUESTS, area.x1() + 1, area.y0(), area.y1());
 	}
 
 	private int questRow(GuiGraphicsExtractor g, JournalTheme t, QuestBook.Line line, QuestProgress progress,
@@ -307,7 +355,7 @@ public final class QuestJournalScreen extends Screen {
 		int width = area.width() - 4;
 
 		g.enableScissor(area.x0(), area.y0(), area.x1(), area.y1());
-		int y = area.y0() - scroll[DETAIL];
+		int y = area.y0() - bars.offset(DETAIL);
 
 		// Icon, title, kind
 		sunken(g, x, y, 22, 22, t);
@@ -333,7 +381,8 @@ public final class QuestJournalScreen extends Screen {
 		y = paragraph(g, quest.text(), x, y, width, t.text());
 
 		g.disableScissor();
-		setContentHeight(DETAIL, y + scroll[DETAIL] - area.y0() + 2, area.height());
+		setContentHeight(DETAIL, y + bars.offset(DETAIL) - area.y0() + 2, area.height());
+		bars.draw(g, t, DETAIL, area.x1() + 1, area.y0(), area.y1());
 
 		if (open) {
 			boolean tracked = ClientQuests.tracking().isTracked(quest.id());
@@ -486,8 +535,7 @@ public final class QuestJournalScreen extends Screen {
 	}
 
 	private void setContentHeight(int column, int contentHeight, int visibleHeight) {
-		maxScroll[column] = Math.max(0, contentHeight - visibleHeight);
-		scroll[column] = Math.clamp(scroll[column], 0, maxScroll[column]);
+		bars.content(column, contentHeight, visibleHeight);
 	}
 
 	/** Adds a click area, cut to the visible part of its column so hidden rows can't be clicked. */
@@ -503,6 +551,9 @@ public final class QuestJournalScreen extends Screen {
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		// Use the named constant: 26.3 numbers mouse buttons differently than older versions (left is not 0).
 		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+			if (bars.click(event.x(), event.y())) {
+				return true;
+			}
 			for (Hit hit : List.copyOf(hits)) {
 				if (hit.contains(event.x(), event.y())) {
 					hit.action().run();
@@ -514,10 +565,20 @@ public final class QuestJournalScreen extends Screen {
 	}
 
 	@Override
+	public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
+		return bars.drag(event.y()) || super.mouseDragged(event, dragX, dragY);
+	}
+
+	@Override
+	public boolean mouseReleased(MouseButtonEvent event) {
+		return bars.release() || super.mouseReleased(event);
+	}
+
+	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
 		for (int i = 0; i < columns.length; i++) {
-			if (columns[i] != null && columns[i].contains(mouseX, mouseY)) {
-				scroll[i] = Math.clamp(scroll[i] - (int) Math.round(scrollY * SCROLL_STEP), 0, maxScroll[i]);
+			if (columns[i] != null && columns[i].contains(mouseX, mouseY) || bars.over(i, mouseX, mouseY)) {
+				bars.wheel(i, scrollY, SCROLL_STEP);
 				return true;
 			}
 		}
@@ -526,8 +587,8 @@ public final class QuestJournalScreen extends Screen {
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		// The journal key closes the journal again, like E closes the inventory.
-		if (event.key() == KeyMappingHelper.getBoundKeyOf(JournalKey.KEY).getValue()) {
+		// The journal key closes the journal again, like E closes the inventory (not while typing a search).
+		if (!search.isFocused() && event.key() == KeyMappingHelper.getBoundKeyOf(JournalKey.KEY).getValue()) {
 			onClose();
 			return true;
 		}
