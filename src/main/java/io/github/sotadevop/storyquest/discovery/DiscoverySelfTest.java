@@ -1,0 +1,89 @@
+package io.github.sotadevop.storyquest.discovery;
+
+import io.github.sotadevop.storyquest.network.DiscoveryPayloads;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Items;
+
+/**
+ * Builds every Discoveries entry once, locked and unlocked, and checks that the facts read from
+ * the game data are not empty where they can't be. Run with /storyquest selftest (operators only);
+ * CI runs it on a real dedicated server, because the data format can change between versions
+ * without the code failing to compile.
+ */
+public final class DiscoverySelfTest {
+
+	private DiscoverySelfTest() {
+	}
+
+	/** Returns problems; an empty list means everything worked. {@code summary} gets one info line. */
+	public static List<String> run(MinecraftServer server, List<String> summary) {
+		List<String> problems = new ArrayList<>();
+		DiscoveryBook book = server.getOrThrow(DiscoveryLoader.BOOK);
+		FactIndex.invalidate();
+		FactIndex facts = FactIndex.get(server, book);
+
+		List<String> keys = new ArrayList<>();
+		book.structures().forEach(e -> keys.add(Category.STRUCTURE.key(e.id())));
+		server.registryAccess().lookupOrThrow(Registries.BIOME).keySet().stream()
+			.filter(Catalog::isDiscoverableBiome)
+			.forEach(id -> keys.add(Category.BIOME.key(id.toString())));
+		Catalog.mobs().forEach(t -> keys.add(Category.MOB.key(EntityType.getKey(t).toString())));
+		Catalog.items().forEach(i -> keys.add(Category.ITEM.key(BuiltInRegistries.ITEM.getKey(i).toString())));
+
+		int sections = 0;
+		for (String key : keys) {
+			for (boolean unlocked : new boolean[] {false, true}) {
+				try {
+					DiscoveryPayloads.Info info = DiscoveryInfo.build(server, book, key, unlocked);
+					if (info.sections().isEmpty()) {
+						problems.add("no sections: " + key + (unlocked ? "" : " (locked)"));
+					}
+					sections += info.sections().size();
+				} catch (RuntimeException e) {
+					problems.add("error in " + key + ": " + e);
+				}
+			}
+		}
+
+		// Written entries must point at things that exist in this version.
+		for (String key : keys) {
+			book.entry(key).ifPresent(e -> {
+				if (Category.ofKey(key).orElseThrow() != Category.STRUCTURE && e.what().isEmpty()) {
+					problems.add("written entry without 'what': " + key);
+				}
+			});
+		}
+		book.structures().forEach(e -> {
+			if (facts.structureBiomes.getOrDefault(e.id(), Set.of()).isEmpty()) {
+				problems.add("structure matches nothing: " + e.id());
+			}
+		});
+
+		expect(problems, "recipes", !facts.makes.getOrDefault(Items.DIAMOND_PICKAXE, List.of()).isEmpty());
+		expect(problems, "item sources", !facts.sources.getOrDefault(Items.DIAMOND, Map.of()).isEmpty());
+		expect(problems, "villager trades", facts.sources.values().stream()
+			.flatMap(m -> m.keySet().stream()).anyMatch(label -> label.startsWith("Sold by")));
+		expect(problems, "structure loot", !facts.structureLoot.getOrDefault("trial_chambers", Set.of()).isEmpty());
+		expect(problems, "biome mobs", !facts.biomeMobs.getOrDefault(Identifier.fromNamespaceAndPath("minecraft", "plains"), Set.of()).isEmpty());
+		expect(problems, "mob drops", !facts.mobDrops.getOrDefault(EntityType.ZOMBIE, Set.of()).isEmpty());
+
+		long written = keys.stream().filter(k -> book.entry(k).isPresent()).count();
+		summary.add(keys.size() + " entries (" + written + " written), " + sections + " sections, "
+			+ facts.makes.size() + " craftable items, " + facts.sources.size() + " items with sources");
+		return problems;
+	}
+
+	private static void expect(List<String> problems, String what, boolean ok) {
+		if (!ok) {
+			problems.add("no " + what + " found in the game data");
+		}
+	}
+}
