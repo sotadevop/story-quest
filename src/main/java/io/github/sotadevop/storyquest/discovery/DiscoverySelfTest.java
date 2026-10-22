@@ -73,7 +73,8 @@ public final class DiscoverySelfTest {
 			.flatMap(m -> m.keySet().stream()).anyMatch(label -> label.startsWith("Sold by")));
 		expect(problems, "structure loot", !facts.structureLoot.getOrDefault("trial_chambers", Set.of()).isEmpty());
 		expect(problems, "biome mobs", !facts.biomeMobs.getOrDefault(Identifier.fromNamespaceAndPath("minecraft", "plains"), Set.of()).isEmpty());
-		expect(problems, "mob drops", !facts.mobDrops.getOrDefault(EntityType.ZOMBIE, Set.of()).isEmpty());
+		expect(problems, "mob drops", Catalog.mobById("minecraft:zombie")
+			.map(zombie -> !facts.mobDrops.getOrDefault(zombie, Set.of()).isEmpty()).orElse(false));
 
 		long written = keys.stream().filter(k -> book.entry(k).isPresent()).count();
 		summary.add(keys.size() + " entries (" + written + " written), " + sections + " sections, "
