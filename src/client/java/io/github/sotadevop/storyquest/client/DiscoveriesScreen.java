@@ -136,10 +136,11 @@ public final class DiscoveriesScreen extends Screen {
 		search.setY(top);
 		search.setWidth(midWidth);
 		// Both scrolling columns keep room for a scroll bar on their right edge.
-		columns[ENTRIES] = new Area(midX, top + SEARCH_HEIGHT + 4, midX + midWidth - BAR - 1, bottom);
+		columns[ENTRIES] = new Area(midX, top + SEARCH_HEIGHT + 6, midX + midWidth - BAR - 1, bottom);
 		columns[DETAIL] = new Area(midX + midWidth + 7, top, x0 + w - PAD - BAR - 1, bottom);
 		divider(g, t, columns[CATEGORIES].x1() + 3, top, bottom);
-		divider(g, t, columns[ENTRIES].x1() + 3, top, bottom);
+		// The divider sits right of the scroll bar, not at the list edge (the bar lives between them).
+		divider(g, t, midX + midWidth + 3, top, bottom);
 
 		drawCategories(g, t);
 		List<ClientDiscoveries.ListEntry> entries = visibleEntries(found);

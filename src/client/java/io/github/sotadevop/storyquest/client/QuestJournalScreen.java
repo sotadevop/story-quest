@@ -186,7 +186,7 @@ public final class QuestJournalScreen extends Screen {
 		search.setX(midX);
 		search.setY(top);
 		search.setWidth(midWidth);
-		columns[QUESTS] = new Area(midX, top + SEARCH_HEIGHT + 4, midX + midWidth - BAR - 1, bottom);
+		columns[QUESTS] = new Area(midX, top + SEARCH_HEIGHT + 6, midX + midWidth - BAR - 1, bottom);
 		columns[DETAIL] = new Area(midX + midWidth + 7, top, x0 + w - PAD - BAR - 1, bottom);
 		divider(g, t, x0 + PAD + leftWidth + 3, top, bottom);
 		divider(g, t, midX + midWidth + 3, top, bottom);
