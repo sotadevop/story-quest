@@ -31,8 +31,20 @@ public record Quest(
 	Optional<String> warning,
 	Optional<String> recommendedBefore,
 	boolean milestone,
+	List<Need> needs,
 	Goal goal
 ) {
+
+	/**
+	 * Something the player must have to make progress, shown on the tracker while it's missing
+	 * ("Needs: an iron pickaxe or better"). {@code item} is an item id or a #tag.
+	 */
+	public record Need(String item, String label) {
+		static final Codec<Need> CODEC = RecordCodecBuilder.create(i -> i.group(
+			Codec.STRING.fieldOf("item").forGetter(Need::item),
+			Codec.STRING.fieldOf("label").forGetter(Need::label)
+		).apply(i, Need::new));
+	}
 
 	public enum Kind {
 		MAIN, SIDE;
@@ -58,6 +70,7 @@ public record Quest(
 		Codec.STRING.optionalFieldOf("warning").forGetter(Quest::warning),
 		Codec.STRING.optionalFieldOf("recommended_before").forGetter(Quest::recommendedBefore),
 		Codec.BOOL.optionalFieldOf("milestone", false).forGetter(Quest::milestone),
+		Need.CODEC.listOf().optionalFieldOf("needs", List.of()).forGetter(Quest::needs),
 		Goal.CODEC.fieldOf("goal").forGetter(Quest::goal)
 	).apply(i, Quest::new));
 

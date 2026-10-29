@@ -74,6 +74,12 @@
         "c1_wood_pickaxe"
       ],
       "warning": "Never dig straight down below your feet. You could fall into a cave or into lava. Dig in a staircase pattern instead.",
+      "needs": [
+        {
+          "item": "#minecraft:pickaxes",
+          "label": "a pickaxe"
+        }
+      ],
       "goal": {
         "type": "stat",
         "stat": "mined",
@@ -159,6 +165,12 @@
         "c1_torches"
       ],
       "milestone": true,
+      "needs": [
+        {
+          "item": "#minecraft:beds",
+          "label": "a bed (3 wool + 3 planks)"
+        }
+      ],
       "goal": {
         "type": "event",
         "trigger": "minecraft:slept_in_bed"

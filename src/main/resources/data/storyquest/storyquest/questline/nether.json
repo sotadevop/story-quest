@@ -15,6 +15,12 @@
       "icon": "minecraft:obsidian",
       "short": "Collect 10 obsidian.",
       "text": "Obsidian forms where flowing water meets still lava. You often find it at lava lakes deep underground.\n\nOnly a diamond pickaxe can mine it, and it takes about 10 seconds per block.\n\n10 obsidian is the minimum for a Nether portal. Ruined portals, found in the Overworld, sometimes have obsidian you can take.",
+      "needs": [
+        {
+          "item": "#storyquest:diamond_pickaxes_plus",
+          "label": "a diamond pickaxe or better"
+        }
+      ],
       "goal": {
         "type": "items",
         "items": [
@@ -148,6 +154,16 @@
         "n_stand"
       ],
       "milestone": true,
+      "needs": [
+        {
+          "item": "minecraft:nether_wart",
+          "label": "nether wart"
+        },
+        {
+          "item": "minecraft:blaze_powder",
+          "label": "blaze powder as fuel"
+        }
+      ],
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:nether/brew_potion"
@@ -183,6 +199,12 @@
       "text": "Drop a gold ingot (Q) near a piglin. It picks it up, looks at it, and throws back a random item.\n\nPossible items include ender pearls, fire resistance potions, obsidian, string and more. Ender pearls are useful later for reaching the End.\n\nWear golden armor while doing this.",
       "requires": [
         "n_enter"
+      ],
+      "needs": [
+        {
+          "item": "minecraft:gold_ingot",
+          "label": "gold ingots to trade"
+        }
       ],
       "goal": {
         "type": "advancement",

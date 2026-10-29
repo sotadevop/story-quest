@@ -75,6 +75,12 @@
       "requires": [
         "cu_rod"
       ],
+      "needs": [
+        {
+          "item": "minecraft:honeycomb",
+          "label": "honeycomb"
+        }
+      ],
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:husbandry/wax_on"

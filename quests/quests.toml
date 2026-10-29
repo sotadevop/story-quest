@@ -38,6 +38,10 @@ groups = ["Beginnings", "Overworld", "Depths", "Power and Dimensions"]
 # Item tags used by quests, written as #storyquest:<name>.
 # A leading "?" marks an optional entry: the tag still loads if that item doesn't exist.
 [tags]
+stone_pickaxes_plus = ["minecraft:stone_pickaxe", "minecraft:copper_pickaxe", "minecraft:iron_pickaxe",
+  "minecraft:diamond_pickaxe", "minecraft:netherite_pickaxe"]
+iron_pickaxes_plus = ["minecraft:iron_pickaxe", "minecraft:diamond_pickaxe", "minecraft:netherite_pickaxe"]
+diamond_pickaxes_plus = ["minecraft:diamond_pickaxe", "minecraft:netherite_pickaxe"]
 torches = ["minecraft:torch", "?minecraft:soul_torch", "?minecraft:copper_torch"]
 chests = ["minecraft:chest", "?minecraft:trapped_chest"]
 maps = ["minecraft:map", "minecraft:filled_map"]
@@ -262,6 +266,7 @@ requires = ["c1_wood_pickaxe"]
 title = "Into the Stone"
 short = "Mine 3 stone."
 icon = "minecraft:cobblestone"
+needs = [{ item = "#minecraft:pickaxes", label = "a pickaxe" }]
 stat = { type = "mined", ids = ["minecraft:stone", "minecraft:deepslate"], count = 3 }
 long = """Stone is under the grass and dirt almost everywhere, and you can often see it on hills and cliffs.
 
@@ -328,6 +333,7 @@ milestone = true
 title = "Survive the First Night"
 short = "Sleep in a bed."
 icon = "minecraft:red_bed"
+needs = [{ item = "#minecraft:beds", label = "a bed (3 wool + 3 planks)" }]
 event = "minecraft:slept_in_bed"
 long = """Monsters spawn in the dark. The safest way through the night is to sleep through it.
 
@@ -391,6 +397,7 @@ kind = "main"
 title = "Iron Hunt"
 short = "Mine 3 iron ore."
 icon = "minecraft:raw_iron"
+needs = [{ item = "#storyquest:stone_pickaxes_plus", label = "a stone pickaxe or better" }]
 stat = { type = "mined", ids = ["minecraft:iron_ore", "minecraft:deepslate_iron_ore"], count = 3 }
 long = """Iron ore looks like stone with beige-orange spots. It's very common in caves and on the sides of mountains.
 
@@ -436,6 +443,7 @@ requires = ["c2_iron_pickaxe"]
 title = "Bucket of Water"
 short = "Fill a bucket with water."
 icon = "minecraft:water_bucket"
+needs = [{ item = "minecraft:bucket", label = "a bucket (3 iron ingots)" }]
 event = "minecraft:filled_bucket"
 event_conditions = { item = { items = "minecraft:water_bucket" } }
 long = """Craft a bucket from 3 iron ingots in a V shape: one in the left and right slot of the middle row, one in the middle of the bottom row.
@@ -470,6 +478,7 @@ requires = ["c2_depths"]
 title = "Diamonds!"
 short = "Mine diamond ore."
 icon = "minecraft:diamond"
+needs = [{ item = "#storyquest:iron_pickaxes_plus", label = "an iron pickaxe or better" }]
 stat = { type = "mined", ids = ["minecraft:diamond_ore", "minecraft:deepslate_diamond_ore"], count = 1 }
 long = """Diamond ore has light blue spots. It's most common deep down, around Y=-58. You need an iron pickaxe to mine it.
 
@@ -586,6 +595,7 @@ kind = "main"
 title = "Obsidian"
 short = "Collect 10 obsidian."
 icon = "minecraft:obsidian"
+needs = [{ item = "#storyquest:diamond_pickaxes_plus", label = "a diamond pickaxe or better" }]
 items = [{ item = "minecraft:obsidian", count = 10 }]
 long = """Obsidian forms where flowing water meets still lava. You often find it at lava lakes deep underground.
 
@@ -690,6 +700,7 @@ milestone = true
 title = "First Potion"
 short = "Brew a potion."
 icon = "minecraft:potion"
+needs = [{ item = "minecraft:nether_wart", label = "nether wart" }, { item = "minecraft:blaze_powder", label = "blaze powder as fuel" }]
 advancement = "minecraft:nether/brew_potion"
 long = """1. Craft glass bottles (3 glass in a V shape) and fill them with water.
 2. Put the water bottles into the 3 bottom slots of the brewing stand.
@@ -722,6 +733,7 @@ requires = ["n_enter"]
 title = "Bartering"
 short = "Give gold to a piglin."
 icon = "minecraft:gold_ingot"
+needs = [{ item = "minecraft:gold_ingot", label = "gold ingots to trade" }]
 advancement = "minecraft:nether/distract_piglin"
 long = """Drop a gold ingot (Q) near a piglin. It picks it up, looks at it, and throws back a random item.
 
@@ -818,6 +830,7 @@ requires = ["farm_tame"]
 title = "Beekeeper"
 short = "Collect honey without angering the bees."
 icon = "minecraft:honey_bottle"
+needs = [{ item = "minecraft:campfire", label = "a campfire to put under the nest" }, { item = "minecraft:glass_bottle", label = "a glass bottle" }]
 advancement = "minecraft:husbandry/safely_harvest_honey"
 long = """Bee nests hang from trees, especially in flower forests and plains.
 
@@ -876,6 +889,7 @@ requires = ["farm_breed"]
 title = "Shepherd"
 short = "Use shears on a sheep."
 icon = "minecraft:shears"
+needs = [{ item = "minecraft:shears", label = "shears" }]
 stat = { type = "used", ids = ["minecraft:shears"], count = 1 }
 long = """Right click a sheep with shears to get 1-3 wool. The sheep stays alive and its wool grows back after it eats grass.
 
@@ -987,6 +1001,7 @@ requires = ["vil_trade"]
 title = "Zombie Doctor"
 short = "Cure a zombie villager."
 icon = "minecraft:golden_apple"
+needs = [{ item = "minecraft:golden_apple", label = "a golden apple" }]
 advancement = "minecraft:story/cure_zombie_villager"
 long = """Zombie villagers are zombies with villager faces. To cure one:
 1. Throw a splash potion of Weakness at it. Brew it from a water bottle and a fermented spider eye (no nether wart needed), then add gunpowder to make it splash. A tipped arrow of Weakness (parched drop them) works too, and igloo basements have a ready-made splash potion.
@@ -1045,6 +1060,7 @@ requires = ["exp_map"]
 title = "Archaeology"
 short = "Brush up a pottery sherd."
 icon = "minecraft:brush"
+needs = [{ item = "minecraft:brush", label = "a brush" }]
 advancement = "minecraft:adventure/salvage_sherd"
 long = """Craft a brush: a feather, a copper ingot and a stick, stacked vertically.
 
@@ -1257,6 +1273,7 @@ requires = ["ocean_boat"]
 title = "Turtle Shell"
 short = "Craft a turtle shell."
 icon = "minecraft:turtle_helmet"
+needs = [{ item = "minecraft:shears", label = "shears (to collect seagrass)" }]
 items = [{ item = "minecraft:turtle_helmet", count = 1 }]
 warning = "Don't walk or jump on turtle eggs: they can break. Zombies and other monsters go for them too."
 long = """Turtle shells come from baby turtles: when one grows up, it drops a turtle scute.
@@ -1330,6 +1347,7 @@ requires = ["ench_shelves"]
 title = "First Enchantment"
 short = "Enchant an item."
 icon = "minecraft:lapis_lazuli"
+needs = [{ item = "minecraft:lapis_lazuli", label = "lapis lazuli" }]
 advancement = "minecraft:story/enchant_item"
 long = """Put a tool, weapon or armor piece into the table and lapis lazuli into the second slot. Lapis is the blue ore found underground.
 
@@ -1492,6 +1510,7 @@ requires = ["end_enter"]
 title = "Dragon's Breath"
 short = "Collect dragon's breath in a bottle."
 icon = "minecraft:dragon_breath"
+needs = [{ item = "minecraft:glass_bottle", label = "an empty glass bottle" }]
 advancement = "minecraft:end/dragon_breath"
 long = """During the fight, the dragon breathes purple clouds. Use an empty glass bottle on the cloud to collect it.
 
@@ -1532,6 +1551,7 @@ kind = "main"
 title = "Ancient Debris"
 short = "Mine ancient debris."
 icon = "minecraft:ancient_debris"
+needs = [{ item = "#storyquest:diamond_pickaxes_plus", label = "a diamond pickaxe or better" }]
 advancement = "minecraft:nether/obtain_ancient_debris"
 long = """Ancient debris is rare and hidden in the Nether, most common around Y=15. It resists explosions and lava.
 
@@ -1904,6 +1924,7 @@ requires = ["cu_rod"]
 title = "Waxing"
 short = "Wax a copper block with honeycomb."
 icon = "minecraft:honeycomb"
+needs = [{ item = "minecraft:honeycomb", label = "honeycomb" }]
 advancement = "minecraft:husbandry/wax_on"
 long = """Copper slowly turns green (oxidizes) over time. Use honeycomb on a copper block to wax it and keep its current color forever.
 
@@ -2019,6 +2040,7 @@ requires = ["ride_saddle"]
 title = "Nautilus"
 short = "Ride a nautilus."
 icon = "minecraft:nautilus_shell"
+needs = [{ item = "minecraft:saddle", label = "a saddle" }]
 riding = "minecraft:nautilus"
 long = """Nautiluses swim in oceans at mid depth. Tame one by feeding it pufferfish (catch them in warm and lukewarm oceans or by fishing), then saddle it. It becomes an underwater mount that dashes when you press jump. While riding, you get Breath of the Nautilus, which pauses your oxygen use.
 
@@ -2034,6 +2056,7 @@ milestone = true
 title = "Happy Ghast"
 short = "Ride a happy ghast."
 icon = "minecraft:ghast_tear"
+needs = [{ item = "#minecraft:harnesses", label = "a harness" }]
 riding = "minecraft:happy_ghast"
 long = """Get a dried ghast block, place it in water in the Overworld and wait until it hatches into a ghastling. Feed it snowballs to make it grow.
 
@@ -2048,6 +2071,7 @@ requires = ["ride_saddle"]
 title = "Strider"
 short = "Ride a strider in the Nether."
 icon = "minecraft:warped_fungus_on_a_stick"
+needs = [{ item = "minecraft:saddle", label = "a saddle" }]
 riding = "minecraft:strider"
 long = """Striders walk on lava in the Nether. Put a saddle on one and steer it with a warped fungus on a stick (fishing rod + warped fungus).
 
@@ -2074,6 +2098,7 @@ kind = "main"
 title = "Redstone Dust"
 short = "Collect 16 redstone dust."
 icon = "minecraft:redstone"
+needs = [{ item = "#storyquest:iron_pickaxes_plus", label = "an iron pickaxe or better" }]
 items = [{ item = "minecraft:redstone", count = 16 }]
 long = """Redstone ore (red spots) is deep underground, most common near the bottom of the world. You need an iron pickaxe. Each ore drops several dust.
 
@@ -2221,6 +2246,7 @@ requires = ["ug_lush"]
 title = "Axolotl"
 short = "Catch an axolotl in a bucket."
 icon = "minecraft:axolotl_bucket"
+needs = [{ item = "minecraft:water_bucket", label = "a water bucket" }]
 advancement = "minecraft:husbandry/axolotl_in_a_bucket"
 long = """Axolotls live in water in lush caves. Use a water bucket on one to catch it.
 
@@ -2273,6 +2299,7 @@ milestone = true
 title = "Sulfur Cube"
 short = "Catch a sulfur cube in a bucket."
 icon = "minecraft:sulfur_cube_bucket"
+needs = [{ item = "minecraft:bucket", label = "an empty bucket" }]
 items = [{ item = "minecraft:sulfur_cube_bucket", count = 1 }]
 long = """Sulfur cubes are passive, slime-like mobs in sulfur caves. They absorb blocks, and the absorbed block changes how they move. When defeated, they split into smaller cubes.
 
@@ -2393,6 +2420,7 @@ milestone = true
 title = "Honey Supply"
 short = "Craft a honey block."
 icon = "minecraft:honey_block"
+needs = [{ item = "minecraft:glass_bottle", label = "glass bottles" }]
 items = [{ item = "minecraft:honey_block", count = 1 }]
 long = """When a hive is full, honey drips from it. Put a campfire under it, then use an empty glass bottle on the hive to get a honey bottle.
 

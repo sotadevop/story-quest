@@ -83,8 +83,20 @@ public final class QuestJournalScreen extends Screen {
 	private Button trackButton;
 	private String trackButtonQuest;
 
+	private int mouseX;
+	private int mouseY;
+
 	public QuestJournalScreen() {
 		super(Component.literal("Quest Journal"));
+	}
+
+	/** Opens the journal on one quest, e.g. from a Discoveries entry. */
+	public QuestJournalScreen(String questId) {
+		this();
+		ClientQuests.book().quest(questId).ifPresent(quest -> {
+			selectedQuest = quest.id();
+			selectedLine = ClientQuests.book().lineOf(quest.id()).orElse(null);
+		});
 	}
 
 	@Override
@@ -148,6 +160,8 @@ public final class QuestJournalScreen extends Screen {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
 		hits.clear();
+		this.mouseX = mouseX;
+		this.mouseY = mouseY;
 		trackButton.visible = false; // shown again by drawDetail if the selected quest can be tracked
 		trackButtonQuest = null;
 		JournalTheme t = JournalTheme.current();
@@ -367,6 +381,22 @@ public final class QuestJournalScreen extends Screen {
 		// Status box
 		y = statusBox(g, t, book, quest, line, done, open, x, y, width) + 6;
 
+		// Tools or items the quest needs that the player doesn't carry right now.
+		if (open && !done) {
+			List<Quest.Need> missing = QuestNeeds.missing(quest);
+			if (!missing.isEmpty()) {
+				String needs = "You still need: " + String.join(", ", missing.stream().map(Quest.Need::label).toList());
+				y = paragraph(g, needs, x, y, width, t.warning()) + 6;
+			}
+		}
+
+		// The items, mobs and places of this quest in the Discoveries tab, one click away.
+		List<QuestLinks.Link> links = QuestLinks.of(quest);
+		if (!links.isEmpty()) {
+			g.text(font, "Look it up in Discoveries", x, y, t.heading(), false);
+			y = linkIcons(g, t, links, x, y + 11, width, area) + 6;
+		}
+
 		if (quest.recommendedBefore().isPresent()) {
 			String target = quest.recommendedBefore().flatMap(book::quest).map(Quest::title).orElse("");
 			y = paragraph(g, "Recommended before: " + target, x, y, width, t.secondary()) + 6;
@@ -404,6 +434,26 @@ public final class QuestJournalScreen extends Screen {
 			kind = "Side quest";
 		}
 		return quest.milestone() ? kind + " - Milestone" : kind;
+	}
+
+	/** Slots with the linked entries' icons; hover shows the name, a click opens the entry. */
+	private int linkIcons(GuiGraphicsExtractor g, JournalTheme t, List<QuestLinks.Link> links, int x, int y, int width,
+			Area area) {
+		int size = 18;
+		int perLine = Math.max(1, width / size);
+		for (int i = 0; i < links.size(); i++) {
+			QuestLinks.Link link = links.get(i);
+			int ix = x + (i % perLine) * size;
+			int iy = y + (i / perLine) * size;
+			sunken(g, ix, iy, size, size, t);
+			g.item(new ItemStack(link.icon()), ix + 1, iy + 1);
+			if (mouseX >= ix && mouseX < ix + size && mouseY >= iy && mouseY < iy + size && area.contains(mouseX, mouseY)) {
+				g.setTooltipForNextFrame(font, link.name(), mouseX, mouseY);
+			}
+			String key = link.key();
+			addHit(area, ix, iy, ix + size, iy + size, () -> minecraft.setScreenAndShow(DiscoveriesScreen.openAt(key)));
+		}
+		return y + ((links.size() + perLine - 1) / perLine) * size;
 	}
 
 	private int statusBox(GuiGraphicsExtractor g, JournalTheme t, QuestBook book, Quest quest,

@@ -65,7 +65,7 @@ public final class DiscoveryInfo {
 			case MOB -> Catalog.mobById(id).ifPresent(type -> mobFacts(sections, facts, type));
 			case ITEM -> parseItem(id).ifPresent(item -> itemFacts(sections, facts, item));
 		}
-		entry.flatMap(DiscoveryEntry::related).ifPresent(related -> sections.add(text("Related quests", related)));
+		// Related quests are shown by the client, which can link them to the journal (see ClientDiscoveries).
 		return new DiscoveryPayloads.Info(key, true, sections);
 	}
 

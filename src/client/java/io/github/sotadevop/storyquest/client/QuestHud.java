@@ -5,6 +5,7 @@ import io.github.sotadevop.storyquest.mixin.ToastManagerAccessor;
 import io.github.sotadevop.storyquest.progress.GoalChecker;
 import io.github.sotadevop.storyquest.quest.Quest;
 import java.util.BitSet;
+import java.util.List;
 import java.util.Optional;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -43,6 +44,8 @@ public final class QuestHud implements HudElement {
 	private static final int YELLOW = 0xFFFFFF55;
 	private static final int WHITE = 0xFFFFFFFF;
 	private static final int GRAY = 0xFFC8C8C8;
+	/** Orange like vanilla warnings: something is missing, but nothing is wrong yet. */
+	private static final int NEEDS = 0xFFFFAA55;
 	private static final int BAR_TRACK = 0x40FFFFFF;
 	private static final int BAR_FILL = 0xFF6FD23A;
 
@@ -67,7 +70,9 @@ public final class QuestHud implements HudElement {
 		Optional<Quest> side = ClientQuests.shownSide(main);
 		Font font = minecraft.font;
 
-		int mainHeight = PAD + 9 + 2 + 9 + 4;
+		// Something the main quest needs that you don't carry yet, shown as an extra line.
+		List<Quest.Need> missing = QuestNeeds.missing(main.get());
+		int mainHeight = PAD + 9 + 2 + 9 + 4 + (missing.isEmpty() ? 0 : 11);
 		int sideHeight = side.isPresent() ? 4 + 9 + 2 + 9 : 0;
 		int hintHeight = 4 + 9 + PAD;
 		int height = mainHeight + sideHeight + hintHeight;
@@ -78,6 +83,11 @@ public final class QuestHud implements HudElement {
 
 		int lineY = y + PAD;
 		lineY = quest(graphics, font, main.get(), x, lineY, YELLOW, WHITE, true);
+		if (!missing.isEmpty()) {
+			String needs = "Needs: " + missing.get(0).label() + (missing.size() > 1 ? " (+" + (missing.size() - 1) + ")" : "");
+			graphics.text(font, Text.fit(font, needs, WIDTH - TEXT_X - PAD), x + TEXT_X, lineY + 2, NEEDS, true);
+			lineY += 11;
+		}
 		if (side.isPresent()) {
 			lineY = quest(graphics, font, side.get(), x, lineY + 4, GRAY, GRAY, false);
 		}

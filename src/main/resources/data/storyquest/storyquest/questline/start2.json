@@ -15,6 +15,12 @@
       "icon": "minecraft:raw_iron",
       "short": "Mine 3 iron ore.",
       "text": "Iron ore looks like stone with beige-orange spots. It's very common in caves and on the sides of mountains.\n\nYou need a stone pickaxe or better. With a wooden pickaxe, iron ore drops nothing.\n\nEach ore block drops raw iron. Mine 3 ore blocks. Ore in deepslate (the darker stone deeper down) counts too.",
+      "needs": [
+        {
+          "item": "#storyquest:stone_pickaxes_plus",
+          "label": "a stone pickaxe or better"
+        }
+      ],
       "goal": {
         "type": "stat",
         "stat": "mined",
@@ -75,6 +81,12 @@
       "requires": [
         "c2_iron_pickaxe"
       ],
+      "needs": [
+        {
+          "item": "minecraft:bucket",
+          "label": "a bucket (3 iron ingots)"
+        }
+      ],
       "goal": {
         "type": "event",
         "trigger": "minecraft:filled_bucket"
@@ -107,6 +119,12 @@
       "text": "Diamond ore has light blue spots. It's most common deep down, around Y=-58. You need an iron pickaxe to mine it.\n\nDiamond ore that touches air (cave walls) is rarer than ore hidden inside stone. So digging your own tunnels often finds more diamonds than walking through caves.\n\nA common method: at around Y=-58, dig one long tunnel and then side tunnels every 3 blocks.",
       "requires": [
         "c2_depths"
+      ],
+      "needs": [
+        {
+          "item": "#storyquest:iron_pickaxes_plus",
+          "label": "an iron pickaxe or better"
+        }
       ],
       "goal": {
         "type": "stat",

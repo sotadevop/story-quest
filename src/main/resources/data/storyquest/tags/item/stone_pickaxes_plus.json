@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:stone_pickaxe",
+    "minecraft:copper_pickaxe",
+    "minecraft:iron_pickaxe",
+    "minecraft:diamond_pickaxe",
+    "minecraft:netherite_pickaxe"
+  ]
+}

@@ -31,6 +31,12 @@
       "requires": [
         "ug_lush"
       ],
+      "needs": [
+        {
+          "item": "minecraft:water_bucket",
+          "label": "a water bucket"
+        }
+      ],
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:husbandry/axolotl_in_a_bucket"
@@ -90,6 +96,12 @@
         "ug_sulfur"
       ],
       "milestone": true,
+      "needs": [
+        {
+          "item": "minecraft:bucket",
+          "label": "an empty bucket"
+        }
+      ],
       "goal": {
         "type": "items",
         "items": [

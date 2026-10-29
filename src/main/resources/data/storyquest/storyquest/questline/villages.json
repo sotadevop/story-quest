@@ -139,6 +139,12 @@
       "requires": [
         "vil_trade"
       ],
+      "needs": [
+        {
+          "item": "minecraft:golden_apple",
+          "label": "a golden apple"
+        }
+      ],
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:story/cure_zombie_villager"

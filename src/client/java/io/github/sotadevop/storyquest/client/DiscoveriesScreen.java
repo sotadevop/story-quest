@@ -9,6 +9,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import io.github.sotadevop.storyquest.discovery.Category;
 import io.github.sotadevop.storyquest.discovery.Discoveries;
 import io.github.sotadevop.storyquest.network.DiscoveryPayloads;
+import io.github.sotadevop.storyquest.quest.Quest;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -81,8 +82,20 @@ public final class DiscoveriesScreen extends Screen {
 	private final List<Hit> hits = new ArrayList<>();
 	private EditBox search;
 
+	/** An entry to scroll the list to once its height is known (after a jump from elsewhere). */
+	private String pendingScroll;
+
 	public DiscoveriesScreen() {
 		super(Component.literal("Discoveries"));
+	}
+
+	/** Opens the tab on one entry, e.g. from a quest. */
+	public static DiscoveriesScreen openAt(String key) {
+		Category.ofKey(key).ifPresent(c -> category = c);
+		selected = key;
+		DiscoveriesScreen screen = new DiscoveriesScreen();
+		screen.pendingScroll = key;
+		return screen;
 	}
 
 	@Override
@@ -229,6 +242,14 @@ public final class DiscoveriesScreen extends Screen {
 		}
 		g.disableScissor();
 		bars.content(ENTRIES, entries.size() * ENTRY_ROW, area.height());
+		if (pendingScroll != null) {
+			for (int i = 0; i < entries.size(); i++) {
+				if (entries.get(i).key().equals(pendingScroll)) {
+					bars.set(ENTRIES, i * ENTRY_ROW - ENTRY_ROW * 3);
+				}
+			}
+			pendingScroll = null;
+		}
 		bars.draw(g, t, ENTRIES, area.x1() + 1, area.y0(), area.y1());
 	}
 
@@ -273,9 +294,31 @@ public final class DiscoveriesScreen extends Screen {
 				y = section(g, t, info.sections().get(i), selected + "#" + i, x, y, width, area, mouseX, mouseY) + 8;
 			}
 		}
+		y = relatedQuests(g, t, x, y, width, area, mouseX, mouseY);
 		g.disableScissor();
 		bars.content(DETAIL, y + bars.offset(DETAIL) - area.y0(), area.height());
 		bars.draw(g, t, DETAIL, area.x1() + 1, area.y0(), area.y1());
+	}
+
+	/** Quests about this entry, each opening the journal on that quest. */
+	private int relatedQuests(GuiGraphicsExtractor g, JournalTheme t, int x, int y, int width, Area area, int mouseX, int mouseY) {
+		List<Quest> quests = QuestLinks.questsFor(selected);
+		if (quests.isEmpty()) {
+			return y;
+		}
+		g.text(font, "Quests", x, y, t.heading(), false);
+		y += 12;
+		for (Quest quest : quests) {
+			boolean done = ClientQuests.progress().isDone(quest.id());
+			g.item(new ItemStack(quest.icon()), x, y);
+			String label = Text.fit(font, quest.title() + (done ? " (done)" : ""), width - 20);
+			boolean hover = mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + 17 && area.contains(mouseX, mouseY);
+			g.text(font, label, x + 20, y + 4, hover ? t.heading() : t.accent(), false);
+			String id = quest.id();
+			addHit(area, x, y, x + width, y + 17, () -> minecraft.setScreenAndShow(new QuestJournalScreen(id)));
+			y += 18;
+		}
+		return y + 4;
 	}
 
 	private static String singular(Category c) {
@@ -388,15 +431,9 @@ public final class DiscoveriesScreen extends Screen {
 		return "Chance: about " + number + "% each time";
 	}
 
-	/** After jumping to an item from an icon, scroll the list so the item is visible. */
+	/** After jumping to an entry, scroll the list so it is visible (done in drawEntries). */
 	private void scrollTo(String key) {
-		List<ClientDiscoveries.ListEntry> all = ClientDiscoveries.list(Category.ITEM);
-		for (int i = 0; i < all.size(); i++) {
-			if (all.get(i).key().equals(key)) {
-				bars.set(ENTRIES, i * ENTRY_ROW - ENTRY_ROW * 3);
-				return;
-			}
-		}
+		pendingScroll = key;
 	}
 
 	// ------------------------------------------------------------------ input

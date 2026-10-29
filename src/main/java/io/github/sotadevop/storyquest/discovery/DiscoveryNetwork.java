@@ -46,10 +46,10 @@ public final class DiscoveryNetwork {
 		for (Category category : new Category[] {Category.STRUCTURE, Category.FEATURE}) {
 			for (DiscoveryEntry entry : book.named(category)) {
 				structures.add(new DiscoveryPayloads.Listing(category.key(entry.id()), entry.name().orElse(entry.id()),
-					entry.icon().orElse(Items.COMPASS)));
+					entry.icon().orElse(Items.COMPASS), entry.matches()));
 			}
 		}
 		Map<String, Item> icons = new HashMap<>(book.icons());
-		ServerPlayNetworking.send(player, new DiscoveryPayloads.Index(structures, icons));
+		ServerPlayNetworking.send(player, new DiscoveryPayloads.Index(structures, icons, book.related()));
 	}
 }

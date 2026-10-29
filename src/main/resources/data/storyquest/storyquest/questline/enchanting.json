@@ -54,6 +54,12 @@
       "requires": [
         "ench_shelves"
       ],
+      "needs": [
+        {
+          "item": "minecraft:lapis_lazuli",
+          "label": "lapis lazuli"
+        }
+      ],
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:story/enchant_item"

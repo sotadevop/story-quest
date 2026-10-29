@@ -79,6 +79,13 @@ public final class DiscoveryBook {
 		return icons;
 	}
 
+	/** Written "related quests" text by key ("Line: Quest, Quest · Line"), for the client to link. */
+	public Map<String, String> related() {
+		Map<String, String> related = new LinkedHashMap<>();
+		byKey.forEach((key, entry) -> entry.related().ifPresent(text -> related.put(key, text)));
+		return related;
+	}
+
 	/** The structure entry covering a generated structure (e.g. village_plains -> "village"). */
 	public Optional<DiscoveryEntry> structureFor(Holder<Structure> structure) {
 		for (DiscoveryEntry entry : structures) {

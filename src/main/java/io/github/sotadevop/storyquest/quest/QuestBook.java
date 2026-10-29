@@ -139,7 +139,7 @@ public final class QuestBook {
 		});
 
 		return new Quest(q.id(), q.kind(), q.title(), q.icon(), q.summary(), q.text(), List.copyOf(requires),
-			q.where(), q.warning(), recommended, q.milestone(), q.goal());
+			q.where(), q.warning(), recommended, q.milestone(), q.needs(), q.goal());
 	}
 
 	private static List<String> keepKnown(List<String> ids, Map<String, Quest> all, String where,

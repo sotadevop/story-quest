@@ -31,23 +31,26 @@ public final class DiscoveryPayloads {
 	 * A structure or underground feature in the list, by its key ("structure/village"): the game has
 	 * no names for these, so the server sends them.
 	 */
-	public record Listing(String key, String name, Item icon) {
+	public record Listing(String key, String name, Item icon, List<String> matches) {
 		static final StreamCodec<RegistryFriendlyByteBuf, Listing> CODEC = StreamCodec.composite(
 			ByteBufCodecs.STRING_UTF8, Listing::key,
 			ByteBufCodecs.STRING_UTF8, Listing::name,
 			ITEM, Listing::icon,
+			ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), Listing::matches,
 			Listing::new);
 	}
 
 	/**
 	 * Server -> client on join and /reload: the structure and feature entries, plus icons that
-	 * written entries set for biomes (biomes have no item of their own).
+	 * written entries set for biomes (biomes have no item of their own), and the written "related
+	 * quests" of every entry (the client links them to the journal).
 	 */
-	public record Index(List<Listing> named, Map<String, Item> icons) implements CustomPacketPayload {
+	public record Index(List<Listing> named, Map<String, Item> icons, Map<String, String> related) implements CustomPacketPayload {
 		public static final Type<Index> TYPE = new Type<>(id("discovery_index"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Index> CODEC = StreamCodec.composite(
 			Listing.CODEC.apply(ByteBufCodecs.list()), Index::named,
 			ByteBufCodecs.<RegistryFriendlyByteBuf, String, Item, Map<String, Item>>map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, ITEM), Index::icons,
+			ByteBufCodecs.<RegistryFriendlyByteBuf, String, String, Map<String, String>>map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.STRING_UTF8), Index::related,
 			Index::new);
 
 		@Override

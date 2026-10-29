@@ -33,7 +33,7 @@ GOAL_KEYS = ("items", "stat", "location", "event", "advancement", "level", "ridi
 FIND_GOALS = ("location", "riding", "near")
 LINE_KEYS = {"id", "group", "title", "icon", "description", "requires"}
 QUEST_KEYS = {"id", "line", "kind", "title", "short", "long", "icon", "requires", "where", "warning",
-              "recommended_before", "milestone", "event_conditions", *GOAL_KEYS}
+              "recommended_before", "milestone", "event_conditions", "needs", *GOAL_KEYS}
 
 
 class Problems:
@@ -126,6 +126,11 @@ def build(book: dict) -> tuple[dict[Path, str], Problems]:
                 p.error(f"quest {qid}: recommended_before only makes sense on side quests")
             if rb not in quest_by_id or quest_by_id[rb]["kind"] != "main":
                 p.error(f"quest {qid}: recommended_before must name a main quest, got '{rb}'")
+        for n in q.get("needs", []):
+            if set(n) != {"item", "label"}:
+                p.error(f"quest {qid}: each need is {{item = ..., label = ...}}, got {n}")
+            elif n["item"].startswith("#storyquest:") and n["item"][len("#storyquest:"):] not in book.get("tags", {}):
+                p.error(f"quest {qid}: need uses unknown tag {n['item']}")
         if any(k in q for k in FIND_GOALS) and not q.get("where"):
             p.note(f"{qid} ({q['title']})")
 
@@ -165,6 +170,8 @@ def build(book: dict) -> tuple[dict[Path, str], Problems]:
                     entry[key] = q[key]
             if q.get("milestone"):
                 entry["milestone"] = True
+            if q.get("needs"):
+                entry["needs"] = [{"item": n["item"], "label": n["label"]} for n in q["needs"]]
             entry["goal"] = goal
             out_quests.append(entry)
         line_json = {

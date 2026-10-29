@@ -15,6 +15,12 @@
       "icon": "minecraft:ancient_debris",
       "short": "Mine ancient debris.",
       "text": "Ancient debris is rare and hidden in the Nether, most common around Y=15. It resists explosions and lava.\n\nCommon method: dig tunnels at Y=15 and use beds or TNT to blow up large areas - beds explode in the Nether. Keep your distance and wear fire protection if you can. You need a diamond pickaxe.",
+      "needs": [
+        {
+          "item": "#storyquest:diamond_pickaxes_plus",
+          "label": "a diamond pickaxe or better"
+        }
+      ],
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:nether/obtain_ancient_debris"

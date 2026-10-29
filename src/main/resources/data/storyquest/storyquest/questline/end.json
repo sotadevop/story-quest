@@ -127,6 +127,12 @@
       "requires": [
         "end_enter"
       ],
+      "needs": [
+        {
+          "item": "minecraft:glass_bottle",
+          "label": "an empty glass bottle"
+        }
+      ],
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:end/dragon_breath"

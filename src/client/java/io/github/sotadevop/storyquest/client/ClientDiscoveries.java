@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
@@ -34,7 +35,7 @@ public final class ClientDiscoveries {
 	public record ListEntry(String key, Component name, Item icon) {
 	}
 
-	private static DiscoveryPayloads.Index index = new DiscoveryPayloads.Index(List.of(), Map.of());
+	private static DiscoveryPayloads.Index index = new DiscoveryPayloads.Index(List.of(), Map.of(), Map.of());
 	private static final Map<Category, List<ListEntry>> lists = new EnumMap<>(Category.class);
 	private static final Map<String, DiscoveryPayloads.Info> infos = new HashMap<>();
 	private static final Set<String> pending = new HashSet<>();
@@ -50,12 +51,27 @@ public final class ClientDiscoveries {
 	}
 
 	static void clear() {
-		setIndex(new DiscoveryPayloads.Index(List.of(), Map.of()));
+		setIndex(new DiscoveryPayloads.Index(List.of(), Map.of(), Map.of()));
 	}
 
 	static void receive(DiscoveryPayloads.Info info) {
 		pending.remove(info.key());
 		infos.put(info.key(), info);
+	}
+
+	/** The structure or feature listing whose entry covers a structure id or #tag from a quest. */
+	static Optional<DiscoveryPayloads.Listing> structureFor(String structure) {
+		return index.named().stream().filter(l -> l.matches().contains(structure)).findFirst();
+	}
+
+	/** An icon a written entry set (biomes), or the fallback. */
+	static Item iconFor(String key, Item fallback) {
+		return index.icons().getOrDefault(key, fallback);
+	}
+
+	/** The written "related quests" text of an entry, if it has one. */
+	static Optional<String> relatedText(String key) {
+		return Optional.ofNullable(index.related().get(key));
 	}
 
 	public static Discoveries discoveries() {

@@ -97,6 +97,16 @@
       "requires": [
         "farm_tame"
       ],
+      "needs": [
+        {
+          "item": "minecraft:campfire",
+          "label": "a campfire to put under the nest"
+        },
+        {
+          "item": "minecraft:glass_bottle",
+          "label": "a glass bottle"
+        }
+      ],
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:husbandry/safely_harvest_honey"
@@ -167,6 +177,12 @@
       "text": "Right click a sheep with shears to get 1-3 wool. The sheep stays alive and its wool grows back after it eats grass.\n\nDye a sheep before shearing it and it gives colored wool from then on.",
       "requires": [
         "farm_breed"
+      ],
+      "needs": [
+        {
+          "item": "minecraft:shears",
+          "label": "shears"
+        }
       ],
       "goal": {
         "type": "stat",

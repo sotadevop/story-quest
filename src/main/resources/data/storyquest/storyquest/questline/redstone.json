@@ -15,6 +15,12 @@
       "icon": "minecraft:redstone",
       "short": "Collect 16 redstone dust.",
       "text": "Redstone ore (red spots) is deep underground, most common near the bottom of the world. You need an iron pickaxe. Each ore drops several dust.\n\nRedstone dust carries power like a wire, up to 15 blocks.",
+      "needs": [
+        {
+          "item": "#storyquest:iron_pickaxes_plus",
+          "label": "an iron pickaxe or better"
+        }
+      ],
       "goal": {
         "type": "items",
         "items": [

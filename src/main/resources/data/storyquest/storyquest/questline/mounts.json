@@ -68,6 +68,12 @@
         "ride_saddle"
       ],
       "where": "In all oceans, swimming at different depths.",
+      "needs": [
+        {
+          "item": "minecraft:saddle",
+          "label": "a saddle"
+        }
+      ],
       "goal": {
         "type": "riding",
         "entity": "minecraft:nautilus"
@@ -87,6 +93,12 @@
       ],
       "where": "Craft a dried ghast from 8 ghast tears around a block of soul sand (ghasts in the Nether drop the tears), or barter for one: piglins sometimes give one for gold.",
       "milestone": true,
+      "needs": [
+        {
+          "item": "#minecraft:harnesses",
+          "label": "a harness"
+        }
+      ],
       "goal": {
         "type": "riding",
         "entity": "minecraft:happy_ghast"
@@ -103,6 +115,12 @@
         "ride_saddle"
       ],
       "where": "On lava in every Nether biome.",
+      "needs": [
+        {
+          "item": "minecraft:saddle",
+          "label": "a saddle"
+        }
+      ],
       "goal": {
         "type": "riding",
         "entity": "minecraft:strider"

@@ -121,6 +121,12 @@
         "fm_beehive"
       ],
       "milestone": true,
+      "needs": [
+        {
+          "item": "minecraft:glass_bottle",
+          "label": "glass bottles"
+        }
+      ],
       "goal": {
         "type": "items",
         "items": [

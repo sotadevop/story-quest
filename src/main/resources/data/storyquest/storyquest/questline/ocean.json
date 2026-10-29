@@ -151,6 +151,12 @@
       "where": "Turtles live on beaches. Their eggs are laid on the sand of the beach where they hatched.",
       "warning": "Don't walk or jump on turtle eggs: they can break. Zombies and other monsters go for them too.",
       "recommended_before": "ocean_monument",
+      "needs": [
+        {
+          "item": "minecraft:shears",
+          "label": "shears (to collect seagrass)"
+        }
+      ],
       "goal": {
         "type": "items",
         "items": [

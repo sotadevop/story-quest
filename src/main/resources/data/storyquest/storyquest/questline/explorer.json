@@ -69,6 +69,12 @@
       "requires": [
         "exp_map"
       ],
+      "needs": [
+        {
+          "item": "minecraft:brush",
+          "label": "a brush"
+        }
+      ],
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:adventure/salvage_sherd"
