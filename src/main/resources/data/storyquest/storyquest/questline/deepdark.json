@@ -3,7 +3,7 @@
   "description": "Ancient cities deep underground - and the Warden.",
   "group": "Depths",
   "icon": "minecraft:sculk",
-  "order": 13,
+  "order": 17,
   "requires": [
     "ench_level30"
   ],

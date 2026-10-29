@@ -96,6 +96,14 @@ icon = "minecraft:beehive"
 description = "Trees, sugar cane, bees, villagers and experience that keep coming."
 requires = ["c1_sleep"]
 
+
+[[lines]]
+id = "home"
+group = "Overworld"
+title = "Home and Decoration"
+icon = "minecraft:item_frame"
+description = "Frames, paintings, lanterns, banners and pots for your base."
+requires = ["c1_sleep"]
 [[lines]]
 id = "villages"
 group = "Overworld"
@@ -128,6 +136,14 @@ icon = "minecraft:compass"
 description = "Temples, ruins, trial chambers and the newest places."
 requires = ["c1_sleep"]
 
+
+[[lines]]
+id = "windmace"
+group = "Overworld"
+title = "Wind and Mace"
+icon = "minecraft:mace"
+description = "Wind charge jumps, the heavy core and the mace."
+requires = ["exp_trial"]
 [[lines]]
 id = "copper"
 group = "Overworld"
@@ -136,6 +152,14 @@ icon = "minecraft:copper_ingot"
 description = "Copper tools, copper chests and the copper golem."
 requires = ["c2_smelt"]
 
+
+[[lines]]
+id = "smithing"
+group = "Overworld"
+title = "Smithing and Trims"
+icon = "minecraft:smithing_table"
+description = "Decorate your armor with trims from all over the world."
+requires = ["c2_iron_pickaxe"]
 [[lines]]
 id = "redstone"
 group = "Overworld"
@@ -152,6 +176,14 @@ icon = "minecraft:hopper"
 description = "Farms and furnaces that work while you do something else."
 requires = ["rs_hopper"]
 
+
+[[lines]]
+id = "plants"
+group = "Overworld"
+title = "Ancient Plants"
+icon = "minecraft:sniffer_egg"
+description = "Hatch a sniffer and grow plants lost for ages."
+requires = ["exp_sherd"]
 [[lines]]
 id = "underground"
 group = "Depths"
@@ -192,6 +224,14 @@ icon = "minecraft:netherrack"
 description = "A burning dimension of lava, fortresses and strange creatures."
 requires = ["c2_diamond_pickaxe"]
 
+
+[[lines]]
+id = "potions"
+group = "Power and Dimensions"
+title = "Potion Master"
+icon = "minecraft:brewing_stand"
+description = "The most useful potions and how to make them longer, stronger and throwable."
+requires = ["n_potion"]
 [[lines]]
 id = "netherite"
 group = "Power and Dimensions"
@@ -2570,3 +2610,442 @@ The simplest farm:
 4. Make that floor lead into a 1 block wide spot with lava 2 blocks above the floor (place it on a sign so it doesn't flow down). It touches the golems but not the dropped items, which fall into hoppers and a chest.
 
 It takes a while: one golem every few minutes."""
+
+# ---------------------------------------------------------------- Home and Decoration (1.3.0)
+
+[[quests]]
+id = "hd_frame"
+line = "home"
+kind = "main"
+title = "Item Frame"
+short = "Craft an item frame."
+icon = "minecraft:item_frame"
+items = [{ item = "minecraft:item_frame", count = 1 }]
+long = """8 sticks around 1 leather (leather comes from cows, horses and llamas).
+
+Place it on a wall and right click it with any item to show that item. Right click again to turn it. Item frames are great for labeling chests: hang one with a sample of what's inside.
+
+A filled map in an item frame shows the map on the wall. Several framed maps next to each other make one big wall map."""
+
+[[quests]]
+id = "hd_painting"
+line = "home"
+kind = "main"
+title = "Painting"
+short = "Craft a painting."
+icon = "minecraft:painting"
+requires = ["hd_frame"]
+items = [{ item = "minecraft:painting", count = 1 }]
+long = """8 sticks around 1 wool of any color.
+
+When you place a painting, the game picks a random picture that fits the free wall space. Break and place it again for a different one, or leave more or less space to get bigger or smaller paintings."""
+
+[[quests]]
+id = "hd_lantern"
+line = "home"
+kind = "main"
+title = "Lantern"
+short = "Craft a lantern."
+icon = "minecraft:lantern"
+requires = ["hd_painting"]
+items = [{ item = "minecraft:lantern", count = 1 }]
+long = """8 iron nuggets around a torch. An iron ingot in the crafting grid gives 9 nuggets.
+
+Lanterns give a bit more light than torches, and you can hang them from the ceiling or from chains. A soul torch makes a blue soul lantern, which doesn't melt snow and ice."""
+
+[[quests]]
+id = "hd_banner"
+line = "home"
+kind = "main"
+title = "Loom and Banner"
+short = "Craft a loom and a banner."
+icon = "minecraft:loom"
+requires = ["hd_lantern"]
+milestone = true
+items = [{ item = "minecraft:loom", count = 1 }, { item = "#minecraft:banners", count = 1 }]
+long = """Loom: 2 string on top of 2 planks. Banner: 6 wool of one color on top of a stick.
+
+Put the banner and a dye into the loom and pick a pattern. You can add up to 6 layers. Some patterns need a banner pattern item. Craft them from paper plus an oxeye daisy (flower), a creeper head (creeper), a wither skeleton skull (skull), bricks (bricks) or vines (border), or find them in bastions (Snout) and trial chambers (Flow, Guster).
+
+Banners can be placed on walls or put on a shield (crafting grid). Right click a placed banner with a map to mark that spot on the map."""
+
+[[quests]]
+id = "hd_pot"
+line = "home"
+kind = "side"
+title = "Careful Restoration"
+short = "Craft a decorated pot from 4 pottery sherds."
+icon = "minecraft:decorated_pot"
+advancement = "minecraft:adventure/craft_decorated_pot_using_only_sherds"
+long = """A decorated pot is 4 bricks or pottery sherds in a diamond shape. Every sherd shows its picture on one side of the pot.
+
+Sherds come from brushing suspicious sand and gravel (desert temples, desert wells, ocean ruins, trail ruins). This quest needs a pot made of 4 sherds, no bricks.
+
+Pots hold one stack of a single item, and break when hit by an arrow."""
+
+[[quests]]
+id = "hd_stand"
+line = "home"
+kind = "side"
+title = "Armor Stand"
+short = "Craft an armor stand."
+icon = "minecraft:armor_stand"
+items = [{ item = "minecraft:armor_stand", count = 1 }]
+long = """6 sticks and a smooth stone slab (smelt stone into smooth stone, then make slabs from it).
+
+Right click it with armor or a held item to put it on display. A neat way to store a full armor set."""
+
+[[quests]]
+id = "hd_flowerpot"
+line = "home"
+kind = "side"
+title = "Flower Pot"
+short = "Craft a flower pot."
+icon = "minecraft:flower_pot"
+items = [{ item = "minecraft:flower_pot", count = 1 }]
+long = """3 bricks in a V shape. Bricks are smelted from clay balls, and clay is found at the bottom of rivers, lakes and in lush caves.
+
+Put a flower, sapling, mushroom, cactus, bamboo or fern into it. Potted plants never grow and never spread."""
+
+# ---------------------------------------------------------------- Smithing and Trims (1.3.0)
+
+[[quests]]
+id = "sm_table"
+line = "smithing"
+kind = "main"
+title = "Smithing Table"
+short = "Craft a smithing table."
+icon = "minecraft:smithing_table"
+items = [{ item = "minecraft:smithing_table", count = 1 }]
+long = """2 iron ingots on top of 4 planks.
+
+The smithing table does two things: it decorates armor with trims, and it upgrades diamond gear to netherite. Both need a smithing template. Placed next to an unemployed villager, it turns him into a toolsmith."""
+
+[[quests]]
+id = "sm_trim"
+line = "smithing"
+kind = "main"
+title = "Armor Trim"
+short = "Put a trim on a piece of armor."
+icon = "minecraft:sentry_armor_trim_smithing_template"
+requires = ["sm_table"]
+advancement = "minecraft:adventure/trim_with_any_armor_pattern"
+where = "Trim templates are found in structure chests: pillager outposts (Sentry), shipwrecks (Coast), jungle temples (Wild), desert temples (Dune), strongholds (Eye), ocean monuments (Tide, from elder guardians), Nether fortresses (Rib), bastions (Snout), End cities (Spire), woodland mansions (Vex), ancient cities (Ward, Silence), trail ruins (Wayfinder, Raiser, Shaper, Host) and trial chambers (Flow, Bolt)."
+long = """At the smithing table, put in:
+1. a trim template (left),
+2. a piece of armor (middle),
+3. a material that decides the color (right): iron, copper, gold, lapis, emerald, diamond, netherite, redstone, amethyst, quartz or resin.
+
+Trims only change the look, not the protection. Each armor piece can have its own trim and color."""
+
+[[quests]]
+id = "sm_copy"
+line = "smithing"
+kind = "side"
+title = "Template Copy"
+short = "Duplicate a trim template."
+icon = "minecraft:diamond"
+requires = ["sm_trim"]
+stat = { type = "crafted", ids = ["minecraft:bolt_armor_trim_smithing_template", "minecraft:coast_armor_trim_smithing_template", "minecraft:dune_armor_trim_smithing_template", "minecraft:eye_armor_trim_smithing_template", "minecraft:flow_armor_trim_smithing_template", "minecraft:host_armor_trim_smithing_template", "minecraft:raiser_armor_trim_smithing_template", "minecraft:rib_armor_trim_smithing_template", "minecraft:sentry_armor_trim_smithing_template", "minecraft:shaper_armor_trim_smithing_template", "minecraft:silence_armor_trim_smithing_template", "minecraft:snout_armor_trim_smithing_template", "minecraft:spire_armor_trim_smithing_template", "minecraft:tide_armor_trim_smithing_template", "minecraft:vex_armor_trim_smithing_template", "minecraft:ward_armor_trim_smithing_template", "minecraft:wayfinder_armor_trim_smithing_template", "minecraft:wild_armor_trim_smithing_template"], count = 1 }
+long = """Templates are used up when you apply them, so copy one before using it.
+
+In a crafting table: the template in the middle, 7 diamonds around it, and one block below it. The block is different for each template (for example cobblestone for Sentry, sandstone for Dune, purpur for Spire): the recipe book shows the right one. You get 2 templates back.
+
+Copying costs diamonds, so only copy the ones you want to use often."""
+
+[[quests]]
+id = "sm_style"
+line = "smithing"
+kind = "side"
+title = "Smithing with Style"
+short = "Apply the 8 rare trims: Spire, Snout, Rib, Ward, Silence, Vex, Tide and Wayfinder."
+icon = "minecraft:silence_armor_trim_smithing_template"
+requires = ["sm_trim"]
+advancement = "minecraft:adventure/trim_with_all_exclusive_armor_patterns"
+long = """A long-term collection goal. Each of these 8 templates comes from one place only:
+- Spire: End cities
+- Snout: bastions
+- Rib: Nether fortresses
+- Ward and Silence: ancient cities (Silence is the rarest trim in the game)
+- Vex: woodland mansions
+- Tide: elder guardians
+- Wayfinder: trail ruins
+
+Apply each one to any armor piece at least once. Copying them first saves you a second trip."""
+
+# ---------------------------------------------------------------- Wind and Mace (1.3.0)
+
+[[quests]]
+id = "wm_wind"
+line = "windmace"
+kind = "main"
+title = "Who Needs Rockets?"
+short = "Launch yourself at least 7 blocks up with a wind charge."
+icon = "minecraft:wind_charge"
+needs = [{ item = "minecraft:wind_charge", label = "a wind charge" }]
+advancement = "minecraft:adventure/who_needs_rockets"
+long = """Wind charges come from breeze rods (1 rod makes 4) or from trial chamber vaults.
+
+Look straight down, jump, and throw the wind charge (right click) at your feet right away. The blast throws you high into the air. Landing where you started is safe; falling further down than that still hurts."""
+
+[[quests]]
+id = "wm_core"
+line = "windmace"
+kind = "main"
+title = "Heavy Core"
+short = "Get a heavy core."
+icon = "minecraft:heavy_core"
+requires = ["wm_wind"]
+items = [{ item = "minecraft:heavy_core", count = 1 }]
+where = "Only from ominous vaults in trial chambers. Drink an ominous bottle, enter the chambers, beat the ominous spawners for ominous trial keys, and open the ominous vaults (darker, with a black-blue frame)."
+long = """The heavy core is the rarest vault reward: about 7.5% per ominous vault. Each ominous vault opens once per player, so you may need to visit more than one trial chamber.
+
+Ominous mode is harder: bigger waves, and the spawners throw potions, arrows and fire charges at you. Bring good armor, food and a shield."""
+
+[[quests]]
+id = "wm_mace"
+line = "windmace"
+kind = "main"
+title = "Mace"
+short = "Craft a mace."
+icon = "minecraft:mace"
+requires = ["wm_core"]
+milestone = true
+items = [{ item = "minecraft:mace", count = 1 }]
+long = """Heavy core on top of a breeze rod (breezes in trial chambers drop them).
+
+The mace hits harder the further you fall before the hit, and a falling hit cancels your fall damage. Combine it with a wind charge: launch yourself up, then hit a mob on the way down.
+
+Mace enchantments: Density (more damage per block fallen), Breach (ignores armor), Wind Burst (bounces you back up after a hit)."""
+
+[[quests]]
+id = "wm_overkill"
+line = "windmace"
+kind = "side"
+title = "Over-Overkill"
+short = "Deal 50 hearts of damage in one mace hit."
+icon = "minecraft:mace"
+requires = ["wm_mace"]
+advancement = "minecraft:adventure/overoverkill"
+long = """You need a long fall before the hit: the damage grows with every block you fall.
+
+1. Find a mob with lots of health (an iron golem or a ravager works, but don't hit village golems).
+2. Get high above it: pillar up, or use wind charges.
+3. Fall and hit it with the mace right before you land.
+
+Density on the mace makes this much easier."""
+
+# ---------------------------------------------------------------- Ancient Plants (1.3.0)
+
+[[quests]]
+id = "ap_egg"
+line = "plants"
+kind = "main"
+title = "Smells Interesting"
+short = "Get a sniffer egg."
+icon = "minecraft:sniffer_egg"
+needs = [{ item = "minecraft:brush", label = "a brush" }]
+advancement = "minecraft:husbandry/obtain_sniffer_egg"
+where = "Warm ocean ruins: sandstone ruins on the floor of warm oceans (clear, light blue water with coral). Brush their suspicious sand."
+long = """Sniffers are ancient mobs that only come from eggs. The eggs are buried in suspicious sand in warm ocean ruins.
+
+Bring a brush, water breathing (a turtle shell or potion) and a pickaxe. Suspicious sand looks slightly different from normal sand. Brush it (hold right click) instead of mining it, or the loot is destroyed."""
+
+[[quests]]
+id = "ap_hatch"
+line = "plants"
+kind = "main"
+title = "Hatching"
+short = "Hatch a sniffer egg."
+icon = "minecraft:moss_block"
+requires = ["ap_egg"]
+near = { entity = "minecraft:sniffer", distance = 8, baby = true }
+where = "Wherever you place the egg. Put it on a moss block: it hatches about twice as fast there."
+long = """Place the egg on the ground. It cracks over time and hatches into a baby sniffer (a snifflet).
+
+On a moss block it hatches about twice as fast. You can make moss: use bone meal on a moss block to spread it, or find it in lush caves.
+
+The quest completes when you stand near the baby sniffer. Keep it safe: it's your only source of the ancient seeds."""
+
+[[quests]]
+id = "ap_feed"
+line = "plants"
+kind = "side"
+title = "Little Sniffs"
+short = "Feed a baby sniffer."
+icon = "minecraft:torchflower_seeds"
+requires = ["ap_plant"]
+needs = [{ item = "minecraft:torchflower_seeds", label = "torchflower seeds" }]
+advancement = "minecraft:husbandry/feed_snifflet"
+long = """Torchflower seeds only come from adult sniffers digging, so this needs a second sniffer: find another egg, or breed two adults.
+
+Breeding: feed two adult sniffers torchflower seeds and one lays a new egg. When the baby hatches, feed it torchflower seeds: it grows up faster."""
+
+[[quests]]
+id = "ap_plant"
+line = "plants"
+kind = "main"
+title = "Planting the Past"
+short = "Plant a seed a sniffer dug up."
+icon = "minecraft:pitcher_pod"
+requires = ["ap_hatch"]
+milestone = true
+advancement = "minecraft:husbandry/plant_any_sniffer_seed"
+long = """Wait for your snifflet to grow up: it takes longer than other baby animals. Keep it in a fenced area with grass, dirt, podzol, mud or moss blocks.
+
+Adult sniffers sniff around and dig up torchflower seeds and pitcher pods, plants that grow nowhere else in the world.
+
+Plant them on farmland like other seeds. Torchflowers grow into a bright orange flower, pitcher pods into a tall blue-green pitcher plant. Bone meal speeds them up.
+
+A sniffer doesn't dig the same block twice in a row for a while, so give it a large area."""
+
+[[quests]]
+id = "ap_torch"
+line = "plants"
+kind = "side"
+title = "Torchflower"
+short = "Grow a torchflower."
+icon = "minecraft:torchflower"
+requires = ["ap_plant"]
+items = [{ item = "minecraft:torchflower", count = 1 }]
+long = """Plant torchflower seeds on farmland and wait (or use bone meal) until it opens into an orange flower. Break it to pick it up.
+
+Torchflowers make orange dye, and their seeds breed sniffers."""
+
+[[quests]]
+id = "ap_pitcher"
+line = "plants"
+kind = "side"
+title = "Pitcher Plant"
+short = "Grow a pitcher plant."
+icon = "minecraft:pitcher_plant"
+requires = ["ap_plant"]
+items = [{ item = "minecraft:pitcher_plant", count = 1 }]
+long = """Plant a pitcher pod on farmland. It grows through several stages and finally becomes 2 blocks tall. Break the fully grown plant to get a pitcher plant.
+
+Pitcher plants make cyan dye and look great in gardens."""
+
+# ---------------------------------------------------------------- Potion Master (1.3.0)
+
+[[quests]]
+id = "pm_fire"
+line = "potions"
+kind = "main"
+title = "Fire Resistance"
+short = "Brew a Potion of Fire Resistance."
+icon = "minecraft:magma_cream"
+needs = [{ item = "minecraft:magma_cream", label = "magma cream" }]
+event = "minecraft:brewed_potion"
+event_conditions = { potion = "minecraft:fire_resistance" }
+long = """Every potion starts the same way: water bottles + nether wart = Awkward Potions. Then add the ingredient for the effect.
+
+Fire Resistance: Awkward Potion + magma cream. Magma cream drops from magma cubes in the Nether, or craft it from a slime ball and blaze powder.
+
+With it you can swim in lava for 3 minutes. Very useful in the Nether and when looking for ancient debris."""
+
+[[quests]]
+id = "pm_night"
+line = "potions"
+kind = "main"
+title = "Night Vision"
+short = "Brew a Potion of Night Vision."
+icon = "minecraft:golden_carrot"
+requires = ["pm_fire"]
+needs = [{ item = "minecraft:golden_carrot", label = "a golden carrot" }]
+event = "minecraft:brewed_potion"
+event_conditions = { potion = "minecraft:night_vision" }
+long = """Awkward Potion + golden carrot. A golden carrot is a carrot surrounded by 8 gold nuggets.
+
+Night vision lets you see in the dark and underwater as if it were day. Perfect for exploring caves and ocean monuments."""
+
+[[quests]]
+id = "pm_healing"
+line = "potions"
+kind = "main"
+title = "Healing"
+short = "Brew a Potion of Healing."
+icon = "minecraft:glistering_melon_slice"
+requires = ["pm_night"]
+needs = [{ item = "minecraft:glistering_melon_slice", label = "a glistering melon slice" }]
+event = "minecraft:brewed_potion"
+event_conditions = { potion = "minecraft:healing" }
+long = """Awkward Potion + glistering melon slice. A glistering melon slice is a melon slice surrounded by 8 gold nuggets.
+
+Healing restores health instantly. Careful: on undead mobs (zombies, skeletons) healing does damage, and harming heals them."""
+
+[[quests]]
+id = "pm_strength"
+line = "potions"
+kind = "main"
+title = "Strength"
+short = "Brew a Potion of Strength."
+icon = "minecraft:blaze_powder"
+requires = ["pm_healing"]
+needs = [{ item = "minecraft:blaze_powder", label = "blaze powder" }]
+event = "minecraft:brewed_potion"
+event_conditions = { potion = "minecraft:strength" }
+long = """Awkward Potion + blaze powder (the same powder that fuels the brewing stand).
+
+Strength makes your melee hits stronger. Drink it before a boss fight or a raid."""
+
+[[quests]]
+id = "pm_water"
+line = "potions"
+kind = "main"
+title = "Water Breathing"
+short = "Brew a Potion of Water Breathing."
+icon = "minecraft:pufferfish"
+requires = ["pm_strength"]
+needs = [{ item = "minecraft:pufferfish", label = "a pufferfish" }]
+event = "minecraft:brewed_potion"
+event_conditions = { potion = "minecraft:water_breathing" }
+long = """Awkward Potion + pufferfish. Pufferfish live in warm and lukewarm oceans, and you can catch them by fishing.
+
+Water breathing lets you stay underwater for 3 minutes. Essential for ocean monuments."""
+
+[[quests]]
+id = "pm_splash"
+line = "potions"
+kind = "main"
+title = "Splash Potion"
+short = "Brew a splash potion."
+icon = "minecraft:splash_potion"
+requires = ["pm_water"]
+milestone = true
+needs = [{ item = "minecraft:gunpowder", label = "gunpowder" }]
+items = [{ item = "minecraft:splash_potion", count = 1 }]
+long = """Add gunpowder to any finished potion in the brewing stand. The potion becomes a splash potion that you throw instead of drinking.
+
+Splash potions affect everyone in the splash area: heal your friends, or throw harmful potions at mobs. A splash potion of Weakness is the first step to curing a zombie villager.
+
+Later, dragon's breath turns splash potions into lingering potions that leave a cloud on the ground."""
+
+[[quests]]
+id = "pm_long"
+line = "potions"
+kind = "side"
+title = "Longer Night Vision"
+short = "Brew a longer Potion of Night Vision."
+icon = "minecraft:redstone"
+requires = ["pm_night"]
+needs = [{ item = "minecraft:redstone", label = "redstone dust" }]
+event = "minecraft:brewed_potion"
+event_conditions = { potion = "minecraft:long_night_vision" }
+long = """Add redstone dust to a finished potion to make it last longer: Night Vision goes from 3 to 8 minutes.
+
+Redstone and glowstone can't be combined: a potion is either longer or stronger."""
+
+[[quests]]
+id = "pm_strong"
+line = "potions"
+kind = "side"
+title = "Stronger Healing"
+short = "Brew a Potion of Healing II."
+icon = "minecraft:glowstone_dust"
+requires = ["pm_healing"]
+needs = [{ item = "minecraft:glowstone_dust", label = "glowstone dust" }]
+event = "minecraft:brewed_potion"
+event_conditions = { potion = "minecraft:strong_healing" }
+long = """Add glowstone dust to a finished potion to make it stronger. Healing II heals twice as much.
+
+Glowstone hangs from the ceiling in the Nether; witches also drop glowstone dust."""

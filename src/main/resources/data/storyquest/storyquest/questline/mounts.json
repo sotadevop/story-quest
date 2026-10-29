@@ -3,7 +3,7 @@
   "description": "Horses, camels, nautiluses and flying ghasts.",
   "group": "Overworld",
   "icon": "minecraft:saddle",
-  "order": 6,
+  "order": 7,
   "requires": [
     "c1_sleep"
   ],

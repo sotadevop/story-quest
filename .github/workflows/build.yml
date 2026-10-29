@@ -102,6 +102,11 @@ jobs:
             echo "stop"
           } | ./gradlew runServer --console=plain > server.log 2>&1 || true
           grep -E 'StoryQuest|storyquest|Discovery|discovery|ERROR|Exception' server.log | grep -v 'DEBUG' | head -80
+          # Broken quest data (hidden event advancements, questlines) only shows up as load errors.
+          if grep -iE "(couldn't|failed to|parsing error|error loading).*storyquest" server.log; then
+            echo "::error title=Server smoke test::StoryQuest data failed to load (see log above)"
+            exit 1
+          fi
           if ! grep -q 'Discovery self-test passed' server.log; then
             grep -E 'Discovery self-test|Exception|ERROR' server.log | head -10 | while read -r line; do
               echo "::error title=Server smoke test::$line"

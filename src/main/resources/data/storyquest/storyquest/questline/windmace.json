@@ -1,0 +1,87 @@
+{
+  "title": "Wind and Mace",
+  "description": "Wind charge jumps, the heavy core and the mace.",
+  "group": "Overworld",
+  "icon": "minecraft:mace",
+  "order": 9,
+  "requires": [
+    "exp_trial"
+  ],
+  "quests": [
+    {
+      "id": "wm_wind",
+      "kind": "main",
+      "title": "Who Needs Rockets?",
+      "icon": "minecraft:wind_charge",
+      "short": "Launch yourself at least 7 blocks up with a wind charge.",
+      "text": "Wind charges come from breeze rods (1 rod makes 4) or from trial chamber vaults.\n\nLook straight down, jump, and throw the wind charge (right click) at your feet right away. The blast throws you high into the air. Landing where you started is safe; falling further down than that still hurts.",
+      "needs": [
+        {
+          "item": "minecraft:wind_charge",
+          "label": "a wind charge"
+        }
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/who_needs_rockets"
+      }
+    },
+    {
+      "id": "wm_core",
+      "kind": "main",
+      "title": "Heavy Core",
+      "icon": "minecraft:heavy_core",
+      "short": "Get a heavy core.",
+      "text": "The heavy core is the rarest vault reward: about 7.5% per ominous vault. Each ominous vault opens once per player, so you may need to visit more than one trial chamber.\n\nOminous mode is harder: bigger waves, and the spawners throw potions, arrows and fire charges at you. Bring good armor, food and a shield.",
+      "requires": [
+        "wm_wind"
+      ],
+      "where": "Only from ominous vaults in trial chambers. Drink an ominous bottle, enter the chambers, beat the ominous spawners for ominous trial keys, and open the ominous vaults (darker, with a black-blue frame).",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:heavy_core",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "wm_mace",
+      "kind": "main",
+      "title": "Mace",
+      "icon": "minecraft:mace",
+      "short": "Craft a mace.",
+      "text": "Heavy core on top of a breeze rod (breezes in trial chambers drop them).\n\nThe mace hits harder the further you fall before the hit, and a falling hit cancels your fall damage. Combine it with a wind charge: launch yourself up, then hit a mob on the way down.\n\nMace enchantments: Density (more damage per block fallen), Breach (ignores armor), Wind Burst (bounces you back up after a hit).",
+      "requires": [
+        "wm_core"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:mace",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "wm_overkill",
+      "kind": "side",
+      "title": "Over-Overkill",
+      "icon": "minecraft:mace",
+      "short": "Deal 50 hearts of damage in one mace hit.",
+      "text": "You need a long fall before the hit: the damage grows with every block you fall.\n\n1. Find a mob with lots of health (an iron golem or a ravager works, but don't hit village golems).\n2. Get high above it: pillar up, or use wind charges.\n3. Fall and hit it with the mace right before you land.\n\nDensity on the mace makes this much easier.",
+      "requires": [
+        "wm_mace"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/overoverkill"
+      }
+    }
+  ]
+}

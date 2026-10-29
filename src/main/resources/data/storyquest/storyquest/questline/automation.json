@@ -3,7 +3,7 @@
   "description": "Farms and furnaces that work while you do something else.",
   "group": "Overworld",
   "icon": "minecraft:hopper",
-  "order": 10,
+  "order": 13,
   "requires": [
     "rs_hopper"
   ],

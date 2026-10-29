@@ -3,7 +3,7 @@
   "description": "Shipwrecks, treasure and the ocean monument.",
   "group": "Depths",
   "icon": "minecraft:heart_of_the_sea",
-  "order": 12,
+  "order": 16,
   "requires": [
     "c2_bucket"
   ],

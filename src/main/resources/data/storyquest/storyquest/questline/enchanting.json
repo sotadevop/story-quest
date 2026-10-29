@@ -3,7 +3,7 @@
   "description": "Make your tools and armor much stronger.",
   "group": "Power and Dimensions",
   "icon": "minecraft:enchanting_table",
-  "order": 14,
+  "order": 18,
   "requires": [
     "c2_diamond_pickaxe"
   ],

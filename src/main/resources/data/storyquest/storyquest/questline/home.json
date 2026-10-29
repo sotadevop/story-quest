@@ -1,0 +1,140 @@
+{
+  "title": "Home and Decoration",
+  "description": "Frames, paintings, lanterns, banners and pots for your base.",
+  "group": "Overworld",
+  "icon": "minecraft:item_frame",
+  "order": 4,
+  "requires": [
+    "c1_sleep"
+  ],
+  "quests": [
+    {
+      "id": "hd_frame",
+      "kind": "main",
+      "title": "Item Frame",
+      "icon": "minecraft:item_frame",
+      "short": "Craft an item frame.",
+      "text": "8 sticks around 1 leather (leather comes from cows, horses and llamas).\n\nPlace it on a wall and right click it with any item to show that item. Right click again to turn it. Item frames are great for labeling chests: hang one with a sample of what's inside.\n\nA filled map in an item frame shows the map on the wall. Several framed maps next to each other make one big wall map.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:item_frame",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "hd_painting",
+      "kind": "main",
+      "title": "Painting",
+      "icon": "minecraft:painting",
+      "short": "Craft a painting.",
+      "text": "8 sticks around 1 wool of any color.\n\nWhen you place a painting, the game picks a random picture that fits the free wall space. Break and place it again for a different one, or leave more or less space to get bigger or smaller paintings.",
+      "requires": [
+        "hd_frame"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:painting",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "hd_lantern",
+      "kind": "main",
+      "title": "Lantern",
+      "icon": "minecraft:lantern",
+      "short": "Craft a lantern.",
+      "text": "8 iron nuggets around a torch. An iron ingot in the crafting grid gives 9 nuggets.\n\nLanterns give a bit more light than torches, and you can hang them from the ceiling or from chains. A soul torch makes a blue soul lantern, which doesn't melt snow and ice.",
+      "requires": [
+        "hd_painting"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:lantern",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "hd_banner",
+      "kind": "main",
+      "title": "Loom and Banner",
+      "icon": "minecraft:loom",
+      "short": "Craft a loom and a banner.",
+      "text": "Loom: 2 string on top of 2 planks. Banner: 6 wool of one color on top of a stick.\n\nPut the banner and a dye into the loom and pick a pattern. You can add up to 6 layers. Some patterns need a banner pattern item. Craft them from paper plus an oxeye daisy (flower), a creeper head (creeper), a wither skeleton skull (skull), bricks (bricks) or vines (border), or find them in bastions (Snout) and trial chambers (Flow, Guster).\n\nBanners can be placed on walls or put on a shield (crafting grid). Right click a placed banner with a map to mark that spot on the map.",
+      "requires": [
+        "hd_lantern"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:loom",
+            "count": 1
+          },
+          {
+            "item": "#minecraft:banners",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "hd_pot",
+      "kind": "side",
+      "title": "Careful Restoration",
+      "icon": "minecraft:decorated_pot",
+      "short": "Craft a decorated pot from 4 pottery sherds.",
+      "text": "A decorated pot is 4 bricks or pottery sherds in a diamond shape. Every sherd shows its picture on one side of the pot.\n\nSherds come from brushing suspicious sand and gravel (desert temples, desert wells, ocean ruins, trail ruins). This quest needs a pot made of 4 sherds, no bricks.\n\nPots hold one stack of a single item, and break when hit by an arrow.",
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/craft_decorated_pot_using_only_sherds"
+      }
+    },
+    {
+      "id": "hd_stand",
+      "kind": "side",
+      "title": "Armor Stand",
+      "icon": "minecraft:armor_stand",
+      "short": "Craft an armor stand.",
+      "text": "6 sticks and a smooth stone slab (smelt stone into smooth stone, then make slabs from it).\n\nRight click it with armor or a held item to put it on display. A neat way to store a full armor set.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:armor_stand",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "hd_flowerpot",
+      "kind": "side",
+      "title": "Flower Pot",
+      "icon": "minecraft:flower_pot",
+      "short": "Craft a flower pot.",
+      "text": "3 bricks in a V shape. Bricks are smelted from clay balls, and clay is found at the bottom of rivers, lakes and in lush caves.\n\nPut a flower, sapling, mushroom, cactus, bamboo or fern into it. Potted plants never grow and never spread.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:flower_pot",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ]
+}

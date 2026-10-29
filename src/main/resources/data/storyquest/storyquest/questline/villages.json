@@ -3,7 +3,7 @@
   "description": "Meet villagers, trade for emeralds and defend a village.",
   "group": "Overworld",
   "icon": "minecraft:emerald",
-  "order": 4,
+  "order": 5,
   "requires": [
     "c1_sleep"
   ],

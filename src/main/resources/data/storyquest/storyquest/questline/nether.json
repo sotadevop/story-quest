@@ -3,7 +3,7 @@
   "description": "A burning dimension of lava, fortresses and strange creatures.",
   "group": "Power and Dimensions",
   "icon": "minecraft:netherrack",
-  "order": 15,
+  "order": 19,
   "requires": [
     "c2_diamond_pickaxe"
   ],

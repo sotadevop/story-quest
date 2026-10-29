@@ -3,7 +3,7 @@
   "description": "Temples, ruins, trial chambers and the newest places.",
   "group": "Overworld",
   "icon": "minecraft:compass",
-  "order": 7,
+  "order": 8,
   "requires": [
     "c1_sleep"
   ],

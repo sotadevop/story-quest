@@ -3,7 +3,7 @@
   "description": "Power, pistons and automatic machines.",
   "group": "Overworld",
   "icon": "minecraft:redstone",
-  "order": 9,
+  "order": 12,
   "requires": [
     "c2_iron_pickaxe"
   ],

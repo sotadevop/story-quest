@@ -1,0 +1,96 @@
+{
+  "title": "Smithing and Trims",
+  "description": "Decorate your armor with trims from all over the world.",
+  "group": "Overworld",
+  "icon": "minecraft:smithing_table",
+  "order": 11,
+  "requires": [
+    "c2_iron_pickaxe"
+  ],
+  "quests": [
+    {
+      "id": "sm_table",
+      "kind": "main",
+      "title": "Smithing Table",
+      "icon": "minecraft:smithing_table",
+      "short": "Craft a smithing table.",
+      "text": "2 iron ingots on top of 4 planks.\n\nThe smithing table does two things: it decorates armor with trims, and it upgrades diamond gear to netherite. Both need a smithing template. Placed next to an unemployed villager, it turns him into a toolsmith.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:smithing_table",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sm_trim",
+      "kind": "main",
+      "title": "Armor Trim",
+      "icon": "minecraft:sentry_armor_trim_smithing_template",
+      "short": "Put a trim on a piece of armor.",
+      "text": "At the smithing table, put in:\n1. a trim template (left),\n2. a piece of armor (middle),\n3. a material that decides the color (right): iron, copper, gold, lapis, emerald, diamond, netherite, redstone, amethyst, quartz or resin.\n\nTrims only change the look, not the protection. Each armor piece can have its own trim and color.",
+      "requires": [
+        "sm_table"
+      ],
+      "where": "Trim templates are found in structure chests: pillager outposts (Sentry), shipwrecks (Coast), jungle temples (Wild), desert temples (Dune), strongholds (Eye), ocean monuments (Tide, from elder guardians), Nether fortresses (Rib), bastions (Snout), End cities (Spire), woodland mansions (Vex), ancient cities (Ward, Silence), trail ruins (Wayfinder, Raiser, Shaper, Host) and trial chambers (Flow, Bolt).",
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/trim_with_any_armor_pattern"
+      }
+    },
+    {
+      "id": "sm_copy",
+      "kind": "side",
+      "title": "Template Copy",
+      "icon": "minecraft:diamond",
+      "short": "Duplicate a trim template.",
+      "text": "Templates are used up when you apply them, so copy one before using it.\n\nIn a crafting table: the template in the middle, 7 diamonds around it, and one block below it. The block is different for each template (for example cobblestone for Sentry, sandstone for Dune, purpur for Spire): the recipe book shows the right one. You get 2 templates back.\n\nCopying costs diamonds, so only copy the ones you want to use often.",
+      "requires": [
+        "sm_trim"
+      ],
+      "goal": {
+        "type": "stat",
+        "stat": "crafted",
+        "ids": [
+          "minecraft:bolt_armor_trim_smithing_template",
+          "minecraft:coast_armor_trim_smithing_template",
+          "minecraft:dune_armor_trim_smithing_template",
+          "minecraft:eye_armor_trim_smithing_template",
+          "minecraft:flow_armor_trim_smithing_template",
+          "minecraft:host_armor_trim_smithing_template",
+          "minecraft:raiser_armor_trim_smithing_template",
+          "minecraft:rib_armor_trim_smithing_template",
+          "minecraft:sentry_armor_trim_smithing_template",
+          "minecraft:shaper_armor_trim_smithing_template",
+          "minecraft:silence_armor_trim_smithing_template",
+          "minecraft:snout_armor_trim_smithing_template",
+          "minecraft:spire_armor_trim_smithing_template",
+          "minecraft:tide_armor_trim_smithing_template",
+          "minecraft:vex_armor_trim_smithing_template",
+          "minecraft:ward_armor_trim_smithing_template",
+          "minecraft:wayfinder_armor_trim_smithing_template",
+          "minecraft:wild_armor_trim_smithing_template"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "sm_style",
+      "kind": "side",
+      "title": "Smithing with Style",
+      "icon": "minecraft:silence_armor_trim_smithing_template",
+      "short": "Apply the 8 rare trims: Spire, Snout, Rib, Ward, Silence, Vex, Tide and Wayfinder.",
+      "text": "A long-term collection goal. Each of these 8 templates comes from one place only:\n- Spire: End cities\n- Snout: bastions\n- Rib: Nether fortresses\n- Ward and Silence: ancient cities (Silence is the rarest trim in the game)\n- Vex: woodland mansions\n- Tide: elder guardians\n- Wayfinder: trail ruins\n\nApply each one to any armor piece at least once. Copying them first saves you a second trip.",
+      "requires": [
+        "sm_trim"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/trim_with_all_exclusive_armor_patterns"
+      }
+    }
+  ]
+}
