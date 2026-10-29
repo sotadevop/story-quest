@@ -16,6 +16,8 @@ A second tab in the journal (`J`, then "Discoveries"): a collection of everythin
 - Creative and spectator mode unlock nothing
 
 ## Quest journal
+- Quests and Discoveries are linked: a quest shows icons of its items, mobs and places ("Look it up in Discoveries"), and every Discoveries entry lists its quests; both are clickable
+- The tracker shows what you still need when a quest can't be done without it (for example "Needs: an iron pickaxe or better"); the journal lists all missing things
 - Search box for quests: finds quests in every questline by title or description
 - Scroll bars in all three columns
 - Turtle Shell and other quests now explain the parts the game never tells you (where to get seagrass, that turtle eggs only hatch at night near you, how to brew Weakness for curing zombie villagers, how to tame a nautilus)
