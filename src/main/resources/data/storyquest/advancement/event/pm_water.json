@@ -3,7 +3,9 @@
     "done": {
       "trigger": "minecraft:brewed_potion",
       "conditions": {
-        "potion": "minecraft:water_breathing"
+        "potion": {
+          "potions": "minecraft:water_breathing"
+        }
       }
     }
   }

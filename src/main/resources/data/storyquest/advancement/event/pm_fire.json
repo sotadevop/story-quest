@@ -3,7 +3,9 @@
     "done": {
       "trigger": "minecraft:brewed_potion",
       "conditions": {
-        "potion": "minecraft:fire_resistance"
+        "potion": {
+          "potions": "minecraft:fire_resistance"
+        }
       }
     }
   }

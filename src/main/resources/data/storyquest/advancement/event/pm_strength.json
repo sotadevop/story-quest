@@ -3,7 +3,9 @@
     "done": {
       "trigger": "minecraft:brewed_potion",
       "conditions": {
-        "potion": "minecraft:strength"
+        "potion": {
+          "potions": "minecraft:strength"
+        }
       }
     }
   }

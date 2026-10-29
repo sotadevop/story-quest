@@ -3,7 +3,9 @@
     "done": {
       "trigger": "minecraft:brewed_potion",
       "conditions": {
-        "potion": "minecraft:night_vision"
+        "potion": {
+          "potions": "minecraft:night_vision"
+        }
       }
     }
   }

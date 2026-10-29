@@ -2936,7 +2936,7 @@ short = "Brew a Potion of Fire Resistance."
 icon = "minecraft:magma_cream"
 needs = [{ item = "minecraft:magma_cream", label = "magma cream" }]
 event = "minecraft:brewed_potion"
-event_conditions = { potion = "minecraft:fire_resistance" }
+event_conditions = { potion = { potions = "minecraft:fire_resistance" } }
 long = """Every potion starts the same way: water bottles + nether wart = Awkward Potions. Then add the ingredient for the effect.
 
 Fire Resistance: Awkward Potion + magma cream. Magma cream drops from magma cubes in the Nether, or craft it from a slime ball and blaze powder.
@@ -2953,7 +2953,7 @@ icon = "minecraft:golden_carrot"
 requires = ["pm_fire"]
 needs = [{ item = "minecraft:golden_carrot", label = "a golden carrot" }]
 event = "minecraft:brewed_potion"
-event_conditions = { potion = "minecraft:night_vision" }
+event_conditions = { potion = { potions = "minecraft:night_vision" } }
 long = """Awkward Potion + golden carrot. A golden carrot is a carrot surrounded by 8 gold nuggets.
 
 Night vision lets you see in the dark and underwater as if it were day. Perfect for exploring caves and ocean monuments."""
@@ -2968,7 +2968,7 @@ icon = "minecraft:glistering_melon_slice"
 requires = ["pm_night"]
 needs = [{ item = "minecraft:glistering_melon_slice", label = "a glistering melon slice" }]
 event = "minecraft:brewed_potion"
-event_conditions = { potion = "minecraft:healing" }
+event_conditions = { potion = { potions = "minecraft:healing" } }
 long = """Awkward Potion + glistering melon slice. A glistering melon slice is a melon slice surrounded by 8 gold nuggets.
 
 Healing restores health instantly. Careful: on undead mobs (zombies, skeletons) healing does damage, and harming heals them."""
@@ -2983,7 +2983,7 @@ icon = "minecraft:blaze_powder"
 requires = ["pm_healing"]
 needs = [{ item = "minecraft:blaze_powder", label = "blaze powder" }]
 event = "minecraft:brewed_potion"
-event_conditions = { potion = "minecraft:strength" }
+event_conditions = { potion = { potions = "minecraft:strength" } }
 long = """Awkward Potion + blaze powder (the same powder that fuels the brewing stand).
 
 Strength makes your melee hits stronger. Drink it before a boss fight or a raid."""
@@ -2998,7 +2998,7 @@ icon = "minecraft:pufferfish"
 requires = ["pm_strength"]
 needs = [{ item = "minecraft:pufferfish", label = "a pufferfish" }]
 event = "minecraft:brewed_potion"
-event_conditions = { potion = "minecraft:water_breathing" }
+event_conditions = { potion = { potions = "minecraft:water_breathing" } }
 long = """Awkward Potion + pufferfish. Pufferfish live in warm and lukewarm oceans, and you can catch them by fishing.
 
 Water breathing lets you stay underwater for 3 minutes. Essential for ocean monuments."""
@@ -3030,7 +3030,7 @@ icon = "minecraft:redstone"
 requires = ["pm_night"]
 needs = [{ item = "minecraft:redstone", label = "redstone dust" }]
 event = "minecraft:brewed_potion"
-event_conditions = { potion = "minecraft:long_night_vision" }
+event_conditions = { potion = { potions = "minecraft:long_night_vision" } }
 long = """Add redstone dust to a finished potion to make it last longer: Night Vision goes from 3 to 8 minutes.
 
 Redstone and glowstone can't be combined: a potion is either longer or stronger."""
@@ -3045,7 +3045,7 @@ icon = "minecraft:glowstone_dust"
 requires = ["pm_healing"]
 needs = [{ item = "minecraft:glowstone_dust", label = "glowstone dust" }]
 event = "minecraft:brewed_potion"
-event_conditions = { potion = "minecraft:strong_healing" }
+event_conditions = { potion = { potions = "minecraft:strong_healing" } }
 long = """Add glowstone dust to a finished potion to make it stronger. Healing II heals twice as much.
 
 Glowstone hangs from the ceiling in the Nether; witches also drop glowstone dust."""
