@@ -10,6 +10,7 @@ import io.github.sotadevop.storyquest.quest.QuestLoader;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.ChatFormatting;
@@ -94,6 +95,8 @@ public final class QuestTracker {
 			}
 		}
 
+		followLine(player, book, quest, after);
+
 		List<Quest> availableBefore = Unlocks.available(book, before);
 		for (Quest next : Unlocks.available(book, after)) {
 			if (!availableBefore.contains(next)) {
@@ -102,6 +105,41 @@ public final class QuestTracker {
 					.append(Component.literal(next.title()).withStyle(ChatFormatting.WHITE)));
 			}
 		}
+	}
+
+	/**
+	 * After a quest is done, the tracker continues in the same questline: the next open main quest
+	 * of that line gets pinned (or, if the line has no main quest left, its next open side quest).
+	 * A pin the player chose for another line that is still open is left alone.
+	 */
+	private static void followLine(ServerPlayer player, QuestBook book, Quest done, QuestProgress progress) {
+		Optional<QuestBook.Line> line = book.lineFor(done.id());
+		if (line.isEmpty() || !Unlocks.isLineUnlocked(line.get(), progress)) {
+			return;
+		}
+		Tracking tracking = player.getAttachedOrElse(Tracking.ATTACHMENT, Tracking.NONE);
+		List<Quest> open = line.get().data().quests().stream()
+			.filter(q -> Unlocks.isAvailable(line.get(), q, progress)).toList();
+		Optional<Quest> nextMain = open.stream().filter(Quest::isMain).findFirst();
+		Optional<Quest> nextSide = open.stream().filter(q -> !q.isMain()).findFirst();
+
+		Tracking updated = tracking;
+		if (nextMain.isPresent() && mayReplace(tracking.main(), book, line.get(), progress)) {
+			updated = new Tracking(Optional.of(nextMain.get().id()), updated.side());
+		} else if (nextMain.isEmpty() && nextSide.isPresent() && mayReplace(tracking.side(), book, line.get(), progress)) {
+			updated = new Tracking(updated.main(), Optional.of(nextSide.get().id()));
+		}
+		if (!updated.equals(tracking)) {
+			player.setAttached(Tracking.ATTACHMENT, updated);
+		}
+	}
+
+	/** A pin may be replaced when there is none, it's finished, or it belongs to the same line. */
+	private static boolean mayReplace(Optional<String> pinned, QuestBook book, QuestBook.Line line, QuestProgress progress) {
+		if (pinned.isEmpty() || progress.isDone(pinned.get())) {
+			return true;
+		}
+		return book.lineFor(pinned.get()).map(l -> l.id().equals(line.id())).orElse(true);
 	}
 
 	/** Removes all progress of a player. Used by /storyquest reset. */

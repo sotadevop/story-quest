@@ -8,6 +8,7 @@ StoryQuest 1.3.0 for Minecraft 26.3 (Fabric).
 - **Potion Master**: Fire Resistance, Night Vision, Healing, Strength, Water Breathing, splash potions; side: longer and stronger potions
 
 ## Changed
+- After you finish a quest, the tracker continues with the next quest of the same questline instead of jumping back to the first open line (a quest you pinned yourself in another line stays pinned)
 - More quests show on the tracker what you still need to carry
 
 ## Requirements
