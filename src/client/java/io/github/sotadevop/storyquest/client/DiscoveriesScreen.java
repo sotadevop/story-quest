@@ -1,9 +1,8 @@
 package io.github.sotadevop.storyquest.client;
 
-import static io.github.sotadevop.storyquest.client.QuestJournalScreen.divider;
-import static io.github.sotadevop.storyquest.client.QuestJournalScreen.raised;
-import static io.github.sotadevop.storyquest.client.QuestJournalScreen.selectedRow;
-import static io.github.sotadevop.storyquest.client.QuestJournalScreen.sunken;
+import static io.github.sotadevop.storyquest.client.Ui.divider;
+import static io.github.sotadevop.storyquest.client.Ui.selectedRow;
+import static io.github.sotadevop.storyquest.client.Ui.sunken;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.sotadevop.storyquest.discovery.Category;
@@ -45,7 +44,6 @@ public final class DiscoveriesScreen extends Screen {
 	private static final int SEARCH_HEIGHT = 16;
 	private static final int SCROLL_STEP = 12;
 	private static final int BAR = ScrollBars.WIDTH;
-	private static final int OUTLINE = 0xFF000000;
 
 	private static final int CATEGORIES = 0;
 	private static final int ENTRIES = 1;
@@ -81,6 +79,7 @@ public final class DiscoveriesScreen extends Screen {
 	private final Set<String> expanded = new HashSet<>();
 	private final List<Hit> hits = new ArrayList<>();
 	private EditBox search;
+	private Button[] tabs;
 
 	/** An entry to scroll the list to once its height is known (after a jump from elsewhere). */
 	private String pendingScroll;
@@ -106,7 +105,8 @@ public final class DiscoveriesScreen extends Screen {
 	@Override
 	protected void init() {
 		JournalTabs.Panel panel = JournalTabs.panel(width, height);
-		for (Button tab : JournalTabs.create(panel, false)) {
+		tabs = JournalTabs.create(panel, false);
+		for (Button tab : tabs) {
 			addRenderableWidget(tab);
 		}
 		search = addRenderableWidget(new EditBox(font, 0, 0, 100, SEARCH_HEIGHT, Component.literal("Search")));
@@ -127,8 +127,7 @@ public final class DiscoveriesScreen extends Screen {
 		int y0 = panel.y();
 		int w = panel.w();
 		int h = panel.h();
-		g.outline(x0 - 1, y0 - 1, w + 2, h + 2, OUTLINE);
-		raised(g, x0, y0, w, h, t.panel(), t.panelLight(), t.panelDark());
+		Ui.panel(g, x0, y0, w, h, t);
 
 		int totalAll = 0;
 		int foundAll = 0;
@@ -145,9 +144,7 @@ public final class DiscoveriesScreen extends Screen {
 		int midWidth = Math.max(90, w * 30 / 100);
 		columns[CATEGORIES] = new Area(x0 + PAD, top, x0 + PAD + leftWidth, bottom);
 		int midX = columns[CATEGORIES].x1() + 7;
-		search.setX(midX);
-		search.setY(top);
-		search.setWidth(midWidth);
+		Ui.searchBox(g, search, t, midX, top, midWidth, SEARCH_HEIGHT);
 		// Both scrolling columns keep room for a scroll bar on their right edge.
 		columns[ENTRIES] = new Area(midX, top + SEARCH_HEIGHT + 6, midX + midWidth - BAR - 1, bottom);
 		columns[DETAIL] = new Area(midX + midWidth + 7, top, x0 + w - PAD - BAR - 1, bottom);
@@ -165,6 +162,9 @@ public final class DiscoveriesScreen extends Screen {
 		}
 
 		super.extractRenderState(g, mouseX, mouseY, partialTick);
+		for (Button tab : tabs) {
+			Ui.modernButton(g, font, tab, t);
+		}
 	}
 
 	private void drawCategories(GuiGraphicsExtractor g, JournalTheme t) {
@@ -349,7 +349,7 @@ public final class DiscoveriesScreen extends Screen {
 			y = row(g, t, section.rows().get(i), id + "#" + i, x + inner, y, width - 2 * inner, area, mouseX, mouseY);
 		}
 		if (section.warning()) {
-			g.outline(x, start, width, y - start + 3, t.warning());
+			Ui.boxOutline(g, x, start, width, y - start + 3, t.warning());
 			y += 3;
 		}
 		return y;

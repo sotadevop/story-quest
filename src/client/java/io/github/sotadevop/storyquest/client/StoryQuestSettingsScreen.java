@@ -33,14 +33,20 @@ public final class StoryQuestSettingsScreen extends Screen {
 				(button, value) -> ClientConfig.setShowTracker(value)));
 
 		addRenderableWidget(CycleButton.<Boolean>builder(
-				rounded -> Component.literal(rounded ? "Rounded" : "Square"), ClientConfig.roundedTracker())
-			.withValues(false, true)
-			.create(x, y + ROW, BUTTON_WIDTH, BUTTON_HEIGHT, Component.literal("Tracker corners"),
-				(button, value) -> ClientConfig.setRoundedTracker(value)));
+				modern -> Component.literal(modern ? "Modern" : "Vanilla"), ClientConfig.modernStyle())
+			.withValues(true, false)
+			.create(x, y + ROW, BUTTON_WIDTH, BUTTON_HEIGHT, Component.literal("Style"),
+				(button, value) -> ClientConfig.setModernStyle(value)));
 
 		addRenderableWidget(CycleButton.onOffBuilder(ClientConfig.darkMode())
 			.create(x, y + 2 * ROW, BUTTON_WIDTH, BUTTON_HEIGHT, Component.literal("Journal dark mode"),
 				(button, value) -> ClientConfig.setDarkMode(value)));
+
+		addRenderableWidget(CycleButton.<Boolean>builder(
+				map -> Component.literal(map ? "Map" : "List"), ClientConfig.mapView())
+			.withValues(false, true)
+			.create(x, y + 3 * ROW, BUTTON_WIDTH, BUTTON_HEIGHT, Component.literal("Quest view"),
+				(button, value) -> ClientConfig.setMapView(value)));
 
 		addRenderableWidget(Button.builder(Component.literal("Done"), button -> onClose())
 			.bounds(x, height - 40, BUTTON_WIDTH, BUTTON_HEIGHT)

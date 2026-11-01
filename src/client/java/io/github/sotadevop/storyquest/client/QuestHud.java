@@ -79,12 +79,12 @@ public final class QuestHud implements HudElement {
 
 		int x = graphics.guiWidth() - WIDTH - MARGIN;
 		int y = Math.round(slideTowards(targetTop(minecraft)));
-		background(graphics, x, y, WIDTH, height, ClientConfig.roundedTracker());
+		background(graphics, x, y, WIDTH, height, Ui.modern());
 
 		int lineY = y + PAD;
 		lineY = quest(graphics, font, main.get(), x, lineY, YELLOW, WHITE, true);
 		if (!missing.isEmpty()) {
-			String needs = "Needs: " + missing.get(0).label() + (missing.size() > 1 ? " (+" + (missing.size() - 1) + ")" : "");
+			String needs = "Not in your inventory: " + missing.get(0).label() + (missing.size() > 1 ? " (+" + (missing.size() - 1) + ")" : "");
 			graphics.text(font, Text.fit(font, needs, WIDTH - TEXT_X - PAD), x + TEXT_X, lineY + 2, NEEDS, true);
 			lineY += 11;
 		}
@@ -119,19 +119,14 @@ public final class QuestHud implements HudElement {
 	}
 
 	/**
-	 * The semi-transparent background. Rounded cuts the corner pixels the way vanilla tooltips do,
-	 * so it stays pixel-sharp. The rectangles never overlap, otherwise the overlap would be darker.
+	 * The semi-transparent background, square (vanilla style) or with rounded corners (modern style).
 	 */
 	private static void background(GuiGraphicsExtractor graphics, int x, int y, int w, int h, boolean rounded) {
 		if (!rounded) {
 			graphics.fill(x, y, x + w, y + h, BACKGROUND);
 			return;
 		}
-		graphics.fill(x + 2, y, x + w - 2, y + 1, BACKGROUND);
-		graphics.fill(x + 1, y + 1, x + w - 1, y + 2, BACKGROUND);
-		graphics.fill(x, y + 2, x + w, y + h - 2, BACKGROUND);
-		graphics.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, BACKGROUND);
-		graphics.fill(x + 2, y + h - 1, x + w - 2, y + h, BACKGROUND);
+		Ui.roundedFill(graphics, x, y, w, h, Ui.BOX_RADIUS, BACKGROUND);
 	}
 
 	/** Draws one quest block and returns the y below it. */

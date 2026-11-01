@@ -1,7 +1,7 @@
 package io.github.sotadevop.storyquest.client;
 
-import static io.github.sotadevop.storyquest.client.QuestJournalScreen.raised;
-import static io.github.sotadevop.storyquest.client.QuestJournalScreen.sunken;
+import static io.github.sotadevop.storyquest.client.Ui.raised;
+import static io.github.sotadevop.storyquest.client.Ui.sunken;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 

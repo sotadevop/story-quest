@@ -26,7 +26,10 @@ public final class ClientConfig {
 	private static final class Values {
 		boolean darkMode = false;
 		boolean showTracker = true;
-		boolean roundedTracker = false;
+		/** "modern" (rounded, flat) or "vanilla" (square, bevelled), for all of the mod's own screens. */
+		String style = "modern";
+		/** How the Quests tab shows a questline: "list" or "map". */
+		String questView = "list";
 	}
 
 	private static Values values = new Values();
@@ -75,12 +78,21 @@ public final class ClientConfig {
 		save();
 	}
 
-	public static boolean roundedTracker() {
-		return values.roundedTracker;
+	public static boolean modernStyle() {
+		return !"vanilla".equals(values.style);
 	}
 
-	public static void setRoundedTracker(boolean rounded) {
-		values.roundedTracker = rounded;
+	public static void setModernStyle(boolean modern) {
+		values.style = modern ? "modern" : "vanilla";
+		save();
+	}
+
+	public static boolean mapView() {
+		return "map".equals(values.questView);
+	}
+
+	public static void setMapView(boolean map) {
+		values.questView = map ? "map" : "list";
 		save();
 	}
 }
