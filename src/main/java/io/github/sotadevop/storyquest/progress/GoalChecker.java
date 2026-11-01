@@ -1,6 +1,11 @@
 package io.github.sotadevop.storyquest.progress;
 
 import io.github.sotadevop.storyquest.StoryQuest;
+import io.github.sotadevop.storyquest.discovery.Category;
+import io.github.sotadevop.storyquest.discovery.Discoveries;
+import io.github.sotadevop.storyquest.discovery.DiscoveryBook;
+import io.github.sotadevop.storyquest.discovery.DiscoveryEntry;
+import io.github.sotadevop.storyquest.discovery.DiscoveryLoader;
 import io.github.sotadevop.storyquest.quest.Goal;
 import io.github.sotadevop.storyquest.quest.Quest;
 import java.util.function.Predicate;
@@ -56,6 +61,7 @@ public final class GoalChecker {
 			case Goal.Level g -> new Status(Math.min(player.experienceLevel, g.level()), g.level());
 			case Goal.Riding g -> Status.of(player.getVehicle() != null && isType(player.getVehicle(), g.entity()));
 			case Goal.Near g -> Status.of(near(player, g));
+			case Goal.Discovered g -> Status.of(discoveries(player).has(g.key()));
 		};
 	}
 
@@ -103,7 +109,14 @@ public final class GoalChecker {
 		return registry.getOptional(id).map(value -> player.getStats().getValue(type, value)).orElse(0);
 	}
 
+	private static Discoveries discoveries(ServerPlayer player) {
+		return player.getAttachedOrElse(Discoveries.ATTACHMENT, Discoveries.EMPTY);
+	}
+
 	private static boolean location(ServerPlayer player, Goal.Location goal) {
+		if (alreadyDiscovered(player, goal)) {
+			return true;
+		}
 		ServerLevel level = player.level();
 		BlockPos pos = player.blockPosition();
 
@@ -131,6 +144,46 @@ public final class GoalChecker {
 			}
 		}
 		return true;
+	}
+
+	/**
+	 * A place the player already visited counts: Discoveries remembers structures and biomes, also
+	 * from before the quest was open. Only for plain structure or biome goals; height and dimension
+	 * goals are about where the player is right now.
+	 */
+	private static boolean alreadyDiscovered(ServerPlayer player, Goal.Location goal) {
+		if (goal.dimension().isPresent() || goal.yBelow().isPresent() || goal.yAbove().isPresent()) {
+			return false;
+		}
+		Discoveries found = discoveries(player);
+		if (goal.biome().isPresent()) {
+			String biome = goal.biome().get();
+			return !biome.startsWith("#") && found.has(Category.BIOME.key(biome));
+		}
+		if (goal.structure().isPresent()) {
+			DiscoveryBook book = player.level().getServer().getOrThrow(DiscoveryLoader.BOOK);
+			String wanted = goal.structure().get();
+			for (DiscoveryEntry entry : book.structures()) {
+				if (found.has(Category.STRUCTURE.key(entry.id())) && covers(player, entry, wanted)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static boolean covers(ServerPlayer player, DiscoveryEntry entry, String wanted) {
+		if (entry.matches().contains(wanted)) {
+			return true;
+		}
+		if (wanted.startsWith("#")) {
+			return false;
+		}
+		return player.level().registryAccess().lookupOrThrow(Registries.STRUCTURE)
+			.get(ResourceKey.create(Registries.STRUCTURE, Identifier.parse(wanted)))
+			.flatMap(holder -> player.level().getServer().getOrThrow(DiscoveryLoader.BOOK).structureFor(holder))
+			.filter(e -> e.id().equals(entry.id()))
+			.isPresent();
 	}
 
 	private static boolean advancementDone(ServerPlayer player, Identifier id) {

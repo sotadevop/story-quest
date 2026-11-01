@@ -1,9 +1,9 @@
 {
   "title": "Underground Wonders",
-  "description": "Lush caves, dripstone, geodes and the new sulfur caves.",
-  "group": "Depths",
+  "description": "Lush caves, dripstone, geodes, mineshafts, dungeons and sulfur caves.",
+  "group": "Underground",
   "icon": "minecraft:amethyst_shard",
-  "order": 15,
+  "order": 16,
   "requires": [
     "c2_depths"
   ],
@@ -73,6 +73,46 @@
       }
     },
     {
+      "id": "ug_mineshaft",
+      "kind": "main",
+      "title": "Mineshaft",
+      "icon": "minecraft:rail",
+      "short": "Find a mineshaft.",
+      "text": "Mineshafts are old tunnels with wooden supports, rails and chest minecarts. The chests often have rails, torches, enchanted books, name tags and sometimes golden apples.\n\nBreak the rails and take them: they're expensive to craft.",
+      "where": "Underground in almost every biome, usually found while exploring caves: look for wooden beams and rails. In badlands they reach up to the surface.",
+      "warning": "Cave spider spawners hide in cobweb-filled corridors. Poison can't kill you, but other monsters can while you're weak.",
+      "goal": {
+        "type": "location",
+        "structure": "#minecraft:mineshaft"
+      }
+    },
+    {
+      "id": "ug_dungeon",
+      "kind": "main",
+      "title": "Dungeon",
+      "icon": "minecraft:spawner",
+      "short": "Find a dungeon.",
+      "text": "A dungeon is a small room with a monster spawner and one or two chests. The spawner makes zombies, skeletons or spiders while you are near.\n\nThe chests can hold saddles, name tags, enchanted books, music discs and golden apples. Light up the room or break the spawner to make it safe - or keep it for an experience farm (see the Farms questline).",
+      "where": "Underground in every biome. A small room of cobblestone and mossy cobblestone with a cage block in the middle. You often hear the monsters before you see it.",
+      "goal": {
+        "type": "discovered",
+        "key": "feature/dungeon"
+      }
+    },
+    {
+      "id": "ug_fossil",
+      "kind": "main",
+      "title": "Fossil",
+      "icon": "minecraft:bone_block",
+      "short": "Find a fossil.",
+      "text": "Fossils are giant skeletons made of bone blocks, buried in the ground.\n\nEach bone block gives 9 bone meal: a whole fossil can feed your farm for a long time.",
+      "where": "Buried under deserts and swamps, often partly visible in cave walls. Deep fossils (below Y=0) are made of bone blocks with diamond ore in them.",
+      "goal": {
+        "type": "discovered",
+        "key": "feature/fossil"
+      }
+    },
+    {
       "id": "ug_sulfur",
       "kind": "main",
       "title": "Sulfur Caves",
@@ -114,7 +154,7 @@
     },
     {
       "id": "ug_cinnabar",
-      "kind": "side",
+      "kind": "main",
       "title": "Cinnabar",
       "icon": "minecraft:cinnabar",
       "short": "Collect cinnabar.",

@@ -1,11 +1,11 @@
 {
   "title": "The Deep Dark",
   "description": "Ancient cities deep underground - and the Warden.",
-  "group": "Depths",
+  "group": "Underground",
   "icon": "minecraft:sculk",
   "order": 17,
   "requires": [
-    "ench_level30"
+    "c2_diamond_pickaxe"
   ],
   "quests": [
     {
@@ -45,7 +45,7 @@
       "short": "Collect 8 echo shards.",
       "text": "Echo shards are only found in ancient city chests. Search many chests - they also hold enchanted books like Swift Sneak and rare loot.",
       "requires": [
-        "deep_sneak"
+        "deep_city"
       ],
       "goal": {
         "type": "items",
@@ -80,7 +80,7 @@
     },
     {
       "id": "deep_catalyst",
-      "kind": "side",
+      "kind": "main",
       "title": "It Spreads",
       "icon": "minecraft:sculk_catalyst",
       "short": "Defeat a mob near a sculk catalyst.",

@@ -28,9 +28,9 @@ LINE_DIR = DATA / "storyquest" / "questline"
 TAG_DIR = DATA / "tags" / "item"
 EVENT_DIR = DATA / "advancement" / "event"
 
-GOAL_KEYS = ("items", "stat", "location", "event", "advancement", "level", "riding", "near")
+GOAL_KEYS = ("items", "stat", "location", "event", "advancement", "level", "riding", "near", "discovered")
 # Goals where the player has to go somewhere or meet something; these should get a "where" hint.
-FIND_GOALS = ("location", "riding", "near")
+FIND_GOALS = ("location", "riding", "near", "discovered")
 LINE_KEYS = {"id", "group", "title", "icon", "description", "requires"}
 QUEST_KEYS = {"id", "line", "kind", "title", "short", "long", "icon", "requires", "where", "warning",
               "recommended_before", "milestone", "event_conditions", "needs", *GOAL_KEYS}
@@ -76,6 +76,9 @@ def convert_goal(q: dict, p: Problems) -> dict | None:
         return {"type": "level", "level": value}
     if kind == "riding":
         return {"type": "riding", "entity": value}
+    if kind == "discovered":
+        # A Discoveries key like "feature/dungeon"; checked against the discovery files in build().
+        return {"type": "discovered", "key": value}
     if kind == "near":
         goal = {"type": "near", "entity": value["entity"], "distance": value.get("distance", 8)}
         for key in ("baby", "profession"):
@@ -83,6 +86,19 @@ def convert_goal(q: dict, p: Problems) -> dict | None:
                 goal[key] = value[key]
         return goal
     return None
+
+
+def discovery_keys() -> set[str]:
+    """Keys of the written Discoveries entries (quests/discoveries/*.toml), e.g. "feature/dungeon"."""
+    categories = {"structures": "structure", "underground": "feature", "biomes": "biome", "mobs": "mob",
+                  "items": "item"}
+    keys = set()
+    for name, category in categories.items():
+        path = ROOT / "quests" / "discoveries" / f"{name}.toml"
+        if path.exists():
+            with path.open("rb") as f:
+                keys.update(f"{category}/{e['id']}" for e in tomllib.load(f).get("entries", []))
+    return keys
 
 
 def build(book: dict) -> tuple[dict[Path, str], Problems]:
@@ -118,8 +134,6 @@ def build(book: dict) -> tuple[dict[Path, str], Problems]:
         for r in q.get("requires", []):
             if r not in quest_by_id:
                 p.error(f"quest {qid}: requires unknown quest '{r}'")
-            elif quest_by_id[r]["line"] != q["line"]:
-                p.error(f"quest {qid}: requires '{r}' from another line (use the line's requires instead)")
         rb = q.get("recommended_before")
         if rb is not None:
             if q.get("kind") != "side":
@@ -131,6 +145,8 @@ def build(book: dict) -> tuple[dict[Path, str], Problems]:
                 p.error(f"quest {qid}: each need is {{item = ..., label = ...}}, got {n}")
             elif n["item"].startswith("#storyquest:") and n["item"][len("#storyquest:"):] not in book.get("tags", {}):
                 p.error(f"quest {qid}: need uses unknown tag {n['item']}")
+        if "discovered" in q and q["discovered"] not in discovery_keys():
+            p.error(f"quest {qid}: discovered = '{q['discovered']}' is not a Discoveries entry")
         if any(k in q for k in FIND_GOALS) and not q.get("where"):
             p.note(f"{qid} ({q['title']})")
 

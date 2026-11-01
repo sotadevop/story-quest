@@ -1,7 +1,7 @@
 {
   "title": "Mounts and Riders",
   "description": "Horses, camels, nautiluses and flying ghasts.",
-  "group": "Overworld",
+  "group": "Life",
   "icon": "minecraft:saddle",
   "order": 7,
   "requires": [
@@ -80,6 +80,29 @@
       }
     },
     {
+      "id": "ride_strider",
+      "kind": "main",
+      "title": "Strider",
+      "icon": "minecraft:warped_fungus_on_a_stick",
+      "short": "Ride a strider in the Nether.",
+      "text": "Striders walk on lava in the Nether. Put a saddle on one and steer it with a warped fungus on a stick (fishing rod + warped fungus).\n\nThe safest way to cross lava oceans.",
+      "requires": [
+        "ride_saddle",
+        "n_enter"
+      ],
+      "where": "On lava in every Nether biome.",
+      "needs": [
+        {
+          "item": "minecraft:saddle",
+          "label": "a saddle"
+        }
+      ],
+      "goal": {
+        "type": "riding",
+        "entity": "minecraft:strider"
+      }
+    },
+    {
       "id": "ride_ghast",
       "kind": "main",
       "title": "Happy Ghast",
@@ -87,9 +110,7 @@
       "short": "Ride a happy ghast.",
       "text": "Get a dried ghast block, place it in water in the Overworld and wait until it hatches into a ghastling. Feed it snowballs to make it grow.\n\nPut a harness on the grown happy ghast (crafted from leather, glass and wool) and ride it through the sky. Up to 4 players fit on one.",
       "requires": [
-        "ride_horse",
-        "ride_camel",
-        "ride_nautilus"
+        "n_enter"
       ],
       "where": "Craft a dried ghast from 8 ghast tears around a block of soul sand (ghasts in the Nether drop the tears), or barter for one: piglins sometimes give one for gold.",
       "milestone": true,
@@ -105,28 +126,6 @@
       }
     },
     {
-      "id": "ride_strider",
-      "kind": "side",
-      "title": "Strider",
-      "icon": "minecraft:warped_fungus_on_a_stick",
-      "short": "Ride a strider in the Nether.",
-      "text": "Striders walk on lava in the Nether. Put a saddle on one and steer it with a warped fungus on a stick (fishing rod + warped fungus).\n\nThe safest way to cross lava oceans.",
-      "requires": [
-        "ride_saddle"
-      ],
-      "where": "On lava in every Nether biome.",
-      "needs": [
-        {
-          "item": "minecraft:saddle",
-          "label": "a saddle"
-        }
-      ],
-      "goal": {
-        "type": "riding",
-        "entity": "minecraft:strider"
-      }
-    },
-    {
       "id": "ride_zombie_horse",
       "kind": "side",
       "title": "Zombie Horse",
@@ -134,7 +133,7 @@
       "short": "Ride a zombie horse.",
       "text": "Zombie horses spawn naturally at night, sometimes with a zombie rider. Tame and ride them like normal horses.",
       "requires": [
-        "ride_horse"
+        "ride_saddle"
       ],
       "where": "At night in plains, sunflower plains, savannas and snowy plains.",
       "goal": {

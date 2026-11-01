@@ -1,9 +1,9 @@
 {
   "title": "Redstone",
   "description": "Power, pistons and automatic machines.",
-  "group": "Overworld",
+  "group": "Crafting",
   "icon": "minecraft:redstone",
-  "order": 12,
+  "order": 14,
   "requires": [
     "c2_iron_pickaxe"
   ],
@@ -63,7 +63,7 @@
       "short": "Craft a piston.",
       "text": "3 planks on top, cobblestone - iron ingot - cobblestone in the middle, cobblestone - redstone - cobblestone at the bottom.\n\nA powered piston pushes up to 12 blocks. Used for doors, farms and machines.",
       "requires": [
-        "rs_lamp"
+        "rs_dust"
       ],
       "goal": {
         "type": "items",
@@ -96,60 +96,17 @@
       }
     },
     {
-      "id": "rs_observer",
-      "kind": "main",
-      "title": "Observer",
-      "icon": "minecraft:observer",
-      "short": "Craft an observer.",
-      "text": "Cobblestone around the edges, redstone - redstone - nether quartz in the middle row. Quartz comes from the Nether.\n\nAn observer sends a pulse when the block in front of it changes - for example when a crop grows. The base of most automatic farms.",
-      "requires": [
-        "rs_sticky"
-      ],
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "minecraft:observer",
-            "count": 1
-          }
-        ]
-      }
-    },
-    {
       "id": "rs_hopper",
       "kind": "main",
       "title": "Hopper",
       "icon": "minecraft:hopper",
       "short": "Craft a hopper.",
       "text": "5 iron ingots in a V shape with a chest in the middle.\n\nHoppers move items between containers and pick up dropped items. Chains of hoppers carry items into storage.",
-      "requires": [
-        "rs_observer"
-      ],
       "goal": {
         "type": "items",
         "items": [
           {
             "item": "minecraft:hopper",
-            "count": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "rs_comparator",
-      "kind": "main",
-      "title": "Comparator",
-      "icon": "minecraft:comparator",
-      "short": "Craft a comparator.",
-      "text": "3 redstone torches around nether quartz, with stone below.\n\nA comparator measures how full a container is and can compare or subtract signals. Used for item sorters.",
-      "requires": [
-        "rs_hopper"
-      ],
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "minecraft:comparator",
             "count": 1
           }
         ]
@@ -163,7 +120,7 @@
       "short": "Craft a crafter.",
       "text": "5 iron ingots, a crafting table, 2 redstone and a dropper.\n\nThe crafter crafts automatically when powered. Combined with hoppers, it builds fully automatic factories.",
       "requires": [
-        "rs_comparator"
+        "rs_dust"
       ],
       "milestone": true,
       "goal": {
@@ -177,20 +134,42 @@
       }
     },
     {
-      "id": "rs_bulb",
-      "kind": "side",
-      "title": "Copper Bulb",
-      "icon": "minecraft:copper_bulb",
-      "short": "Craft a copper bulb.",
-      "text": "3 copper blocks, a blaze rod and redstone. A copper bulb toggles on or off each time it gets a redstone pulse - like a light switch that remembers.",
+      "id": "rs_observer",
+      "kind": "main",
+      "title": "Observer",
+      "icon": "minecraft:observer",
+      "short": "Craft an observer.",
+      "text": "Cobblestone around the edges, redstone - redstone - nether quartz in the middle row. Quartz comes from the Nether.\n\nAn observer sends a pulse when the block in front of it changes - for example when a crop grows. The base of most automatic farms.",
       "requires": [
-        "rs_lamp"
+        "rs_dust",
+        "n_enter"
       ],
       "goal": {
         "type": "items",
         "items": [
           {
-            "item": "#storyquest:copper_bulbs",
+            "item": "minecraft:observer",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "rs_comparator",
+      "kind": "main",
+      "title": "Comparator",
+      "icon": "minecraft:comparator",
+      "short": "Craft a comparator.",
+      "text": "3 redstone torches around nether quartz, with stone below.\n\nA comparator measures how full a container is and can compare or subtract signals. Used for item sorters.",
+      "requires": [
+        "rs_dust",
+        "n_enter"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:comparator",
             "count": 1
           }
         ]
@@ -198,19 +177,40 @@
     },
     {
       "id": "rs_daylight",
-      "kind": "side",
+      "kind": "main",
       "title": "Daylight Detector",
       "icon": "minecraft:daylight_detector",
       "short": "Craft a daylight detector.",
       "text": "3 glass on top, 3 nether quartz in the middle, 3 wooden slabs at the bottom.\n\nIt outputs a signal based on sunlight. Right click to invert it - lamps that turn on at night.",
       "requires": [
-        "rs_lamp"
+        "n_enter"
       ],
       "goal": {
         "type": "items",
         "items": [
           {
             "item": "minecraft:daylight_detector",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "rs_bulb",
+      "kind": "main",
+      "title": "Copper Bulb",
+      "icon": "minecraft:copper_bulb",
+      "short": "Craft a copper bulb.",
+      "text": "3 copper blocks, a blaze rod and redstone. A copper bulb toggles on or off each time it gets a redstone pulse - like a light switch that remembers.",
+      "requires": [
+        "rs_dust",
+        "n_blaze"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#storyquest:copper_bulbs",
             "count": 1
           }
         ]

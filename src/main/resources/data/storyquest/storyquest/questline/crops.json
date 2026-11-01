@@ -1,0 +1,145 @@
+{
+  "title": "Plants",
+  "description": "Crops, trees, sugar cane and bone meal.",
+  "group": "Life",
+  "icon": "minecraft:wheat",
+  "order": 3,
+  "requires": [
+    "c1_sleep"
+  ],
+  "quests": [
+    {
+      "id": "farm_hoe",
+      "kind": "main",
+      "title": "Hoe",
+      "icon": "minecraft:iron_hoe",
+      "short": "Craft a hoe.",
+      "text": "A hoe: 2 materials across the top (planks, cobblestone, iron...), 2 sticks down the middle, like a pickaxe with only 2 on top.\n\nUse it on dirt or grass to make farmland. Crops need farmland within 4 blocks of water to grow well.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#minecraft:hoes",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "farm_crops",
+      "kind": "main",
+      "title": "Crop Variety",
+      "icon": "minecraft:carrot",
+      "short": "Have wheat, a carrot, a potato and beetroot.",
+      "text": "- Wheat grows from seeds (break tall grass).\n- Beetroot seeds are found in village farms and chests.\n- Carrots and potatoes are planted directly. Find them in village farms or as zombie drops.\n\nPlant everything on farmland and harvest when fully grown. Bone meal speeds up growth.",
+      "requires": [
+        "farm_hoe"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:wheat",
+            "count": 1
+          },
+          {
+            "item": "minecraft:carrot",
+            "count": 1
+          },
+          {
+            "item": "minecraft:potato",
+            "count": 1
+          },
+          {
+            "item": "minecraft:beetroot",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "farm_cake",
+      "kind": "main",
+      "title": "Cake",
+      "icon": "minecraft:cake",
+      "short": "Bake a cake.",
+      "text": "A cake combines your whole farm:\n- top row: 3 milk buckets (use a bucket on a cow)\n- middle row: sugar, egg, sugar (sugar from sugar cane, eggs from chickens)\n- bottom row: 3 wheat\n\nPlace it and right click to eat a slice. You keep the empty buckets.",
+      "requires": [
+        "farm_crops"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:cake",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_sapling",
+      "kind": "main",
+      "title": "Replant",
+      "icon": "minecraft:oak_sapling",
+      "short": "Plant a sapling.",
+      "text": "Leaves drop saplings when they break or decay. Place one on dirt or grass with free space above it, and it grows into a new tree.\n\nMost trees need light to grow. Dark oak needs 4 saplings in a 2x2 square.\n\nReplant every tree you cut down, and your wood never runs out.",
+      "goal": {
+        "type": "event",
+        "trigger": "minecraft:placed_block"
+      }
+    },
+    {
+      "id": "fm_bonemeal",
+      "kind": "main",
+      "title": "Bone Meal",
+      "icon": "minecraft:bone_meal",
+      "short": "Use bone meal.",
+      "text": "Put a bone into any crafting grid to get 3 bone meal. Skeletons drop bones.\n\nRight click a sapling or a crop with bone meal and it grows instantly, or after a few tries. It also makes grass and flowers sprout on grass blocks.",
+      "goal": {
+        "type": "stat",
+        "stat": "used",
+        "ids": [
+          "minecraft:bone_meal"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "fm_logs",
+      "kind": "main",
+      "title": "Tree Farm",
+      "icon": "minecraft:birch_log",
+      "short": "Collect 64 logs.",
+      "text": "Plant saplings in a row with 2 blocks of space between them and light the area with torches, so monsters don't spawn there.\n\nBirch and spruce grow straight and are easy to chop. Cut the whole tree, replant the sapling, and come back later. Bone meal speeds it up.\n\n64 logs are enough for a lot of planks, chests and tools.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#minecraft:logs",
+            "count": 64
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_cane",
+      "kind": "main",
+      "title": "Sugar Cane Farm",
+      "icon": "minecraft:sugar_cane",
+      "short": "Collect 64 sugar cane.",
+      "text": "Sugar cane only grows on sand, dirt or grass that touches water directly at its side.\n\nA simple farm: dig a straight line of water, plant sugar cane on both sides of it. It grows up to 3 blocks tall.\n\nHarvest by breaking the second block from the bottom. The bottom block stays and keeps growing, so you never have to replant.\n\nSugar cane makes paper (books, maps) and sugar (cake, potions).",
+      "where": "Sugar cane grows next to water: riverbanks, lakes and beaches.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:sugar_cane",
+            "count": 64
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -64,6 +64,11 @@ public final class ClientDiscoveries {
 		return index.named().stream().filter(l -> l.matches().contains(structure)).findFirst();
 	}
 
+	/** The written listing (structure or underground feature) with this key. */
+	static Optional<DiscoveryPayloads.Listing> listing(String key) {
+		return index.named().stream().filter(l -> l.key().equals(key)).findFirst();
+	}
+
 	/** An icon a written entry set (biomes), or the fallback. */
 	static Item iconFor(String key, Item fallback) {
 		return index.icons().getOrDefault(key, fallback);

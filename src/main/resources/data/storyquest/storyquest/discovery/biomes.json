@@ -29,7 +29,7 @@
       "get": "Bee nests (honey and honeycomb), many flowers, donkeys, sheep and rabbits. Emerald ore inside the mountain.",
       "todo": "1. Harvest honey with a glass bottle, and honeycomb with shears, after placing a campfire under the nest so the bees stay calm.\n2. Move a bee nest home: mine it with a Silk Touch tool, the bees stay inside.\n3. Mine into the mountain for emerald ore.",
       "dangers": "Bees attack if you take honey without a campfire below the nest.",
-      "related": "Farming and Animals: Beekeeper · Farms: More Bees, Beehive"
+      "related": "Animals: Beekeeper, More Bees, Beehive"
     },
     {
       "id": "minecraft:cherry_grove",
@@ -58,7 +58,7 @@
       "where": "A rarer variant of forests in temperate areas.",
       "get": "Almost every flower type, so almost every dye color. Bees often live in the trees. Rabbits.",
       "todo": "1. Collect one of each flower: bone meal on grass here grows the local flowers.\n2. Bring bees here or keep a bee farm close: flowers make them produce honey faster.",
-      "related": "Farming and Animals: Beekeeper · Farms: More Bees, Beehive"
+      "related": "Animals: Beekeeper, More Bees, Beehive"
     },
     {
       "id": "minecraft:birch_forest",
@@ -431,7 +431,7 @@
       "get": "Kelp (food when dried, and fuel as dried kelp blocks), seagrass, cod, squid ink, dolphins, nautiluses, shipwrecks and ocean ruins.",
       "todo": "1. Feed a dolphin raw fish: it leads you to a shipwreck or ruin.\n2. Swim next to dolphins for the Dolphin's Grace speed boost.\n3. Tame a nautilus to ride it underwater.",
       "dangers": "Drowned, and running out of air.",
-      "related": "The Deep Ocean"
+      "related": "The Deep Ocean: Set Sail"
     },
     {
       "id": "minecraft:deep_ocean",
@@ -556,7 +556,7 @@
       "get": "Sculk, sculk sensors, sculk catalysts, sculk shriekers (all need Silk Touch), and ancient cities.",
       "todo": "1. Sneak: sculk sensors can't hear you while sneaking.\n2. Find an ancient city.\n3. Take sculk sensors home with Silk Touch for redstone.",
       "dangers": "Sculk shriekers call the Warden after three warnings. The Warden is the strongest mob in the game.",
-      "related": "The Deep Dark"
+      "related": "The Deep Dark: Ancient City"
     },
     {
       "id": "minecraft:nether_wastes",
@@ -567,7 +567,7 @@
       "get": "Netherrack, nether quartz ore, nether gold ore, glowstone, magma cream from magma cubes, ghast tears, and Nether fortresses and bastions.",
       "todo": "1. Mine nether quartz for experience and redstone parts.\n2. Barter with piglins: drop a gold ingot near one (while wearing gold).\n3. Find a fortress for blaze rods.",
       "dangers": "Ghasts shoot fireballs, lava is everywhere, and beds explode in the Nether.",
-      "related": "The Nether"
+      "related": "The Nether: Obsidian"
     },
     {
       "id": "minecraft:crimson_forest",
@@ -620,7 +620,7 @@
       "get": "End stone, obsidian, ender pearls from endermen, the dragon egg and lots of experience from the Ender Dragon.",
       "todo": "1. Destroy the End crystals on the pillars first: they heal the dragon.\n2. Defeat the Ender Dragon.\n3. Throw an ender pearl into a gateway to reach the outer islands.",
       "dangers": "The Ender Dragon, endermen everywhere, and the void below the island.",
-      "related": "The End"
+      "related": "The End: Eyes of Ender"
     },
     {
       "id": "minecraft:end_highlands",

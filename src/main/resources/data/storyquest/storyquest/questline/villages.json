@@ -1,9 +1,9 @@
 {
   "title": "Villages and Trading",
   "description": "Meet villagers, trade for emeralds and defend a village.",
-  "group": "Overworld",
+  "group": "Life",
   "icon": "minecraft:emerald",
-  "order": 5,
+  "order": 6,
   "requires": [
     "c1_sleep"
   ],
@@ -64,7 +64,7 @@
       "short": "Get an enchanted book.",
       "text": "Librarians (villagers with a lectern) sell enchanted books. You can't change a librarian's trades once you traded with him, but before that, breaking and replacing his lectern rerolls his offer.\n\nLook for useful books like Mending or Unbreaking. Fishing and chest loot also give enchanted books.",
       "requires": [
-        "vil_emeralds"
+        "vil_trade"
       ],
       "goal": {
         "type": "items",
@@ -77,15 +77,63 @@
       }
     },
     {
+      "id": "fm_librarian",
+      "kind": "main",
+      "title": "Job Center",
+      "icon": "minecraft:lectern",
+      "short": "Give a villager the librarian job.",
+      "text": "A villager without a job takes one when it finds a free workstation. The workstation decides the job: lectern = librarian, composter = farmer, blast furnace = armorer, and so on.\n\nPlace a lectern next to a villager without a job. A lectern is 4 wooden slabs around a bookshelf.\n\nBefore you trade with a new librarian, you can break the lectern and place it again to change its trades. Do this until it sells the enchanted book you want.\n\nMany players build a trading hall: one small room per villager with its workstation, so all trades are in one place.",
+      "requires": [
+        "vil_find"
+      ],
+      "where": "Near a villager without a job: plain brown robe, no apron or hat.",
+      "goal": {
+        "type": "near",
+        "entity": "minecraft:villager",
+        "distance": 8,
+        "profession": "minecraft:librarian"
+      }
+    },
+    {
+      "id": "vil_golem",
+      "kind": "main",
+      "title": "Iron Golem",
+      "icon": "minecraft:carved_pumpkin",
+      "short": "Build an iron golem.",
+      "text": "Place 4 iron blocks in a T shape and a carved pumpkin on top (carve a pumpkin with shears).\n\nThe golem protects you and villagers from monsters.",
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/summon_iron_golem"
+      }
+    },
+    {
+      "id": "vil_doctor",
+      "kind": "main",
+      "title": "Zombie Doctor",
+      "icon": "minecraft:golden_apple",
+      "short": "Cure a zombie villager.",
+      "text": "Zombie villagers are zombies with villager faces. To cure one:\n1. Throw a splash potion of Weakness at it. Brew it from a water bottle and a fermented spider eye (no nether wart needed), then add gunpowder to make it splash. A tipped arrow of Weakness (parched drop them) works too, and igloo basements have a ready-made splash potion.\n2. Right click it with a golden apple (an apple surrounded by 8 gold ingots).\n3. Keep it out of sunlight for a few minutes until it turns back.\n\nA cured villager gives you huge permanent discounts.",
+      "requires": [
+        "n_blaze"
+      ],
+      "needs": [
+        {
+          "item": "minecraft:golden_apple",
+          "label": "a golden apple"
+        }
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:story/cure_zombie_villager"
+      }
+    },
+    {
       "id": "vil_omen",
       "kind": "main",
       "title": "Ominous Bottle",
       "icon": "minecraft:ominous_bottle",
       "short": "Get an ominous bottle.",
       "text": "Pillager captains carry a banner on their back. Defeat one (patrols or outposts) and it may drop an ominous bottle.\n\nDrinking it gives you Bad Omen. Entering a village with Bad Omen starts a raid - waves of pillagers attack.",
-      "requires": [
-        "vil_book"
-      ],
       "warning": "Drinking the bottle gives you Bad Omen: the next village you enter is attacked by a raid. Only drink it when you're ready.",
       "goal": {
         "type": "items",
@@ -114,40 +162,18 @@
       }
     },
     {
-      "id": "vil_golem",
-      "kind": "side",
-      "title": "Iron Golem",
-      "icon": "minecraft:carved_pumpkin",
-      "short": "Build an iron golem.",
-      "text": "Place 4 iron blocks in a T shape and a carved pumpkin on top (carve a pumpkin with shears).\n\nThe golem protects you and villagers from monsters.",
+      "id": "nite_totem",
+      "kind": "main",
+      "title": "Totem of Undying",
+      "icon": "minecraft:totem_of_undying",
+      "short": "Get saved by a Totem of Undying.",
+      "text": "Evokers (in woodland mansions and raids) drop the Totem of Undying.\n\nHold it in your offhand. If you would die, it saves you instead and is used up.",
       "requires": [
-        "vil_find"
-      ],
-      "recommended_before": "vil_hero",
-      "goal": {
-        "type": "advancement",
-        "advancement": "minecraft:adventure/summon_iron_golem"
-      }
-    },
-    {
-      "id": "vil_doctor",
-      "kind": "side",
-      "title": "Zombie Doctor",
-      "icon": "minecraft:golden_apple",
-      "short": "Cure a zombie villager.",
-      "text": "Zombie villagers are zombies with villager faces. To cure one:\n1. Throw a splash potion of Weakness at it. Brew it from a water bottle and a fermented spider eye (no nether wart needed), then add gunpowder to make it splash. A tipped arrow of Weakness (parched drop them) works too, and igloo basements have a ready-made splash potion.\n2. Right click it with a golden apple (an apple surrounded by 8 gold ingots).\n3. Keep it out of sunlight for a few minutes until it turns back.\n\nA cured villager gives you huge permanent discounts.",
-      "requires": [
-        "vil_trade"
-      ],
-      "needs": [
-        {
-          "item": "minecraft:golden_apple",
-          "label": "a golden apple"
-        }
+        "vil_omen"
       ],
       "goal": {
         "type": "advancement",
-        "advancement": "minecraft:story/cure_zombie_villager"
+        "advancement": "minecraft:adventure/totem_of_undying"
       }
     }
   ]

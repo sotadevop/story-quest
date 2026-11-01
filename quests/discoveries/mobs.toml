@@ -13,7 +13,7 @@ get = "Leather (books, armor, item frames), raw beef, and milk with a bucket. Mi
 todo = """1. Lead two cows home with wheat and fence them in.
 2. Breed them for a steady supply of leather and beef.
 3. Keep a bucket of milk handy against poison or Bad Omen."""
-related = "Farming and Animals: Breeding"
+related = "Animals: Breeding"
 
 [[entries]]
 id = "minecraft:pig"
@@ -32,7 +32,7 @@ get = "Wool with shears (1 to 3 each time, and it grows back), mutton. Wool mean
 todo = """1. Shear sheep instead of killing them: the wool grows back.
 2. Dye a sheep and breed it: lambs inherit the color.
 3. Make a bed from 3 wool to skip the night."""
-related = "Getting Started I: The First Day: Wool for a Bed · Farming and Animals: Shepherd"
+related = "Getting Started I: The First Day: Wool for a Bed · Animals: Shepherd"
 
 [[entries]]
 id = "minecraft:chicken"
@@ -42,7 +42,7 @@ there = "Lays eggs on its own. Breeds with seeds. Falls slowly, so it never take
 get = "Eggs (cake, and throw them for a chance at a chick), feathers (arrows), raw chicken."
 todo = """1. Collect eggs: you need one for a cake.
 2. Put chickens over a hopper to collect the eggs automatically."""
-related = "Farming and Animals: Cake"
+related = "Plants: Cake"
 
 [[entries]]
 id = "minecraft:rabbit"
@@ -219,7 +219,7 @@ todo = """1. Tame a wolf with bones.
 2. Feed it meat to heal it, and breed tamed wolves with meat.
 3. Craft wolf armor from armadillo scutes."""
 dangers = "Hitting one wild wolf makes the whole pack attack."
-related = "Farming and Animals: Best Friend"
+related = "Animals: Best Friend"
 
 [[entries]]
 id = "minecraft:cat"
@@ -281,7 +281,7 @@ get = "Iron ingots and poppies when it dies. Villages create new ones, which is 
 todo = """1. Build one at your base: 4 iron blocks in a T shape and a carved pumpkin on top.
 2. Learn how iron farms work in the Automation questline."""
 dangers = "Hits very hard and throws you into the air."
-related = "Villages and Trading: Iron Golem · Automation: Iron Farm"
+related = "Villages and Trading: Iron Golem · Farms: Iron Farm"
 
 [[entries]]
 id = "minecraft:snow_golem"
@@ -312,7 +312,7 @@ todo = """1. Trade with every profession to see what they offer.
 2. Place a lectern next to a jobless villager to make a librarian, and check its enchanted book.
 3. Cure zombie villagers: they give huge discounts afterwards."""
 dangers = "Zombies turn villagers into zombie villagers."
-related = "Villages and Trading: First Trade, Librarian · Farms: Growing Village, Job Center"
+related = "Villages and Trading: First Trade, Librarian, Job Center · Farms: Growing Village"
 
 [[entries]]
 id = "minecraft:wandering_trader"
@@ -359,7 +359,7 @@ todo = """1. Put a campfire under a nest so the bees stay calm.
 2. Use a glass bottle for honey, shears for honeycomb.
 3. Breed bees with flowers."""
 dangers = "Taking from a nest without a campfire makes the whole nest angry. Stings poison you."
-related = "Farming and Animals: Beekeeper · Farms: More Bees, Beehive, Honey Supply"
+related = "Animals: Beekeeper, More Bees, Beehive, Honey Supply"
 
 [[entries]]
 id = "minecraft:frog"
@@ -640,7 +640,7 @@ there = "Summons fangs from the ground and vexes that fly through walls."
 get = "A Totem of Undying every time, and emeralds."
 todo = "Rush it between spells, and kill the vexes quickly."
 dangers = "Fangs and vexes."
-related = "Netherite and Bosses: Totem of Undying"
+related = "Villages and Trading: Totem of Undying"
 
 [[entries]]
 id = "minecraft:vex"
@@ -781,7 +781,7 @@ there = "Its hits give you the Wither effect."
 get = "Coal, bones, and rarely a wither skeleton skull. 3 skulls summon the Wither."
 todo = "Hunt them with a Looting sword for skulls."
 dangers = "Wither drains your health."
-related = "Netherite and Bosses: Wither Skulls"
+related = "The Wither: Wither Skulls"
 
 [[entries]]
 id = "minecraft:magma_cube"
@@ -823,4 +823,4 @@ get = "A nether star: crafts a beacon."
 todo = """1. Build it underground or in a safe arena.
 2. Fight with a strong sword, healing potions and milk against the wither effect."""
 dangers = "Destroys almost everything around it."
-related = "Netherite and Bosses: Summon the Wither, Defeat the Wither, Beacon"
+related = "The Wither: Summon the Wither, Defeat the Wither, Beacon"

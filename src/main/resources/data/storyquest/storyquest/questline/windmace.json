@@ -1,9 +1,9 @@
 {
   "title": "Wind and Mace",
   "description": "Wind charge jumps, the heavy core and the mace.",
-  "group": "Overworld",
+  "group": "Adventure",
   "icon": "minecraft:mace",
-  "order": 9,
+  "order": 10,
   "requires": [
     "exp_trial"
   ],
@@ -33,9 +33,6 @@
       "icon": "minecraft:heavy_core",
       "short": "Get a heavy core.",
       "text": "The heavy core is the rarest vault reward: about 7.5% per ominous vault. Each ominous vault opens once per player, so you may need to visit more than one trial chamber.\n\nOminous mode is harder: bigger waves, and the spawners throw potions, arrows and fire charges at you. Bring good armor, food and a shield.",
-      "requires": [
-        "wm_wind"
-      ],
       "where": "Only from ominous vaults in trial chambers. Drink an ominous bottle, enter the chambers, beat the ominous spawners for ominous trial keys, and open the ominous vaults (darker, with a black-blue frame).",
       "goal": {
         "type": "items",

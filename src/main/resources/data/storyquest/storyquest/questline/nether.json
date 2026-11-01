@@ -1,7 +1,7 @@
 {
   "title": "The Nether",
-  "description": "A burning dimension of lava, fortresses and strange creatures.",
-  "group": "Power and Dimensions",
+  "description": "A burning dimension of lava, fortresses, bastions and piglins.",
+  "group": "Nether",
   "icon": "minecraft:netherrack",
   "order": 19,
   "requires": [
@@ -38,9 +38,6 @@
       "icon": "minecraft:flint_and_steel",
       "short": "Craft flint and steel.",
       "text": "Flint and steel = 1 iron ingot + 1 flint. Flint sometimes drops when you break gravel.\n\nBuild the portal: a frame of obsidian 4 blocks wide and 5 blocks tall, with a 2x3 opening inside. The 4 corners can be left empty.\n\nUse flint and steel on the inside of the frame to light it. Keep it with you: you'll need it if the portal goes out.",
-      "requires": [
-        "n_obsidian"
-      ],
       "goal": {
         "type": "items",
         "items": [
@@ -59,6 +56,7 @@
       "short": "Enter the Nether.",
       "text": "Stand inside the portal for a few seconds to travel.\n\nGhasts (big white floating mobs) shoot fireballs that can put out your portal. Keep flint and steel with you.\n\nWrite down your portal's coordinates (F3). 1 block in the Nether equals 8 blocks in the Overworld.",
       "requires": [
+        "n_obsidian",
         "n_flint"
       ],
       "where": "Through the Nether portal you built in the previous quests.",
@@ -104,95 +102,23 @@
       }
     },
     {
-      "id": "n_wart",
+      "id": "n_bastion",
       "kind": "main",
-      "title": "Nether Wart",
-      "icon": "minecraft:nether_wart",
-      "short": "Collect nether wart.",
-      "text": "Nether wart is a red plant that grows on soul sand, usually in the staircase rooms of fortresses.\n\nIt's the base of almost every potion. Take a few extra: you can plant it on soul sand anywhere, even in the Overworld, and it keeps growing.",
+      "title": "Bastion",
+      "icon": "minecraft:gilded_blackstone",
+      "short": "Find a Bastion Remnant.",
+      "text": "Bastion remnants are huge castles of dark blackstone, home to many piglins.\n\nPiglin brutes (piglins with golden axes) always attack, even if you wear gold. Bring your best armor and food.\n\nThe chests hold some of the best loot in the Nether, including lots of gold and rare items.",
       "requires": [
-        "n_blaze"
-      ],
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "minecraft:nether_wart",
-            "count": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "n_stand",
-      "kind": "main",
-      "title": "Brewing Stand",
-      "icon": "minecraft:brewing_stand",
-      "short": "Craft a brewing stand.",
-      "text": "1 blaze rod in the top middle, 3 cobblestone in the bottom row.\n\nThe brewing stand needs blaze powder as fuel. Put a blaze rod into the crafting grid to get 2 blaze powder.",
-      "requires": [
-        "n_wart"
-      ],
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "minecraft:brewing_stand",
-            "count": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "n_potion",
-      "kind": "main",
-      "title": "First Potion",
-      "icon": "minecraft:potion",
-      "short": "Brew a potion.",
-      "text": "1. Craft glass bottles (3 glass in a V shape) and fill them with water.\n2. Put the water bottles into the 3 bottom slots of the brewing stand.\n3. Put nether wart in the top slot. This makes an \"Awkward Potion\" - the base for most potions.\n4. Add a second ingredient for an effect, e.g. magma cream for Fire Resistance, sugar for Swiftness.\n\nThe quest is done as soon as you take any brewed potion out of the stand.",
-      "requires": [
-        "n_stand"
-      ],
-      "milestone": true,
-      "needs": [
-        {
-          "item": "minecraft:nether_wart",
-          "label": "nether wart"
-        },
-        {
-          "item": "minecraft:blaze_powder",
-          "label": "blaze powder as fuel"
-        }
+        "n_enter"
       ],
       "goal": {
         "type": "advancement",
-        "advancement": "minecraft:nether/brew_potion"
-      }
-    },
-    {
-      "id": "n_gold_armor",
-      "kind": "side",
-      "title": "Golden Armor",
-      "icon": "minecraft:golden_helmet",
-      "short": "Craft a piece of golden armor.",
-      "text": "Piglins (the pig-like mobs in the Nether) attack you on sight - unless you wear at least one piece of golden armor.\n\nA golden helmet costs only 5 gold ingots. Gold ore exists in the Overworld, and nether gold ore in the Nether drops gold nuggets (9 nuggets = 1 ingot).\n\nCareful: piglins still get angry if you open chests or mine gold blocks near them.",
-      "requires": [
-        "n_flint"
-      ],
-      "recommended_before": "n_enter",
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "#storyquest:golden_armor",
-            "count": 1
-          }
-        ]
+        "advancement": "minecraft:nether/find_bastion"
       }
     },
     {
       "id": "n_barter",
-      "kind": "side",
+      "kind": "main",
       "title": "Bartering",
       "icon": "minecraft:gold_ingot",
       "short": "Give gold to a piglin.",
@@ -212,18 +138,20 @@
       }
     },
     {
-      "id": "n_bastion",
-      "kind": "side",
-      "title": "Bastion",
-      "icon": "minecraft:gilded_blackstone",
-      "short": "Find a Bastion Remnant.",
-      "text": "Bastion remnants are huge castles of dark blackstone, home to many piglins.\n\nPiglin brutes (piglins with golden axes) always attack, even if you wear gold. Bring your best armor and food.\n\nThe chests hold some of the best loot in the Nether, including lots of gold and rare items.",
-      "requires": [
-        "n_fortress"
-      ],
+      "id": "n_gold_armor",
+      "kind": "main",
+      "title": "Golden Armor",
+      "icon": "minecraft:golden_helmet",
+      "short": "Craft a piece of golden armor.",
+      "text": "Piglins (the pig-like mobs in the Nether) attack you on sight - unless you wear at least one piece of golden armor.\n\nA golden helmet costs only 5 gold ingots. Gold ore exists in the Overworld, and nether gold ore in the Nether drops gold nuggets (9 nuggets = 1 ingot).\n\nCareful: piglins still get angry if you open chests or mine gold blocks near them.",
       "goal": {
-        "type": "advancement",
-        "advancement": "minecraft:nether/find_bastion"
+        "type": "items",
+        "items": [
+          {
+            "item": "#storyquest:golden_armor",
+            "count": 1
+          }
+        ]
       }
     }
   ]

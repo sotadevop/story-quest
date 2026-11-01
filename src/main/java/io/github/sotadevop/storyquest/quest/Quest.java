@@ -13,7 +13,7 @@ import net.minecraft.world.item.Item;
  * One quest, as written in a questline JSON file.
  *
  * @param id                unique across all questlines; progress is saved under it, so it must never change
- * @param requires          quests of the same line that must be done first; empty = first quest of the line
+ * @param requires          quests (from any line) that must be done first; empty = open as soon as the line is
  * @param where             how to find what the quest asks for, shown in its own box
  * @param warning           a danger the player must know about, shown highlighted
  * @param recommendedBefore for side quests: the main quest this one prepares for

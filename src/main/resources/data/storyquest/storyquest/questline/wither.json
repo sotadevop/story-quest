@@ -1,0 +1,80 @@
+{
+  "title": "The Wither",
+  "description": "Wither skeleton skulls, the Wither boss and the beacon.",
+  "group": "Nether",
+  "icon": "minecraft:wither_skeleton_skull",
+  "order": 22,
+  "requires": [
+    "n_fortress"
+  ],
+  "quests": [
+    {
+      "id": "nite_skulls",
+      "kind": "main",
+      "title": "Wither Skulls",
+      "icon": "minecraft:wither_skeleton_skull",
+      "short": "Collect 3 wither skeleton skulls.",
+      "text": "Wither skeletons in Nether fortresses sometimes drop their skull: about 1 in 40 kills without Looting. Looting on your sword raises the chance, so expect to fight many of them.\n\nTheir hits cause the wither effect. A smite sword deals extra damage to them.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:wither_skeleton_skull",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "nite_summon",
+      "kind": "main",
+      "title": "Summon the Wither",
+      "icon": "minecraft:soul_sand",
+      "short": "Summon the Wither.",
+      "text": "Place 4 soul sand (or soul soil) in a T shape and the 3 skulls on top. The last skull you place summons it. Many players fight it underground or in the Nether.",
+      "requires": [
+        "nite_skulls"
+      ],
+      "warning": "The Wither destroys blocks and explodes when it appears. Summon it far away from your base.",
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:nether/summon_wither"
+      }
+    },
+    {
+      "id": "nite_wither",
+      "kind": "main",
+      "title": "Defeat the Wither",
+      "icon": "minecraft:nether_star",
+      "short": "Defeat the Wither.",
+      "text": "The Wither shoots exploding skulls and causes the wither effect. Below half health it gets armor against arrows - switch to your sword then.\n\nBring milk to remove the wither effect, healing potions, and a smite sword. It drops a nether star.",
+      "requires": [
+        "nite_summon"
+      ],
+      "goal": {
+        "type": "stat",
+        "stat": "killed",
+        "ids": [
+          "minecraft:wither"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "nite_beacon",
+      "kind": "main",
+      "title": "Beacon",
+      "icon": "minecraft:beacon",
+      "short": "Build a beacon.",
+      "text": "Beacon: nether star in the middle, 3 obsidian at the bottom, 5 glass around.\n\nPlace it on a pyramid of iron, gold, emerald, diamond or netherite blocks (at least 3x3). It gives effects like haste or speed in a large area.",
+      "requires": [
+        "nite_wither"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:nether/create_beacon"
+      }
+    }
+  ]
+}

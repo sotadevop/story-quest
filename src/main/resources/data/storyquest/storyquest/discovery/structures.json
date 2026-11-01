@@ -17,7 +17,7 @@
       "get": "Free wheat, carrots, potatoes and beetroot from the farms. Chests can hold iron, tools, armor, bread and emeralds. The real treasure are the villagers: they trade emeralds for almost anything, including enchanted books and diamond gear.",
       "todo": "1. Harvest the farms and replant, so the village keeps its food.\n2. Sleep in a bed (it sets your spawn point).\n3. Trade with villagers to earn emeralds.\n4. Protect the village at night: light it up with torches so zombies can't turn villagers into zombie villagers.\n5. Later: breed villagers and give them jobs (see the Farms questline).",
       "dangers": "Hitting a villager makes the iron golem attack you. Zombies attack villages at night, and a Bad Omen effect starts a raid when you walk in.",
-      "related": "Villages and Trading: Village, First Trade · Farms: Growing Village, Job Center"
+      "related": "Villages and Trading: Village, First Trade, Job Center · Farms: Growing Village"
     },
     {
       "id": "abandoned_camp",
@@ -289,7 +289,7 @@
       "get": "Chests: enchanted golden apples, golden apples, diamond chestplates, diamond hoes, enchanted books, music disc \"Cat\", resin clumps, and the Vex armor trim. Evokers drop the Totem of Undying, which saves you from death once.",
       "todo": "1. Light up every room you clear, so you know where you've been.\n2. Defeat the evokers for Totems of Undying.\n3. Search for secret rooms: some walls hide chests, one rare room has a diamond block.\n4. Free the allays from their cells.",
       "dangers": "Vindicators hit very hard. Evokers summon fangs from the ground and vexes that fly through walls. Rooms are dark, so monsters spawn inside too.",
-      "related": "Explorer: Woodland Mansion · Netherite and Bosses: Totem of Undying"
+      "related": "Explorer: Woodland Mansion · Villages and Trading: Totem of Undying"
     },
     {
       "id": "ancient_city",
@@ -343,7 +343,7 @@
       "get": "Blaze rods (from blazes), wither skeleton skulls (rare, from wither skeletons), nether wart, and chests with diamonds, iron, gold, saddles, horse armor, obsidian and the Rib armor trim.",
       "todo": "1. Collect blaze rods: they are needed for brewing and Eyes of Ender.\n2. Harvest nether wart and take some home to plant.\n3. Hunt wither skeletons for 3 skulls to summon the Wither.",
       "dangers": "Blazes shoot fireballs, wither skeletons cause the wither effect, and the bridges have no railings over lava.",
-      "related": "The Nether: Fortress, Blaze Hunter, Nether Wart · Netherite and Bosses: Wither Skulls"
+      "related": "The Nether: Fortress, Blaze Hunter · Brewing: Nether Wart · The Wither: Wither Skulls"
     },
     {
       "id": "bastion_remnant",
@@ -361,7 +361,7 @@
       "get": "The best Nether loot: ancient debris, netherite scrap, rarely a netherite ingot, diamond gear, enchanted golden apples, lots of gold, crying obsidian, lodestones, the Snout armor trim, music disc \"Pigstep\", and the netherite upgrade template, which you need to make netherite gear.",
       "todo": "1. Wear at least one piece of golden armor so normal piglins stay calm.\n2. Clear the piglin brutes first, they always attack.\n3. Find all chests; the treasure room type has the best one at its center, above a lava pool.\n4. Take every netherite upgrade template you find: you need one per netherite item (they can be copied with diamonds).",
       "dangers": "Piglin brutes hit very hard and ignore gold. Opening chests or mining gold near piglins makes them angry. Hoglins charge and knock you back.",
-      "related": "The Nether: Bastion · Netherite and Bosses: Upgrade Template"
+      "related": "The Nether: Bastion · Netherite: Upgrade Template"
     },
     {
       "id": "nether_fossil",

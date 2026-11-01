@@ -1,9 +1,9 @@
 {
   "title": "Enchanting",
   "description": "Make your tools and armor much stronger.",
-  "group": "Power and Dimensions",
+  "group": "Crafting",
   "icon": "minecraft:enchanting_table",
-  "order": 18,
+  "order": 15,
   "requires": [
     "c2_diamond_pickaxe"
   ],
@@ -32,9 +32,6 @@
       "icon": "minecraft:bookshelf",
       "short": "Craft 15 bookshelves.",
       "text": "A bookshelf is 6 planks and 3 books (books in the middle row).\n\nPlace 15 bookshelves around the enchanting table with exactly one block of air between them and the table. That unlocks the strongest enchantments (level 30).",
-      "requires": [
-        "ench_table"
-      ],
       "goal": {
         "type": "stat",
         "stat": "crafted",
@@ -52,7 +49,7 @@
       "short": "Enchant an item.",
       "text": "Put a tool, weapon or armor piece into the table and lapis lazuli into the second slot. Lapis is the blue ore found underground.\n\nYou see 3 offers. Hovering shows one of the enchantments. Higher offers cost more experience levels.",
       "requires": [
-        "ench_shelves"
+        "ench_table"
       ],
       "needs": [
         {
@@ -66,15 +63,37 @@
       }
     },
     {
+      "id": "ench_level15",
+      "kind": "main",
+      "title": "Level 15",
+      "icon": "minecraft:experience_bottle",
+      "short": "Reach experience level 15.",
+      "text": "Experience levels are needed for enchanting and anvils. Collect the green orbs from mining, smelting, breeding and fighting.\n\nTip: higher levels need more experience each, so spending early is cheaper than saving up.",
+      "goal": {
+        "type": "level",
+        "level": 15
+      }
+    },
+    {
+      "id": "ench_level30",
+      "kind": "main",
+      "title": "Level 30",
+      "icon": "minecraft:experience_bottle",
+      "short": "Reach experience level 30.",
+      "text": "Level 30 is what the best enchanting table offers cost.\n\nFast experience: mining coal, diamond, redstone and lapis, smelting, breeding animals, and especially defeating monsters. Monster spawners can be turned into experience farms.",
+      "milestone": true,
+      "goal": {
+        "type": "level",
+        "level": 30
+      }
+    },
+    {
       "id": "ench_anvil",
       "kind": "main",
       "title": "Anvil",
       "icon": "minecraft:anvil",
       "short": "Craft an anvil.",
       "text": "3 iron blocks on top, 1 iron ingot in the middle, 3 iron ingots at the bottom (31 iron in total).\n\nAn anvil combines enchanted books with your items, repairs tools and renames things. Each use gets more expensive, so plan which enchantments you combine.",
-      "requires": [
-        "ench_first"
-      ],
       "goal": {
         "type": "items",
         "items": [
@@ -86,31 +105,12 @@
       }
     },
     {
-      "id": "ench_level30",
-      "kind": "main",
-      "title": "Level 30",
-      "icon": "minecraft:experience_bottle",
-      "short": "Reach experience level 30.",
-      "text": "Level 30 is what the best enchanting table offers cost.\n\nFast experience: mining coal, diamond, redstone and lapis, smelting, breeding animals, and especially defeating monsters. Monster spawners can be turned into experience farms.",
-      "requires": [
-        "ench_anvil"
-      ],
-      "milestone": true,
-      "goal": {
-        "type": "level",
-        "level": 30
-      }
-    },
-    {
       "id": "ench_grindstone",
-      "kind": "side",
+      "kind": "main",
       "title": "Grindstone",
       "icon": "minecraft:grindstone",
       "short": "Craft a grindstone.",
       "text": "2 sticks and a stone slab on top, 2 planks below.\n\nA grindstone removes enchantments (except curses) and gives back some experience. It also repairs two damaged items of the same kind.",
-      "requires": [
-        "ench_first"
-      ],
       "goal": {
         "type": "items",
         "items": [
@@ -119,21 +119,6 @@
             "count": 1
           }
         ]
-      }
-    },
-    {
-      "id": "ench_level15",
-      "kind": "side",
-      "title": "Level 15",
-      "icon": "minecraft:experience_bottle",
-      "short": "Reach experience level 15.",
-      "text": "Experience levels are needed for enchanting and anvils. Collect the green orbs from mining, smelting, breeding and fighting.\n\nTip: higher levels need more experience each, so spending early is cheaper than saving up.",
-      "requires": [
-        "ench_table"
-      ],
-      "goal": {
-        "type": "level",
-        "level": 15
       }
     }
   ]

@@ -1,9 +1,9 @@
 {
-  "title": "Ancient Plants",
+  "title": "The Sniffer",
   "description": "Hatch a sniffer and grow plants lost for ages.",
-  "group": "Overworld",
+  "group": "Adventure",
   "icon": "minecraft:sniffer_egg",
-  "order": 14,
+  "order": 11,
   "requires": [
     "exp_sherd"
   ],
@@ -46,27 +46,6 @@
       }
     },
     {
-      "id": "ap_feed",
-      "kind": "side",
-      "title": "Little Sniffs",
-      "icon": "minecraft:torchflower_seeds",
-      "short": "Feed a baby sniffer.",
-      "text": "Torchflower seeds only come from adult sniffers digging, so this needs a second sniffer: find another egg, or breed two adults.\n\nBreeding: feed two adult sniffers torchflower seeds and one lays a new egg. When the baby hatches, feed it torchflower seeds: it grows up faster.",
-      "requires": [
-        "ap_plant"
-      ],
-      "needs": [
-        {
-          "item": "minecraft:torchflower_seeds",
-          "label": "torchflower seeds"
-        }
-      ],
-      "goal": {
-        "type": "advancement",
-        "advancement": "minecraft:husbandry/feed_snifflet"
-      }
-    },
-    {
       "id": "ap_plant",
       "kind": "main",
       "title": "Planting the Past",
@@ -84,7 +63,7 @@
     },
     {
       "id": "ap_torch",
-      "kind": "side",
+      "kind": "main",
       "title": "Torchflower",
       "icon": "minecraft:torchflower",
       "short": "Grow a torchflower.",
@@ -104,7 +83,7 @@
     },
     {
       "id": "ap_pitcher",
-      "kind": "side",
+      "kind": "main",
       "title": "Pitcher Plant",
       "icon": "minecraft:pitcher_plant",
       "short": "Grow a pitcher plant.",
@@ -120,6 +99,27 @@
             "count": 1
           }
         ]
+      }
+    },
+    {
+      "id": "ap_feed",
+      "kind": "main",
+      "title": "Little Sniffs",
+      "icon": "minecraft:torchflower_seeds",
+      "short": "Feed a baby sniffer.",
+      "text": "Torchflower seeds only come from adult sniffers digging, so this needs a second sniffer: find another egg, or breed two adults.\n\nBreeding: feed two adult sniffers torchflower seeds and one lays a new egg. When the baby hatches, feed it torchflower seeds: it grows up faster.",
+      "requires": [
+        "ap_plant"
+      ],
+      "needs": [
+        {
+          "item": "minecraft:torchflower_seeds",
+          "label": "torchflower seeds"
+        }
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:husbandry/feed_snifflet"
       }
     }
   ]

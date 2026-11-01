@@ -1,11 +1,11 @@
 {
-  "title": "Netherite and Bosses",
-  "description": "The strongest gear, the Wither and the beacon.",
-  "group": "Power and Dimensions",
+  "title": "Netherite",
+  "description": "Ancient debris, netherite ingots and netherite gear.",
+  "group": "Nether",
   "icon": "minecraft:netherite_ingot",
   "order": 21,
   "requires": [
-    "n_potion"
+    "n_enter"
   ],
   "quests": [
     {
@@ -53,9 +53,6 @@
       "icon": "minecraft:netherite_upgrade_smithing_template",
       "short": "Find a netherite upgrade template.",
       "text": "Netherite upgrade templates are found in bastion remnant chests.\n\nYou can copy one: the template, 7 diamonds and 1 netherrack make 2 templates.",
-      "requires": [
-        "nite_ingot"
-      ],
       "goal": {
         "type": "items",
         "items": [
@@ -74,6 +71,7 @@
       "short": "Upgrade a diamond tool to netherite.",
       "text": "At a smithing table: upgrade template + diamond tool + netherite ingot. Enchantments are kept.\n\nNetherite items are the strongest, don't burn in lava and float when dropped.",
       "requires": [
+        "nite_ingot",
         "nite_template"
       ],
       "goal": {
@@ -84,77 +82,6 @@
             "count": 1
           }
         ]
-      }
-    },
-    {
-      "id": "nite_skulls",
-      "kind": "main",
-      "title": "Wither Skulls",
-      "icon": "minecraft:wither_skeleton_skull",
-      "short": "Collect 3 wither skeleton skulls.",
-      "text": "Wither skeletons in Nether fortresses sometimes drop their skull: about 1 in 40 kills without Looting. Looting on your sword raises the chance, so expect to fight many of them.\n\nTheir hits cause the wither effect. A smite sword deals extra damage to them.",
-      "requires": [
-        "nite_tool"
-      ],
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "minecraft:wither_skeleton_skull",
-            "count": 3
-          }
-        ]
-      }
-    },
-    {
-      "id": "nite_summon",
-      "kind": "main",
-      "title": "Summon the Wither",
-      "icon": "minecraft:soul_sand",
-      "short": "Summon the Wither.",
-      "text": "Place 4 soul sand (or soul soil) in a T shape and the 3 skulls on top. The last skull you place summons it. Many players fight it underground or in the Nether.",
-      "requires": [
-        "nite_skulls"
-      ],
-      "warning": "The Wither destroys blocks and explodes when it appears. Summon it far away from your base.",
-      "goal": {
-        "type": "advancement",
-        "advancement": "minecraft:nether/summon_wither"
-      }
-    },
-    {
-      "id": "nite_wither",
-      "kind": "main",
-      "title": "Defeat the Wither",
-      "icon": "minecraft:nether_star",
-      "short": "Defeat the Wither.",
-      "text": "The Wither shoots exploding skulls and causes the wither effect. Below half health it gets armor against arrows - switch to your sword then.\n\nBring milk to remove the wither effect, healing potions, and a smite sword. It drops a nether star.",
-      "requires": [
-        "nite_summon"
-      ],
-      "goal": {
-        "type": "stat",
-        "stat": "killed",
-        "ids": [
-          "minecraft:wither"
-        ],
-        "count": 1
-      }
-    },
-    {
-      "id": "nite_beacon",
-      "kind": "main",
-      "title": "Beacon",
-      "icon": "minecraft:beacon",
-      "short": "Build a beacon.",
-      "text": "Beacon: nether star in the middle, 3 obsidian at the bottom, 5 glass around.\n\nPlace it on a pyramid of iron, gold, emerald, diamond or netherite blocks (at least 3x3). It gives effects like haste or speed in a large area.",
-      "requires": [
-        "nite_wither"
-      ],
-      "milestone": true,
-      "goal": {
-        "type": "advancement",
-        "advancement": "minecraft:nether/create_beacon"
       }
     },
     {
@@ -170,22 +97,6 @@
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:nether/netherite_armor"
-      }
-    },
-    {
-      "id": "nite_totem",
-      "kind": "side",
-      "title": "Totem of Undying",
-      "icon": "minecraft:totem_of_undying",
-      "short": "Get saved by a Totem of Undying.",
-      "text": "Evokers (in woodland mansions and raids) drop the Totem of Undying.\n\nHold it in your offhand. If you would die, it saves you instead and is used up.",
-      "requires": [
-        "nite_debris"
-      ],
-      "recommended_before": "nite_wither",
-      "goal": {
-        "type": "advancement",
-        "advancement": "minecraft:adventure/totem_of_undying"
       }
     }
   ]

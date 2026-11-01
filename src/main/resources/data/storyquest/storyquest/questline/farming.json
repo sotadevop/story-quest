@@ -1,62 +1,13 @@
 {
-  "title": "Farming and Animals",
-  "description": "Crops, animals, bees - food that never runs out.",
-  "group": "Overworld",
-  "icon": "minecraft:wheat",
+  "title": "Animals",
+  "description": "Breeding, taming, wolves, bees and fishing.",
+  "group": "Life",
+  "icon": "minecraft:lead",
   "order": 2,
   "requires": [
     "c1_sleep"
   ],
   "quests": [
-    {
-      "id": "farm_hoe",
-      "kind": "main",
-      "title": "Hoe",
-      "icon": "minecraft:iron_hoe",
-      "short": "Craft a hoe.",
-      "text": "A hoe: 2 materials across the top (planks, cobblestone, iron...), 2 sticks down the middle, like a pickaxe with only 2 on top.\n\nUse it on dirt or grass to make farmland. Crops need farmland within 4 blocks of water to grow well.",
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "#minecraft:hoes",
-            "count": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "farm_crops",
-      "kind": "main",
-      "title": "Crop Variety",
-      "icon": "minecraft:carrot",
-      "short": "Have wheat, a carrot, a potato and beetroot.",
-      "text": "- Wheat grows from seeds (break tall grass).\n- Beetroot seeds are found in village farms and chests.\n- Carrots and potatoes are planted directly. Find them in village farms or as zombie drops.\n\nPlant everything on farmland and harvest when fully grown. Bone meal speeds up growth.",
-      "requires": [
-        "farm_hoe"
-      ],
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "minecraft:wheat",
-            "count": 1
-          },
-          {
-            "item": "minecraft:carrot",
-            "count": 1
-          },
-          {
-            "item": "minecraft:potato",
-            "count": 1
-          },
-          {
-            "item": "minecraft:beetroot",
-            "count": 1
-          }
-        ]
-      }
-    },
     {
       "id": "farm_breed",
       "kind": "main",
@@ -64,12 +15,48 @@
       "icon": "minecraft:wheat_seeds",
       "short": "Breed two animals.",
       "text": "Feed two animals of the same kind their favorite food and they make a baby:\n- cows and sheep: wheat\n- pigs: carrots, potatoes or beetroot\n- chickens: seeds\n\nKeep animals in a fenced area so they don't wander off. A lead helps you bring them home.",
-      "requires": [
-        "farm_crops"
-      ],
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:husbandry/breed_an_animal"
+      }
+    },
+    {
+      "id": "farm_lead",
+      "kind": "main",
+      "title": "Lead",
+      "icon": "minecraft:lead",
+      "short": "Get a lead.",
+      "text": "Leads let you walk animals wherever you want. Craft one from 5 string (two 2x2 squares diagonally), or find it in chests and from wandering traders.\n\nRight click an animal to attach it, right click a fence to tie it up.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:lead",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "farm_shear",
+      "kind": "main",
+      "title": "Shepherd",
+      "icon": "minecraft:shears",
+      "short": "Use shears on a sheep.",
+      "text": "Right click a sheep with shears to get 1-3 wool. The sheep stays alive and its wool grows back after it eats grass.\n\nDye a sheep before shearing it and it gives colored wool from then on.",
+      "needs": [
+        {
+          "item": "minecraft:shears",
+          "label": "shears"
+        }
+      ],
+      "goal": {
+        "type": "stat",
+        "stat": "used",
+        "ids": [
+          "minecraft:shears"
+        ],
+        "count": 1
       }
     },
     {
@@ -79,12 +66,62 @@
       "icon": "minecraft:bone",
       "short": "Tame an animal.",
       "text": "Some animals can be tamed and become your companions:\n- Wolf: feed it bones until hearts appear. It follows you and fights for you.\n- Cat: feed it raw cod or salmon (found in villages).\n- Horse, donkey, camel: ride it repeatedly until it stops throwing you off.\n\nRight click a tamed wolf or cat to make it sit or follow.",
-      "requires": [
-        "farm_breed"
-      ],
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:husbandry/tame_an_animal"
+      }
+    },
+    {
+      "id": "farm_scutes",
+      "kind": "main",
+      "title": "Armadillo Scutes",
+      "icon": "minecraft:armadillo_scute",
+      "short": "Brush an armadillo to get a scute.",
+      "text": "Use a brush on an armadillo (right click). It drops a scute and isn't hurt. Armadillos also drop a scute on their own every few minutes.\n\nBrush: a feather, a copper ingot and a stick, stacked from top to bottom.\n\nYou need 6 scutes for wolf armor in the next quest.",
+      "where": "Armadillos live in savannas and badlands. They roll into a ball when you run or sprint near them, so walk slowly.",
+      "needs": [
+        {
+          "item": "minecraft:brush",
+          "label": "a brush"
+        }
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:adventure/brush_armadillo"
+      }
+    },
+    {
+      "id": "farm_wolf_armor",
+      "kind": "main",
+      "title": "Wolf Armor",
+      "icon": "minecraft:wolf_armor",
+      "short": "Craft wolf armor.",
+      "text": "Wolf armor is crafted from 6 armadillo scutes. Open the recipe book in the crafting table (green book button) to see the shape.\n\nRight click your tamed wolf with it. The armor takes the damage instead of the wolf until it breaks. Repair it with more scutes: right click the wolf with a scute.\n\nOnly wolves can wear it.",
+      "requires": [
+        "farm_tame",
+        "farm_scutes"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:wolf_armor",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_bees",
+      "kind": "main",
+      "title": "More Bees",
+      "icon": "minecraft:honeycomb",
+      "short": "Breed two bees.",
+      "text": "Bees follow you while you hold a flower in your hand. Any flower works, for example a poppy or a dandelion.\n\nLead two bees to your base, then right click each of them with a flower. A baby bee appears.\n\nPlant flowers near your base: bees pollinate them, and that is how their nest fills with honey.",
+      "where": "Bees live in nests on trees, most often in plains, sunflower plains, flower forests and meadows.",
+      "goal": {
+        "type": "event",
+        "trigger": "minecraft:bred_animals"
       }
     },
     {
@@ -94,9 +131,6 @@
       "icon": "minecraft:honey_bottle",
       "short": "Collect honey without angering the bees.",
       "text": "Bee nests hang from trees, especially in flower forests and plains.\n\nPlace a campfire under the nest first: the smoke calms the bees. Then, when the nest is full of honey (dripping), use a glass bottle on it to get honey, or shears to get honeycomb.\n\nWithout a campfire, the bees attack you.",
-      "requires": [
-        "farm_tame"
-      ],
       "needs": [
         {
           "item": "minecraft:campfire",
@@ -113,41 +147,67 @@
       }
     },
     {
-      "id": "farm_cake",
+      "id": "fm_beehive",
       "kind": "main",
-      "title": "Cake",
-      "icon": "minecraft:cake",
-      "short": "Bake a cake.",
-      "text": "A cake combines your whole farm:\n- top row: 3 milk buckets (use a bucket on a cow)\n- middle row: sugar, egg, sugar (sugar from sugar cane, eggs from chickens)\n- bottom row: 3 wheat\n\nPlace it and right click to eat a slice. You keep the empty buckets.",
+      "title": "Beehive",
+      "icon": "minecraft:beehive",
+      "short": "Craft a beehive.",
+      "text": "Top row: 3 planks. Middle row: 3 honeycomb. Bottom row: 3 planks.\n\nA beehive is a nest you build yourself, and holds up to 3 bees. Place it near flowers. Bees without a home move into a free hive nearby.\n\nGet honeycomb by using shears on a full nest with a campfire below it.",
       "requires": [
         "farm_honey"
       ],
-      "milestone": true,
       "goal": {
         "type": "items",
         "items": [
           {
-            "item": "minecraft:cake",
+            "item": "minecraft:beehive",
             "count": 1
           }
         ]
       }
     },
     {
-      "id": "farm_lead",
-      "kind": "side",
-      "title": "Lead",
-      "icon": "minecraft:lead",
-      "short": "Get a lead.",
-      "text": "Leads let you walk animals wherever you want. Craft one from 5 string (two 2x2 squares diagonally), or find it in chests and from wandering traders.\n\nRight click an animal to attach it, right click a fence to tie it up.",
+      "id": "fm_honey_block",
+      "kind": "main",
+      "title": "Honey Supply",
+      "icon": "minecraft:honey_block",
+      "short": "Craft a honey block.",
+      "text": "When a hive is full, honey drips from it. Put a campfire under it, then use an empty glass bottle on the hive to get a honey bottle.\n\n4 honey bottles in a 2x2 square make a honey block. Mobs and players stick to it and walk slowly, and it slows your fall.\n\nWith a few hives and lots of flowers you never run out of honey.",
       "requires": [
-        "farm_hoe"
+        "farm_honey"
+      ],
+      "milestone": true,
+      "needs": [
+        {
+          "item": "minecraft:glass_bottle",
+          "label": "glass bottles"
+        }
       ],
       "goal": {
         "type": "items",
         "items": [
           {
-            "item": "minecraft:lead",
+            "item": "minecraft:honey_block",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_candle",
+      "kind": "main",
+      "title": "Candles",
+      "icon": "minecraft:candle",
+      "short": "Craft a candle.",
+      "text": "A candle is a string above a honeycomb. Up to 4 candles fit on one block, and they can be dyed in any color.\n\nLight them with flint and steel. Candles are also used on a cake: right click a whole cake with a candle.",
+      "requires": [
+        "farm_honey"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#minecraft:candles",
             "count": 1
           }
         ]
@@ -155,42 +215,27 @@
     },
     {
       "id": "farm_fish",
-      "kind": "side",
+      "kind": "main",
       "title": "Fishing",
       "icon": "minecraft:fishing_rod",
       "short": "Catch a fish with a fishing rod.",
       "text": "Fishing rod: 3 sticks diagonally and 2 string hanging down on the right side.\n\nCast into water (right click), wait until the bobber dips under, then right click again. Besides fish you can catch enchanted books, saddles and nautilus shells.",
-      "requires": [
-        "farm_hoe"
-      ],
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:husbandry/fishy_business"
       }
     },
     {
-      "id": "farm_shear",
+      "id": "fm_silk_nest",
       "kind": "side",
-      "title": "Shepherd",
-      "icon": "minecraft:shears",
-      "short": "Use shears on a sheep.",
-      "text": "Right click a sheep with shears to get 1-3 wool. The sheep stays alive and its wool grows back after it eats grass.\n\nDye a sheep before shearing it and it gives colored wool from then on.",
-      "requires": [
-        "farm_breed"
-      ],
-      "needs": [
-        {
-          "item": "minecraft:shears",
-          "label": "shears"
-        }
-      ],
+      "title": "Moving Day",
+      "icon": "minecraft:bee_nest",
+      "short": "Move a bee nest with Silk Touch.",
+      "text": "Mine a bee nest with a Silk Touch tool and the bees stay inside. Place it at your base and the whole colony moves with you.\n\nThis needs a nest with 3 bees inside. Do it at night or in the rain, when all bees are home.\n\nSilk Touch comes from the enchanting table or from enchanted books.",
+      "recommended_before": "fm_bees",
       "goal": {
-        "type": "stat",
-        "stat": "used",
-        "ids": [
-          "minecraft:shears"
-        ],
-        "count": 1
+        "type": "advancement",
+        "advancement": "minecraft:husbandry/silk_touch_nest"
       }
     }
   ]

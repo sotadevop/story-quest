@@ -116,14 +116,8 @@ public final class QuestBook {
 			Map<String, Identifier> lineOf, List<String> problems) {
 		String where = "Quest '" + q.id() + "'";
 
-		List<String> requires = new ArrayList<>();
-		for (String r : keepKnown(q.requires(), all, where, problems)) {
-			if (lineId.equals(lineOf.get(r))) {
-				requires.add(r);
-			} else {
-				problems.add(where + " requires '" + r + "' from another questline; use the line's requires instead");
-			}
-		}
+		// Quests from other lines are allowed: a strider ride needs the Nether, whatever line it's in.
+		List<String> requires = new ArrayList<>(keepKnown(q.requires(), all, where, problems));
 
 		Optional<String> recommended = q.recommendedBefore().filter(r -> {
 			Quest target = all.get(r);

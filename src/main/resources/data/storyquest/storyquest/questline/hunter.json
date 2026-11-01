@@ -1,9 +1,9 @@
 {
   "title": "Monster Hunter",
-  "description": "Learn how to fight every common monster.",
-  "group": "Overworld",
+  "description": "Every common monster: where it lives and how it fights.",
+  "group": "Adventure",
   "icon": "minecraft:iron_sword",
-  "order": 6,
+  "order": 8,
   "requires": [
     "c1_sleep"
   ],
@@ -14,17 +14,49 @@
       "title": "Zombie",
       "icon": "minecraft:rotten_flesh",
       "short": "Defeat 5 zombies.",
-      "text": "Zombies are slow and attack in melee. Husks (desert) cause hunger, drowned live in water and sometimes throw tridents.\n\nZombies burn in sunlight unless they wear a helmet. Keep hitting and step back between hits. Husks, drowned and zombie villagers count too.",
+      "text": "Zombies are slow and attack in melee. They burn in sunlight unless they wear a helmet.\n\nHit, step back, and hit again when your weapon is charged. Zombie villagers count too: you can cure those instead of killing them (Villages questline).",
       "goal": {
         "type": "stat",
         "stat": "killed",
         "ids": [
           "minecraft:zombie",
-          "minecraft:husk",
-          "minecraft:drowned",
           "minecraft:zombie_villager"
         ],
         "count": 5
+      }
+    },
+    {
+      "id": "hunt_husk",
+      "kind": "main",
+      "title": "Husk",
+      "icon": "minecraft:sand",
+      "short": "Defeat a husk.",
+      "text": "A husk is a desert zombie. Unlike normal zombies it doesn't burn in sunlight, so it keeps chasing you during the day.\n\nIts hits give you Hunger, which empties your food bar faster. Bring extra food when you cross a desert.",
+      "where": "In deserts, at night or in dark places.",
+      "goal": {
+        "type": "stat",
+        "stat": "killed",
+        "ids": [
+          "minecraft:husk"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "hunt_drowned",
+      "kind": "main",
+      "title": "Drowned",
+      "icon": "minecraft:trident",
+      "short": "Defeat a drowned.",
+      "text": "Drowned are zombies that live underwater. A zombie that stays underwater too long turns into one.\n\nSome hold a trident and throw it at you from far away - those are the only ones that can drop a trident. Others hold a nautilus shell.\n\nFight them from land or a boat: in water you move slowly and they don't.",
+      "where": "Underwater in oceans and rivers, and in ocean ruins. They come up onto beaches at night.",
+      "goal": {
+        "type": "stat",
+        "stat": "killed",
+        "ids": [
+          "minecraft:drowned"
+        ],
+        "count": 1
       }
     },
     {
@@ -33,16 +65,64 @@
       "title": "Skeleton",
       "icon": "minecraft:bone",
       "short": "Defeat 5 skeletons.",
-      "text": "Skeletons shoot arrows from a distance. Block with your shield, then rush in. Using corners to break line of sight helps a lot.\n\nStrays (snowy biomes, slowness arrows) and bogged (swamps, poison arrows) count too. Skeletons drop bones (bone meal) and arrows.",
+      "text": "Skeletons shoot arrows from a distance. Block with your shield, then rush in. Using corners to break line of sight helps a lot.\n\nSkeletons burn in sunlight unless they wear a helmet. They drop bones (bone meal) and arrows.",
       "goal": {
         "type": "stat",
         "stat": "killed",
         "ids": [
-          "minecraft:skeleton",
-          "minecraft:stray",
-          "minecraft:bogged"
+          "minecraft:skeleton"
         ],
         "count": 5
+      }
+    },
+    {
+      "id": "hunt_stray",
+      "kind": "main",
+      "title": "Stray",
+      "icon": "minecraft:tipped_arrow",
+      "short": "Defeat a stray.",
+      "text": "A stray is a frozen skeleton. Its arrows give you Slowness, so you can't run away.\n\nClose the distance fast or block with a shield. Strays sometimes drop arrows of Slowness you can use yourself.",
+      "where": "In snowy plains and ice spikes at night. A skeleton that sinks into powder snow also turns into a stray.",
+      "goal": {
+        "type": "stat",
+        "stat": "killed",
+        "ids": [
+          "minecraft:stray"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "hunt_bogged",
+      "kind": "main",
+      "title": "Bogged",
+      "icon": "minecraft:red_mushroom",
+      "short": "Defeat a bogged.",
+      "text": "The bogged is a mossy swamp skeleton with mushrooms on its head. Its arrows poison you.\n\nIt has less health than a normal skeleton. Use shears on it to take its mushrooms.",
+      "where": "In swamps and mangrove swamps at night, and from spawners in trial chambers.",
+      "goal": {
+        "type": "stat",
+        "stat": "killed",
+        "ids": [
+          "minecraft:bogged"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "hunt_parched",
+      "kind": "main",
+      "title": "Parched",
+      "icon": "minecraft:sand",
+      "short": "Defeat a parched.",
+      "text": "The parched is a desert skeleton variant that shoots arrows of Weakness. They sometimes ride camel husks with a husk carrying a spear.\n\nFind them in deserts at night.",
+      "goal": {
+        "type": "stat",
+        "stat": "killed",
+        "ids": [
+          "minecraft:parched"
+        ],
+        "count": 1
       }
     },
     {
@@ -51,15 +131,31 @@
       "title": "Spider",
       "icon": "minecraft:string",
       "short": "Defeat 3 spiders.",
-      "text": "Spiders climb walls and jump at you. They're neutral in daylight unless you attack them.\n\nCave spiders (mineshafts, sulfur caves) are small and poisonous. Spiders drop string - needed for bows, fishing rods and wool.",
+      "text": "Spiders climb walls and jump at you. They're neutral in daylight unless you attack them.\n\nSpiders drop string - needed for bows, fishing rods and wool - and sometimes a spider eye.",
       "goal": {
         "type": "stat",
         "stat": "killed",
         "ids": [
-          "minecraft:spider",
-          "minecraft:cave_spider"
+          "minecraft:spider"
         ],
         "count": 3
+      }
+    },
+    {
+      "id": "hunt_cave_spider",
+      "kind": "main",
+      "title": "Cave Spider",
+      "icon": "minecraft:fermented_spider_eye",
+      "short": "Defeat a cave spider.",
+      "text": "Cave spiders are small blue spiders. Their bite poisons you, and they fit through gaps only one block wide.\n\nAt a spawner: break the spawner or place torches on and around it, so no more spawn. Cut the cobwebs with a sword or shears first, or they trap you.",
+      "where": "From spawners in mineshafts, surrounded by cobwebs, and in sulfur caves.",
+      "goal": {
+        "type": "stat",
+        "stat": "killed",
+        "ids": [
+          "minecraft:cave_spider"
+        ],
+        "count": 1
       }
     },
     {
@@ -79,19 +175,20 @@
       }
     },
     {
-      "id": "hunt_enderman",
+      "id": "hunt_slime",
       "kind": "main",
-      "title": "Enderman",
-      "icon": "minecraft:ender_pearl",
-      "short": "Defeat an enderman.",
-      "text": "Endermen are tall black mobs. They attack if you look at their eyes. They teleport away from arrows and hate water.\n\nTrick: stand under a 2-block-high roof - endermen are 3 blocks tall and can't reach you. They drop ender pearls, needed for the End.",
+      "title": "Slime",
+      "icon": "minecraft:slime_ball",
+      "short": "Defeat 3 slimes.",
+      "text": "A big slime splits into smaller ones when you hit it, and those split again. Only the smallest ones drop slimeballs.\n\nSlimeballs make sticky pistons, leads and slime blocks.",
+      "where": "In swamps at night, most often around a full moon. Underground below Y=40 in special slime chunks, in any biome.",
       "goal": {
         "type": "stat",
         "stat": "killed",
         "ids": [
-          "minecraft:enderman"
+          "minecraft:slime"
         ],
-        "count": 1
+        "count": 3
       }
     },
     {
@@ -112,12 +209,65 @@
       }
     },
     {
+      "id": "hunt_enderman",
+      "kind": "main",
+      "title": "Enderman",
+      "icon": "minecraft:ender_pearl",
+      "short": "Defeat an enderman.",
+      "text": "Endermen are tall black mobs. They attack if you look at their eyes. They teleport away from arrows and hate water.\n\nTrick: stand under a 2-block-high roof - endermen are 3 blocks tall and can't reach you. They drop ender pearls, needed for the End.",
+      "goal": {
+        "type": "stat",
+        "stat": "killed",
+        "ids": [
+          "minecraft:enderman"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "hunt_phantom",
+      "kind": "main",
+      "title": "Phantom",
+      "icon": "minecraft:phantom_membrane",
+      "short": "Defeat a phantom.",
+      "text": "Phantoms are flying undead that swoop down at players who don't sleep. Sleeping in a bed resets the timer, so they stop coming.\n\nTo get one on purpose, stay awake for 3 nights. Hit them right as they dive at you; a bow helps. They burn in sunlight.\n\nThey drop phantom membrane, which repairs elytra and brews potions of Slow Falling.",
+      "where": "Phantoms only appear when you haven't slept for 3 in-game days or more. They dive at you at night from high above.",
+      "goal": {
+        "type": "stat",
+        "stat": "killed",
+        "ids": [
+          "minecraft:phantom"
+        ],
+        "count": 1
+      }
+    },
+    {
+      "id": "hunt_pillager",
+      "kind": "main",
+      "title": "Pillager",
+      "icon": "minecraft:crossbow",
+      "short": "Defeat 3 pillagers.",
+      "text": "Pillagers are illagers with crossbows. They shoot from range, so use a shield or get close quickly.\n\nKilling a captain (the one with a banner on its head) drops an ominous bottle. Drinking it gives Bad Omen, which starts a raid when you walk into a village.",
+      "where": "At pillager outposts (dark wooden towers), in patrols that roam the land, and in village raids.",
+      "goal": {
+        "type": "stat",
+        "stat": "killed",
+        "ids": [
+          "minecraft:pillager"
+        ],
+        "count": 3
+      }
+    },
+    {
       "id": "hunt_breeze",
       "kind": "main",
       "title": "Breeze",
       "icon": "minecraft:breeze_rod",
       "short": "Defeat a breeze.",
       "text": "Breezes appear in trial chambers. They jump around and shoot wind charges that knock you back.\n\nThey're hard to hit with arrows - get close with a sword or mace. They drop breeze rods, used for the mace and wind charges.",
+      "requires": [
+        "exp_trial"
+      ],
       "goal": {
         "type": "stat",
         "stat": "killed",
@@ -125,6 +275,23 @@
           "minecraft:breeze"
         ],
         "count": 1
+      }
+    },
+    {
+      "id": "hunt_spear",
+      "kind": "main",
+      "title": "Spear",
+      "icon": "minecraft:iron_spear",
+      "short": "Craft a spear.",
+      "text": "Spears are a newer weapon with two attacks: a quick jab, and a charge attack that gets stronger the faster you move - especially from horseback.\n\nThey come in all materials, from wood to netherite.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#minecraft:spears",
+            "count": 1
+          }
+        ]
       }
     },
     {
@@ -136,11 +303,20 @@
       "text": "Any common hostile monster counts, including all the ones before.\n\nBy now you know how each one fights. Good gear helps: a strong sword, a shield, and armor.",
       "requires": [
         "hunt_zombie",
+        "hunt_husk",
+        "hunt_drowned",
         "hunt_skeleton",
+        "hunt_stray",
+        "hunt_bogged",
+        "hunt_parched",
         "hunt_spider",
+        "hunt_cave_spider",
         "hunt_creeper",
-        "hunt_enderman",
+        "hunt_slime",
         "hunt_witch",
+        "hunt_enderman",
+        "hunt_phantom",
+        "hunt_pillager",
         "hunt_breeze"
       ],
       "milestone": true,
@@ -169,39 +345,6 @@
           "minecraft:silverfish"
         ],
         "count": 50
-      }
-    },
-    {
-      "id": "hunt_spear",
-      "kind": "side",
-      "title": "Spear",
-      "icon": "minecraft:iron_spear",
-      "short": "Craft a spear.",
-      "text": "Spears are a newer weapon with two attacks: a quick jab, and a charge attack that gets stronger the faster you move - especially from horseback.\n\nThey come in all materials, from wood to netherite.",
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "#minecraft:spears",
-            "count": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "hunt_parched",
-      "kind": "side",
-      "title": "Parched",
-      "icon": "minecraft:sand",
-      "short": "Defeat a parched.",
-      "text": "The parched is a desert skeleton variant that shoots arrows of Weakness. They sometimes ride camel husks with a husk carrying a spear.\n\nFind them in deserts at night.",
-      "goal": {
-        "type": "stat",
-        "stat": "killed",
-        "ids": [
-          "minecraft:parched"
-        ],
-        "count": 1
       }
     }
   ]

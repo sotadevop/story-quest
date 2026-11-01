@@ -1,11 +1,11 @@
 {
   "title": "The End",
   "description": "Find the stronghold, defeat the Ender Dragon, learn to fly.",
-  "group": "Power and Dimensions",
+  "group": "The End",
   "icon": "minecraft:ender_eye",
-  "order": 22,
+  "order": 23,
   "requires": [
-    "n_potion"
+    "n_blaze"
   ],
   "quests": [
     {
@@ -21,6 +21,26 @@
           {
             "item": "minecraft:ender_eye",
             "count": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "end_chest",
+      "kind": "main",
+      "title": "Ender Chest",
+      "icon": "minecraft:ender_chest",
+      "short": "Craft an ender chest.",
+      "text": "8 obsidian around an Eye of Ender.\n\nAll ender chests share the same storage, wherever you place them. Items in it are safe even if you die.",
+      "requires": [
+        "end_eyes"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:ender_chest",
+            "count": 1
           }
         ]
       }
@@ -72,6 +92,27 @@
       }
     },
     {
+      "id": "end_breath",
+      "kind": "main",
+      "title": "Dragon's Breath",
+      "icon": "minecraft:dragon_breath",
+      "short": "Collect dragon's breath in a bottle.",
+      "text": "During the fight, the dragon breathes purple clouds. Use an empty glass bottle on the cloud to collect it.\n\nDragon's breath turns splash potions into lingering potions.",
+      "requires": [
+        "end_enter"
+      ],
+      "needs": [
+        {
+          "item": "minecraft:glass_bottle",
+          "label": "an empty glass bottle"
+        }
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:end/dragon_breath"
+      }
+    },
+    {
       "id": "end_gateway",
       "kind": "main",
       "title": "End Gateway",
@@ -102,45 +143,8 @@
       }
     },
     {
-      "id": "end_elytra",
-      "kind": "main",
-      "title": "Elytra",
-      "icon": "minecraft:elytra",
-      "short": "Get an elytra.",
-      "text": "The elytra hangs in an item frame inside the end ship, guarded by shulkers.\n\nWear it in the chestplate slot, jump and press jump again in the air to glide. Firework rockets boost you through the air.",
-      "requires": [
-        "end_city"
-      ],
-      "milestone": true,
-      "goal": {
-        "type": "advancement",
-        "advancement": "minecraft:end/elytra"
-      }
-    },
-    {
-      "id": "end_breath",
-      "kind": "side",
-      "title": "Dragon's Breath",
-      "icon": "minecraft:dragon_breath",
-      "short": "Collect dragon's breath in a bottle.",
-      "text": "During the fight, the dragon breathes purple clouds. Use an empty glass bottle on the cloud to collect it.\n\nDragon's breath turns splash potions into lingering potions.",
-      "requires": [
-        "end_enter"
-      ],
-      "needs": [
-        {
-          "item": "minecraft:glass_bottle",
-          "label": "an empty glass bottle"
-        }
-      ],
-      "goal": {
-        "type": "advancement",
-        "advancement": "minecraft:end/dragon_breath"
-      }
-    },
-    {
       "id": "end_shulker",
-      "kind": "side",
+      "kind": "main",
       "title": "Shulker Box",
       "icon": "minecraft:shulker_box",
       "short": "Craft a shulker box.",
@@ -159,23 +163,19 @@
       }
     },
     {
-      "id": "end_chest",
-      "kind": "side",
-      "title": "Ender Chest",
-      "icon": "minecraft:ender_chest",
-      "short": "Craft an ender chest.",
-      "text": "8 obsidian around an Eye of Ender.\n\nAll ender chests share the same storage, wherever you place them. Items in it are safe even if you die.",
+      "id": "end_elytra",
+      "kind": "main",
+      "title": "Elytra",
+      "icon": "minecraft:elytra",
+      "short": "Get an elytra.",
+      "text": "The elytra hangs in an item frame inside the end ship, guarded by shulkers.\n\nWear it in the chestplate slot, jump and press jump again in the air to glide. Firework rockets boost you through the air.",
       "requires": [
-        "end_eyes"
+        "end_city"
       ],
+      "milestone": true,
       "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "minecraft:ender_chest",
-            "count": 1
-          }
-        ]
+        "type": "advancement",
+        "advancement": "minecraft:end/elytra"
       }
     }
   ]

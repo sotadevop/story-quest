@@ -1,9 +1,9 @@
 {
   "title": "The Copper Age",
   "description": "Copper tools, copper chests and the copper golem.",
-  "group": "Overworld",
+  "group": "Crafting",
   "icon": "minecraft:copper_ingot",
-  "order": 10,
+  "order": 12,
   "requires": [
     "c2_smelt"
   ],
@@ -46,93 +46,14 @@
       }
     },
     {
-      "id": "cu_rod",
-      "kind": "main",
-      "title": "Lightning Rod",
-      "icon": "minecraft:lightning_rod",
-      "short": "Craft a lightning rod.",
-      "text": "3 copper ingots stacked vertically.\n\nDuring thunderstorms, lightning strikes the rod instead of nearby blocks - it protects wooden houses from fire. Lightning also removes oxidation from copper.",
-      "requires": [
-        "cu_pickaxe"
-      ],
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "#storyquest:lightning_rods",
-            "count": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "cu_wax",
-      "kind": "main",
-      "title": "Waxing",
-      "icon": "minecraft:honeycomb",
-      "short": "Wax a copper block with honeycomb.",
-      "text": "Copper slowly turns green (oxidizes) over time. Use honeycomb on a copper block to wax it and keep its current color forever.\n\nGet honeycomb by using shears on a full bee nest (with a campfire below).",
-      "requires": [
-        "cu_rod"
-      ],
-      "needs": [
-        {
-          "item": "minecraft:honeycomb",
-          "label": "honeycomb"
-        }
-      ],
-      "goal": {
-        "type": "advancement",
-        "advancement": "minecraft:husbandry/wax_on"
-      }
-    },
-    {
-      "id": "cu_chest",
-      "kind": "main",
-      "title": "Copper Chest",
-      "icon": "minecraft:copper_chest",
-      "short": "Craft a copper chest.",
-      "text": "A copper chest is 8 copper ingots around a normal chest.\n\nCopper chests are the input for the copper golem: put items into a copper chest and the golem carries them to normal chests.",
-      "requires": [
-        "cu_wax"
-      ],
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "#minecraft:copper_chests",
-            "count": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "cu_golem",
-      "kind": "main",
-      "title": "Copper Golem",
-      "icon": "minecraft:carved_pumpkin",
-      "short": "Build a copper golem.",
-      "text": "Place a carved pumpkin (or jack o'lantern) on a block of copper.\n\nThe copper golem sorts items: it takes items from copper chests and puts them into chests that already contain the same items. It slowly oxidizes and eventually becomes a statue - wax it to prevent that.\n\nThe quest completes when you stand near a copper golem.",
-      "requires": [
-        "cu_chest"
-      ],
-      "where": "You build it yourself: put a carved pumpkin on top of a block of copper.",
-      "milestone": true,
-      "goal": {
-        "type": "near",
-        "entity": "minecraft:copper_golem",
-        "distance": 8
-      }
-    },
-    {
       "id": "cu_armor",
-      "kind": "side",
+      "kind": "main",
       "title": "Copper Armor",
       "icon": "minecraft:copper_chestplate",
       "short": "Craft a full set of copper armor.",
       "text": "Copper armor is between leather and iron. Useful early, since copper is easier to find than iron. Same shapes as iron armor (24 ingots for a full set).",
       "requires": [
-        "cu_pickaxe"
+        "cu_ore"
       ],
       "goal": {
         "type": "items",
@@ -157,15 +78,91 @@
       }
     },
     {
+      "id": "cu_rod",
+      "kind": "main",
+      "title": "Lightning Rod",
+      "icon": "minecraft:lightning_rod",
+      "short": "Craft a lightning rod.",
+      "text": "3 copper ingots stacked vertically.\n\nDuring thunderstorms, lightning strikes the rod instead of nearby blocks - it protects wooden houses from fire. Lightning also removes oxidation from copper.",
+      "requires": [
+        "cu_ore"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#storyquest:lightning_rods",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cu_wax",
+      "kind": "main",
+      "title": "Waxing",
+      "icon": "minecraft:honeycomb",
+      "short": "Wax a copper block with honeycomb.",
+      "text": "Copper slowly turns green (oxidizes) over time. Use honeycomb on a copper block to wax it and keep its current color forever.\n\nGet honeycomb by using shears on a full bee nest (with a campfire below).",
+      "requires": [
+        "farm_honey"
+      ],
+      "needs": [
+        {
+          "item": "minecraft:honeycomb",
+          "label": "honeycomb"
+        }
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:husbandry/wax_on"
+      }
+    },
+    {
+      "id": "cu_chest",
+      "kind": "main",
+      "title": "Copper Chest",
+      "icon": "minecraft:copper_chest",
+      "short": "Craft a copper chest.",
+      "text": "A copper chest is 8 copper ingots around a normal chest.\n\nCopper chests are the input for the copper golem: put items into a copper chest and the golem carries them to normal chests.",
+      "requires": [
+        "cu_ore"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#minecraft:copper_chests",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cu_golem",
+      "kind": "main",
+      "title": "Copper Golem",
+      "icon": "minecraft:carved_pumpkin",
+      "short": "Build a copper golem.",
+      "text": "Place a carved pumpkin (or jack o'lantern) on a block of copper.\n\nThe copper golem sorts items: it takes items from copper chests and puts them into chests that already contain the same items. It slowly oxidizes and eventually becomes a statue - wax it to prevent that.\n\nThe quest completes when you stand near a copper golem.",
+      "requires": [
+        "cu_ore"
+      ],
+      "where": "You build it yourself: put a carved pumpkin on top of a block of copper.",
+      "milestone": true,
+      "goal": {
+        "type": "near",
+        "entity": "minecraft:copper_golem",
+        "distance": 8
+      }
+    },
+    {
       "id": "cu_shelf",
-      "kind": "side",
+      "kind": "main",
       "title": "Shelf",
       "icon": "minecraft:oak_shelf",
       "short": "Craft a shelf.",
       "text": "A shelf is 6 stripped logs: 3 in the top row and 3 in the bottom row (strip a log by using an axe on it). It holds 3 stacks of items that you can see.\n\nPowered by redstone, a shelf can swap its items with your hotbar - handy for quick storage.",
-      "requires": [
-        "cu_chest"
-      ],
       "goal": {
         "type": "items",
         "items": [

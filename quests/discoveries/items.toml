@@ -84,14 +84,14 @@ where = "Deep in the Nether, low down. Hidden in netherrack, almost never visibl
 todo = """1. Mine with a diamond pickaxe or better.
 2. Smelt it into netherite scrap. 4 scrap + 4 gold = 1 netherite ingot."""
 dangers = "Lava is everywhere at that height. Beds explode in the Nether, keep your distance when using them."
-related = "Netherite and Bosses: Ancient Debris"
+related = "Netherite: Ancient Debris"
 
 [[entries]]
 id = "minecraft:netherite_ingot"
 what = "Upgrades diamond gear to netherite at a smithing table: stronger, longer-lasting, and it doesn't burn in lava."
 where = "Craft from 4 netherite scrap and 4 gold ingots."
 todo = "Upgrade your diamond sword or pickaxe first, with a netherite upgrade template at a smithing table."
-related = "Netherite and Bosses: Netherite Ingot, Netherite Tool"
+related = "Netherite: Netherite Ingot, Netherite Tool"
 
 [[entries]]
 id = "minecraft:netherite_upgrade_smithing_template"
@@ -99,7 +99,7 @@ hint = "Found in bastion remnants in the Nether."
 what = "Needed for every netherite upgrade: diamond item + template + netherite ingot at a smithing table. Used up each time."
 where = "Chests in bastion remnants. Copy one with 7 diamonds and a block of netherrack."
 todo = "Copy your template before using it, so you never run out."
-related = "Netherite and Bosses: Upgrade Template"
+related = "Netherite: Upgrade Template"
 
 [[entries]]
 id = "minecraft:echo_shard"
@@ -150,14 +150,14 @@ id = "minecraft:blaze_rod"
 what = "Blaze powder (brewing fuel, eyes of ender) and brewing stands."
 where = "Blazes in Nether fortresses drop them."
 todo = "Get at least 7: one for a brewing stand, the rest for powder."
-related = "The Nether: Blaze Hunter, Brewing Stand"
+related = "The Nether: Blaze Hunter · Brewing: Brewing Stand"
 
 [[entries]]
 id = "minecraft:nether_wart"
 what = "The base of almost every potion: water bottle + nether wart = awkward potion."
 where = "Grows on soul sand in Nether fortresses and bastions. Plant it on soul sand at home."
 todo = "Take some home and farm it on soul sand."
-related = "The Nether: Nether Wart"
+related = "Brewing: Nether Wart"
 
 [[entries]]
 id = "minecraft:slime_ball"
@@ -236,14 +236,14 @@ id = "minecraft:honeycomb"
 what = "Waxes copper blocks so they stop turning green. Crafts beehives and candles."
 where = "Shear a full bee nest or beehive (put a campfire under it first)."
 todo = "Wax your copper builds and copper golems."
-related = "Farms: Candles · The Copper Age: Waxing"
+related = "Animals: Candles · The Copper Age: Waxing"
 
 [[entries]]
 id = "minecraft:bone_meal"
 what = "Grows crops and saplings instantly, and grows flowers and grass. Also white dye."
 where = "Craft from bones (3 each) or bone blocks, or from a full composter."
 todo = "Put extra seeds and plants into a composter for free bone meal."
-related = "Farms: Bone Meal"
+related = "Plants: Bone Meal"
 
 # ---------------------------------------------------------------- Treasures
 
@@ -299,7 +299,7 @@ hint = "Evokers drop it: woodland mansions and raids."
 what = "Held in your hand or offhand, it saves you from death once and gives you regeneration, absorption and fire resistance."
 where = "Evokers always drop one."
 todo = "Keep one in your offhand on dangerous trips."
-related = "Netherite and Bosses: Totem of Undying"
+related = "Villages and Trading: Totem of Undying"
 
 [[entries]]
 id = "minecraft:elytra"
@@ -317,7 +317,7 @@ hint = "The Wither drops it."
 what = "Crafts the beacon, which gives powerful effects to everyone nearby."
 where = "Only from the Wither."
 todo = "Build a beacon on a pyramid of iron, gold, emerald, diamond or netherite blocks."
-related = "Netherite and Bosses: Defeat the Wither, Beacon"
+related = "The Wither: Defeat the Wither, Beacon"
 
 [[entries]]
 id = "minecraft:dragon_breath"
@@ -382,7 +382,7 @@ related = "Mounts and Riders: Saddle"
 id = "minecraft:lead"
 what = "Leads animals behind you and ties them to fences."
 where = "Craft from 5 string (makes 2), or find them in chests."
-related = "Farming and Animals: Lead"
+related = "Animals: Lead"
 
 [[entries]]
 id = "minecraft:white_harness"

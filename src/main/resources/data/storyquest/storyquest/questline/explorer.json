@@ -1,9 +1,9 @@
 {
   "title": "Explorer",
-  "description": "Temples, ruins, trial chambers and the newest places.",
-  "group": "Overworld",
+  "description": "Temples, ruins, trial chambers and other places worth finding.",
+  "group": "Adventure",
   "icon": "minecraft:compass",
-  "order": 8,
+  "order": 9,
   "requires": [
     "c1_sleep"
   ],
@@ -26,15 +26,32 @@
       }
     },
     {
+      "id": "exp_spyglass",
+      "kind": "main",
+      "title": "Spyglass",
+      "icon": "minecraft:spyglass",
+      "short": "Craft a spyglass.",
+      "text": "2 copper ingots under 1 amethyst shard, all vertical. Amethyst grows in geodes deep underground.\n\nHold right click to zoom in very far - great for spotting structures.",
+      "requires": [
+        "ug_amethyst"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:spyglass",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
       "id": "exp_desert",
       "kind": "main",
       "title": "Desert Temple",
       "icon": "minecraft:sandstone",
       "short": "Find a desert temple.",
       "text": "Desert temples are sandstone pyramids in deserts.",
-      "requires": [
-        "exp_map"
-      ],
       "where": "Only in deserts. The sandstone pyramid is easy to spot from far away. No villager sells a map to it, so watch out for one while crossing deserts.",
       "warning": "Under the blue block in the middle of the floor is a room with a pressure plate wired to TNT. Don't step on it: dig down at the side and remove the plate first.",
       "goal": {
@@ -49,9 +66,6 @@
       "icon": "minecraft:mossy_cobblestone",
       "short": "Find a jungle temple.",
       "text": "Jungle temples are mossy stone buildings hidden in jungles.\n\nThey have traps: tripwires that trigger arrow dispensers, and a lever puzzle that opens a hidden chest.",
-      "requires": [
-        "exp_map"
-      ],
       "where": "In jungles and bamboo jungles, often hidden between the trees. Cartographers (map makers) from desert, savanna and swamp villages can sell a map to one.",
       "warning": "Tripwires (thin strings) trigger arrow dispensers. Break them with shears or walk around them.",
       "goal": {
@@ -66,9 +80,6 @@
       "icon": "minecraft:brush",
       "short": "Brush up a pottery sherd.",
       "text": "Craft a brush: a feather, a copper ingot and a stick, stacked vertically.\n\nSuspicious sand and suspicious gravel look slightly different from normal blocks. You find them in desert temples, desert wells, ocean ruins and trail ruins. Hold right click with the brush on them to uncover items - sometimes a pottery sherd.",
-      "requires": [
-        "exp_map"
-      ],
       "needs": [
         {
           "item": "minecraft:brush",
@@ -87,9 +98,6 @@
       "icon": "minecraft:trial_spawner",
       "short": "Enter trial chambers.",
       "text": "Trial chambers are big underground complexes of copper and tuff blocks. They're often found when exploring caves.\n\nTrial spawners release waves of mobs, including breezes (they jump and shoot wind charges). Beat a wave and the spawner drops loot and trial keys.",
-      "requires": [
-        "exp_map"
-      ],
       "where": "Underground in almost every Overworld biome, so exploring large caves often leads to one. Cartographers sell a trial chambers map from their third level (journeyman).",
       "goal": {
         "type": "advancement",
@@ -118,9 +126,6 @@
       "icon": "minecraft:campfire",
       "short": "Find an abandoned camp.",
       "text": "Abandoned camps (new in 26.3) are small campsites left in forests, taigas, swamps, meadows and many more biomes.\n\nThey have chests with useful supplies.",
-      "requires": [
-        "exp_map"
-      ],
       "where": "In wooded biomes: forests, birch, flower and dappled forests, taigas, jungles, swamps, savannas, meadows, cherry groves, pale gardens and wooded badlands. No villager sells a map to camps, so explore through the trees.",
       "goal": {
         "type": "location",
@@ -134,9 +139,6 @@
       "icon": "minecraft:dark_oak_log",
       "short": "Find a woodland mansion.",
       "text": "Woodland mansions are huge buildings deep in dark forests and pale gardens, often thousands of blocks away.\n\nVery dangerous: vindicators hit hard and evokers summon fangs and vexes. Evokers drop the Totem of Undying, which saves you from death once.",
-      "requires": [
-        "exp_map"
-      ],
       "where": "Only in dark forests and pale gardens, usually very far away. Cartographers sell a woodland explorer map at their highest level (master).",
       "milestone": true,
       "goal": {
@@ -145,55 +147,88 @@
       }
     },
     {
-      "id": "exp_spyglass",
-      "kind": "side",
-      "title": "Spyglass",
-      "icon": "minecraft:spyglass",
-      "short": "Craft a spyglass.",
-      "text": "2 copper ingots under 1 amethyst shard, all vertical. Amethyst grows in geodes deep underground.\n\nHold right click to zoom in very far - great for spotting structures.",
-      "requires": [
-        "exp_map"
-      ],
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "minecraft:spyglass",
-            "count": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "exp_dappled",
-      "kind": "side",
-      "title": "Dappled Forest",
-      "icon": "minecraft:red_shrub",
-      "short": "Visit a dappled forest.",
-      "text": "The dappled forest (new in 26.3) is an autumn forest with red, orange and yellow poplar trees, shelf mushrooms and red shrubs.\n\nPoplar wood gives you a new wood set for building.",
-      "requires": [
-        "exp_map"
-      ],
-      "where": "A normal surface biome you find by exploring. Its red, orange and yellow trees stand out, so look across the land from a high point.",
-      "goal": {
-        "type": "location",
-        "biome": "minecraft:dappled_forest"
-      }
-    },
-    {
       "id": "exp_outpost",
-      "kind": "side",
+      "kind": "main",
       "title": "Pillager Outpost",
       "icon": "minecraft:crossbow",
       "short": "Find a pillager outpost.",
       "text": "Pillager outposts are dark wooden towers full of pillagers with crossbows.\n\nThe chest at the top often has useful loot. The captain (with a banner) can drop an ominous bottle.",
-      "requires": [
-        "exp_map"
-      ],
       "where": "In deserts, plains, savannas, snowy plains, taigas, groves and mountains. The tall dark wooden tower is visible from far away.",
       "goal": {
         "type": "location",
         "structure": "minecraft:pillager_outpost"
+      }
+    },
+    {
+      "id": "exp_igloo",
+      "kind": "main",
+      "title": "Igloo",
+      "icon": "minecraft:snow_block",
+      "short": "Find an igloo.",
+      "text": "Igloos are small snow houses. About half of them hide a basement: break the carpet in the middle of the floor and climb down the ladder.\n\nThe basement has a brewing stand, a chest with a golden apple, and a zombie villager with a cleric. That makes it a good place to practise curing a zombie villager.",
+      "where": "In snowy plains, snowy taigas and snowy slopes. Look for a small white dome with a glowing window.",
+      "goal": {
+        "type": "location",
+        "structure": "minecraft:igloo"
+      }
+    },
+    {
+      "id": "exp_hut",
+      "kind": "main",
+      "title": "Witch Hut",
+      "icon": "minecraft:cauldron",
+      "short": "Find a witch hut.",
+      "text": "A witch hut holds a witch, a black cat, a cauldron and a flower pot.\n\nWitches keep spawning around the hut at night. Their drops - glowstone, redstone, sugar, gunpowder and glass bottles - make it a good farm spot later.",
+      "where": "Only in swamps (not mangrove swamps). A small wooden hut on stilts above the water.",
+      "warning": "Witches throw potions of poison, slowness and harming. Fight them up close and drink milk to clear the poison.",
+      "goal": {
+        "type": "location",
+        "structure": "minecraft:swamp_hut"
+      }
+    },
+    {
+      "id": "exp_trail",
+      "kind": "main",
+      "title": "Trail Ruins",
+      "icon": "minecraft:suspicious_gravel",
+      "short": "Find trail ruins.",
+      "text": "Trail ruins are the remains of an old village, almost completely buried. Dig around the walls that stick out.\n\nThey are full of suspicious gravel. Brush it carefully (hold right click) to find pottery sherds, armor trims, rare dyes and the Relic music disc.",
+      "where": "In taigas, snowy taigas, old growth taigas, old growth birch forests and jungles. Mostly buried: look for terracotta and mud bricks sticking out of the ground, often near rivers.",
+      "needs": [
+        {
+          "item": "minecraft:brush",
+          "label": "a brush"
+        }
+      ],
+      "goal": {
+        "type": "location",
+        "structure": "minecraft:trail_ruins"
+      }
+    },
+    {
+      "id": "exp_portal",
+      "kind": "main",
+      "title": "Ruined Portal",
+      "icon": "minecraft:crying_obsidian",
+      "short": "Find a ruined portal.",
+      "text": "A ruined portal is a broken Nether portal. Next to it is a chest with golden gear, flint and steel, obsidian and sometimes a golden apple.\n\nIf you find enough obsidian around it, you can repair the frame and use it to get to the Nether early. Crying obsidian (purple) can't be used in a frame.",
+      "where": "Almost everywhere: on land, in the ocean, in jungles, deserts and swamps, and in the Nether. Look for black obsidian frames with netherrack around them.",
+      "goal": {
+        "type": "location",
+        "structure": "#minecraft:ruined_portal"
+      }
+    },
+    {
+      "id": "exp_dappled",
+      "kind": "main",
+      "title": "Dappled Forest",
+      "icon": "minecraft:red_shrub",
+      "short": "Visit a dappled forest.",
+      "text": "The dappled forest (new in 26.3) is an autumn forest with red, orange and yellow poplar trees, shelf mushrooms and red shrubs.\n\nPoplar wood gives you a new wood set for building.",
+      "where": "A normal surface biome you find by exploring. Its red, orange and yellow trees stand out, so look across the land from a high point.",
+      "goal": {
+        "type": "location",
+        "biome": "minecraft:dappled_forest"
       }
     }
   ]

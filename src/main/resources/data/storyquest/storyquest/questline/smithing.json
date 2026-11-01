@@ -1,9 +1,9 @@
 {
   "title": "Smithing and Trims",
   "description": "Decorate your armor with trims from all over the world.",
-  "group": "Overworld",
+  "group": "Crafting",
   "icon": "minecraft:smithing_table",
-  "order": 11,
+  "order": 13,
   "requires": [
     "c2_iron_pickaxe"
   ],
@@ -43,7 +43,7 @@
     },
     {
       "id": "sm_copy",
-      "kind": "side",
+      "kind": "main",
       "title": "Template Copy",
       "icon": "minecraft:diamond",
       "short": "Duplicate a trim template.",

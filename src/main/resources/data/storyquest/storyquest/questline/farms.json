@@ -1,171 +1,100 @@
 {
   "title": "Farms",
-  "description": "Trees, sugar cane, bees, villagers and experience that keep coming.",
-  "group": "Overworld",
-  "icon": "minecraft:beehive",
-  "order": 3,
+  "description": "Farms that work for you: food, iron, experience, gold and more.",
+  "group": "Life",
+  "icon": "minecraft:hopper",
+  "order": 4,
   "requires": [
     "c1_sleep"
   ],
   "quests": [
     {
-      "id": "fm_sapling",
+      "id": "fm_cows",
       "kind": "main",
-      "title": "Replant",
-      "icon": "minecraft:oak_sapling",
-      "short": "Plant a sapling.",
-      "text": "Leaves drop saplings when they break or decay. Place one on dirt or grass with free space above it, and it grows into a new tree.\n\nMost trees need light to grow. Dark oak needs 4 saplings in a 2x2 square.\n\nReplant every tree you cut down, and your wood never runs out.",
-      "goal": {
-        "type": "event",
-        "trigger": "minecraft:placed_block"
-      }
-    },
-    {
-      "id": "fm_bonemeal",
-      "kind": "main",
-      "title": "Bone Meal",
-      "icon": "minecraft:bone_meal",
-      "short": "Use bone meal.",
-      "text": "Put a bone into any crafting grid to get 3 bone meal. Skeletons drop bones.\n\nRight click a sapling or a crop with bone meal and it grows instantly, or after a few tries. It also makes grass and flowers sprout on grass blocks.",
-      "requires": [
-        "fm_sapling"
-      ],
-      "goal": {
-        "type": "stat",
-        "stat": "used",
-        "ids": [
-          "minecraft:bone_meal"
-        ],
-        "count": 1
-      }
-    },
-    {
-      "id": "fm_logs",
-      "kind": "main",
-      "title": "Tree Farm",
-      "icon": "minecraft:birch_log",
-      "short": "Collect 64 logs.",
-      "text": "Plant saplings in a row with 2 blocks of space between them and light the area with torches, so monsters don't spawn there.\n\nBirch and spruce grow straight and are easy to chop. Cut the whole tree, replant the sapling, and come back later. Bone meal speeds it up.\n\n64 logs are enough for a lot of planks, chests and tools.",
-      "requires": [
-        "fm_bonemeal"
-      ],
+      "title": "Cow Farm",
+      "icon": "minecraft:leather",
+      "short": "Collect 32 leather.",
+      "text": "Leather makes books, which you need for bookshelves and enchanting. Cows are the main source.\n\nKeep at least 2 cows in a fenced pen and breed them with wheat every 5 minutes (that is how long adults wait before breeding again). Babies grow up in about 20 minutes.\n\nAlways leave two adults alive so the farm keeps going. Cooked beef is one of the best foods in the game.",
       "goal": {
         "type": "items",
         "items": [
           {
-            "item": "#minecraft:logs",
+            "item": "minecraft:leather",
+            "count": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_chicken",
+      "kind": "main",
+      "title": "Chicken Cooker",
+      "icon": "minecraft:cooked_chicken",
+      "short": "Collect 32 cooked chicken.",
+      "text": "Chickens lay eggs, and eggs thrown onto the ground sometimes hatch into chicks. A chicken cooker uses that:\n\n1. Keep adult chickens in a small space above a hopper. Their eggs fall into the hopper.\n2. The hopper feeds a dispenser that throws the eggs into a 1x1 hole. New chicks grow up there.\n3. When they are grown, they become too big for a slab-covered gap and touch lava (or a campfire): they die cooked and drop into a hopper with the feathers.\n\nYou end up with cooked chicken and feathers (arrows) without doing anything.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:cooked_chicken",
+            "count": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "au_smelter",
+      "kind": "main",
+      "title": "Automatic Furnace",
+      "icon": "minecraft:furnace",
+      "short": "Smelt 64 glass.",
+      "text": "Hoppers move items into and out of a furnace by themselves:\n- hopper on top of the furnace: what to smelt (sand)\n- hopper on the side: fuel (coal)\n- hopper under it, pointing into a chest: the result\n\nPut 64 sand into the top hopper and some coal into the side one. The glass collects in the chest while you do something else.\n\nSeveral furnaces in a row, each with its own hoppers, smelt much faster.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:glass",
             "count": 64
           }
         ]
       }
     },
     {
-      "id": "fm_cane",
+      "id": "fm_mob",
       "kind": "main",
-      "title": "Sugar Cane Farm",
-      "icon": "minecraft:sugar_cane",
-      "short": "Collect 64 sugar cane.",
-      "text": "Sugar cane only grows on sand, dirt or grass that touches water directly at its side.\n\nA simple farm: dig a straight line of water, plant sugar cane on both sides of it. It grows up to 3 blocks tall.\n\nHarvest by breaking the second block from the bottom. The bottom block stays and keeps growing, so you never have to replant.\n\nSugar cane makes paper (books, maps) and sugar (cake, potions).",
-      "where": "Sugar cane grows next to water: riverbanks, lakes and beaches.",
+      "title": "Mob Farm",
+      "icon": "minecraft:gunpowder",
+      "short": "Collect 32 gunpowder.",
+      "text": "Monsters spawn in darkness. A mob farm is a big dark room where they spawn and get washed into a kill area.\n\nThe simplest kind:\n1. Build it high in the sky, about 128 blocks above the ground, so monsters can only spawn there.\n2. Make a dark platform with water streams that push mobs towards the middle.\n3. In the middle, a hole drops them 23 blocks: they land with almost no health, and one hit kills them. Hoppers below collect the drops.\n4. Wait at least 24 blocks away from the platform, but closer than 128 blocks: monsters never spawn closer than 24 blocks to a player and disappear further than 128 away.\n\nYou get gunpowder (TNT, rockets), bones (bone meal), arrows and string.",
+      "warning": "Spiders can climb out of short walls. Make the spawning platforms 2 blocks high, so spiders can't spawn at all.",
       "goal": {
         "type": "items",
         "items": [
           {
-            "item": "minecraft:sugar_cane",
+            "item": "minecraft:gunpowder",
+            "count": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_xp",
+      "kind": "main",
+      "title": "Experience Farm",
+      "icon": "minecraft:spawner",
+      "short": "Collect 64 bones from a skeleton spawner.",
+      "text": "A spawner (the cage block) keeps creating mobs while a player is near. That makes it a source of experience and items.\n\nThe simplest farm:\n1. Light up the cave around the dungeon, so monsters only come from the spawner.\n2. Close the room with walls and leave a 1 block wide doorway.\n3. Stand outside the doorway. Skeletons come through one at a time, and you fight them one by one.\n\nDon't place torches right next to the spawner: too much light can stop it.\n\nBigger farms use water to push the mobs to a drop, so they arrive almost dead. This simple version works and teaches the idea.",
+      "requires": [
+        "c2_depths"
+      ],
+      "where": "Skeleton spawners are in dungeons: small mossy cobblestone rooms with a cage block and chests, found while exploring caves.",
+      "warning": "Spawners keep spawning while you are within 16 blocks. Don't stand in the open next to one: build walls first.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:bone",
             "count": 64
-          }
-        ]
-      }
-    },
-    {
-      "id": "fm_bees",
-      "kind": "main",
-      "title": "More Bees",
-      "icon": "minecraft:honeycomb",
-      "short": "Breed two bees.",
-      "text": "Bees follow you while you hold a flower in your hand. Any flower works, for example a poppy or a dandelion.\n\nLead two bees to your base, then right click each of them with a flower. A baby bee appears.\n\nPlant flowers near your base: bees pollinate them, and that is how their nest fills with honey.",
-      "where": "Bees live in nests on trees, most often in plains, sunflower plains, flower forests and meadows.",
-      "goal": {
-        "type": "event",
-        "trigger": "minecraft:bred_animals"
-      }
-    },
-    {
-      "id": "fm_beehive",
-      "kind": "main",
-      "title": "Beehive",
-      "icon": "minecraft:beehive",
-      "short": "Craft a beehive.",
-      "text": "Top row: 3 planks. Middle row: 3 honeycomb. Bottom row: 3 planks.\n\nA beehive is a nest you build yourself, and holds up to 3 bees. Place it near flowers. Bees without a home move into a free hive nearby.\n\nGet honeycomb by using shears on a full nest with a campfire below it.",
-      "requires": [
-        "fm_bees"
-      ],
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "minecraft:beehive",
-            "count": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "fm_honey_block",
-      "kind": "main",
-      "title": "Honey Supply",
-      "icon": "minecraft:honey_block",
-      "short": "Craft a honey block.",
-      "text": "When a hive is full, honey drips from it. Put a campfire under it, then use an empty glass bottle on the hive to get a honey bottle.\n\n4 honey bottles in a 2x2 square make a honey block. Mobs and players stick to it and walk slowly, and it slows your fall.\n\nWith a few hives and lots of flowers you never run out of honey.",
-      "requires": [
-        "fm_beehive"
-      ],
-      "milestone": true,
-      "needs": [
-        {
-          "item": "minecraft:glass_bottle",
-          "label": "glass bottles"
-        }
-      ],
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "minecraft:honey_block",
-            "count": 1
-          }
-        ]
-      }
-    },
-    {
-      "id": "fm_silk_nest",
-      "kind": "side",
-      "title": "Moving Day",
-      "icon": "minecraft:bee_nest",
-      "short": "Move a bee nest with Silk Touch.",
-      "text": "Mine a bee nest with a Silk Touch tool and the bees stay inside. Place it at your base and the whole colony moves with you.\n\nThis needs a nest with 3 bees inside. Do it at night or in the rain, when all bees are home.\n\nSilk Touch comes from the enchanting table or from enchanted books.",
-      "recommended_before": "fm_bees",
-      "goal": {
-        "type": "advancement",
-        "advancement": "minecraft:husbandry/silk_touch_nest"
-      }
-    },
-    {
-      "id": "fm_candle",
-      "kind": "side",
-      "title": "Candles",
-      "icon": "minecraft:candle",
-      "short": "Craft a candle.",
-      "text": "A candle is a string above a honeycomb. Up to 4 candles fit on one block, and they can be dyed in any color.\n\nLight them with flint and steel. Candles are also used on a cake: right click a whole cake with a candle.",
-      "requires": [
-        "fm_beehive"
-      ],
-      "goal": {
-        "type": "items",
-        "items": [
-          {
-            "item": "#minecraft:candles",
-            "count": 1
           }
         ]
       }
@@ -177,6 +106,9 @@
       "icon": "minecraft:bread",
       "short": "Breed villagers.",
       "text": "Villagers have babies when they have enough food and there is a free bed nearby.\n\n1. Make sure there is at least one bed that no villager uses yet.\n2. Throw each villager 3 bread, or 12 carrots, potatoes or beetroot.\n3. Wait a moment: hearts appear and a baby villager is born.\n\nThe quest completes when you are near a baby villager.",
+      "requires": [
+        "vil_find"
+      ],
       "where": "In any village, or with two villagers you bring to your base by boat or minecart.",
       "goal": {
         "type": "near",
@@ -186,38 +118,235 @@
       }
     },
     {
-      "id": "fm_librarian",
+      "id": "fm_crop_auto",
       "kind": "main",
-      "title": "Job Center",
-      "icon": "minecraft:lectern",
-      "short": "Give a villager the librarian job.",
-      "text": "A villager without a job takes one when it finds a free workstation. The workstation decides the job: lectern = librarian, composter = farmer, blast furnace = armorer, and so on.\n\nPlace a lectern next to a villager without a job. A lectern is 4 wooden slabs around a bookshelf.\n\nBefore you trade with a new librarian, you can break the lectern and place it again to change its trades. Do this until it sells the enchanted book you want.\n\nMany players build a trading hall: one small room per villager with its workstation, so all trades are in one place.",
+      "title": "Villager Crop Farm",
+      "icon": "minecraft:potato",
+      "short": "Collect 64 potatoes from a villager farm.",
+      "text": "Farmer villagers harvest grown crops and replant them by themselves. When they carry too much, they throw food to other villagers.\n\nThe simplest farm:\n1. Make a fenced field of farmland near water with a composter (farmer workstation) and a bed.\n2. Plant potatoes and put a farmer in it.\n3. Put a second villager inside: the farmer throws its spare potatoes to it. Hoppers under that villager's spot collect them into a chest.\n\nIt keeps working while you are nearby, without any redstone.",
       "requires": [
-        "fm_villager_baby"
+        "vil_find"
       ],
-      "where": "Near a villager without a job: plain brown robe, no apron or hat.",
-      "goal": {
-        "type": "near",
-        "entity": "minecraft:villager",
-        "distance": 8,
-        "profession": "minecraft:librarian"
-      }
-    },
-    {
-      "id": "fm_xp",
-      "kind": "main",
-      "title": "Experience Farm",
-      "icon": "minecraft:spawner",
-      "short": "Collect 64 bones from a skeleton spawner.",
-      "text": "A spawner (the cage block) keeps creating mobs while a player is near. That makes it a source of experience and items.\n\nThe simplest farm:\n1. Light up the cave around the dungeon, so monsters only come from the spawner.\n2. Close the room with walls and leave a 1 block wide doorway.\n3. Stand outside the doorway. Skeletons come through one at a time, and you fight them one by one.\n\nDon't place torches right next to the spawner: too much light can stop it.\n\nBigger farms use water to push the mobs to a drop, so they arrive almost dead. This simple version works and teaches the idea.",
-      "where": "Skeleton spawners are in dungeons: small mossy cobblestone rooms with a cage block and chests, found while exploring caves.",
-      "warning": "Spawners keep spawning while you are within 16 blocks. Don't stand in the open next to one: build walls first.",
+      "where": "Bring a farmer villager (green hat, composter) home by boat or minecart, or build next to a village.",
       "goal": {
         "type": "items",
         "items": [
           {
-            "item": "minecraft:bone",
+            "item": "minecraft:potato",
             "count": 64
+          }
+        ]
+      }
+    },
+    {
+      "id": "au_iron",
+      "kind": "main",
+      "title": "Iron Farm",
+      "icon": "minecraft:iron_block",
+      "short": "Collect 64 iron ingots.",
+      "text": "Iron golems appear when at least 3 villagers within 10 blocks are scared and have slept in a bed recently, and no golem is already near them. Each golem drops 3 to 5 iron ingots.\n\nThe simplest farm:\n1. Put 3 villagers in a small room where they can't escape, each with a bed they can reach.\n2. Trap a zombie where the villagers can see it but it can't reach them, for example behind glass. Name it with a name tag so it never despawns, and keep it under a roof so the sun doesn't burn it.\n3. Leave an open floor next to the villagers where golems can appear.\n4. Make that floor lead into a 1 block wide spot with lava 2 blocks above the floor (place it on a sign so it doesn't flow down). It touches the golems but not the dropped items, which fall into hoppers and a chest.\n\nIt takes a while: one golem every few minutes.",
+      "requires": [
+        "vil_find"
+      ],
+      "warning": "Build it away from a real village. Golems spawn near any group of scared villagers, and an open zombie can attack villagers.",
+      "milestone": true,
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:iron_ingot",
+            "count": 64
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_cane_auto",
+      "kind": "main",
+      "title": "Automatic Sugar Cane Farm",
+      "icon": "minecraft:sugar_cane",
+      "short": "Collect 192 sugar cane.",
+      "text": "The classic first redstone farm. Paper from sugar cane makes books (enchanting) and rockets (elytra flight).\n\nHow it works: an observer watches the space where the cane's second block grows. When the cane grows into it, the observer sends a pulse to a piston that pushes into that block. The cane breaks above the bottom block, which stays and grows again.\n\nPlant a long row of cane next to water, with pistons and observers along it. A water stream or a row of hoppers carries the cane into a chest.\n\nObservers need nether quartz, which is why this quest opens after you've been to the Nether.",
+      "requires": [
+        "n_enter"
+      ],
+      "needs": [
+        {
+          "item": "minecraft:observer",
+          "label": "observers"
+        }
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:sugar_cane",
+            "count": 192
+          }
+        ]
+      }
+    },
+    {
+      "id": "au_pumpkins",
+      "kind": "main",
+      "title": "Automatic Pumpkin Farm",
+      "icon": "minecraft:pumpkin",
+      "short": "Collect 32 pumpkins.",
+      "text": "Pumpkin stems grow a pumpkin on a free block next to them. Pistons break grown pumpkins, and that is the trick.\n\nThe simplest automatic farm, for each stem:\n1. Plant the seed on farmland near water. Leave one free dirt block next to it for the pumpkin.\n2. Put a piston behind the free block, pointing at it.\n3. Put an observer looking at the free block, and connect its back (the side with the red dot) to the piston, directly or with redstone dust.\n4. When a pumpkin grows, the observer sends a signal, the piston fires and the pumpkin breaks.\n5. Hoppers under the pumpkin spot (or a hopper minecart under the floor) collect it into a chest.\n\nMelons work exactly the same way.",
+      "requires": [
+        "n_enter"
+      ],
+      "where": "Pumpkin seeds: put a pumpkin into a crafting grid. Wild pumpkins grow in patches on grass in many biomes.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:pumpkin",
+            "count": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_melon",
+      "kind": "main",
+      "title": "Melon Farm",
+      "icon": "minecraft:melon_slice",
+      "short": "Collect 64 melon slices.",
+      "text": "Melons grow like pumpkins: the stem grows the fruit on a free block next to it. The pumpkin farm design works for melons too.\n\nFarmer villagers buy melons for emeralds, which makes a melon farm an emerald farm.",
+      "requires": [
+        "n_enter"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:melon_slice",
+            "count": 64
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_kelp",
+      "kind": "main",
+      "title": "Kelp Farm",
+      "icon": "minecraft:dried_kelp_block",
+      "short": "Collect 16 dried kelp blocks.",
+      "text": "Kelp grows straight up underwater. Dried kelp blocks burn in a furnace for 20 items each - free fuel forever.\n\nIt works like the sugar cane farm: an observer watches the kelp a few blocks above its base. When the kelp grows past it, the observer fires a piston that cuts the kelp there. The cut pieces float up to the surface, where a water stream or hoppers collect them.\n\nSmelt the kelp (in a smoker or furnace) and put 9 dried kelp into a crafting grid for a block.",
+      "requires": [
+        "n_enter"
+      ],
+      "needs": [
+        {
+          "item": "minecraft:observer",
+          "label": "observers"
+        }
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:dried_kelp_block",
+            "count": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_gold",
+      "kind": "main",
+      "title": "Gold Farm",
+      "icon": "minecraft:gold_ingot",
+      "short": "Collect 64 gold ingots.",
+      "text": "Zombified piglins drop gold nuggets and sometimes gold ingots, and they spawn in huge numbers in the Nether. Gold farms are the strongest experience farms in the game.\n\nThe most common designs are built on the Nether roof, above the bedrock ceiling, or around Nether portals in the Overworld (portals spawn zombified piglins). Getting onto the roof needs an ender pearl thrown through a gap in the bedrock.\n\nThey are big projects: look up a current design before you start. The gold also pays for piglin bartering.",
+      "requires": [
+        "n_enter"
+      ],
+      "warning": "Zombified piglins attack in groups when you hit one of them. Let the farm kill them, not your sword.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:gold_ingot",
+            "count": 64
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_raid",
+      "kind": "main",
+      "title": "Raid Farm",
+      "icon": "minecraft:totem_of_undying",
+      "short": "Collect 3 totems of undying.",
+      "text": "The later waves of a raid include evokers, and every evoker drops a totem of undying. A raid farm starts raids over and over in a controlled place and kills the raiders automatically.\n\nYou need an ominous bottle to start each raid (pillager captains drop them). Raid farms also give lots of emeralds, which makes villager trading cheap.\n\nThey are advanced builds: look up a current design. Until then, every village raid you win gives totems too.",
+      "requires": [
+        "vil_omen"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:totem_of_undying",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_guardian",
+      "kind": "main",
+      "title": "Guardian Farm",
+      "icon": "minecraft:prismarine_shard",
+      "short": "Collect 128 prismarine shards.",
+      "text": "Guardians keep spawning in the water around an ocean monument. A guardian farm drains part of the monument and kills them as they spawn.\n\nYou get prismarine shards and crystals (building blocks and sea lanterns), fish and a lot of experience.\n\nIt's one of the biggest projects in the game: you need to drain a large area of water with sponges or sand. Defeat the elder guardians first, otherwise Mining Fatigue makes it impossible.",
+      "requires": [
+        "ocean_monument"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:prismarine_shard",
+            "count": 128
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_enderman",
+      "kind": "main",
+      "title": "Enderman Farm",
+      "icon": "minecraft:ender_pearl",
+      "short": "Collect 64 ender pearls.",
+      "text": "The outer islands of the End are full of endermen. An enderman farm builds a platform out in the void where endermen spawn and fall into a kill chamber.\n\nIt gives the fastest experience in the game and endless ender pearls. A common trick: an endermite in a minecart nearby makes every enderman walk towards it.\n\nBuild it at least 128 blocks away from any island, so endermen can only spawn on your platform.",
+      "requires": [
+        "end_gateway"
+      ],
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:ender_pearl",
+            "count": 64
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm_fishing",
+      "kind": "side",
+      "title": "AFK Fishing Farm",
+      "icon": "minecraft:name_tag",
+      "short": "Fish up 2 name tags.",
+      "text": "An AFK fishing farm catches fish while you stand still: you keep right click held (most players put a weight on the mouse), and a redstone setup reels the rod in each time a fish bites and casts it again. Look up a current design; they are small and cheap.\n\nTreasure (name tags, saddles, enchanted books, nautilus shells) only comes when the bobber is in \"open water\": no blocks other than water and air in a 5x5 area around the bobber, 4 blocks high. Without open water you only get fish and junk.\n\nSome players see it as cheating. It's in the game, so you decide.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:name_tag",
+            "count": 2
           }
         ]
       }

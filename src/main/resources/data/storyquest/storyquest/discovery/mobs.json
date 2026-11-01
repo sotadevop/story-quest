@@ -8,7 +8,7 @@
       "there": "Follows you when you hold wheat. Breed two cows with wheat.",
       "get": "Leather (books, armor, item frames), raw beef, and milk with a bucket. Milk removes all effects.",
       "todo": "1. Lead two cows home with wheat and fence them in.\n2. Breed them for a steady supply of leather and beef.\n3. Keep a bucket of milk handy against poison or Bad Omen.",
-      "related": "Farming and Animals: Breeding"
+      "related": "Animals: Breeding"
     },
     {
       "id": "minecraft:pig",
@@ -25,7 +25,7 @@
       "there": "Eats grass to regrow its wool after shearing. Breeds with wheat. You can dye a sheep, and its wool stays that color.",
       "get": "Wool with shears (1 to 3 each time, and it grows back), mutton. Wool means beds, carpets and banners.",
       "todo": "1. Shear sheep instead of killing them: the wool grows back.\n2. Dye a sheep and breed it: lambs inherit the color.\n3. Make a bed from 3 wool to skip the night.",
-      "related": "Getting Started I: The First Day: Wool for a Bed · Farming and Animals: Shepherd"
+      "related": "Getting Started I: The First Day: Wool for a Bed · Animals: Shepherd"
     },
     {
       "id": "minecraft:chicken",
@@ -34,7 +34,7 @@
       "there": "Lays eggs on its own. Breeds with seeds. Falls slowly, so it never takes fall damage.",
       "get": "Eggs (cake, and throw them for a chance at a chick), feathers (arrows), raw chicken.",
       "todo": "1. Collect eggs: you need one for a cake.\n2. Put chickens over a hopper to collect the eggs automatically.",
-      "related": "Farming and Animals: Cake"
+      "related": "Plants: Cake"
     },
     {
       "id": "minecraft:rabbit",
@@ -192,7 +192,7 @@
       "get": "A fighter on your side. Give it wolf armor (6 armadillo scutes) to protect it.",
       "todo": "1. Tame a wolf with bones.\n2. Feed it meat to heal it, and breed tamed wolves with meat.\n3. Craft wolf armor from armadillo scutes.",
       "dangers": "Hitting one wild wolf makes the whole pack attack.",
-      "related": "Farming and Animals: Best Friend"
+      "related": "Animals: Best Friend"
     },
     {
       "id": "minecraft:cat",
@@ -251,7 +251,7 @@
       "get": "Iron ingots and poppies when it dies. Villages create new ones, which is how iron farms work.",
       "todo": "1. Build one at your base: 4 iron blocks in a T shape and a carved pumpkin on top.\n2. Learn how iron farms work in the Automation questline.",
       "dangers": "Hits very hard and throws you into the air.",
-      "related": "Villages and Trading: Iron Golem · Automation: Iron Farm"
+      "related": "Villages and Trading: Iron Golem · Farms: Iron Farm"
     },
     {
       "id": "minecraft:snow_golem",
@@ -278,7 +278,7 @@
       "get": "Enchanted books, diamond gear, maps, food, bottles of experience and much more, all for emeralds.",
       "todo": "1. Trade with every profession to see what they offer.\n2. Place a lectern next to a jobless villager to make a librarian, and check its enchanted book.\n3. Cure zombie villagers: they give huge discounts afterwards.",
       "dangers": "Zombies turn villagers into zombie villagers.",
-      "related": "Villages and Trading: First Trade, Librarian · Farms: Growing Village, Job Center"
+      "related": "Villages and Trading: First Trade, Librarian, Job Center · Farms: Growing Village"
     },
     {
       "id": "minecraft:wandering_trader",
@@ -321,7 +321,7 @@
       "get": "Honey bottles and honeycomb from full nests and hives.",
       "todo": "1. Put a campfire under a nest so the bees stay calm.\n2. Use a glass bottle for honey, shears for honeycomb.\n3. Breed bees with flowers.",
       "dangers": "Taking from a nest without a campfire makes the whole nest angry. Stings poison you.",
-      "related": "Farming and Animals: Beekeeper · Farms: More Bees, Beehive, Honey Supply"
+      "related": "Animals: Beekeeper, More Bees, Beehive, Honey Supply"
     },
     {
       "id": "minecraft:frog",
@@ -589,7 +589,7 @@
       "get": "A Totem of Undying every time, and emeralds.",
       "todo": "Rush it between spells, and kill the vexes quickly.",
       "dangers": "Fangs and vexes.",
-      "related": "Netherite and Bosses: Totem of Undying"
+      "related": "Villages and Trading: Totem of Undying"
     },
     {
       "id": "minecraft:vex",
@@ -724,7 +724,7 @@
       "get": "Coal, bones, and rarely a wither skeleton skull. 3 skulls summon the Wither.",
       "todo": "Hunt them with a Looting sword for skulls.",
       "dangers": "Wither drains your health.",
-      "related": "Netherite and Bosses: Wither Skulls"
+      "related": "The Wither: Wither Skulls"
     },
     {
       "id": "minecraft:magma_cube",
@@ -761,7 +761,7 @@
       "get": "A nether star: crafts a beacon.",
       "todo": "1. Build it underground or in a safe arena.\n2. Fight with a strong sword, healing potions and milk against the wither effect.",
       "dangers": "Destroys almost everything around it.",
-      "related": "Netherite and Bosses: Summon the Wither, Defeat the Wither, Beacon"
+      "related": "The Wither: Summon the Wither, Defeat the Wither, Beacon"
     }
   ]
 }

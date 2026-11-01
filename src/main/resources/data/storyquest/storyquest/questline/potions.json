@@ -1,13 +1,74 @@
 {
-  "title": "Potion Master",
-  "description": "The most useful potions and how to make them longer, stronger and throwable.",
-  "group": "Power and Dimensions",
+  "title": "Brewing",
+  "description": "Brewing stand, your first potion and the most useful potions.",
+  "group": "Nether",
   "icon": "minecraft:brewing_stand",
   "order": 20,
   "requires": [
-    "n_potion"
+    "n_blaze"
   ],
   "quests": [
+    {
+      "id": "n_wart",
+      "kind": "main",
+      "title": "Nether Wart",
+      "icon": "minecraft:nether_wart",
+      "short": "Collect nether wart.",
+      "text": "Nether wart is a red plant that grows on soul sand, usually in the staircase rooms of fortresses.\n\nIt's the base of almost every potion. Take a few extra: you can plant it on soul sand anywhere, even in the Overworld, and it keeps growing.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:nether_wart",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "n_stand",
+      "kind": "main",
+      "title": "Brewing Stand",
+      "icon": "minecraft:brewing_stand",
+      "short": "Craft a brewing stand.",
+      "text": "1 blaze rod in the top middle, 3 cobblestone in the bottom row.\n\nThe brewing stand needs blaze powder as fuel. Put a blaze rod into the crafting grid to get 2 blaze powder.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:brewing_stand",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "n_potion",
+      "kind": "main",
+      "title": "First Potion",
+      "icon": "minecraft:potion",
+      "short": "Brew a potion.",
+      "text": "1. Craft glass bottles (3 glass in a V shape) and fill them with water.\n2. Put the water bottles into the 3 bottom slots of the brewing stand.\n3. Put nether wart in the top slot. This makes an \"Awkward Potion\" - the base for most potions.\n4. Add a second ingredient for an effect, e.g. magma cream for Fire Resistance, sugar for Swiftness.\n\nThe quest is done as soon as you take any brewed potion out of the stand.",
+      "requires": [
+        "n_wart",
+        "n_stand"
+      ],
+      "milestone": true,
+      "needs": [
+        {
+          "item": "minecraft:nether_wart",
+          "label": "nether wart"
+        },
+        {
+          "item": "minecraft:blaze_powder",
+          "label": "blaze powder as fuel"
+        }
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "minecraft:nether/brew_potion"
+      }
+    },
     {
       "id": "pm_fire",
       "kind": "main",
@@ -15,6 +76,9 @@
       "icon": "minecraft:magma_cream",
       "short": "Brew a Potion of Fire Resistance.",
       "text": "Every potion starts the same way: water bottles + nether wart = Awkward Potions. Then add the ingredient for the effect.\n\nFire Resistance: Awkward Potion + magma cream. Magma cream drops from magma cubes in the Nether, or craft it from a slime ball and blaze powder.\n\nWith it you can swim in lava for 3 minutes. Very useful in the Nether and when looking for ancient debris.",
+      "requires": [
+        "n_potion"
+      ],
       "needs": [
         {
           "item": "minecraft:magma_cream",
@@ -34,12 +98,33 @@
       "short": "Brew a Potion of Night Vision.",
       "text": "Awkward Potion + golden carrot. A golden carrot is a carrot surrounded by 8 gold nuggets.\n\nNight vision lets you see in the dark and underwater as if it were day. Perfect for exploring caves and ocean monuments.",
       "requires": [
-        "pm_fire"
+        "n_potion"
       ],
       "needs": [
         {
           "item": "minecraft:golden_carrot",
           "label": "a golden carrot"
+        }
+      ],
+      "goal": {
+        "type": "event",
+        "trigger": "minecraft:brewed_potion"
+      }
+    },
+    {
+      "id": "pm_long",
+      "kind": "main",
+      "title": "Longer Night Vision",
+      "icon": "minecraft:redstone",
+      "short": "Brew a longer Potion of Night Vision.",
+      "text": "Add redstone dust to a finished potion to make it last longer: Night Vision goes from 3 to 8 minutes.\n\nRedstone and glowstone can't be combined: a potion is either longer or stronger.",
+      "requires": [
+        "pm_night"
+      ],
+      "needs": [
+        {
+          "item": "minecraft:redstone",
+          "label": "redstone dust"
         }
       ],
       "goal": {
@@ -55,12 +140,33 @@
       "short": "Brew a Potion of Healing.",
       "text": "Awkward Potion + glistering melon slice. A glistering melon slice is a melon slice surrounded by 8 gold nuggets.\n\nHealing restores health instantly. Careful: on undead mobs (zombies, skeletons) healing does damage, and harming heals them.",
       "requires": [
-        "pm_night"
+        "n_potion"
       ],
       "needs": [
         {
           "item": "minecraft:glistering_melon_slice",
           "label": "a glistering melon slice"
+        }
+      ],
+      "goal": {
+        "type": "event",
+        "trigger": "minecraft:brewed_potion"
+      }
+    },
+    {
+      "id": "pm_strong",
+      "kind": "main",
+      "title": "Stronger Healing",
+      "icon": "minecraft:glowstone_dust",
+      "short": "Brew a Potion of Healing II.",
+      "text": "Add glowstone dust to a finished potion to make it stronger. Healing II heals twice as much.\n\nGlowstone hangs from the ceiling in the Nether; witches also drop glowstone dust.",
+      "requires": [
+        "pm_healing"
+      ],
+      "needs": [
+        {
+          "item": "minecraft:glowstone_dust",
+          "label": "glowstone dust"
         }
       ],
       "goal": {
@@ -76,7 +182,7 @@
       "short": "Brew a Potion of Strength.",
       "text": "Awkward Potion + blaze powder (the same powder that fuels the brewing stand).\n\nStrength makes your melee hits stronger. Drink it before a boss fight or a raid.",
       "requires": [
-        "pm_healing"
+        "n_potion"
       ],
       "needs": [
         {
@@ -97,7 +203,7 @@
       "short": "Brew a Potion of Water Breathing.",
       "text": "Awkward Potion + pufferfish. Pufferfish live in warm and lukewarm oceans, and you can catch them by fishing.\n\nWater breathing lets you stay underwater for 3 minutes. Essential for ocean monuments.",
       "requires": [
-        "pm_strength"
+        "n_potion"
       ],
       "needs": [
         {
@@ -118,7 +224,7 @@
       "short": "Brew a splash potion.",
       "text": "Add gunpowder to any finished potion in the brewing stand. The potion becomes a splash potion that you throw instead of drinking.\n\nSplash potions affect everyone in the splash area: heal your friends, or throw harmful potions at mobs. A splash potion of Weakness is the first step to curing a zombie villager.\n\nLater, dragon's breath turns splash potions into lingering potions that leave a cloud on the ground.",
       "requires": [
-        "pm_water"
+        "n_potion"
       ],
       "milestone": true,
       "needs": [
@@ -135,48 +241,6 @@
             "count": 1
           }
         ]
-      }
-    },
-    {
-      "id": "pm_long",
-      "kind": "side",
-      "title": "Longer Night Vision",
-      "icon": "minecraft:redstone",
-      "short": "Brew a longer Potion of Night Vision.",
-      "text": "Add redstone dust to a finished potion to make it last longer: Night Vision goes from 3 to 8 minutes.\n\nRedstone and glowstone can't be combined: a potion is either longer or stronger.",
-      "requires": [
-        "pm_night"
-      ],
-      "needs": [
-        {
-          "item": "minecraft:redstone",
-          "label": "redstone dust"
-        }
-      ],
-      "goal": {
-        "type": "event",
-        "trigger": "minecraft:brewed_potion"
-      }
-    },
-    {
-      "id": "pm_strong",
-      "kind": "side",
-      "title": "Stronger Healing",
-      "icon": "minecraft:glowstone_dust",
-      "short": "Brew a Potion of Healing II.",
-      "text": "Add glowstone dust to a finished potion to make it stronger. Healing II heals twice as much.\n\nGlowstone hangs from the ceiling in the Nether; witches also drop glowstone dust.",
-      "requires": [
-        "pm_healing"
-      ],
-      "needs": [
-        {
-          "item": "minecraft:glowstone_dust",
-          "label": "glowstone dust"
-        }
-      ],
-      "goal": {
-        "type": "event",
-        "trigger": "minecraft:brewed_potion"
       }
     }
   ]

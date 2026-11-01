@@ -147,6 +147,21 @@ public sealed interface Goal {
 		}
 	}
 
+	/**
+	 * {"type": "discovered"}: a Discoveries entry is found, e.g. "feature/dungeon". For places the
+	 * game has no structure or biome for (dungeons, fossils).
+	 */
+	record Discovered(String key) implements Goal {
+		static final MapCodec<Discovered> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+			Codec.STRING.fieldOf("key").forGetter(Discovered::key)
+		).apply(i, Discovered::new));
+
+		@Override
+		public String type() {
+			return "discovered";
+		}
+	}
+
 	Map<String, MapCodec<? extends Goal>> TYPES = Map.of(
 		"items", Items.CODEC,
 		"stat", Stat.CODEC,
@@ -155,7 +170,8 @@ public sealed interface Goal {
 		"advancement", Advancement.CODEC,
 		"level", Level.CODEC,
 		"riding", Riding.CODEC,
-		"near", Near.CODEC
+		"near", Near.CODEC,
+		"discovered", Discovered.CODEC
 	);
 
 	Codec<Goal> CODEC = Codec.STRING
