@@ -4,55 +4,55 @@
     {
       "id": "minecraft:coal",
       "what": "Fuel for furnaces (one coal smelts 8 items) and the base of torches.",
-      "where": "Coal ore is common in stone everywhere above the deep caves, often visible in cliffs.",
+      "where": "Coal ore is in stone from height 0 up to mountain tops, most common around height 96 and in cliffs and cave walls. Also from smelting logs (charcoal works the same as fuel) and from wither skeletons.",
       "todo": "Turn coal and sticks into torches right away: light keeps monsters away."
     },
     {
       "id": "minecraft:iron_ingot",
       "what": "The most useful metal: tools, armor, buckets, shields, rails, hoppers, anvils, iron golems and much more.",
-      "where": "Smelt raw iron from iron ore, found in stone and in mountains. Iron golems drop it too.",
+      "where": "Smelt raw iron from iron ore: most common around height 16 underground, and around height 232 inside high mountains. Iron golems drop 3 to 5 ingots.",
       "todo": "Get 3 for an iron pickaxe first: it can mine diamonds.",
       "related": "Getting Started II: The Iron Age: Iron Hunt, Smelting, Iron Pickaxe"
     },
     {
       "id": "minecraft:copper_ingot",
       "what": "Copper tools and armor (between stone and iron), lightning rods, copper chests, copper golems, copper bulbs, spyglasses and brushes. Copper blocks turn green over time unless waxed.",
-      "where": "Smelt raw copper from copper ore. Very common in dripstone caves.",
+      "where": "Smelt raw copper from copper ore: between height -16 and 112, most common around 48, and much more in dripstone caves.",
       "todo": "Make a brush (feather, copper ingot, stick) for archaeology, and a spyglass with amethyst.",
       "related": "The Copper Age: Copper Ore, Copper Tools"
     },
     {
       "id": "minecraft:gold_ingot",
       "what": "Golden armor (keeps piglins calm), golden apples, golden carrots, clocks, powered rails, and currency for piglin bartering.",
-      "where": "Gold ore deep underground, much more in badlands. Nether gold ore and gold nuggets in the Nether. Lots in bastion remnants.",
+      "where": "Gold ore below height 32, most common around -16; in badlands at any height. In the Nether, nether gold ore gives gold nuggets, and bastion remnants have gold blocks.",
       "todo": "Wear one piece of golden armor in the Nether.",
       "related": "The Nether: Golden Armor, Bartering"
     },
     {
       "id": "minecraft:diamond",
       "what": "The best tools and armor before netherite. Also the enchanting table and jukebox.",
-      "where": "Diamond ore deep underground, most common near the very bottom (deepslate level). Mine it with an iron pickaxe or better. Also in many structure chests.",
+      "where": "Diamond ore below height 16, more the deeper you go: best around height -58. Mine it with an iron pickaxe or better. Also in chests of villages, temples, shipwrecks, mineshafts, strongholds and more (see below).",
       "todo": "1. Mine deep: strip mining in the deepslate layer finds the most.\n2. Make a diamond pickaxe first, it's needed for obsidian and ancient debris.\n3. Save 2 diamonds for an enchanting table.",
       "related": "Getting Started II: The Iron Age: Diamonds!, Diamond Pickaxe"
     },
     {
       "id": "minecraft:emerald",
       "what": "The villager currency. Every trade uses emeralds.",
-      "where": "Emerald ore inside mountains only. Mostly you earn emeralds by selling things to villagers.",
+      "where": "Emerald ore only in mountain biomes (windswept hills, meadows, groves, snowy slopes, peaks), most common high up around height 232. The main source is selling things to villagers.",
       "todo": "Sell crops, paper, sticks or coal to villagers to collect emeralds fast.",
       "related": "Villages and Trading: First Trade, Emerald Stash"
     },
     {
       "id": "minecraft:redstone",
       "what": "The wire of Minecraft: carries power for doors, lamps, pistons, farms and machines. Also compasses, clocks and potion upgrades.",
-      "where": "Redstone ore deep underground. Witches drop it, and villagers sell it.",
+      "where": "Redstone ore below height 15, more the deeper you go: best near the bottom of the world. Witches drop it, and cleric villagers sell it.",
       "todo": "Start with a lever and a redstone lamp.",
       "related": "Redstone: Redstone Dust, Lamp and Lever"
     },
     {
       "id": "minecraft:lapis_lazuli",
       "what": "Needed for every enchantment at the enchanting table, and blue dye.",
-      "where": "Lapis ore deep underground.",
+      "where": "Lapis ore below height 64, most common around height 0. Cleric villagers sell it too.",
       "todo": "Keep a stack next to your enchanting table.",
       "related": "Enchanting: First Enchantment"
     },
@@ -74,7 +74,7 @@
       "id": "minecraft:ancient_debris",
       "hint": "Very rare, deep in the Nether, low down near the lava oceans. Explosions don't destroy it.",
       "what": "The only source of netherite. Smelt it into netherite scrap.",
-      "where": "Deep in the Nether, low down. Hidden in netherrack, almost never visible from outside. Beds and TNT clear netherrack fast without destroying debris.",
+      "where": "Deep in the Nether between height 8 and 119, most common around height 15, hidden inside netherrack. Beds explode in the Nether and TNT clears netherrack fast without destroying debris.",
       "todo": "1. Mine with a diamond pickaxe or better.\n2. Smelt it into netherite scrap. 4 scrap + 4 gold = 1 netherite ingot.",
       "dangers": "Lava is everywhere at that height. Beds explode in the Nether, keep your distance when using them.",
       "related": "Netherite: Ancient Debris"
@@ -319,7 +319,7 @@
     {
       "id": "minecraft:golden_apple",
       "what": "Regeneration and Absorption. Also cures zombie villagers together with a splash potion of weakness.",
-      "where": "Craft from an apple and 8 gold ingots, or find them in chests.",
+      "where": "Craft from an apple and 8 gold ingots, or find them in the structure chests listed below.",
       "related": "Villages and Trading: Zombie Doctor"
     },
     {
@@ -351,19 +351,19 @@
     {
       "id": "minecraft:name_tag",
       "what": "Names a mob at an anvil first. Named mobs never despawn.",
-      "where": "Chests in mineshafts and other structures, fishing, and wandering traders.",
+      "where": "Chests in mineshafts, dungeons, woodland mansions and ancient cities (see below), fishing (as treasure), and librarian villagers at master level sell them.",
       "todo": "Name your pets and important villagers."
     },
     {
       "id": "minecraft:saddle",
       "what": "Lets you ride horses, donkeys, mules, pigs, striders, camels and nautiluses.",
-      "where": "Craft from leather and an iron ingot, or find one in chests. Ravagers drop one.",
+      "where": "Craft from 3 leather and 1 iron ingot, or find one in dungeons, desert temples, Nether fortresses, villages and the other chests listed below. Ravagers drop one.",
       "related": "Mounts and Riders: Saddle"
     },
     {
       "id": "minecraft:lead",
       "what": "Leads animals behind you and ties them to fences.",
-      "where": "Craft from 5 string (makes 2), or find them in chests.",
+      "where": "Craft from 5 string (makes 2). Also found in the chests listed below.",
       "related": "Animals: Lead"
     },
     {

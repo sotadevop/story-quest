@@ -11,7 +11,7 @@
       "loot": [
         "chests/village/"
       ],
-      "hint": "On the surface of plains, meadows, deserts, savannas, taigas and snowy plains. Look for roofs, paths and fields.",
+      "hint": "On the surface of plains, meadows, deserts, savannas, taigas and snowy plains. Look for roofs, paths and fields from a high point; cartographers in other villages don't sell village maps, so explore along these biomes.",
       "what": "A settlement of villagers with houses, farms, paths and a bell in the middle. Its style depends on the biome: wood in plains and taigas, sandstone in deserts, acacia in savannas, snow-covered spruce in snowy plains.",
       "there": "Villagers with jobs (each one has a workstation next to it), an iron golem that protects them, cats, crop farms ready to harvest, beds, and chests in many houses (blacksmith, cartographer, temple...).",
       "get": "Free wheat, carrots, potatoes and beetroot from the farms. Chests can hold iron, tools, armor, bread and emeralds. The real treasure are the villagers: they trade emeralds for almost anything, including enchanted books and diamond gear.",
@@ -30,7 +30,7 @@
         "chests/abandoned_camp_",
         "barrels/abandoned_camp"
       ],
-      "hint": "A small campsite in wooded biomes: forests, taigas, jungles, swamps, savannas, meadows and more.",
+      "hint": "A small campsite with a tent, a campfire and a copper chest, in forests, birch forests, flower forests, dappled forests, cherry groves, taigas, snowy taigas, jungles, swamps, savannas, meadows, pale gardens and wooded badlands.",
       "what": "A small campsite that someone left behind, new in 26.3. Tents, a campfire, barrels and chests. Every wooded biome has its own version.",
       "there": "Tents with straw beds and cushions, barrels with camping supplies, a common chest, and in some camps an oxidized copper chest with the rarer loot. Parts of the camp are broken, with cobwebs where wool used to be.",
       "get": "Barrels: cushions, straw beds, bundles, candles, food. Common chest: copper gear, saddle, lead, spyglass, compass, an abandoned camp map. Oxidized copper chest: diamonds, iron gear, and explorer maps that lead to trial chambers, ancient cities, mineshafts, temples, warm ocean ruins or a woodland mansion.",
@@ -175,7 +175,7 @@
       "loot": [
         "chests/igloo_chest"
       ],
-      "hint": "In snowy plains and snowy taigas. A small dome of snow blocks.",
+      "hint": "In snowy plains, snowy taigas and snowy slopes. A small dome of snow blocks with a glowing window; about half have a hidden basement under the carpet.",
       "what": "A small snow dome with a bed, a furnace and a crafting table. About half of all igloos hide a basement under a carpet.",
       "there": "The basement, if there is one: a trapdoor under the carpet leads down a ladder to a lab with a brewing stand, a chest, a cauldron, and two cells with a villager and a zombie villager.",
       "get": "The basement chest always has a golden apple, plus things like coal, wheat, apples, emeralds and gold nuggets. The brewing stand holds a splash potion of weakness.",
@@ -209,7 +209,7 @@
       "loot": [
         "chests/pillager_outpost"
       ],
-      "hint": "In deserts, plains, savannas, snowy plains, taigas, groves and mountains. A tall dark wooden tower with a banner.",
+      "hint": "In deserts, plains, savannas, snowy plains, taigas, groves, meadows, cherry groves, snowy slopes and the mountain peaks. A tall dark wooden tower with a banner, often 200 to 500 blocks from a village.",
       "what": "A dark oak watchtower where pillagers live. Pillagers keep spawning around it.",
       "there": "Pillagers with crossbows, a captain with a banner on his back, a chest at the top of the tower, and sometimes cages with an iron golem or an allay, plus tents and targets around the tower.",
       "get": "Chest: crossbows, arrows, food, experience bottles, enchanted books, goat horn, the Sentry armor trim. The captain can drop an ominous bottle. Free the caged allay to get a helper that collects items for you.",
@@ -227,7 +227,7 @@
       "loot": [
         "archaeology/trail_ruins_"
       ],
-      "hint": "Buried in taigas, snowy taigas, birch forests, jungles and old growth forests. Only the top shows: a bit of terracotta or mud brick in the ground.",
+      "hint": "Buried in taigas, snowy taigas, old growth pine and spruce taigas, old growth birch forests and jungles. Only the top shows: a bit of terracotta or mud brick in the ground, often near rivers.",
       "what": "The buried ruins of an old town, mostly underground. Only a few blocks stick out of the ground.",
       "there": "Terracotta, mud bricks and colored glass, and lots of suspicious gravel. Digging around the visible blocks uncovers buildings and paths.",
       "get": "Only by brushing suspicious gravel: rare pottery sherds, the Wayfinder, Raiser, Shaper and Host armor trims, music disc \"Relic\", plus candles, dyes, glass panes and emeralds.",
@@ -319,7 +319,7 @@
       "loot": [
         "chests/stronghold_"
       ],
-      "hint": "Deep underground. Throw an Eye of Ender: it flies towards the nearest stronghold.",
+      "hint": "Deep underground, in rings around the world center (x 0, z 0): the closest ones are 1,280 to 2,800 blocks from it. Throw an Eye of Ender: it flies towards the nearest stronghold; dig down where it falls into the ground.",
       "what": "An underground maze of stone brick corridors, prisons and libraries. One room holds the End portal.",
       "there": "The portal room with a silverfish spawner and 12 End portal frames (some already have eyes in them), libraries with bookshelves, fountains, prison cells and many corridors.",
       "get": "Ender pearls, diamonds, iron gear, golden apples, horse armor, enchanted books (the library has many), music disc \"Otherside\", and the Eye armor trim. Bookshelves in the libraries.",
@@ -337,7 +337,7 @@
       "loot": [
         "chests/nether_bridge"
       ],
-      "hint": "In the Nether. Long dark red brick bridges and towers, visible from far away over lava oceans.",
+      "hint": "In the Nether, any biome. Long dark red nether brick bridges and towers, visible from far away over lava oceans. Fortresses and bastions take turns region by region: if you find bastions, keep going in one direction.",
       "what": "A huge structure of nether bricks with bridges, corridors, stair rooms and towers.",
       "there": "Blaze spawners on balconies, wither skeletons, magma cubes, nether wart growing on soul sand in the stair rooms, and chests.",
       "get": "Blaze rods (from blazes), wither skeleton skulls (rare, from wither skeletons), nether wart, and chests with diamonds, iron, gold, saddles, horse armor, obsidian and the Rib armor trim.",

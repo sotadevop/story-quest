@@ -80,7 +80,7 @@ public final class DiscoveryInfo {
 			Category category, String id) {
 		switch (category) {
 			case ENCHANTMENT -> enchantmentFacts(server, sections, id);
-			case EFFECT -> effectFacts(sections, id);
+			case EFFECT -> effectFacts(sections, facts, id);
 			case STRUCTURE -> structureFacts(sections, facts, id);
 			case FEATURE -> lootSections(sections, facts, id);
 			case BIOME -> biomeFacts(sections, facts, book, Identifier.parse(id));
@@ -200,7 +200,7 @@ public final class DiscoveryInfo {
 		sections.add(new Section("Where it comes from", Component.empty(), rows, false));
 	}
 
-	private static void effectFacts(List<Section> sections, String id) {
+	private static void effectFacts(List<Section> sections, FactIndex facts, String id) {
 		Optional<Holder.Reference<MobEffect>> found = BuiltInRegistries.MOB_EFFECT.get(Identifier.parse(id));
 		if (found.isEmpty()) {
 			return;
@@ -219,13 +219,20 @@ public final class DiscoveryInfo {
 				if (instance.getEffect().equals(effect)) {
 					String level = instance.getAmplifier() > 0 ? " " + roman(instance.getAmplifier() + 1) : "";
 					String duration = instance.getDuration() > 20 ? " - " + time(instance.getDuration()) : " - instant";
-					rows.add(new Row(List.of(), Component.translatable("item.minecraft.potion.effect." + potion.value().name())
-						.append(level + duration)));
+					// The ingredients in brewing order, starting with a water bottle.
+					List<Icon> steps = facts.brewingSteps(potion.key().identifier().toString()).stream()
+						.map(item -> new Icon(item, 1)).toList();
+					MutableComponent label = Component.translatable("item.minecraft.potion.effect." + potion.value().name())
+						.append(level + duration);
+					if (!steps.isEmpty()) {
+						label.append(": water bottle, then these left to right");
+					}
+					rows.add(new Row(steps, label));
 				}
 			}
 		}
 		if (!rows.isEmpty()) {
-			sections.add(new Section("Potions with it", Component.literal("Splash potions last as long, lingering potions a quarter as long."), rows, false));
+			sections.add(new Section("Potions with it", Component.literal("Add gunpowder for a splash potion (same length), then dragon's breath for a lingering one (a quarter as long)."), rows, false));
 		}
 	}
 

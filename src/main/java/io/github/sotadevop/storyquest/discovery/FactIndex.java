@@ -67,6 +67,12 @@ public final class FactIndex {
 	final Map<EntityType<?>, Map<Item, Double>> mobDrops = new HashMap<>();
 	/** Items you only get with a certain tool: "shears" or "Silk Touch". */
 	final Map<Item, String> toolNeeded = new HashMap<>();
+	/** Brewing (data recipes since 26.x): result potion id -> the potion it is brewed from and the ingredient. */
+	final Map<String, Brew> brewing = new HashMap<>();
+
+	public record Brew(String from, Item ingredient) {
+	}
+
 	/** Items whose block generates in the world (ores, plants, trees...) -> biomes it generates in. */
 	final Map<Item, Set<Identifier>> generatesIn = new HashMap<>();
 
@@ -121,6 +127,10 @@ public final class FactIndex {
 
 	private void readRecipe(JsonObject json) {
 		String type = string(json, "type").orElse("");
+		if (type.equals("minecraft:brewing")) {
+			readBrewing(json);
+			return;
+		}
 		Optional<Icon> result = resultOf(json.get("result"));
 		if (result.isEmpty()) {
 			return; // special recipes (map cloning, fireworks...) have no fixed result
@@ -175,6 +185,37 @@ public final class FactIndex {
 		inputs.forEach((item, count) -> icons.add(new Icon(item, count)));
 		makes.computeIfAbsent(result.get().item(), k -> new ArrayList<>())
 			.add(new Recipe(station, icons, result.get().item(), result.get().count()));
+	}
+
+	/** Only drinkable potions: splash and lingering versions are the same chain plus gunpowder. */
+	private void readBrewing(JsonObject json) {
+		try {
+			JsonObject input = json.getAsJsonObject("input");
+			JsonObject output = json.getAsJsonObject("output");
+			if (!"minecraft:potion".equals(string(input, "item").orElse("")) || !"minecraft:potion".equals(string(output, "id").orElse(""))) {
+				return;
+			}
+			String from = input.getAsJsonObject("potion_contents").get("potions").getAsString();
+			String to = output.getAsJsonObject("components").getAsJsonObject("minecraft:potion_contents").get("potion").getAsString();
+			firstItem(json.get("reagent")).ifPresent(reagent -> brewing.putIfAbsent(to, new Brew(from, reagent)));
+		} catch (RuntimeException e) {
+			// Other brewing shapes (tags, lists) are skipped; the written text still explains them.
+		}
+	}
+
+	/** The ingredients to brew a potion, in order, starting from a water bottle; empty if unknown. */
+	List<Item> brewingSteps(String potion) {
+		List<Item> steps = new ArrayList<>();
+		String current = potion;
+		for (int guard = 0; guard < 10 && !current.equals("minecraft:water"); guard++) {
+			Brew brew = brewing.get(current);
+			if (brew == null) {
+				return List.of();
+			}
+			steps.add(0, brew.ingredient());
+			current = brew.from();
+		}
+		return current.equals("minecraft:water") ? steps : List.of();
 	}
 
 	private String singleInput(JsonObject json, Map<Item, Integer> inputs, Item result, String station) {
