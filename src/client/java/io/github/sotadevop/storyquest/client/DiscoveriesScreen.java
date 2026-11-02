@@ -319,10 +319,11 @@ public final class DiscoveriesScreen extends Screen {
 			DiscoveryPayloads.Located answer = location.get().answer();
 			String text;
 			if (answer.found()) {
-				// Worked out from where you stand now, so it stays right while you walk there.
-				String direction = ClientDiscoveries.directionTo(key).orElse("");
-				text = Character.toUpperCase(direction.charAt(0)) + direction.substring(1)
-					+ " (x " + answer.x() + ", z " + answer.z() + "). Tracking a quest for this place shows the direction on the tracker.";
+				double dx = answer.x() - location.get().fromX();
+				double dz = answer.z() - location.get().fromZ();
+				long distance = Math.round(Math.sqrt(dx * dx + dz * dz));
+				text = "About " + distance + " blocks " + direction(dx, dz) + ", at x " + answer.x() + ", z " + answer.z()
+					+ " (seen from where you stood when you searched).";
 			} else {
 				text = answer.message();
 			}
@@ -332,6 +333,17 @@ public final class DiscoveriesScreen extends Screen {
 			}
 		}
 		return y + 6;
+	}
+
+	/** Compass direction of an offset: north is -z in Minecraft. */
+	private static String direction(double dx, double dz) {
+		if (Math.abs(dx) < 1 && Math.abs(dz) < 1) {
+			return "away (you are there)";
+		}
+		String[] names = {"south", "south-west", "west", "north-west", "north", "north-east", "east", "south-east"};
+		double angle = Math.toDegrees(Math.atan2(-dx, dz));
+		int index = (int) Math.round(((angle % 360) + 360) % 360 / 45) % 8;
+		return names[index];
 	}
 
 	/** Quests about this entry, each opening the journal on that quest. */

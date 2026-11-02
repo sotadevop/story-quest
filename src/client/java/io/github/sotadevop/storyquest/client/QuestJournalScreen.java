@@ -614,25 +614,6 @@ public final class QuestJournalScreen extends Screen {
 
 		y = statusBox(g, t, book, quest, line, done, open, x, y, width) + 6;
 
-		// Which of the items you already have, one line each.
-		if (open && !done) {
-			y = checklist(g, t, quest, x, y, width) + 4;
-			Optional<String> key = ClientConfig.locator() ? QuestLinks.locatableKey(quest) : Optional.empty();
-			if (key.isPresent()) {
-				Optional<String> direction = ClientDiscoveries.directionTo(key.get());
-				String label = direction.map(d -> "Nearest one: " + d)
-					.orElse(ClientDiscoveries.isLocating(key.get()) ? "Searching..." : "Locate the nearest one");
-				boolean clickable = direction.isEmpty() && !ClientDiscoveries.isLocating(key.get());
-				boolean hover = clickable && mouseX >= x && mouseX < x + font.width(label) && mouseY >= y && mouseY < y + 10;
-				g.text(font, Text.fit(font, label, width), x, y, hover ? t.heading() : t.accent(), false);
-				if (clickable) {
-					String k = key.get();
-					addHit(area, x, y, x + font.width(label), y + 10, () -> ClientDiscoveries.locate(k));
-				}
-				y += 16;
-			}
-		}
-
 		// Tools or items the quest needs that the player doesn't carry right now (only the inventory is checked).
 		if (open && !done) {
 			List<Quest.Need> missing = QuestNeeds.missing(quest);
@@ -704,24 +685,6 @@ public final class QuestJournalScreen extends Screen {
 			addHit(area, ix, iy, ix + size, iy + size, () -> minecraft.setScreenAndShow(DiscoveriesScreen.openAt(key)));
 		}
 		return y + ((links.size() + perLine - 1) / perLine) * step;
-	}
-
-	/** One line per item: icon, name, have / need, and a check mark when it's complete. */
-	private int checklist(GuiGraphicsExtractor g, JournalTheme t, Quest quest, int x, int y, int width) {
-		List<QuestChecklist.Entry> entries = QuestChecklist.of(quest);
-		for (QuestChecklist.Entry entry : entries) {
-			g.item(new ItemStack(entry.icon()), x, y);
-			String numbers = entry.have() + " / " + entry.need();
-			int numbersX = x + width - font.width(numbers) - (entry.done() ? 11 : 0);
-			g.text(font, Text.fit(font, entry.name().getString(), numbersX - x - 22), x + 19, y + 5,
-				entry.done() ? t.secondary() : t.text(), false);
-			g.text(font, numbers, numbersX, y + 5, entry.done() ? t.done() : t.secondary(), false);
-			if (entry.done()) {
-				check(g, x + width - 8, y + 5, t.done());
-			}
-			y += 17;
-		}
-		return y;
 	}
 
 	private static List<String> missingRequirements(QuestBook.Line line, Quest quest) {

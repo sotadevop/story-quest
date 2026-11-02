@@ -72,11 +72,7 @@ public final class QuestHud implements HudElement {
 
 		// Something the main quest needs that you don't carry yet, shown as an extra line.
 		List<Quest.Need> missing = QuestNeeds.missing(main.get());
-		// The first item of the quest you don't have yet (Crop Variety: "Still missing: Potato").
-		Optional<QuestChecklist.Entry> missingItem = QuestChecklist.firstMissing(main.get());
-		Optional<String> direction = direction(main.get());
-		int mainHeight = PAD + 9 + 2 + 9 + 4 + (missing.isEmpty() ? 0 : 11) + (missingItem.isPresent() ? 11 : 0)
-			+ (direction.isPresent() ? 11 : 0);
+		int mainHeight = PAD + 9 + 2 + 9 + 4 + (missing.isEmpty() ? 0 : 11);
 		int sideHeight = side.isPresent() ? 4 + 9 + 2 + 9 : 0;
 		int hintHeight = 4 + 9 + PAD;
 		int height = mainHeight + sideHeight + hintHeight;
@@ -90,16 +86,6 @@ public final class QuestHud implements HudElement {
 		if (!missing.isEmpty()) {
 			String needs = "Not in your inventory: " + missing.get(0).label() + (missing.size() > 1 ? " (+" + (missing.size() - 1) + ")" : "");
 			graphics.text(font, Text.fit(font, needs, WIDTH - TEXT_X - PAD), x + TEXT_X, lineY + 2, NEEDS, true);
-			lineY += 11;
-		}
-		if (missingItem.isPresent()) {
-			QuestChecklist.Entry item = missingItem.get();
-			String text = "Still missing: " + item.name().getString() + (item.need() > 1 ? " " + item.have() + "/" + item.need() : "");
-			graphics.text(font, Text.fit(font, text, WIDTH - TEXT_X - PAD), x + TEXT_X, lineY + 2, GRAY, true);
-			lineY += 11;
-		}
-		if (direction.isPresent()) {
-			graphics.text(font, Text.fit(font, "Nearest: " + direction.get(), WIDTH - TEXT_X - PAD), x + TEXT_X, lineY + 2, YELLOW, true);
 			lineY += 11;
 		}
 		if (side.isPresent()) {
@@ -141,26 +127,6 @@ public final class QuestHud implements HudElement {
 			return;
 		}
 		Ui.roundedFill(graphics, x, y, w, h, Ui.BOX_RADIUS, BACKGROUND);
-	}
-
-	/**
-	 * Direction to the place a "find this" quest asks for, when the locator setting is on. Asks the
-	 * server once per place; after that the direction updates from the saved position as you move.
-	 */
-	private static Optional<String> direction(Quest quest) {
-		if (!ClientConfig.locator()) {
-			return Optional.empty();
-		}
-		Optional<String> key = QuestLinks.locatableKey(quest);
-		if (key.isEmpty()) {
-			return Optional.empty();
-		}
-		Optional<ClientDiscoveries.Location> known = ClientDiscoveries.location(key.get());
-		if (known.isEmpty() || known.get().retryLater()) {
-			ClientDiscoveries.locate(key.get()); // sends once; does nothing while a search is running
-			return Optional.empty();
-		}
-		return ClientDiscoveries.directionTo(key.get());
 	}
 
 	/** Draws one quest block and returns the y below it. */
