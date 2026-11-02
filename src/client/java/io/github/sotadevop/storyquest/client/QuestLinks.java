@@ -2,6 +2,7 @@ package io.github.sotadevop.storyquest.client;
 
 import io.github.sotadevop.storyquest.discovery.Catalog;
 import io.github.sotadevop.storyquest.discovery.Category;
+import io.github.sotadevop.storyquest.network.DiscoveryPayloads;
 import io.github.sotadevop.storyquest.quest.Goal;
 import io.github.sotadevop.storyquest.quest.Quest;
 import io.github.sotadevop.storyquest.quest.QuestBook;
@@ -70,6 +71,21 @@ final class QuestLinks {
 		}
 		quest.needs().forEach(n -> item(out, n.item()));
 		return List.copyOf(out.values());
+	}
+
+	/**
+	 * The Discoveries entry the locator can search for this quest: the structure or biome of a
+	 * "find this place" quest. Empty for everything else.
+	 */
+	static Optional<String> locatableKey(Quest quest) {
+		if (!(quest.goal() instanceof Goal.Location location)) {
+			return Optional.empty();
+		}
+		if (location.structure().isPresent()) {
+			return location.structure().flatMap(ClientDiscoveries::structureFor).map(DiscoveryPayloads.Listing::key)
+				.filter(key -> key.startsWith(Category.STRUCTURE.prefix()));
+		}
+		return location.biome().filter(b -> !b.startsWith("#")).map(Category.BIOME::key);
 	}
 
 	/** Cached per entry; dropped when a new quest book arrives (join, /reload). */
