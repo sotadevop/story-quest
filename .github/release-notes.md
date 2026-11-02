@@ -23,6 +23,7 @@ StoryQuest 1.4.0 for Minecraft 26.3 (Fabric). Includes everything planned for 1.
 - Weapons show damage per hit, attacks per second, damage per second and durability
 - Optional **Locator** ("Locate nearest" for structures and biomes), off by default. Server owners can turn it off for everyone in config/storyquest-server.json
 - Big mobs (ghasts, the dragon) count as seen from further away, and a mob that hurts you counts as seen
+- **Ways to get it**: items you get by clicking something now say so, for example right-clicking a placed pumpkin with shears for a carved pumpkin, milking a cow, catching an axolotl with a water bucket, or stripping a log with an axe. Tools, blocks and mobs list what you can do with them under "What you can do with it"
 
 ## Quests and tracker
 - Quests that ask for several items list each one with a check mark, and the tracker names the first item you're still missing
@@ -31,6 +32,7 @@ StoryQuest 1.4.0 for Minecraft 26.3 (Fabric). Includes everything planned for 1.
 - Journal colors: Auto (default) follows your resource pack, so a dark GUI pack turns the journal dark; Light and Dark still available
 
 ## Changed
+- The Iron Golem and Copper Golem quests explain how to carve a pumpkin
 - After you finish a quest, the tracker continues with the same questline
 - The tracker and journal say "Not in your inventory" for tools a quest needs
 

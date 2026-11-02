@@ -76,6 +76,15 @@ public final class FactIndex {
 	/** Items whose block generates in the world (ores, plants, trees...) -> biomes it generates in. */
 	final Map<Item, Set<Identifier>> generatesIn = new HashMap<>();
 
+	/** Item -> ways to get it by clicking (shears on a pumpkin). See {@link Interactions}. */
+	final Map<Item, List<Interactions.Interaction>> obtainedBy = new HashMap<>();
+	/** Tool or block item -> what you can do with it by clicking. */
+	final Map<Item, List<Interactions.Interaction>> usesFor = new HashMap<>();
+	/** Mob -> what you can do to it (shear, milk, catch in a bucket). */
+	final Map<EntityType<?>, List<Interactions.Interaction>> mobInteractions = new HashMap<>();
+	/** Ids in the interaction files that match nothing in this game version; reported by the self test. */
+	final List<String> interactionProblems = new ArrayList<>();
+
 	private FactIndex() {
 	}
 
@@ -108,16 +117,23 @@ public final class FactIndex {
 		forEachJson(resources, "worldgen/biome", this::readBiome);
 		readGeneration(resources);
 		readStructures(server, book);
+		Interactions.read(resources, this);
 	}
 
 	private static void forEachJson(ResourceManager resources, String folder, BiConsumer<Identifier, JsonObject> reader) {
+		forEachJsonElement(resources, folder, (id, json) -> {
+			if (json.isJsonObject()) {
+				reader.accept(id, json.getAsJsonObject());
+			}
+		});
+	}
+
+	/** Like {@link #forEachJson}, for files that are not objects (block transformers are lists). */
+	static void forEachJsonElement(ResourceManager resources, String folder, BiConsumer<Identifier, JsonElement> reader) {
 		FileToIdConverter files = FileToIdConverter.json(folder);
 		for (Map.Entry<Identifier, Resource> file : files.listMatchingResources(resources).entrySet()) {
 			try (Reader in = file.getValue().openAsReader()) {
-				JsonElement json = StrictJsonParser.parse(in);
-				if (json.isJsonObject()) {
-					reader.accept(files.fileToId(file.getKey()), json.getAsJsonObject());
-				}
+				reader.accept(files.fileToId(file.getKey()), StrictJsonParser.parse(in));
 			} catch (Exception e) {
 				// One unreadable file must not hide all other facts.
 				StoryQuest.LOGGER.debug("Skipping {} for discovery facts: {}", file.getKey(), e.getMessage());
@@ -553,6 +569,11 @@ public final class FactIndex {
 				: Optional.of(Component.literal(rest.startsWith("ominous") ? "Ominous trial spawner reward" : "Trial spawner reward"));
 			case "pots" -> Optional.of(Component.literal("Decorated pot: " + pretty(rest)));
 			case "gameplay" -> Optional.of(Component.literal(gameplayLabel(rest)));
+			case "harvest" -> Optional.of(Component.literal("Picked from: " + pretty(rest) + " (right-click it)"));
+			case "brush" -> Optional.of(Component.literal("Brushing: " + pretty(rest)));
+			case "carve" -> Optional.of(Component.literal("Carving with shears: " + pretty(rest)));
+			case "till" -> Optional.of(Component.literal("Tilling with a hoe: " + pretty(rest)));
+			case "charged_creeper" -> Optional.of(Component.literal("Killed by a charged creeper's explosion: " + pretty(rest)));
 			case "equipment", "dispensers" -> Optional.empty(); // mob gear and trap ammo, not real sources
 			default -> Optional.of(Component.literal(pretty(path)));
 		};
@@ -571,6 +592,8 @@ public final class FactIndex {
 			case "cat_morning_gift" -> "Morning gift from a tamed cat";
 			case "panda_sneeze" -> "Sneezing baby pandas";
 			case "armadillo_shed" -> "Shed by armadillos";
+			case "turtle_grow" -> "Dropped when a baby turtle grows up";
+			case "chicken_lay" -> "Laid by chickens";
 			default -> pretty(rest);
 		};
 	}

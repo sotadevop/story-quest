@@ -48,6 +48,8 @@ public final class DiscoveryInfo {
 	/** Generating in more Overworld biomes than this reads as "almost everywhere". */
 	private static final int MOST_BIOMES = 40;
 	private static final int MAX_RECIPES = 4;
+	/** An axe strips dozens of blocks; its row shows this many until "Show all". */
+	private static final int INTERACTION_ICONS = 12;
 
 	private DiscoveryInfo() {
 	}
@@ -151,6 +153,7 @@ public final class DiscoveryInfo {
 	}
 
 	private static void mobFacts(List<Section> sections, FactIndex facts, EntityType<?> type) {
+		interactions(sections, "What you can do with it", facts.mobInteractions.getOrDefault(type, List.of()));
 		Map<Item, Double> drops = facts.mobDrops.getOrDefault(type, Map.of());
 		if (!drops.isEmpty()) {
 			sections.add(new Section("Drops", Component.empty(), List.of(new Row(byRarity(drops), Component.empty())), false));
@@ -295,6 +298,9 @@ public final class DiscoveryInfo {
 	}
 
 	private static void itemFacts(List<Section> sections, FactIndex facts, Item item) {
+		// First, because clicking something is usually the normal way to get these (shears on a
+		// pumpkin), while the loot below lists the rare ways (a pillager outpost chest).
+		interactions(sections, "Ways to get it", facts.obtainedBy.getOrDefault(item, List.of()));
 		weaponFacts(sections, item);
 		List<FactIndex.Recipe> recipes = facts.makes.getOrDefault(item, List.of());
 		if (!recipes.isEmpty()) {
@@ -317,11 +323,25 @@ public final class DiscoveryInfo {
 			int preview = icons.size() > USED_IN_PREVIEW ? USED_IN_PREVIEW : 0;
 			sections.add(new Section("Used to make", Component.empty(), List.of(new Row(icons, Component.empty(), preview)), false));
 		}
+		interactions(sections, "What you can do with it", facts.usesFor.getOrDefault(item, List.of()));
 		if (sections.isEmpty()) {
 			// Said as what it is: the game data has no other source for it.
 			sections.add(text("How to get it", "The game data has no recipe, chest loot, mob drop or trade for it. "
 				+ "Blocks like this drop themselves when you break them where they generate; a few items only exist in Creative mode."));
 		}
+	}
+
+	/** One row per interaction: the items involved, then the sentence. Long icon lists fold away. */
+	private static void interactions(List<Section> sections, String title, List<Interactions.Interaction> list) {
+		if (list.isEmpty()) {
+			return;
+		}
+		List<Row> rows = new ArrayList<>();
+		for (Interactions.Interaction interaction : list) {
+			List<Icon> icons = interaction.icons().stream().map(i -> new Icon(i, 1)).toList();
+			rows.add(new Row(icons, interaction.how(), icons.size() > INTERACTION_ICONS ? INTERACTION_ICONS : 0));
+		}
+		sections.add(new Section(title, Component.empty(), rows, false));
 	}
 
 	/** "Where it comes from": loot, drops, trades, and the tool it needs. */

@@ -32,3 +32,7 @@ Quests are written in `quests/quests.toml`. After a change, run `python3 tools/c
 ## Editing discoveries
 
 The written Discoveries entries are in `quests/discoveries/` (`structures.toml`, `underground.toml`, `biomes.toml`, `mobs.toml`, `items.toml`). After a change, run `python3 tools/convert_discoveries.py` and commit the regenerated files under `src/main/resources/data/storyquest/storyquest/discovery/`. The script checks field names and that every "related" quest exists. Loot, drops, recipes and spawn biomes are not written by hand: the mod reads them from the game data.
+
+## Editing interactions
+
+Things you get by clicking (shears on a pumpkin, a bucket on a cow) are hardcoded in Minecraft, so the mod can't read them from recipes or loot tables. They are written in `quests/interactions.toml`; after a change, run `python3 tools/convert_interactions.py` and commit the regenerated file. Axe, hoe and shovel interactions are read from the game's `block_transformer` data and need no entry. `/storyquest selftest` fails if a quest asks for an item that nothing explains how to get.

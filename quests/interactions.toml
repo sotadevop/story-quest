@@ -1,0 +1,247 @@
+# Things you get or do by using an item on a block or a mob: carving a pumpkin with shears,
+# milking a cow, catching an axolotl in a bucket. Minecraft hardcodes these, so they are in no
+# recipe or loot table and the mod can't read them from the game data. Written here instead.
+# tools/convert_interactions.py turns this file into
+# src/main/resources/data/storyquest/storyquest/interaction/interactions.json.
+#
+# Axe, hoe and shovel interactions (stripping logs, scraping copper, farmland, dirt paths) are NOT
+# written here: 26.3 keeps them in data/minecraft/block_transformer/, and the mod reads them.
+#
+# Discoveries shows each interaction three times:
+#   - on every item in "gives":         under "How to get it"
+#   - on the "tool" and the "target":   under "What you can do with it"
+#   - on the "mob":                     under "What you can do with it"
+#
+# Fields (all ids can be a #tag; "gives" can also use * as a wildcard, like "minecraft:exposed_*"):
+#   how     the sentence shown everywhere (required). Say what to click with what, and what you get.
+#   tool    the item you hold (optional: some things happen by themselves, like copper turning green)
+#   target  the block you use it on, as an item id (optional)
+#   mob     the mob you use it on, as an entity id (optional)
+#   gives   what you get (optional: some interactions give nothing, like waxing)
+
+# ---------------------------------------------------------------- Shears
+
+[[interactions]]
+tool = "minecraft:shears"
+target = "minecraft:pumpkin"
+gives = ["minecraft:carved_pumpkin", "minecraft:pumpkin_seeds"]
+how = "Place a pumpkin, then right-click it with shears. It turns into a carved pumpkin and drops 4 pumpkin seeds."
+
+[[interactions]]
+tool = "minecraft:shears"
+mob = "minecraft:sheep"
+gives = ["#minecraft:wool"]
+how = "Right-click a sheep with shears: 1 to 3 wool in its color. The sheep stays alive and its wool grows back after it eats grass."
+
+[[interactions]]
+tool = "minecraft:shears"
+mob = "minecraft:mooshroom"
+gives = ["minecraft:red_mushroom", "minecraft:brown_mushroom"]
+how = "Right-click a mooshroom with shears: 5 mushrooms of its color. It turns into a normal cow."
+
+[[interactions]]
+tool = "minecraft:shears"
+mob = "minecraft:snow_golem"
+gives = ["minecraft:carved_pumpkin"]
+how = "Right-click a snow golem with shears to take off its pumpkin. You get the carved pumpkin back."
+
+[[interactions]]
+tool = "minecraft:shears"
+mob = "minecraft:bogged"
+gives = ["minecraft:red_mushroom", "minecraft:brown_mushroom"]
+how = "Right-click a bogged (the mossy swamp skeleton) with shears to cut off its mushrooms."
+
+[[interactions]]
+tool = "minecraft:shears"
+target = "minecraft:beehive"
+gives = ["minecraft:honeycomb"]
+how = "When honey drips from a beehive or bee nest, right-click it with shears: 3 honeycomb. Put a campfire under it first, or the bees attack you."
+
+# ---------------------------------------------------------------- Buckets and bottles
+
+[[interactions]]
+tool = "minecraft:bucket"
+gives = ["minecraft:water_bucket"]
+how = "Right-click water with an empty bucket. Two water sources next to each other refill each other, so you never run out."
+
+[[interactions]]
+tool = "minecraft:bucket"
+gives = ["minecraft:lava_bucket"]
+how = "Right-click a lava source with an empty bucket. A lava bucket is great fuel: it smelts 100 items."
+
+[[interactions]]
+tool = "minecraft:bucket"
+gives = ["minecraft:powder_snow_bucket"]
+how = "Right-click powder snow (in snowy slopes and groves, it looks like normal snow but you sink in) with an empty bucket."
+
+[[interactions]]
+tool = "minecraft:bucket"
+mob = "minecraft:cow"
+gives = ["minecraft:milk_bucket"]
+how = "Right-click a cow with an empty bucket. Drinking milk removes all effects, good and bad."
+
+[[interactions]]
+tool = "minecraft:bucket"
+mob = "minecraft:goat"
+gives = ["minecraft:milk_bucket"]
+how = "Right-click a goat with an empty bucket for milk."
+
+[[interactions]]
+tool = "minecraft:bucket"
+mob = "minecraft:mooshroom"
+gives = ["minecraft:milk_bucket"]
+how = "Right-click a mooshroom with an empty bucket for milk."
+
+[[interactions]]
+tool = "minecraft:bucket"
+mob = "minecraft:sulfur_cube"
+gives = ["minecraft:sulfur_cube_bucket"]
+how = "Right-click a large sulfur cube with an empty bucket. Small ones can't be caught."
+
+[[interactions]]
+tool = "minecraft:water_bucket"
+mob = "minecraft:cod"
+gives = ["minecraft:cod_bucket"]
+how = "Right-click a cod in the water with a water bucket to catch it alive."
+
+[[interactions]]
+tool = "minecraft:water_bucket"
+mob = "minecraft:salmon"
+gives = ["minecraft:salmon_bucket"]
+how = "Right-click a salmon in the water with a water bucket to catch it alive."
+
+[[interactions]]
+tool = "minecraft:water_bucket"
+mob = "minecraft:pufferfish"
+gives = ["minecraft:pufferfish_bucket"]
+how = "Right-click a pufferfish with a water bucket to catch it alive."
+
+[[interactions]]
+tool = "minecraft:water_bucket"
+mob = "minecraft:tropical_fish"
+gives = ["minecraft:tropical_fish_bucket"]
+how = "Right-click a tropical fish with a water bucket to catch it alive. Axolotls eat these."
+
+[[interactions]]
+tool = "minecraft:water_bucket"
+mob = "minecraft:axolotl"
+gives = ["minecraft:axolotl_bucket"]
+how = "Right-click an axolotl (lush caves, in water) with a water bucket to carry it with you."
+
+[[interactions]]
+tool = "minecraft:water_bucket"
+mob = "minecraft:tadpole"
+gives = ["minecraft:tadpole_bucket"]
+how = "Right-click a tadpole with a water bucket. Tadpoles hatch from frogspawn and grow into frogs."
+
+[[interactions]]
+tool = "minecraft:water_bucket"
+gives = ["minecraft:obsidian"]
+how = "Pour water onto a still lava source and it turns into obsidian. Flowing lava turns into cobblestone instead."
+
+[[interactions]]
+tool = "minecraft:glass_bottle"
+gives = ["minecraft:potion"]
+how = "Right-click water with an empty glass bottle to fill it: a water bottle, the start of every potion."
+
+[[interactions]]
+tool = "minecraft:glass_bottle"
+target = "minecraft:beehive"
+gives = ["minecraft:honey_bottle"]
+how = "When honey drips from a beehive or bee nest, right-click it with a glass bottle. Put a campfire under it first, or the bees attack you."
+
+[[interactions]]
+tool = "minecraft:glass_bottle"
+mob = "minecraft:ender_dragon"
+gives = ["minecraft:dragon_breath"]
+how = "The ender dragon leaves purple clouds of breath on the ground. Right-click inside one with a glass bottle."
+
+[[interactions]]
+tool = "minecraft:potion"
+target = "minecraft:dirt"
+gives = ["minecraft:mud"]
+how = "Right-click dirt, coarse dirt or rooted dirt with a water bottle to turn it into mud."
+
+[[interactions]]
+tool = "minecraft:bowl"
+mob = "minecraft:mooshroom"
+gives = ["minecraft:mushroom_stew", "minecraft:suspicious_stew"]
+how = "Right-click a mooshroom with a bowl for mushroom stew. A brown mooshroom that you fed a flower gives suspicious stew once."
+
+# ---------------------------------------------------------------- Brushing, waxing and other tools
+
+[[interactions]]
+tool = "minecraft:brush"
+mob = "minecraft:armadillo"
+gives = ["minecraft:armadillo_scute"]
+how = "Right-click an armadillo with a brush to get a scute. It doesn't hurt the armadillo."
+
+[[interactions]]
+tool = "minecraft:brush"
+target = "minecraft:suspicious_sand"
+how = "Hold right-click with a brush on suspicious sand or gravel (in desert wells and pyramids, ocean and trail ruins) to dig out an item. Breaking it instead destroys the item."
+
+[[interactions]]
+tool = "minecraft:honeycomb"
+target = "minecraft:copper_block"
+how = "Right-click a copper block with honeycomb to wax it: it stops turning green. An axe takes the wax off again."
+
+[[interactions]]
+target = "minecraft:copper_block"
+gives = ["minecraft:exposed_*", "minecraft:weathered_*", "minecraft:oxidized_*"]
+how = "Placed copper turns green by itself over time: first exposed, then weathered, then oxidized. Wax it with honeycomb to keep its color, or scrape one stage off with an axe."
+
+[[interactions]]
+mob = "minecraft:copper_golem"
+gives = ["#minecraft:copper_golem_statues"]
+how = "A copper golem slowly turns green, and once fully oxidized it can freeze into a copper golem statue. Wax it with honeycomb to stop this; scraping a statue with an axe wakes the golem up again."
+
+[[interactions]]
+tool = "minecraft:map"
+gives = ["minecraft:filled_map"]
+how = "Hold an empty map and right-click: it draws the area around you. Combine it with paper on a cartography table to zoom out."
+
+[[interactions]]
+tool = "minecraft:compass"
+target = "minecraft:lodestone"
+how = "Right-click a lodestone with a compass: the compass then always points to that lodestone, even in the Nether."
+
+[[interactions]]
+target = "minecraft:anvil"
+gives = ["minecraft:chipped_anvil", "minecraft:damaged_anvil"]
+how = "An anvil gets damaged a little each time you use it or it falls: anvil, then chipped, then damaged, then it breaks."
+
+[[interactions]]
+tool = "minecraft:golden_dandelion"
+how = "Feed it to a baby animal and it stops growing up. Feed it another one to let it grow again. Doesn't work on baby zombies, piglins or villagers."
+
+[[interactions]]
+tool = "minecraft:glow_ink_sac"
+target = "#minecraft:signs"
+how = "Right-click a sign with a glow ink sac to make its text glow in the dark. A normal ink sac undoes it; any dye changes the text color; honeycomb locks the sign so nobody can edit it."
+
+# ---------------------------------------------------------------- Mobs that make things
+
+[[interactions]]
+mob = "minecraft:frog"
+gives = ["minecraft:ochre_froglight", "minecraft:verdant_froglight", "minecraft:pearlescent_froglight"]
+how = "When a frog eats a small magma cube, it drops a froglight. The color depends on the frog: orange frogs make ochre, green frogs verdant, white frogs pearlescent."
+
+[[interactions]]
+mob = "minecraft:goat"
+gives = ["minecraft:goat_horn"]
+how = "When a goat rams into a log, stone, ore or packed ice, it can drop one of its two horns. Stand in front of such a block, let the goat charge you, and step aside."
+
+[[interactions]]
+mob = "minecraft:wither"
+gives = ["minecraft:nether_star"]
+how = "Defeat the Wither: it always drops a nether star, which makes a beacon."
+
+[[interactions]]
+mob = "minecraft:ender_dragon"
+gives = ["minecraft:dragon_egg"]
+how = "After you defeat the ender dragon the first time, its egg appears on top of the exit portal. Hitting it makes it teleport away: push it with a piston, or break the block under it and let it fall onto a torch."
+
+[[interactions]]
+gives = ["minecraft:elytra", "minecraft:dragon_head"]
+how = "Elytra hang in an item frame inside end ships, and a dragon head sits on their bow. End ships float next to some end cities on the outer End islands (take an end gateway after the dragon fight)."

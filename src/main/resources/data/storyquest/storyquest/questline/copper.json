@@ -144,7 +144,7 @@
       "title": "Copper Golem",
       "icon": "minecraft:carved_pumpkin",
       "short": "Build a copper golem.",
-      "text": "Place a carved pumpkin (or jack o'lantern) on a block of copper.\n\nThe copper golem sorts items: it takes items from copper chests and puts them into chests that already contain the same items. It slowly oxidizes and eventually becomes a statue - wax it to prevent that.\n\nThe quest completes when you stand near a copper golem.",
+      "text": "Place a carved pumpkin (or jack o'lantern) on a block of copper.\n\nCarved pumpkin: place a normal pumpkin on the ground and right-click it with shears.\n\nThe copper golem sorts items: it takes items from copper chests and puts them into chests that already contain the same items. It slowly oxidizes and eventually becomes a statue - wax it to prevent that.\n\nThe quest completes when you stand near a copper golem.",
       "requires": [
         "cu_ore"
       ],

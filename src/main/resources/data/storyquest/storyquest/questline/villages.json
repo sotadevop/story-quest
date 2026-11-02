@@ -100,7 +100,7 @@
       "title": "Iron Golem",
       "icon": "minecraft:carved_pumpkin",
       "short": "Build an iron golem.",
-      "text": "Place 4 iron blocks in a T shape and a carved pumpkin on top (carve a pumpkin with shears).\n\nThe golem protects you and villagers from monsters.",
+      "text": "Place 4 iron blocks in a T shape and a carved pumpkin on top.\n\nCarved pumpkin: place a normal pumpkin on the ground and right-click it with shears (2 iron ingots). It also drops 4 pumpkin seeds.\n\nThe golem protects you and villagers from monsters.",
       "goal": {
         "type": "advancement",
         "advancement": "minecraft:adventure/summon_iron_golem"

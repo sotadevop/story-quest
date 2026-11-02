@@ -1484,7 +1484,9 @@ title = "Iron Golem"
 short = "Build an iron golem."
 icon = "minecraft:carved_pumpkin"
 advancement = "minecraft:adventure/summon_iron_golem"
-long = """Place 4 iron blocks in a T shape and a carved pumpkin on top (carve a pumpkin with shears).
+long = """Place 4 iron blocks in a T shape and a carved pumpkin on top.
+
+Carved pumpkin: place a normal pumpkin on the ground and right-click it with shears (2 iron ingots). It also drops 4 pumpkin seeds.
 
 The golem protects you and villagers from monsters."""
 
@@ -2484,6 +2486,8 @@ short = "Build a copper golem."
 icon = "minecraft:carved_pumpkin"
 near = { entity = "minecraft:copper_golem", distance = 8 }
 long = """Place a carved pumpkin (or jack o'lantern) on a block of copper.
+
+Carved pumpkin: place a normal pumpkin on the ground and right-click it with shears.
 
 The copper golem sorts items: it takes items from copper chests and puts them into chests that already contain the same items. It slowly oxidizes and eventually becomes a statue - wax it to prevent that.
 

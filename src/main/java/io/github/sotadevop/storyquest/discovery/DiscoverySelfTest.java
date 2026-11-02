@@ -1,6 +1,10 @@
 package io.github.sotadevop.storyquest.discovery;
 
 import io.github.sotadevop.storyquest.network.DiscoveryPayloads;
+import io.github.sotadevop.storyquest.quest.Goal;
+import io.github.sotadevop.storyquest.quest.Quest;
+import io.github.sotadevop.storyquest.quest.QuestBook;
+import io.github.sotadevop.storyquest.quest.QuestLoader;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -83,9 +87,50 @@ public final class DiscoverySelfTest {
 		expect(problems, "mob drops", Catalog.mobById("minecraft:zombie")
 			.map(zombie -> !facts.mobDrops.getOrDefault(zombie, Map.of()).isEmpty()).orElse(false));
 
+		expect(problems, "block transformers (an axe strips oak logs)",
+			!facts.obtainedBy.getOrDefault(Items.STRIPPED_OAK_LOG, List.of()).isEmpty());
+		expect(problems, "written interactions (shears carve pumpkins)",
+			!facts.obtainedBy.getOrDefault(Items.CARVED_PUMPKIN, List.of()).isEmpty());
+		facts.interactionProblems.forEach(p -> problems.add("interaction: " + p));
+		problems.addAll(questItemsWithoutSource(server, facts));
+
 		long written = keys.stream().filter(k -> book.entry(k).isPresent()).count();
 		summary.add(keys.size() + " entries (" + written + " written), " + sections + " sections, "
 			+ facts.makes.size() + " craftable items, " + facts.sources.size() + " items with sources");
+		return problems;
+	}
+
+	/**
+	 * Every item a quest asks for must say somewhere how to get it: a recipe, loot, a drop, world
+	 * generation or an interaction. Otherwise the player is stuck (like carved pumpkins were).
+	 * Tags are skipped: one of their items is enough, and they always contain craftable ones.
+	 */
+	private static List<String> questItemsWithoutSource(MinecraftServer server, FactIndex facts) {
+		List<String> problems = new ArrayList<>();
+		QuestBook quests = server.getOrThrow(QuestLoader.BOOK);
+		for (QuestBook.Line line : quests.lines()) {
+			for (Quest quest : line.data().quests()) {
+				List<String> ids = new ArrayList<>();
+				if (quest.goal() instanceof Goal.Items items) {
+					items.items().forEach(count -> ids.add(count.item()));
+				}
+				quest.needs().forEach(need -> ids.add(need.item()));
+				for (String id : ids) {
+					if (id.startsWith("#")) {
+						continue;
+					}
+					BuiltInRegistries.ITEM.getOptional(Identifier.tryParse(id)).ifPresent(item -> {
+						boolean known = facts.makes.containsKey(item) || facts.sources.containsKey(item)
+							|| facts.obtainedBy.containsKey(item) || facts.generatesIn.containsKey(item)
+							|| facts.toolNeeded.containsKey(item);
+						if (!known) {
+							problems.add("quest " + quest.id() + " needs " + id + ", but nothing says how to get it"
+								+ " (add it to quests/interactions.toml)");
+						}
+					});
+				}
+			}
+		}
 		return problems;
 	}
 
