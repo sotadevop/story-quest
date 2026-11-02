@@ -1,0 +1,127 @@
+# The Guide tab: how the game works, for things that have no item, mob or place to look up in
+# Discoveries. All topics are readable from the start (no popups). Keep each one short.
+# tools/convert_guide.py turns this into src/main/resources/assets/storyquest/guide.json.
+#
+# Fields: id, title, icon, text, and optionally related (a questline title, opened from the topic).
+
+[[topics]]
+id = "combat"
+title = "Fighting since 1.9"
+icon = "minecraft:iron_sword"
+related = "Monster Hunter"
+text = """Every weapon has a cooldown: after a swing, the small bar under the crosshair refills. Hitting before it is full does much less damage (20% when you spam-click), so time your hits.
+
+Jump and hit while falling for a critical hit (+50%). Sprint into a mob and hit it to knock it far back. A shield in your off hand (F) blocks attacks while you hold right click.
+
+The Monster Hunter questline teaches each of these with a small task."""
+
+[[topics]]
+id = "sprint"
+title = "Sprinting"
+icon = "minecraft:leather_boots"
+text = """Double-tap the forward key, or hold the sprint key (Ctrl by default) while walking. Sprinting is about 30% faster and lets you jump further.
+
+It uses up food faster, and you can't sprint when your food bar is at 3 drumsticks or less. Change the sprint key to "Toggle" in Controls if you don't want to hold it."""
+
+[[topics]]
+id = "swim"
+title = "Swimming and crawling"
+icon = "minecraft:water_bucket"
+text = """Sprint while underwater to swim: you dive into a fast, flat swim and fit through gaps only 1 block high.
+
+On land you can crawl through 1-block gaps too: you go into crawling automatically when something pushes you into one, for example closing a trapdoor right above you while you stand under it.
+
+Air: you have 15 seconds underwater before you start to drown. Doors and signs placed underwater make air pockets."""
+
+[[topics]]
+id = "hunger"
+title = "Hunger and healing"
+icon = "minecraft:cooked_beef"
+text = """You heal by yourself only while your food bar is at least 9 drumsticks (18 of 20). A full food bar heals fast; at 3 drumsticks or less you can't sprint, and at 0 you start losing health.
+
+Each food also gives hidden "saturation", which keeps the bar from dropping for a while. Cooked meat, golden carrots and suspicious stew give a lot; cookies, melons and raw food give little. Raw chicken and rotten flesh can give you Hunger."""
+
+[[topics]]
+id = "offhand"
+title = "The off hand"
+icon = "minecraft:totem_of_undying"
+text = """You have a second hand. Press F to swap the item in your hand into it.
+
+Good things to keep there: a shield (block with right click), torches (place them while holding a pickaxe), a totem of undying (saves you from death once, only in a hand), food, or a map."""
+
+[[topics]]
+id = "light"
+title = "Light and monster spawning"
+icon = "minecraft:torch"
+text = """Monsters only spawn where the block light is 0, which means any torch, lantern or glowstone light stops them completely in that spot. A torch lights up to 14 blocks around it, getting weaker with distance.
+
+At night the sky is dark enough for monsters on open ground; under a roof it depends only on your lights. Press F3 and look at "Light" to check a block (the "block light" number is the one that matters)."""
+
+[[topics]]
+id = "villagers"
+title = "Villager jobs and trading"
+icon = "minecraft:emerald"
+text = """A villager's job comes from the workstation it claims: lectern = librarian, composter = farmer, blast furnace = armorer, cartography table = cartographer, and so on. Break the workstation before you trade to reroll a villager's trades.
+
+Villagers restock their trades up to twice a day, but only after they worked at their workstation. Trading levels them up (stone, iron, gold, emerald, diamond badge) and unlocks better trades.
+
+Curing a zombie villager (splash potion of Weakness, then a golden apple) gives you very cheap prices with it."""
+
+[[topics]]
+id = "enchanting"
+title = "Enchanting: levels and bookshelves"
+icon = "minecraft:enchanting_table"
+text = """The table needs 15 bookshelves around it for the best (level 30) enchantments: one block of air between the table and the shelves, on the same level as the table or one higher.
+
+Each enchantment costs 1 to 3 experience levels and the same number of lapis lazuli, but you need the shown level (up to 30) to pick it. Any block in the gap between the table and a shelf blocks that shelf.
+
+Use an anvil to put books onto items or combine two items. Every anvil use makes the next one on that item more expensive; at 40 levels the anvil says "Too Expensive!"."""
+
+[[topics]]
+id = "composter"
+title = "Composter"
+icon = "minecraft:composter"
+text = """Throw plant items (seeds, saplings, leaves, crops, flowers) into a composter with right click. Each item has a chance to raise the level; when it's full, it gives 1 bone meal.
+
+It's also the farmer villager's workstation. Hoppers can fill and empty it automatically."""
+
+[[topics]]
+id = "copper"
+title = "Copper turning green"
+icon = "minecraft:oxidized_copper"
+text = """Copper blocks slowly turn green over time (exposed, weathered, oxidized). Use honeycomb on a block to wax it: it stops changing. Use an axe to scrape off one stage of green, or the wax.
+
+Lightning that hits a lightning rod cleans the copper around it."""
+
+[[topics]]
+id = "death"
+title = "Dying and getting your things back"
+icon = "minecraft:recovery_compass"
+text = """When you die, your items and most of your experience drop where you died. Dropped items disappear after 5 minutes, but only while that area is loaded (while a player is near it).
+
+A recovery compass (echo shards from ancient cities) points to where you last died. Sleeping in a bed or using a respawn anchor (Nether) sets where you come back."""
+
+[[topics]]
+id = "recipes"
+title = "Recipe book"
+icon = "minecraft:knowledge_book"
+text = """The green book button in your inventory and in the crafting table shows every recipe you've unlocked. Recipes unlock when you pick up one of their ingredients.
+
+Click a recipe to fill the grid automatically when you have the items. The filter button in its top right shows only what you can craft right now."""
+
+[[topics]]
+id = "bundles"
+title = "Bundles"
+icon = "minecraft:bundle"
+text = """A bundle holds up to a stack's worth of different items in one inventory slot. Craft it from a string above a leather, and dye it any color.
+
+Right click an item onto the bundle to put it in, right click the bundle to take items out one at a time. Scroll while hovering to pick which one comes out."""
+
+[[topics]]
+id = "elytra"
+title = "Flying with an elytra"
+icon = "minecraft:elytra"
+related = "The End"
+text = """Wear the elytra in the chest slot, jump, and press jump again while falling to start gliding. Look down to speed up, look up to slow down.
+
+Firework rockets (paper + gunpowder) used while gliding push you forward, so you can take off from the ground and stay in the air. Repair the elytra with phantom membrane in an anvil, or with Mending."""

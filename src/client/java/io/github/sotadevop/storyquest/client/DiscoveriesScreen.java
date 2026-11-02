@@ -106,7 +106,7 @@ public final class DiscoveriesScreen extends Screen {
 	@Override
 	protected void init() {
 		JournalTabs.Panel panel = JournalTabs.panel(width, height);
-		tabs = JournalTabs.create(panel, false);
+		tabs = JournalTabs.create(panel, JournalTabs.DISCOVERIES);
 		for (Button tab : tabs) {
 			addRenderableWidget(tab);
 		}

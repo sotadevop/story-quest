@@ -29,6 +29,9 @@ jobs:
       - name: Check generated discovery files are up to date
         run: python3 tools/convert_discoveries.py --check
 
+      - name: Check generated guide file is up to date
+        run: python3 tools/convert_guide.py --check
+
       - name: Set up JDK
         uses: actions/setup-java@v5
         with:

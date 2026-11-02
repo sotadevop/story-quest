@@ -134,7 +134,7 @@ public final class QuestJournalScreen extends Screen {
 
 	@Override
 	protected void init() {
-		tabs = JournalTabs.create(JournalTabs.panel(width, height), true);
+		tabs = JournalTabs.create(JournalTabs.panel(width, height), JournalTabs.QUESTS);
 		for (Button tab : tabs) {
 			addRenderableWidget(tab);
 		}

@@ -5,7 +5,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 
 /**
- * The "Quests | Discoveries" tabs at the top of both journal screens, and the panel size both
+ * The "Quests | Discoveries | Guide" tabs at the top of both journal screens, and the panel size both
  * share, so switching tabs doesn't make the window jump.
  */
 final class JournalTabs {
@@ -15,7 +15,10 @@ final class JournalTabs {
 	static final int PAD = 6;
 	/** Space above the columns: the tab buttons are 20 high. */
 	static final int HEADER = 26;
-	private static final int TAB_WIDTH = 80;
+	private static final int TAB_WIDTH = 72;
+	static final int QUESTS = 0;
+	static final int DISCOVERIES = 1;
+	static final int GUIDE = 2;
 	private static final int TAB_HEIGHT = 20;
 
 	/** The panel rectangle: x, y, width, height. */
@@ -35,7 +38,7 @@ final class JournalTabs {
 	 * Vanilla buttons as tabs. The tab you're on is shown disabled, the way vanilla option screens
 	 * show the current page.
 	 */
-	static Button[] create(Panel panel, boolean questsActive) {
+	static Button[] create(Panel panel, int active) {
 		Minecraft minecraft = Minecraft.getInstance();
 		Button quests = Button.builder(Component.literal("Quests"),
 				b -> minecraft.setScreenAndShow(new QuestJournalScreen()))
@@ -43,8 +46,18 @@ final class JournalTabs {
 		Button discoveries = Button.builder(Component.literal("Discoveries"),
 				b -> minecraft.setScreenAndShow(new DiscoveriesScreen()))
 			.bounds(panel.x() + PAD + TAB_WIDTH + 2, panel.y() + PAD - 1, TAB_WIDTH, TAB_HEIGHT).build();
-		quests.active = !questsActive;
-		discoveries.active = questsActive;
-		return new Button[] {quests, discoveries};
+		Button guide = Button.builder(Component.literal("Guide"),
+				b -> minecraft.setScreenAndShow(new GuideScreen()))
+			.bounds(panel.x() + PAD + 2 * (TAB_WIDTH + 2), panel.y() + PAD - 1, TAB_WIDTH, TAB_HEIGHT).build();
+		Button[] tabs = {quests, discoveries, guide};
+		for (int i = 0; i < tabs.length; i++) {
+			tabs[i].active = i != active;
+		}
+		return tabs;
+	}
+
+	/** Right edge of the tab row, so headers can keep their text clear of it. */
+	static int tabsRight(Panel panel) {
+		return panel.x() + PAD + 3 * TAB_WIDTH + 4;
 	}
 }
