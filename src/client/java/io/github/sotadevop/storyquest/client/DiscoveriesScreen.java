@@ -71,7 +71,7 @@ public final class DiscoveriesScreen extends Screen {
 	}
 
 	/** Remembered while the game runs, so reopening the tab shows the same place. */
-	private static Category category = Category.STRUCTURE;
+	private static Category category = Category.ITEM;
 	private static String selected;
 
 	private final ScrollBars bars = new ScrollBars(3);

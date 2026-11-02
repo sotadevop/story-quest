@@ -33,6 +33,7 @@ StoryQuest 1.4.0 for Minecraft 26.3 (Fabric). Includes everything planned for 1.
 
 ## Changed
 - The Iron Golem and Copper Golem quests explain how to carve a pumpkin
+- Discoveries tabs are in a new order: Items, Biomes, Structures, Underground, Mobs, Enchantments, Effects. The tab opens on Items
 - After you finish a quest, the tracker continues with the same questline
 - The tracker and journal say "Not in your inventory" for tools a quest needs
 

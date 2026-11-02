@@ -10,12 +10,14 @@ import java.util.Optional;
  * "enchantment/minecraft:mending", "effect/minecraft:speed".
  */
 public enum Category {
-	STRUCTURE("Structures"),
+	// The declaration order is the order of the tabs in the journal (Category.values()).
+	// Saved keys use the names, so reordering is safe for existing worlds.
+	ITEM("Items"),
 	BIOME("Biomes"),
+	STRUCTURE("Structures"),
 	/** Places that are neither biomes nor structures: the deepslate layer, dungeons, geodes, fossils. */
 	FEATURE("Underground"),
 	MOB("Mobs"),
-	ITEM("Items"),
 	ENCHANTMENT("Enchantments"),
 	/** Status effects (speed, poison...), with the potions that give them. */
 	EFFECT("Effects");
