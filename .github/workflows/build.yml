@@ -9,7 +9,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  # write only to publish the jar to the ci-jar branch (see the last step); nothing else is pushed.
+  contents: write
 
 jobs:
   build:
@@ -128,3 +129,19 @@ jobs:
           name: storyquest
           path: build/libs/storyquest-*.jar
           if-no-files-found: error
+
+      # The jar on its own branch, so it can be fetched with plain git (artifact downloads need a
+      # browser login). Only for main; force-pushed, so the branch always holds just the latest jar.
+      - name: Publish the jar to the ci-jar branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p /tmp/jar
+          cp $(ls build/libs/storyquest-*.jar | grep -v sources) /tmp/jar/
+          cd /tmp/jar
+          git init -q -b ci-jar
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          printf '# StoryQuest jar\n\nFrom commit %s.\n' "$GITHUB_SHA" > README.md
+          git add -A
+          git commit -qm "Jar for $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-jar
