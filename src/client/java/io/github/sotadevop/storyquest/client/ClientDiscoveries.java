@@ -52,8 +52,15 @@ public final class ClientDiscoveries {
 	}
 
 	/** Last locator answer per entry, with where the player stood when it came (for the direction). */
-	record Location(DiscoveryPayloads.Located answer, double fromX, double fromZ) {
+	record Location(DiscoveryPayloads.Located answer, double fromX, double fromZ, long receivedMillis) {
+		/** The server said "wait a few seconds" (too many searches): worth asking again later. */
+		boolean retryLater() {
+			return !answer.found() && answer.message().startsWith("Wait")
+				&& System.currentTimeMillis() - receivedMillis > RETRY_MILLIS;
+		}
 	}
+
+	private static final long RETRY_MILLIS = 5000;
 
 	private static final Map<String, Location> located = new HashMap<>();
 	private static final Set<String> locating = new HashSet<>();
@@ -71,11 +78,38 @@ public final class ClientDiscoveries {
 	static void located(DiscoveryPayloads.Located answer) {
 		locating.remove(answer.key());
 		LocalPlayer player = Minecraft.getInstance().player;
-		located.put(answer.key(), new Location(answer, player == null ? 0 : player.getX(), player == null ? 0 : player.getZ()));
+		located.put(answer.key(), new Location(answer, player == null ? 0 : player.getX(), player == null ? 0 : player.getZ(),
+			System.currentTimeMillis()));
 	}
 
 	static Optional<Location> location(String key) {
 		return Optional.ofNullable(located.get(key));
+	}
+
+	/**
+	 * "about 640 blocks north-east" from where the player stands now, for a place the locator has
+	 * found. Empty if it hasn't been searched, or the search found nothing.
+	 */
+	static Optional<String> directionTo(String key) {
+		LocalPlayer player = Minecraft.getInstance().player;
+		Location location = located.get(key);
+		if (player == null || location == null || !location.answer().found()) {
+			return Optional.empty();
+		}
+		double dx = location.answer().x() + 0.5 - player.getX();
+		double dz = location.answer().z() + 0.5 - player.getZ();
+		long distance = Math.round(Math.sqrt(dx * dx + dz * dz));
+		if (distance < 8) {
+			return Optional.of("you are there");
+		}
+		return Optional.of("about " + distance + " blocks " + compass(dx, dz));
+	}
+
+	/** Compass direction of an offset: north is -z in Minecraft. */
+	static String compass(double dx, double dz) {
+		String[] names = {"south", "south-west", "west", "north-west", "north", "north-east", "east", "south-east"};
+		double angle = Math.toDegrees(Math.atan2(-dx, dz));
+		return names[(int) Math.round(((angle % 360) + 360) % 360 / 45) % 8];
 	}
 
 	static void clear() {
