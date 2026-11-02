@@ -82,7 +82,12 @@ jobs:
                    data/storyquest/storyquest/discovery/structures.json \
                    data/storyquest/storyquest/discovery/biomes.json \
                    data/storyquest/storyquest/discovery/mobs.json \
-                   data/storyquest/storyquest/discovery/items.json; do
+                   data/storyquest/storyquest/discovery/items.json \
+                   data/storyquest/storyquest/discovery/enchantments.json \
+                   data/storyquest/storyquest/discovery/effects.json \
+                   assets/storyquest/guide.json \
+                   storyquest.common.mixins.json \
+                   io/github/sotadevop/storyquest/client/GuideScreen.class; do
             grep -qx "$f" contents.txt || { echo "::error title=Jar check::missing $f"; exit 1; }
           done
           echo "$(wc -l < contents.txt) entries, all required files present"
