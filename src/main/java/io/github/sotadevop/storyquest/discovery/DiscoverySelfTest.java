@@ -92,7 +92,7 @@ public final class DiscoverySelfTest {
 		expect(problems, "written interactions (shears carve pumpkins)",
 			!facts.obtainedBy.getOrDefault(Items.CARVED_PUMPKIN, List.of()).isEmpty());
 		facts.interactionProblems.forEach(p -> problems.add("interaction: " + p));
-		problems.addAll(questItemsWithoutSource(server, facts));
+		problems.addAll(questItemsWithoutSource(server, facts, book));
 
 		long written = keys.stream().filter(k -> book.entry(k).isPresent()).count();
 		summary.add(keys.size() + " entries (" + written + " written), " + sections + " sections, "
@@ -102,10 +102,10 @@ public final class DiscoverySelfTest {
 
 	/**
 	 * Every item a quest asks for must say somewhere how to get it: a recipe, loot, a drop, world
-	 * generation or an interaction. Otherwise the player is stuck (like carved pumpkins were).
+	 * generation, an interaction, or a written Discoveries note saying where to find it. Otherwise the player is stuck (like carved pumpkins were).
 	 * Tags are skipped: one of their items is enough, and they always contain craftable ones.
 	 */
-	private static List<String> questItemsWithoutSource(MinecraftServer server, FactIndex facts) {
+	private static List<String> questItemsWithoutSource(MinecraftServer server, FactIndex facts, DiscoveryBook book) {
 		List<String> problems = new ArrayList<>();
 		QuestBook quests = server.getOrThrow(QuestLoader.BOOK);
 		for (QuestBook.Line line : quests.lines()) {
@@ -122,10 +122,11 @@ public final class DiscoverySelfTest {
 					BuiltInRegistries.ITEM.getOptional(Identifier.tryParse(id)).ifPresent(item -> {
 						boolean known = facts.makes.containsKey(item) || facts.sources.containsKey(item)
 							|| facts.obtainedBy.containsKey(item) || facts.generatesIn.containsKey(item)
-							|| facts.toolNeeded.containsKey(item);
+							|| facts.toolNeeded.containsKey(item)
+							|| book.entryOrTag(Category.ITEM.key(id)).filter(e -> e.where().isPresent() || e.hint().isPresent()).isPresent();
 						if (!known) {
 							problems.add("quest " + quest.id() + " needs " + id + ", but nothing says how to get it"
-								+ " (add it to quests/interactions.toml)");
+								+ " (add it to quests/interactions.toml, or a 'where' to its Discoveries entry)");
 						}
 					});
 				}
