@@ -1,6 +1,7 @@
 package io.github.sotadevop.storyquest.progress;
 
 import io.github.sotadevop.storyquest.StoryQuest;
+import io.github.sotadevop.storyquest.api.ExtraInventories;
 import io.github.sotadevop.storyquest.discovery.Category;
 import io.github.sotadevop.storyquest.discovery.Discoveries;
 import io.github.sotadevop.storyquest.discovery.DiscoveryBook;
@@ -8,6 +9,7 @@ import io.github.sotadevop.storyquest.discovery.DiscoveryEntry;
 import io.github.sotadevop.storyquest.discovery.DiscoveryLoader;
 import io.github.sotadevop.storyquest.quest.Goal;
 import io.github.sotadevop.storyquest.quest.Quest;
+import java.util.List;
 import java.util.function.Predicate;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
@@ -75,6 +77,8 @@ public final class GoalChecker {
 	// Items: every entry counts separately, capped at its target, so 10/4 logs can't hide 0/1 table.
 	private static Status items(ServerPlayer player, Goal.Items goal) {
 		Inventory inventory = player.getInventory();
+		// Backpacks and other storage from other mods count as carried (see ExtraInventories).
+		List<ItemStack> extra = ExtraInventories.of(player);
 		int current = 0;
 		int target = 0;
 		for (Goal.ItemCount entry : goal.items()) {
@@ -82,6 +86,11 @@ public final class GoalChecker {
 			int found = 0;
 			for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
 				ItemStack stack = inventory.getItem(slot);
+				if (!stack.isEmpty() && stack.is(matches)) {
+					found += stack.getCount();
+				}
+			}
+			for (ItemStack stack : extra) {
 				if (!stack.isEmpty() && stack.is(matches)) {
 					found += stack.getCount();
 				}

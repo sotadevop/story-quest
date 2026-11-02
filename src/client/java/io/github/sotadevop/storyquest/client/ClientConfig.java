@@ -24,7 +24,10 @@ public final class ClientConfig {
 	 * A setting missing from an older file keeps the default given here.
 	 */
 	private static final class Values {
-		boolean darkMode = false;
+		/** Only read from older files: the theme was a dark mode on/off switch before 1.5. */
+		Boolean darkMode;
+		/** "auto" (follow the resource pack's windows), "light" or "dark". */
+		String theme;
 		boolean showTracker = true;
 		/** "modern" (rounded, flat) or "vanilla" (square, bevelled), for all of the mod's own screens. */
 		String style = "modern";
@@ -62,13 +65,27 @@ public final class ClientConfig {
 		}
 	}
 
-	public static boolean darkMode() {
-		return values.darkMode;
+	/** The saved theme; an older file's dark mode switch becomes "dark", otherwise "auto". */
+	public static String theme() {
+		if (values.theme == null) {
+			return Boolean.TRUE.equals(values.darkMode) ? "dark" : "auto";
+		}
+		return values.theme;
 	}
 
-	public static void setDarkMode(boolean darkMode) {
-		values.darkMode = darkMode;
+	public static void setTheme(String theme) {
+		values.theme = theme;
+		values.darkMode = null;
 		save();
+	}
+
+	/** Dark colors right now: chosen, or picked from the resource pack when the theme is "auto". */
+	public static boolean darkMode() {
+		return switch (theme()) {
+			case "dark" -> true;
+			case "light" -> false;
+			default -> PackTheme.dark();
+		};
 	}
 
 	public static boolean showTracker() {

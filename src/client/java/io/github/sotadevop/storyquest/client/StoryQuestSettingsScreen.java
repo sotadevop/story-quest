@@ -38,9 +38,15 @@ public final class StoryQuestSettingsScreen extends Screen {
 			.create(x, y + ROW, BUTTON_WIDTH, BUTTON_HEIGHT, Component.literal("Style"),
 				(button, value) -> ClientConfig.setModernStyle(value)));
 
-		addRenderableWidget(CycleButton.onOffBuilder(ClientConfig.darkMode())
-			.create(x, y + 2 * ROW, BUTTON_WIDTH, BUTTON_HEIGHT, Component.literal("Journal dark mode"),
-				(button, value) -> ClientConfig.setDarkMode(value)));
+		addRenderableWidget(CycleButton.<String>builder(
+				theme -> Component.literal(switch (theme) {
+					case "dark" -> "Dark";
+					case "light" -> "Light";
+					default -> "Auto";
+				}), ClientConfig.theme())
+			.withValues("auto", "light", "dark")
+			.create(x, y + 2 * ROW, BUTTON_WIDTH, BUTTON_HEIGHT, Component.literal("Journal colors"),
+				(button, value) -> ClientConfig.setTheme(value)));
 
 		addRenderableWidget(CycleButton.<Boolean>builder(
 				map -> Component.literal(map ? "Map" : "List"), ClientConfig.mapView())

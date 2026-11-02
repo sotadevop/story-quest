@@ -1,5 +1,6 @@
 package io.github.sotadevop.storyquest.client;
 
+import io.github.sotadevop.storyquest.api.ExtraInventories;
 import io.github.sotadevop.storyquest.quest.Quest;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,14 +31,15 @@ final class QuestNeeds {
 		}
 		List<Quest.Need> out = new ArrayList<>();
 		for (Quest.Need need : quest.needs()) {
-			if (!has(player.getInventory(), need.item())) {
+			if (!has(player, need.item())) {
 				out.add(need);
 			}
 		}
 		return out;
 	}
 
-	private static boolean has(Inventory inventory, String item) {
+	private static boolean has(LocalPlayer player, String item) {
+		Inventory inventory = player.getInventory();
 		boolean tag = item.startsWith("#");
 		Identifier id = Identifier.tryParse(tag ? item.substring(1) : item);
 		if (id == null) {
@@ -50,6 +52,12 @@ final class QuestNeeds {
 		}
 		for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
 			ItemStack stack = inventory.getItem(slot);
+			if (!stack.isEmpty() && (tag ? stack.is(key) : stack.is(single))) {
+				return true;
+			}
+		}
+		// A backpack or other storage from another mod (see ExtraInventories).
+		for (ItemStack stack : ExtraInventories.of(player)) {
 			if (!stack.isEmpty() && (tag ? stack.is(key) : stack.is(single))) {
 				return true;
 			}

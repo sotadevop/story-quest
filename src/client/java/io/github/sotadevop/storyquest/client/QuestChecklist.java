@@ -1,5 +1,6 @@
 package io.github.sotadevop.storyquest.client;
 
+import io.github.sotadevop.storyquest.api.ExtraInventories;
 import io.github.sotadevop.storyquest.quest.Goal;
 import io.github.sotadevop.storyquest.quest.Quest;
 import java.util.ArrayList;
@@ -44,7 +45,7 @@ final class QuestChecklist {
 		List<Entry> out = new ArrayList<>();
 		for (Goal.ItemCount entry : items.items()) {
 			Item icon = iconOf(entry.item());
-			int have = player == null ? 0 : Math.min(entry.count(), count(player.getInventory(), entry.item()));
+			int have = player == null ? 0 : Math.min(entry.count(), count(player, entry.item()));
 			out.add(new Entry(icon, name(entry.item(), icon), have, entry.count()));
 		}
 		return out;
@@ -55,7 +56,8 @@ final class QuestChecklist {
 		return of(quest).stream().filter(e -> !e.done()).findFirst();
 	}
 
-	private static int count(Inventory inventory, String idOrTag) {
+	private static int count(LocalPlayer player, String idOrTag) {
+		Inventory inventory = player.getInventory();
 		boolean tag = idOrTag.startsWith("#");
 		Identifier id = Identifier.tryParse(tag ? idOrTag.substring(1) : idOrTag);
 		if (id == null) {
@@ -64,8 +66,12 @@ final class QuestChecklist {
 		TagKey<Item> key = tag ? TagKey.create(Registries.ITEM, id) : null;
 		Item single = tag ? null : BuiltInRegistries.ITEM.getOptional(id).orElse(null);
 		int total = 0;
+		List<ItemStack> stacks = new ArrayList<>();
 		for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-			ItemStack stack = inventory.getItem(slot);
+			stacks.add(inventory.getItem(slot));
+		}
+		stacks.addAll(ExtraInventories.of(player)); // a backpack from another mod
+		for (ItemStack stack : stacks) {
 			if (!stack.isEmpty() && (tag ? stack.is(key) : stack.is(single))) {
 				total += stack.getCount();
 			}
