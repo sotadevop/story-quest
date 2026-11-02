@@ -17,6 +17,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,6 +27,9 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -41,6 +47,7 @@ public final class DiscoveryTracker {
 
 	/** Mobs closer than this (and in line of sight) count as met. */
 	private static final double MOB_RANGE = 8;
+	private static final double MAX_MOB_RANGE = 48;
 	/** Blocks around the player searched for underground features (an 11x11x11 cube, once a second). */
 	private static final int SCAN_RADIUS = 5;
 	/** Bone blocks needed nearby to count as a fossil. */
@@ -60,6 +67,16 @@ public final class DiscoveryTracker {
 			if (source.getEntity() instanceof ServerPlayer player && Catalog.isDiscoverableMob(entity.getType())) {
 				Map<String, Found> found = new LinkedHashMap<>();
 				addMob(found, entity.getType());
+				unlock(player, found);
+			}
+		});
+		// A mob that hurts you counts as seen, even if it hit you from the dark or behind a wall
+		// (a skeleton's arrow, a phantom diving out of the night sky).
+		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
+			if (entity instanceof ServerPlayer player && canDiscover(player)
+					&& source.getEntity() instanceof LivingEntity attacker && Catalog.isDiscoverableMob(attacker.getType())) {
+				Map<String, Found> found = new LinkedHashMap<>();
+				addMob(found, attacker.getType());
 				unlock(player, found);
 			}
 		});
@@ -118,9 +135,11 @@ public final class DiscoveryTracker {
 			}
 		}
 
-		// Mobs close by and visible
-		for (Entity entity : level.getEntities(player, player.getBoundingBox().inflate(MOB_RANGE),
-				e -> e instanceof LivingEntity && Catalog.isDiscoverableMob(e.getType()) && player.hasLineOfSight(e))) {
+		// Mobs close by and visible. Big mobs count from further away: you see a ghast or the
+		// dragon long before it is 8 blocks away.
+		for (Entity entity : level.getEntities(player, player.getBoundingBox().inflate(MAX_MOB_RANGE),
+				e -> e instanceof LivingEntity && Catalog.isDiscoverableMob(e.getType())
+					&& player.distanceTo(e) <= seenRange(e) && player.hasLineOfSight(e))) {
 			addMob(found, entity.getType());
 		}
 
@@ -131,6 +150,13 @@ public final class DiscoveryTracker {
 			if (!stack.isEmpty() && Catalog.isDiscoverableItem(stack.getItem())) {
 				found.putIfAbsent(Category.ITEM.key(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString()), null);
 			}
+			if (!stack.isEmpty()) {
+				enchantmentsAndEffects(stack, found);
+			}
+		}
+		// Effects you have right now (from potions, beacons, mobs, food...)
+		for (MobEffectInstance effect : player.getActiveEffects()) {
+			addEffect(found, effect.getEffect());
 		}
 
 		unlock(player, found);
@@ -166,6 +192,37 @@ public final class DiscoveryTracker {
 		if (bones >= FOSSIL_BONES) {
 			addFeature(found, book, "fossil");
 		}
+	}
+
+	/**
+	 * 8 blocks for mobs up to 2 blocks big, plus 4 blocks for every block above that, up to 48:
+	 * a ghast (4 blocks) counts from 16, the Ender Dragon from 48.
+	 */
+	private static double seenRange(Entity entity) {
+		double size = Math.max(entity.getBbWidth(), entity.getBbHeight());
+		return Math.min(MAX_MOB_RANGE, MOB_RANGE + 4 * Math.max(0, size - 2));
+	}
+
+	/** Enchantments on an item or book, and effects of a potion, arrow or stew you carry. No popups. */
+	private static void enchantmentsAndEffects(ItemStack stack, Map<String, Found> found) {
+		for (ItemEnchantments enchantments : new ItemEnchantments[] {
+				stack.get(DataComponents.ENCHANTMENTS), stack.get(DataComponents.STORED_ENCHANTMENTS)}) {
+			if (enchantments != null) {
+				for (Holder<Enchantment> holder : enchantments.keySet()) {
+					holder.unwrapKey().ifPresent(key -> found.putIfAbsent(Category.ENCHANTMENT.key(key.identifier().toString()), null));
+				}
+			}
+		}
+		PotionContents potion = stack.get(DataComponents.POTION_CONTENTS);
+		if (potion != null) {
+			for (MobEffectInstance effect : potion.getAllEffects()) {
+				addEffect(found, effect.getEffect());
+			}
+		}
+	}
+
+	private static void addEffect(Map<String, Found> found, Holder<MobEffect> effect) {
+		effect.unwrapKey().ifPresent(key -> found.putIfAbsent(Category.EFFECT.key(key.identifier().toString()), null));
 	}
 
 	private static void addFeature(Map<String, Found> found, DiscoveryBook book, String id) {

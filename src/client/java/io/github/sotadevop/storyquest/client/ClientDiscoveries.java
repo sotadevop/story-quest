@@ -20,6 +20,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -50,7 +51,36 @@ public final class ClientDiscoveries {
 		pending.clear();
 	}
 
+	/** Last locator answer per entry, with where the player stood when it came (for the direction). */
+	record Location(DiscoveryPayloads.Located answer, double fromX, double fromZ) {
+	}
+
+	private static final Map<String, Location> located = new HashMap<>();
+	private static final Set<String> locating = new HashSet<>();
+
+	static void locate(String key) {
+		if (locating.add(key)) {
+			ClientPlayNetworking.send(new DiscoveryPayloads.Locate(key));
+		}
+	}
+
+	static boolean isLocating(String key) {
+		return locating.contains(key);
+	}
+
+	static void located(DiscoveryPayloads.Located answer) {
+		locating.remove(answer.key());
+		LocalPlayer player = Minecraft.getInstance().player;
+		located.put(answer.key(), new Location(answer, player == null ? 0 : player.getX(), player == null ? 0 : player.getZ()));
+	}
+
+	static Optional<Location> location(String key) {
+		return Optional.ofNullable(located.get(key));
+	}
+
 	static void clear() {
+		located.clear();
+		locating.clear();
 		setIndex(new DiscoveryPayloads.Index(List.of(), Map.of(), Map.of()));
 	}
 
@@ -129,6 +159,23 @@ public final class ClientDiscoveries {
 				for (EntityType<?> type : Catalog.mobs()) {
 					Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(type);
 					out.add(new ListEntry(Category.MOB.key(id.toString()), mobName(type, id), Catalog.mobIcon(type)));
+				}
+			}
+			case ENCHANTMENT -> {
+				Minecraft minecraft = Minecraft.getInstance();
+				if (minecraft.level != null) {
+					var registry = minecraft.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+					for (Identifier id : Catalog.enchantments(minecraft.level.registryAccess())) {
+						registry.getOptional(id).ifPresent(e -> out.add(new ListEntry(Category.ENCHANTMENT.key(id.toString()),
+							e.description().copy(), Items.ENCHANTED_BOOK)));
+					}
+				}
+			}
+			case EFFECT -> {
+				for (MobEffect effect : Catalog.effects()) {
+					Identifier id = BuiltInRegistries.MOB_EFFECT.getKey(effect);
+					out.add(new ListEntry(Category.EFFECT.key(id.toString()), effect.getDisplayName().copy(),
+						effect.isBeneficial() ? Items.POTION : Items.FERMENTED_SPIDER_EYE));
 				}
 			}
 			case ITEM -> {

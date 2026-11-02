@@ -29,6 +29,7 @@ public final class StoryQuest implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ServerConfig.load();
 		QuestProgress.register();
 		LiveStatus.register();
 		Tracking.register();

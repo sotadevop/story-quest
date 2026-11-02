@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.Set;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.ChatFormatting;
@@ -31,8 +32,8 @@ import net.minecraft.world.item.Items;
 
 /**
  * The Discoveries tab: categories on the left, the entries of a category in the middle (with a
- * search box), and the selected entry on the right. Locked entries show "???" and a greyed icon;
- * their hint comes from the server, which also decides what counts as unlocked.
+ * search box), and the selected entry on the right. Entries you haven't found yet keep their name
+ * but show a greyed icon and "Not found yet"; the server sends them everything that gets you there.
  */
 public final class DiscoveriesScreen extends Screen {
 
@@ -196,13 +197,12 @@ public final class DiscoveriesScreen extends Screen {
 			case FEATURE -> Items.DEEPSLATE;
 			case MOB -> Items.ZOMBIE_HEAD;
 			case ITEM -> Items.CHEST;
+			case ENCHANTMENT -> Items.ENCHANTED_BOOK;
+			case EFFECT -> Items.POTION;
 		};
 	}
 
-	/**
-	 * The current category, filtered by the search box. Searching only matches unlocked entries,
-	 * otherwise typing a name would reveal whether something you haven't found exists.
-	 */
+	/** The current category, filtered by the search box (found or not). */
 	private List<ClientDiscoveries.ListEntry> visibleEntries(Discoveries found) {
 		String query = search.getValue().trim().toLowerCase(Locale.ROOT);
 		List<ClientDiscoveries.ListEntry> all = ClientDiscoveries.list(category);
@@ -211,7 +211,7 @@ public final class DiscoveriesScreen extends Screen {
 		}
 		List<ClientDiscoveries.ListEntry> out = new ArrayList<>();
 		for (ClientDiscoveries.ListEntry entry : all) {
-			if (found.has(entry.key()) && entry.name().getString().toLowerCase(Locale.ROOT).contains(query)) {
+			if (entry.name().getString().toLowerCase(Locale.ROOT).contains(query)) {
 				out.add(entry);
 			}
 		}
@@ -232,7 +232,7 @@ public final class DiscoveriesScreen extends Screen {
 				selectedRow(g, t, area.x0(), y, area.width(), ENTRY_ROW);
 			}
 			icon(g, t, entry.icon(), area.x0() + 1, y + 1, unlocked);
-			String name = unlocked ? entry.name().getString() : "???";
+			String name = entry.name().getString();
 			g.text(font, Text.fit(font, name, area.width() - 22), area.x0() + 20, y + 5,
 				unlocked ? t.text() : t.locked(), false);
 			addHit(area, area.x0(), y, area.x1(), y + ENTRY_ROW, () -> select(entry.key()));
@@ -281,8 +281,8 @@ public final class DiscoveriesScreen extends Screen {
 
 		sunken(g, x, y, 22, 22, t);
 		icon(g, t, entry.icon(), x + 3, y + 3, unlocked);
-		g.text(font, Text.fit(font, unlocked ? entry.name().getString() : "???", width - 28), x + 27, y + 2, t.accent(), false);
-		g.text(font, singular(category) + (unlocked ? "" : " - not discovered yet"), x + 27, y + 13, t.secondary(), false);
+		g.text(font, Text.fit(font, entry.name().getString(), width - 28), x + 27, y + 2, unlocked ? t.accent() : t.locked(), false);
+		g.text(font, singular(category) + (unlocked ? "" : " - Not found yet"), x + 27, y + 13, unlocked ? t.secondary() : t.warning(), false);
 		y += 30;
 
 		DiscoveryPayloads.Info info = ClientDiscoveries.info(selected);
@@ -294,10 +294,56 @@ public final class DiscoveriesScreen extends Screen {
 				y = section(g, t, info.sections().get(i), selected + "#" + i, x, y, width, area, mouseX, mouseY) + 8;
 			}
 		}
+		y = locator(g, t, x, y, width, area, mouseX, mouseY);
 		y = relatedQuests(g, t, x, y, width, area, mouseX, mouseY);
 		g.disableScissor();
 		bars.content(DETAIL, y + bars.offset(DETAIL) - area.y0(), area.height());
 		bars.draw(g, t, DETAIL, area.x1() + 1, area.y0(), area.y1());
+	}
+
+	/** "Locate nearest" for structures and biomes, when turned on in the settings. */
+	private int locator(GuiGraphicsExtractor g, JournalTheme t, int x, int y, int width, Area area, int mouseX, int mouseY) {
+		if (!ClientConfig.locator() || (category != Category.STRUCTURE && category != Category.BIOME)) {
+			return y;
+		}
+		String key = selected;
+		g.text(font, "Locator", x, y, t.heading(), false);
+		y += 12;
+		String label = ClientDiscoveries.isLocating(key) ? "Searching..." : "Locate nearest";
+		boolean hover = mouseX >= x && mouseX < x + font.width(label) && mouseY >= y && mouseY < y + 10 && area.contains(mouseX, mouseY);
+		g.text(font, label, x, y, hover ? t.heading() : t.accent(), false);
+		addHit(area, x, y, x + font.width(label), y + 10, () -> ClientDiscoveries.locate(key));
+		y += 12;
+		Optional<ClientDiscoveries.Location> location = ClientDiscoveries.location(key);
+		if (location.isPresent()) {
+			DiscoveryPayloads.Located answer = location.get().answer();
+			String text;
+			if (answer.found()) {
+				double dx = answer.x() - location.get().fromX();
+				double dz = answer.z() - location.get().fromZ();
+				long distance = Math.round(Math.sqrt(dx * dx + dz * dz));
+				text = "About " + distance + " blocks " + direction(dx, dz) + ", at x " + answer.x() + ", z " + answer.z()
+					+ " (seen from where you stood when you searched).";
+			} else {
+				text = answer.message();
+			}
+			for (FormattedCharSequence line : font.split(Component.literal(text), Math.max(40, width))) {
+				g.text(font, line, x, y, t.text(), false);
+				y += 10;
+			}
+		}
+		return y + 6;
+	}
+
+	/** Compass direction of an offset: north is -z in Minecraft. */
+	private static String direction(double dx, double dz) {
+		if (Math.abs(dx) < 1 && Math.abs(dz) < 1) {
+			return "away (you are there)";
+		}
+		String[] names = {"south", "south-west", "west", "north-west", "north", "north-east", "east", "south-east"};
+		double angle = Math.toDegrees(Math.atan2(-dx, dz));
+		int index = (int) Math.round(((angle % 360) + 360) % 360 / 45) % 8;
+		return names[index];
 	}
 
 	/** Quests about this entry, each opening the journal on that quest. */
@@ -328,6 +374,8 @@ public final class DiscoveriesScreen extends Screen {
 			case FEATURE -> "Underground";
 			case MOB -> "Mob";
 			case ITEM -> "Item";
+			case ENCHANTMENT -> "Enchantment";
+			case EFFECT -> "Effect";
 		};
 	}
 

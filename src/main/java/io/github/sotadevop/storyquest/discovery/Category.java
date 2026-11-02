@@ -6,7 +6,8 @@ import java.util.Optional;
 
 /**
  * The Discoveries categories. A discovery is stored as a key "category/id", for example
- * "structure/trial_chambers", "feature/dungeon", "biome/minecraft:plains", "mob/minecraft:zombie", "item/minecraft:stone".
+ * "structure/trial_chambers", "feature/dungeon", "biome/minecraft:plains", "mob/minecraft:zombie", "item/minecraft:stone",
+ * "enchantment/minecraft:mending", "effect/minecraft:speed".
  */
 public enum Category {
 	STRUCTURE("Structures"),
@@ -14,7 +15,10 @@ public enum Category {
 	/** Places that are neither biomes nor structures: the deepslate layer, dungeons, geodes, fossils. */
 	FEATURE("Underground"),
 	MOB("Mobs"),
-	ITEM("Items");
+	ITEM("Items"),
+	ENCHANTMENT("Enchantments"),
+	/** Status effects (speed, poison...), with the potions that give them. */
+	EFFECT("Effects");
 
 	public static final Codec<Category> CODEC = Codec.STRING.xmap(
 		s -> Category.valueOf(s.toUpperCase(Locale.ROOT)),

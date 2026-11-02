@@ -30,6 +30,8 @@ public final class ClientConfig {
 		String style = "modern";
 		/** How the Quests tab shows a questline: "list" or "map". */
 		String questView = "list";
+		/** "Locate nearest" in Discoveries. Off by default: it makes exploring much easier. */
+		boolean locator = false;
 	}
 
 	private static Values values = new Values();
@@ -84,6 +86,15 @@ public final class ClientConfig {
 
 	public static void setModernStyle(boolean modern) {
 		values.style = modern ? "modern" : "vanilla";
+		save();
+	}
+
+	public static boolean locator() {
+		return values.locator;
+	}
+
+	public static void setLocator(boolean on) {
+		values.locator = on;
 		save();
 	}
 

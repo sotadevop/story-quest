@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
@@ -35,6 +36,20 @@ public final class DiscoveryNetwork {
 			boolean unlocked = player.getAttachedOrElse(Discoveries.ATTACHMENT, Discoveries.EMPTY).has(key);
 			context.responseSender().sendPacket(DiscoveryInfo.build(player.level().getServer(), book, key, unlocked));
 		});
+		registerLocator();
+	}
+
+	private static void registerLocator() {
+		ServerPlayNetworking.registerGlobalReceiver(DiscoveryPayloads.Locate.TYPE, (payload, context) -> {
+			String key = payload.key();
+			if (key.length() > MAX_KEY_LENGTH) {
+				return;
+			}
+			ServerPlayer player = context.player();
+			DiscoveryBook book = player.level().getServer().getOrThrow(DiscoveryLoader.BOOK);
+			context.responseSender().sendPacket(Locator.locate(player, book, key));
+		});
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> Locator.forget(handler.getPlayer().getUUID()));
 	}
 
 	private static void sendIndex(ServerPlayer player) {

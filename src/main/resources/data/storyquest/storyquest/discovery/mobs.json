@@ -3,7 +3,7 @@
   "entries": [
     {
       "id": "minecraft:cow",
-      "hint": "A common farm animal in grassy biomes.",
+      "hint": "On grass in plains, forests, meadows, savannas, taigas and most other grassy biomes, in small herds.",
       "what": "A passive farm animal. Comes in temperate, warm and cold variants depending on the biome.",
       "there": "Follows you when you hold wheat. Breed two cows with wheat.",
       "get": "Leather (books, armor, item frames), raw beef, and milk with a bucket. Milk removes all effects.",
@@ -12,7 +12,7 @@
     },
     {
       "id": "minecraft:pig",
-      "hint": "A pink farm animal in grassy biomes.",
+      "hint": "On grass in plains, forests, meadows, savannas, taigas and most other grassy biomes, in small groups.",
       "what": "A passive farm animal with temperate, warm and cold variants.",
       "there": "Follows carrots, potatoes and beetroot, and breeds with them. Can be ridden with a saddle and steered with a carrot on a stick.",
       "get": "Raw porkchop. Struck by lightning, a pig turns into a zombified piglin.",
@@ -20,7 +20,7 @@
     },
     {
       "id": "minecraft:sheep",
-      "hint": "A woolly farm animal in grassy biomes.",
+      "hint": "On grass in plains, meadows, forests, taigas and snowy biomes, in flocks of 2 to 4.",
       "what": "A passive farm animal. Most are white, some are black, grey, brown or pink.",
       "there": "Eats grass to regrow its wool after shearing. Breeds with wheat. You can dye a sheep, and its wool stays that color.",
       "get": "Wool with shears (1 to 3 each time, and it grows back), mutton. Wool means beds, carpets and banners.",
@@ -29,7 +29,7 @@
     },
     {
       "id": "minecraft:chicken",
-      "hint": "A small farm bird in grassy biomes.",
+      "hint": "On grass in plains, forests, savannas, taigas and jungles. Also hatches from thrown eggs (1 in 8).",
       "what": "A passive bird with temperate, warm and cold variants. It lays an egg every few minutes.",
       "there": "Lays eggs on its own. Breeds with seeds. Falls slowly, so it never takes fall damage.",
       "get": "Eggs (cake, and throw them for a chance at a chick), feathers (arrows), raw chicken.",
@@ -90,7 +90,7 @@
     },
     {
       "id": "minecraft:mule",
-      "hint": "Only born from a horse and a donkey.",
+      "hint": "Not found in the wild: breed a tamed horse with a tamed donkey (feed both golden apples or golden carrots).",
       "what": "The child of a horse and a donkey. Can't breed.",
       "there": "Tamed and ridden like a horse, and can carry a chest.",
       "get": "A mount with chest storage.",
@@ -196,7 +196,7 @@
     },
     {
       "id": "minecraft:cat",
-      "hint": "Lives in villages, and a black cat lives in each witch hut.",
+      "hint": "In villages (more appear as the village gets more beds), and one black cat in every witch hut.",
       "what": "A passive pet with many fur patterns.",
       "there": "Tame it with raw cod or raw salmon. Creepers and phantoms are scared of cats. A tamed cat sleeping on your bed may leave you a gift in the morning.",
       "get": "A pet that keeps creepers and phantoms away, and gifts like string, feathers, rabbit hide or phantom membrane.",
@@ -272,7 +272,7 @@
     },
     {
       "id": "minecraft:villager",
-      "hint": "Lives in villages.",
+      "hint": "In villages on plains, deserts, savannas, taigas and snowy plains. Also from curing a zombie villager.",
       "what": "A villager with a profession, decided by the workstation it claims: lectern = librarian, composter = farmer, and so on.",
       "there": "Trades with you for emeralds. Gets better trades as it levels up. Sleeps in beds, breeds when there are free beds and food. Villagers without a job take any free workstation.",
       "get": "Enchanted books, diamond gear, maps, food, bottles of experience and much more, all for emeralds.",
@@ -333,7 +333,7 @@
     },
     {
       "id": "minecraft:tadpole",
-      "hint": "Hatches from frogspawn in water.",
+      "hint": "Hatches from frogspawn, which frogs lay on water after you breed them with slimeballs. Frogs live in swamps and mangrove swamps.",
       "what": "The baby form of a frog.",
       "there": "Grows into a frog after a while. Feed it slime balls to grow it faster. Catch it in a water bucket.",
       "get": "A frog of the climate it grows up in.",
@@ -350,7 +350,7 @@
     },
     {
       "id": "minecraft:bat",
-      "hint": "A small flying mob in dark caves.",
+      "hint": "In caves below Y=63, in complete darkness, all over the Overworld.",
       "what": "A harmless flying mob that hangs from cave ceilings.",
       "there": "Flies around randomly in the dark. Does nothing else.",
       "get": "Nothing. A sign that you're in a dark cave."
@@ -410,7 +410,7 @@
     },
     {
       "id": "minecraft:zombie",
-      "hint": "A common monster. Appears in the dark, almost everywhere in the Overworld.",
+      "hint": "In darkness (light level 0): on the surface at night and in caves at any time, in almost every Overworld biome. Not in mushroom fields or the deep dark.",
       "what": "The most common hostile mob. Burns in sunlight unless it wears a helmet.",
       "there": "Walks toward you and hits you. Breaks wooden doors on Hard difficulty. Attacks villagers and turns some into zombie villagers. Under water too long, it becomes a drowned. Some carry spears.",
       "get": "Rotten flesh, and rarely iron ingots, carrots or potatoes.",
@@ -419,7 +419,7 @@
     },
     {
       "id": "minecraft:husk",
-      "hint": "A zombie of the desert.",
+      "hint": "In deserts, in darkness (light level 0) at night or under overhangs. Does not burn in sunlight.",
       "what": "The desert zombie. It doesn't burn in sunlight.",
       "there": "Its hit makes you hungry. Turns into a normal zombie if it stays under water too long.",
       "get": "Rotten flesh, sometimes iron, carrots or potatoes.",
@@ -427,7 +427,7 @@
     },
     {
       "id": "minecraft:drowned",
-      "hint": "An underwater zombie in oceans and rivers.",
+      "hint": "Underwater in oceans and rivers, in darkness. A zombie that stays underwater for 30 seconds turns into one.",
       "what": "A zombie that lives underwater.",
       "there": "Swims toward you. Some throw tridents, some hold a nautilus shell or a fishing rod. Can ride a zombie nautilus.",
       "get": "Rotten flesh, copper ingots, and rarely a trident or a nautilus shell.",
@@ -446,7 +446,7 @@
     },
     {
       "id": "minecraft:skeleton",
-      "hint": "A common monster with a bow. Appears in the dark.",
+      "hint": "In darkness (light level 0): on the surface at night and in caves at any time, in almost every Overworld biome; also in soul sand valleys and from dungeon spawners.",
       "what": "A hostile mob that shoots arrows. Burns in sunlight.",
       "there": "Keeps its distance and shoots. Runs away from wolves. When frozen in powder snow it turns into a stray.",
       "get": "Bones (bone meal, taming wolves), arrows, sometimes its bow.",
@@ -455,7 +455,7 @@
     },
     {
       "id": "minecraft:stray",
-      "hint": "A skeleton of the frozen biomes: snowy plains and ice spikes.",
+      "hint": "In snowy plains and ice spikes, in darkness at night. A skeleton that stands in powder snow turns into one.",
       "what": "A cold skeleton that shoots arrows of slowness.",
       "get": "Bones, arrows, and tipped arrows of slowness.",
       "dangers": "Slowness makes it hard to escape."
@@ -470,7 +470,7 @@
     },
     {
       "id": "minecraft:parched",
-      "hint": "A dried-out skeleton of the desert, out at night.",
+      "hint": "In deserts at night, in darkness, sometimes riding a camel husk.",
       "what": "A desert skeleton that doesn't burn in sunlight and shoots arrows of weakness.",
       "there": "Shoots more slowly than a normal skeleton. Doesn't spawn in caves. Can ride spiders, and rides camel husks.",
       "get": "Bones and tipped arrows of weakness.",
@@ -479,7 +479,7 @@
     },
     {
       "id": "minecraft:spider",
-      "hint": "A common monster. Appears in the dark.",
+      "hint": "In darkness (light level 0): on the surface at night and in caves at any time, in almost every Overworld biome; also from dungeon spawners.",
       "what": "A hostile mob that climbs walls. Neutral during the day if you don't attack it.",
       "there": "Jumps at you and climbs over walls. Some spiders carry a skeleton rider.",
       "get": "String (bows, wool, fishing rods) and spider eyes (potions).",
@@ -496,7 +496,7 @@
     },
     {
       "id": "minecraft:creeper",
-      "hint": "A green, silent monster that explodes. Appears in the dark.",
+      "hint": "In darkness (light level 0): on the surface at night and in caves at any time, in almost every Overworld biome. It makes no sound until it hisses next to you.",
       "what": "A hostile mob that sneaks up and explodes. Lightning turns it into a charged creeper with a stronger blast.",
       "there": "Hisses before it explodes. Runs from cats and ocelots.",
       "get": "Gunpowder (TNT, fireworks), and a music disc if a skeleton's arrow kills it. A charged creeper's explosion makes mobs drop their heads.",
@@ -506,7 +506,7 @@
     },
     {
       "id": "minecraft:enderman",
-      "hint": "A tall black monster in all three dimensions. Most common in the End and the warped forest.",
+      "hint": "In darkness all over the Overworld (rarely, 1 per few dozen monsters), very often in the End, and in warped forests, soul sand valleys and nether wastes in the Nether.",
       "what": "A neutral mob that teleports. Attacks you when you look at its face.",
       "there": "Picks up some blocks and moves them. Hates water and rain. Can't be hit by arrows; it teleports away.",
       "get": "Ender pearls: throw one to teleport, or craft eyes of ender.",
@@ -516,7 +516,7 @@
     },
     {
       "id": "minecraft:slime",
-      "hint": "A green bouncing cube in swamps at night and in slime chunks deep underground.",
+      "hint": "In swamps at night between Y=51 and 69 (most at full moon), and below Y=40 in slime chunks in any biome.",
       "what": "A hostile cube that splits into smaller slimes when killed.",
       "there": "Only spawns in swamps, or in certain chunks (slime chunks) below a low height. Large slimes split into medium and small ones.",
       "get": "Slime balls from small slimes: sticky pistons, slime blocks, frog breeding.",
@@ -524,7 +524,7 @@
     },
     {
       "id": "minecraft:witch",
-      "hint": "Lives in witch huts in swamps, and appears in the dark like other monsters.",
+      "hint": "In witch huts in swamps, in darkness like other monsters (rarely), in raids, and when lightning strikes a villager.",
       "what": "A hostile mob that throws harmful splash potions and drinks potions to heal and protect itself.",
       "there": "Throws poison, slowness, weakness and harming potions. Villagers struck by lightning become witches.",
       "get": "Glowstone dust, redstone, sugar, spider eyes, sticks, glass bottles, gunpowder, and sometimes the potion it was drinking.",
@@ -533,7 +533,7 @@
     },
     {
       "id": "minecraft:silverfish",
-      "hint": "Hides in infested stone in mountains and strongholds, and comes from stronghold spawners.",
+      "hint": "From infested stone blocks in mountains (windswept hills) and strongholds, and from the spawner in a stronghold's portal room.",
       "what": "A tiny bug-like monster that hides in stone blocks.",
       "there": "When one gets hurt, it wakes other silverfish hidden in nearby stone.",
       "get": "Nothing. Only experience.",
@@ -541,14 +541,14 @@
     },
     {
       "id": "minecraft:endermite",
-      "hint": "Sometimes appears when you throw an ender pearl.",
+      "hint": "When you throw an ender pearl, sometimes (1 in 20) one appears where you land.",
       "what": "A tiny purple monster that can appear where a thrown ender pearl lands.",
       "there": "Endermen attack endermites.",
       "get": "Nothing."
     },
     {
       "id": "minecraft:phantom",
-      "hint": "A flying monster that appears at night when you haven't slept for several days.",
+      "hint": "At night above you, when you haven't slept for 3 in-game days or more. Sleeping resets the timer.",
       "what": "A flying undead mob that attacks players who haven't slept in a long time.",
       "there": "Swoops down from the sky. Burns in sunlight. Scared of cats.",
       "get": "Phantom membrane: repairs elytra and brews Potions of Slow Falling.",
@@ -575,7 +575,7 @@
     },
     {
       "id": "minecraft:vindicator",
-      "hint": "Lives in woodland mansions and comes in raids.",
+      "hint": "In woodland mansions (dark forests), and in raids from wave 2 on.",
       "what": "A hostile illager with an iron axe.",
       "there": "Runs straight at you.",
       "get": "Emeralds, sometimes its axe.",
@@ -583,7 +583,7 @@
     },
     {
       "id": "minecraft:evoker",
-      "hint": "Lives in woodland mansions and comes in larger raids.",
+      "hint": "In woodland mansions (dark forests), and in raids from wave 5 on.",
       "what": "A spellcasting illager in a robe.",
       "there": "Summons fangs from the ground and vexes that fly through walls.",
       "get": "A Totem of Undying every time, and emeralds.",
@@ -593,7 +593,7 @@
     },
     {
       "id": "minecraft:vex",
-      "hint": "Summoned by evokers.",
+      "hint": "Summoned by evokers (woodland mansions and raids) in groups of 3 during a fight.",
       "what": "A small flying spirit with a sword that flies through walls.",
       "there": "Dies on its own after a while.",
       "get": "Nothing.",
@@ -601,7 +601,7 @@
     },
     {
       "id": "minecraft:ravager",
-      "hint": "A huge beast that comes in raids.",
+      "hint": "In raids, from wave 3 on, sometimes ridden by an illager.",
       "what": "A large raid beast that tramples crops and breaks leaves.",
       "there": "Charges and roars, knocking you back. Stunned for a moment when you block its attack with a shield.",
       "get": "A saddle.",
@@ -609,7 +609,7 @@
     },
     {
       "id": "minecraft:guardian",
-      "hint": "A spiky fish-like mob that guards ocean monuments.",
+      "hint": "In the water around and inside ocean monuments in deep oceans.",
       "what": "A hostile mob that lives in and around ocean monuments.",
       "there": "Charges a laser beam and fires it at you. Its spikes hurt when you hit it.",
       "get": "Prismarine shards and crystals, raw cod.",
@@ -691,7 +691,7 @@
     },
     {
       "id": "minecraft:zoglin",
-      "hint": "A hoglin that turned undead in the Overworld or the End.",
+      "hint": "A hoglin that is taken out of the Nether (into the Overworld or the End) turns into a zoglin after 15 seconds.",
       "what": "An undead hoglin that attacks everything.",
       "there": "Attacks all mobs except creepers and other zoglins. Can't be bred.",
       "get": "Rotten flesh.",
@@ -699,7 +699,7 @@
     },
     {
       "id": "minecraft:ghast",
-      "hint": "A huge white floating mob in the open areas of the Nether.",
+      "hint": "Floating over open areas in nether wastes, soul sand valleys and basalt deltas in the Nether.",
       "what": "A large floating Nether mob that shoots exploding fireballs.",
       "there": "Cries and shoots fireballs from far away. You can hit a fireball back.",
       "get": "Ghast tears (regeneration potions, end crystals, dried ghasts), gunpowder.",
@@ -746,7 +746,7 @@
     },
     {
       "id": "minecraft:ender_dragon",
-      "hint": "The boss of the End.",
+      "hint": "In the End, circling the central island. Get there through the End portal in a stronghold (use eyes of ender to find it).",
       "what": "The boss of the End. It flies around the central island and is healed by End crystals.",
       "there": "Breathes acid, charges at you and lands on the portal in the middle.",
       "get": "A huge amount of experience, the dragon egg (first kill), access to the End gateways, and dragon's breath bottles.",

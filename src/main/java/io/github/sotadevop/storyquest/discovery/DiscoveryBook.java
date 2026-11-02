@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
@@ -73,6 +74,32 @@ public final class DiscoveryBook {
 	}
 
 	/** Icons set by written entries, by key. Biomes have no item of their own, so they need this. */
+	/**
+	 * The written entry of a key; for an item without its own entry, a shared entry written for an
+	 * item tag it belongs to (one note for all seven spears, id "#minecraft:spears").
+	 */
+	public Optional<DiscoveryEntry> entryOrTag(String key) {
+		Optional<DiscoveryEntry> own = entry(key);
+		if (own.isPresent() || !key.startsWith(Category.ITEM.prefix())) {
+			return own;
+		}
+		Optional<Item> item = BuiltInRegistries.ITEM.getOptional(Identifier.tryParse(Category.idOf(key)));
+		if (item.isEmpty()) {
+			return Optional.empty();
+		}
+		Holder<Item> holder = BuiltInRegistries.ITEM.wrapAsHolder(item.get());
+		String tagPrefix = Category.ITEM.prefix() + "#";
+		for (Map.Entry<String, DiscoveryEntry> e : byKey.entrySet()) {
+			if (e.getKey().startsWith(tagPrefix)) {
+				Identifier tag = Identifier.tryParse(e.getKey().substring(tagPrefix.length()));
+				if (tag != null && holder.is(TagKey.create(Registries.ITEM, tag))) {
+					return Optional.of(e.getValue());
+				}
+			}
+		}
+		return Optional.empty();
+	}
+
 	public Map<String, Item> icons() {
 		Map<String, Item> icons = new LinkedHashMap<>();
 		byKey.forEach((key, entry) -> entry.icon().ifPresent(icon -> icons.put(key, icon)));

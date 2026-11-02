@@ -10,7 +10,23 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -20,8 +36,8 @@ import net.minecraft.world.item.Item;
 
 /**
  * Builds the content of one Discoveries entry: the written sections from data, then the facts
- * from the game data. A locked entry only gets its hint, so the tab never spoils what you
- * haven't found yet.
+ * from the game data. An entry you haven't found yet shows how to get there (its hint, where to
+ * look, recipes, loot, drops, biomes); what it is and what to do there show once you've found it.
  */
 public final class DiscoveryInfo {
 
@@ -41,33 +57,38 @@ public final class DiscoveryInfo {
 		if (category.isEmpty()) {
 			return new DiscoveryPayloads.Info(key, false, List.of());
 		}
-		Optional<DiscoveryEntry> entry = book.entry(key);
+		Optional<DiscoveryEntry> entry = book.entryOrTag(key);
 		FactIndex facts = FactIndex.get(server, book);
 		String id = Category.idOf(key);
 		List<Section> sections = new ArrayList<>();
 
 		if (!unlocked) {
-			if (category.get() == Category.ITEM) {
-				parseItem(id).ifPresent(item -> sources(sections, facts, item, true));
-			}
-			entry.flatMap(DiscoveryEntry::hint).ifPresent(hint -> sections.add(text("Hint", hint)));
-			if (sections.isEmpty()) {
-				sections.add(text("Hint", "Keep exploring."));
-			}
-			return new DiscoveryPayloads.Info(key, false, sections);
+			// Not found yet: everything that gets you there (where to look, recipes, loot, drops,
+			// biomes). What it is and what to do there waits until you find it.
+			boolean item = category.get() == Category.ITEM;
+			entry.flatMap(DiscoveryEntry::hint).ifPresent(hint -> sections.add(text(item ? "How to get it" : "How to find it", hint)));
+			entry.flatMap(DiscoveryEntry::where).ifPresent(where -> sections.add(text("Where to find it", where)));
+		} else {
+			entry.ifPresent(e -> written(sections, e, category.get()));
 		}
+		facts(server, sections, facts, book, category.get(), id);
+		// Related quests are shown by the client, which can link them to the journal (see ClientDiscoveries).
+		return new DiscoveryPayloads.Info(key, unlocked, sections);
+	}
 
-		entry.ifPresent(e -> written(sections, e, category.get()));
-		switch (category.get()) {
+	private static void facts(MinecraftServer server, List<Section> sections, FactIndex facts, DiscoveryBook book,
+			Category category, String id) {
+		switch (category) {
+			case ENCHANTMENT -> enchantmentFacts(server, sections, id);
+			case EFFECT -> effectFacts(sections, id);
 			case STRUCTURE -> structureFacts(sections, facts, id);
 			case FEATURE -> lootSections(sections, facts, id);
 			case BIOME -> biomeFacts(sections, facts, book, Identifier.parse(id));
 			case MOB -> Catalog.mobById(id).ifPresent(type -> mobFacts(sections, facts, type));
 			case ITEM -> parseItem(id).ifPresent(item -> itemFacts(sections, facts, item));
 		}
-		// Related quests are shown by the client, which can link them to the journal (see ClientDiscoveries).
-		return new DiscoveryPayloads.Info(key, true, sections);
 	}
+
 
 	private static void written(List<Section> sections, DiscoveryEntry e, Category category) {
 		e.what().ifPresent(t -> sections.add(text(category == Category.ITEM ? "What it's for" : "What it is", t)));
@@ -140,7 +161,134 @@ public final class DiscoveryInfo {
 		}
 	}
 
+	// ------------------------------------------------------------------ enchantments and effects
+
+	private static void enchantmentFacts(MinecraftServer server, List<Section> sections, String id) {
+		Registry<Enchantment> registry = server.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+		Optional<Holder.Reference<Enchantment>> found = registry.get(ResourceKey.create(Registries.ENCHANTMENT, Identifier.parse(id)));
+		if (found.isEmpty()) {
+			return;
+		}
+		Holder<Enchantment> holder = found.get();
+		Enchantment enchantment = holder.value();
+		int max = enchantment.getMaxLevel();
+		sections.add(text("Levels", max == 1 ? "Only one level." : "Level I to " + roman(max) + "."));
+
+		List<Icon> items = enchantment.definition().supportedItems().stream().map(h -> new Icon(h.value(), 1)).toList();
+		if (!items.isEmpty()) {
+			sections.add(new Section("Works on", Component.empty(),
+				List.of(new Row(items, Component.empty(), items.size() > USED_IN_PREVIEW ? USED_IN_PREVIEW : 0)), false));
+		}
+		List<Component> exclusive = enchantment.exclusiveSet().stream().filter(h -> !h.equals(holder))
+			.map(h -> h.value().description()).toList();
+		if (!exclusive.isEmpty()) {
+			sections.add(new Section("Can't be combined with", join(exclusive), List.of(), false));
+		}
+
+		List<Row> rows = new ArrayList<>();
+		boolean table = holder.is(EnchantmentTags.IN_ENCHANTING_TABLE);
+		rows.add(new Row(List.of(), Component.literal(table
+			? "Enchanting table: yes (with enough bookshelves and levels for the higher levels)"
+			: "Enchanting table: no, it's a treasure enchantment")));
+		if (holder.is(EnchantmentTags.TRADEABLE)) {
+			rows.add(new Row(List.of(), Component.literal("Librarian villagers can sell it as an enchanted book")));
+		}
+		if (holder.is(EnchantmentTags.CURSE)) {
+			rows.add(new Row(List.of(), Component.literal("A curse: it only comes with loot you find, never by choice")));
+		}
+		rows.add(new Row(List.of(), Component.literal("Combine books and items in an anvil to put it on an item")));
+		sections.add(new Section("Where it comes from", Component.empty(), rows, false));
+	}
+
+	private static void effectFacts(List<Section> sections, String id) {
+		Optional<Holder.Reference<MobEffect>> found = BuiltInRegistries.MOB_EFFECT.get(Identifier.parse(id));
+		if (found.isEmpty()) {
+			return;
+		}
+		Holder<MobEffect> effect = found.get();
+		MobEffectCategory kind = effect.value().getCategory();
+		sections.add(text("Type", switch (kind) {
+			case BENEFICIAL -> "Good for you.";
+			case HARMFUL -> "Bad for you.";
+			default -> "Neither good nor bad.";
+		}));
+
+		List<Row> rows = new ArrayList<>();
+		for (Holder.Reference<Potion> potion : BuiltInRegistries.POTION.listElements().toList()) {
+			for (MobEffectInstance instance : potion.value().getEffects()) {
+				if (instance.getEffect().equals(effect)) {
+					String level = instance.getAmplifier() > 0 ? " " + roman(instance.getAmplifier() + 1) : "";
+					String duration = instance.getDuration() > 20 ? " - " + time(instance.getDuration()) : " - instant";
+					rows.add(new Row(List.of(), Component.translatable("item.minecraft.potion.effect." + potion.value().name())
+						.append(level + duration)));
+				}
+			}
+		}
+		if (!rows.isEmpty()) {
+			sections.add(new Section("Potions with it", Component.literal("Splash potions last as long, lingering potions a quarter as long."), rows, false));
+		}
+	}
+
+	private static String time(int ticks) {
+		int seconds = ticks / 20;
+		return seconds / 60 + ":" + String.format(java.util.Locale.ROOT, "%02d", seconds % 60);
+	}
+
+	private static String roman(int n) {
+		String[] numerals = {"", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"};
+		return n >= 0 && n < numerals.length ? numerals[n] : String.valueOf(n);
+	}
+
+	// ------------------------------------------------------------------ weapons
+
+	/**
+	 * Damage and speed of a weapon, from the item's own attribute modifiers: a player hits with 1
+	 * damage and 4 attacks per second, and the weapon adds to both. Without enchantments; critical
+	 * hits do 50% more, and the mace and spear charge attacks depend on fall height and speed.
+	 */
+	private static void weaponFacts(List<Section> sections, Item item) {
+		ItemStack stack = new ItemStack(item);
+		ItemAttributeModifiers modifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS);
+		if (modifiers == null) {
+			return;
+		}
+		double[] damage = {1};
+		double[] speed = {4};
+		boolean[] weapon = {false};
+		modifiers.forEach(EquipmentSlot.MAINHAND, (attribute, modifier) -> {
+			if (modifier.operation() != AttributeModifier.Operation.ADD_VALUE) {
+				return;
+			}
+			if (attribute.equals(Attributes.ATTACK_DAMAGE)) {
+				damage[0] += modifier.amount();
+				weapon[0] = true;
+			} else if (attribute.equals(Attributes.ATTACK_SPEED)) {
+				speed[0] += modifier.amount();
+			}
+		});
+		if (!weapon[0] || speed[0] <= 0) {
+			return;
+		}
+		List<Row> rows = new ArrayList<>();
+		rows.add(new Row(List.of(), Component.literal("Damage per hit: " + number(damage[0]) + " (" + number(damage[0] / 2) + " hearts)")));
+		rows.add(new Row(List.of(), Component.literal("Full-strength hits: " + number(speed[0]) + " per second, one every "
+			+ number(1 / speed[0]) + " s")));
+		rows.add(new Row(List.of(), Component.literal("Damage per second: " + number(damage[0] * speed[0]))));
+		rows.add(new Row(List.of(), Component.literal("Critical hit (jump, hit while falling): " + number(damage[0] * 1.5))));
+		if (stack.getMaxDamage() > 0) {
+			rows.add(new Row(List.of(), Component.literal("Durability: " + stack.getMaxDamage() + " uses")));
+		}
+		sections.add(new Section("As a weapon", Component.literal("Without enchantments. Hitting before the attack bar is full does much less."),
+			rows, false));
+	}
+
+	private static String number(double value) {
+		double rounded = Math.round(value * 100) / 100.0;
+		return rounded == Math.rint(rounded) ? String.valueOf((long) rounded) : String.valueOf(rounded);
+	}
+
 	private static void itemFacts(List<Section> sections, FactIndex facts, Item item) {
+		weaponFacts(sections, item);
 		List<FactIndex.Recipe> recipes = facts.makes.getOrDefault(item, List.of());
 		if (!recipes.isEmpty()) {
 			List<Row> rows = new ArrayList<>();
@@ -151,7 +299,7 @@ public final class DiscoveryInfo {
 			}
 			sections.add(new Section("How to make it", Component.empty(), rows, false));
 		}
-		sources(sections, facts, item, false);
+		sources(sections, facts, item);
 		Set<Identifier> biomes = facts.generatesIn.getOrDefault(item, Set.of());
 		if (!biomes.isEmpty()) {
 			sections.add(new Section("Found naturally in", biomeList(biomes), List.of(), false));
@@ -163,12 +311,14 @@ public final class DiscoveryInfo {
 			sections.add(new Section("Used to make", Component.empty(), List.of(new Row(icons, Component.empty(), preview)), false));
 		}
 		if (sections.isEmpty()) {
-			sections.add(text("How to get it", "Found in the world: mine it, collect it or get it from a mob."));
+			// Said as what it is: the game data has no other source for it.
+			sections.add(text("How to get it", "The game data has no recipe, chest loot, mob drop or trade for it. "
+				+ "Blocks like this drop themselves when you break them where they generate; a few items only exist in Creative mode."));
 		}
 	}
 
-	/** "Where it comes from": loot, drops, trades. For locked items this is the only thing shown. */
-	private static void sources(List<Section> sections, FactIndex facts, Item item, boolean locked) {
+	/** "Where it comes from": loot, drops, trades, and the tool it needs. */
+	private static void sources(List<Section> sections, FactIndex facts, Item item) {
 		Map<String, Component> found = facts.sources.getOrDefault(item, Map.of());
 		List<Row> rows = new ArrayList<>();
 		String tool = facts.toolNeeded.get(item);
@@ -180,9 +330,6 @@ public final class DiscoveryInfo {
 		found.values().stream().limit(MAX_SOURCES).forEach(label -> rows.add(new Row(List.of(), label)));
 		if (found.size() > MAX_SOURCES) {
 			rows.add(new Row(List.of(), Component.literal("... and " + (found.size() - MAX_SOURCES) + " more")));
-		}
-		if (locked && !facts.makes.getOrDefault(item, List.of()).isEmpty()) {
-			rows.add(new Row(List.of(), Component.literal("Can be crafted")));
 		}
 		if (!rows.isEmpty()) {
 			sections.add(new Section("Where it comes from", Component.empty(), rows, false));

@@ -1,10 +1,14 @@
 package io.github.sotadevop.storyquest.discovery;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -58,6 +62,16 @@ public final class Catalog {
 	/** Biomes you can stand in. The void biome only exists in superflat "the void" worlds. */
 	public static boolean isDiscoverableBiome(Identifier id) {
 		return !id.equals(Identifier.fromNamespaceAndPath("minecraft", "the_void"));
+	}
+
+	/** Every enchantment in the game (a data registry, so worlds and mods can add more). */
+	public static List<Identifier> enchantments(RegistryAccess registries) {
+		return registries.lookupOrThrow(Registries.ENCHANTMENT).keySet().stream()
+			.sorted(Comparator.comparing(Identifier::toString)).toList();
+	}
+
+	public static List<MobEffect> effects() {
+		return BuiltInRegistries.MOB_EFFECT.stream().toList();
 	}
 
 	public static Optional<EntityType<?>> mobById(String id) {

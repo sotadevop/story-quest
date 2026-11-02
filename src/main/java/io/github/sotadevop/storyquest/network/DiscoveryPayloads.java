@@ -107,7 +107,7 @@ public final class DiscoveryPayloads {
 			Section::new);
 	}
 
-	/** Server -> client: the content of one entry. Locked entries only get their hint. */
+	/** Server -> client: the content of one entry (for entries not found yet: how to get there). */
 	public record Info(String key, boolean unlocked, List<Section> sections) implements CustomPacketPayload {
 		public static final Type<Info> TYPE = new Type<>(id("discovery_info"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Info> CODEC = StreamCodec.composite(
@@ -137,7 +137,41 @@ public final class DiscoveryPayloads {
 		}
 	}
 
+	/** Client -> server: "where is the nearest one of this structure or biome?" (the locator setting). */
+	public record Locate(String key) implements CustomPacketPayload {
+		public static final Type<Locate> TYPE = new Type<>(id("discovery_locate"));
+		public static final StreamCodec<ByteBuf, Locate> CODEC =
+			ByteBufCodecs.stringUtf8(256).map(Locate::new, Locate::key);
+
+		@Override
+		public Type<Locate> type() {
+			return TYPE;
+		}
+	}
+
+	/**
+	 * Server -> client: the answer. {@code found} with the block position (x, z), otherwise
+	 * {@code message} says why not (none in range, other dimension, turned off on this server).
+	 */
+	public record Located(String key, boolean found, int x, int z, String message) implements CustomPacketPayload {
+		public static final Type<Located> TYPE = new Type<>(id("discovery_located"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Located> CODEC = StreamCodec.composite(
+			ByteBufCodecs.STRING_UTF8, Located::key,
+			ByteBufCodecs.BOOL, Located::found,
+			ByteBufCodecs.VAR_INT, Located::x,
+			ByteBufCodecs.VAR_INT, Located::z,
+			ByteBufCodecs.STRING_UTF8, Located::message,
+			Located::new);
+
+		@Override
+		public Type<Located> type() {
+			return TYPE;
+		}
+	}
+
 	public static void register() {
+		PayloadTypeRegistry.serverboundPlay().register(Locate.TYPE, Locate.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(Located.TYPE, Located.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(Index.TYPE, Index.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(Request.TYPE, Request.CODEC);
 		// An item entry can list many sources; "large" lets Fabric split it if needed.

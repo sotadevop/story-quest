@@ -379,9 +379,10 @@
       "related": "Mounts and Riders: Happy Ghast"
     },
     {
-      "id": "minecraft:iron_spear",
-      "what": "A long-reach weapon. A quick press jabs and hits several mobs; holding it charges, and the damage depends on your speed. Can knock riders off their mounts.",
-      "where": "Craft from iron and sticks. Every material has its own spear, from wood to netherite.",
+      "id": "#minecraft:spears",
+      "what": "A long-reach weapon with two attacks. Jab (left click): a quick stab that hits every mob in a short line in front of you, with knockback. Charge (hold right click and move): the faster you move into a mob, the more damage it does, so it is strongest while sprinting or riding a horse, and a fast charge can knock riders off their mounts. Spears reach further than a sword but not right up close.",
+      "where": "Crafted from sticks and the material (wood, stone, copper, iron, gold, diamond); the netherite spear is a diamond spear upgraded at a smithing table. Husks riding camel husks sometimes carry one.",
+      "todo": "Use a spear against groups (the jab hits several mobs) and on horseback (the charge). Against a single mob at close range, a sword or axe is better. The Lunge enchantment dashes you forward with each jab.",
       "related": "Monster Hunter: Spear"
     }
   ]

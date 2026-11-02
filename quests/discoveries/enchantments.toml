@@ -1,0 +1,177 @@
+# Discoveries: enchantments. Max level, the items it fits, what it can't be combined with and
+# where it comes from are read from the game data; this file only adds what each one does.
+# Unlocks when you have an item or book with the enchantment in your inventory.
+
+category = "enchantment"
+
+[[entries]]
+id = "minecraft:protection"
+what = "Reduces almost all damage: 4% per level on each armor piece, up to 80% in total from all protection enchantments together. The best all-round armor enchantment."
+
+[[entries]]
+id = "minecraft:fire_protection"
+what = "Reduces fire and lava damage by 8% per level and armor piece, and makes you burn 15% shorter per level."
+
+[[entries]]
+id = "minecraft:blast_protection"
+what = "Reduces explosion damage by 8% per level and armor piece, and the knockback from explosions."
+
+[[entries]]
+id = "minecraft:projectile_protection"
+what = "Reduces damage from arrows, tridents, fireballs and other projectiles by 8% per level and armor piece."
+
+[[entries]]
+id = "minecraft:feather_falling"
+what = "Reduces fall damage by 12% per level (48% at level IV). Also works for ender pearl landings."
+
+[[entries]]
+id = "minecraft:respiration"
+what = "Gives you 15 more seconds of air underwater per level, and a chance to not lose air at all."
+
+[[entries]]
+id = "minecraft:aqua_affinity"
+what = "Removes the 5x slower mining underwater. You still mine 5x slower while swimming without ground under you."
+
+[[entries]]
+id = "minecraft:thorns"
+what = "Each level gives a 15% chance to hit back an attacker for 1 to 4 damage. Uses up extra durability of the armor piece."
+
+[[entries]]
+id = "minecraft:depth_strider"
+what = "Makes you walk faster underwater: one third faster per level, full land speed at level III."
+
+[[entries]]
+id = "minecraft:frost_walker"
+what = "Turns water under your feet into frosted ice while you walk, and protects you from magma block damage. Treasure enchantment: not from the enchanting table."
+
+[[entries]]
+id = "minecraft:soul_speed"
+what = "Makes you much faster on soul sand and soul soil, and stops them from slowing you. Wears the boots down while it works."
+
+[[entries]]
+id = "minecraft:swift_sneak"
+what = "Makes you sneak faster: 15% of normal walking speed more per level (sneaking is normally 30%). Only from ancient city chests."
+
+[[entries]]
+id = "minecraft:binding_curse"
+what = "A curse: armor with it can't be taken off until it breaks or you die. Only in Creative mode can you remove it."
+
+[[entries]]
+id = "minecraft:vanishing_curse"
+what = "A curse: the item disappears when you die instead of dropping."
+
+[[entries]]
+id = "minecraft:sharpness"
+what = "Adds damage to every melee hit: +1 at level I and +0.5 per level after that (+3 at level V)."
+
+[[entries]]
+id = "minecraft:smite"
+what = "Adds 2.5 damage per level against undead: zombies, skeletons, wither skeletons, phantoms, drowned and the Wither. Can't be combined with Sharpness."
+
+[[entries]]
+id = "minecraft:bane_of_arthropods"
+what = "Adds 2.5 damage per level against spiders, cave spiders, bees, silverfish and endermites, and slows them."
+
+[[entries]]
+id = "minecraft:knockback"
+what = "Pushes mobs further back when you hit them. Useful to keep creepers away, bad when you want to finish a mob off."
+
+[[entries]]
+id = "minecraft:fire_aspect"
+what = "Sets the mob you hit on fire for 4 seconds per level. Animals killed while burning drop cooked meat."
+
+[[entries]]
+id = "minecraft:looting"
+what = "Mobs drop more items (up to 1 more per level) and rare drops become more likely, for example wither skeleton skulls."
+
+[[entries]]
+id = "minecraft:sweeping_edge"
+what = "Swords only: the sweep attack deals more damage to the mobs around your target (50% of your hit at level I, 75% at level III)."
+
+[[entries]]
+id = "minecraft:efficiency"
+what = "Tools mine faster. The bonus grows with each level (level squared plus one), so level V is a big jump."
+
+[[entries]]
+id = "minecraft:silk_touch"
+what = "Blocks drop themselves instead of their normal drop: stone instead of cobblestone, ore blocks, glass, ice, grass blocks, bee nests with the bees."
+
+[[entries]]
+id = "minecraft:fortune"
+what = "Ores like coal, diamond, emerald, lapis, redstone and nether quartz drop more: on average about 2.2 times as much at level III. Also more flint from gravel and seeds from grass."
+
+[[entries]]
+id = "minecraft:unbreaking"
+what = "Each use has a chance to not wear the item down. Tools last about 2, 3 and 4 times as long at levels I, II and III (armor a bit less)."
+
+[[entries]]
+id = "minecraft:mending"
+what = "Experience orbs you pick up repair the item instead of filling your level bar (2 durability per experience point). Treasure enchantment: from librarians, fishing and chests."
+
+[[entries]]
+id = "minecraft:power"
+what = "Bow arrows deal more damage: +50% at level I and +25% per level after that."
+
+[[entries]]
+id = "minecraft:punch"
+what = "Bow arrows knock mobs further back."
+
+[[entries]]
+id = "minecraft:flame"
+what = "Bow arrows set what they hit on fire for 5 seconds. They can also light TNT and campfires."
+
+[[entries]]
+id = "minecraft:infinity"
+what = "The bow doesn't use up normal arrows: one arrow in your inventory is enough. Tipped and spectral arrows are still used. Can't be combined with Mending."
+
+[[entries]]
+id = "minecraft:quick_charge"
+what = "Loads a crossbow faster: 0.25 seconds less per level (1.25 seconds normally)."
+
+[[entries]]
+id = "minecraft:multishot"
+what = "A crossbow shoots 3 arrows at once for the price of one. Can't be combined with Piercing."
+
+[[entries]]
+id = "minecraft:piercing"
+what = "Crossbow arrows go through 1 more mob per level, and through shields."
+
+[[entries]]
+id = "minecraft:loyalty"
+what = "A thrown trident flies back to you. Higher levels bring it back faster. Can't be combined with Riptide."
+
+[[entries]]
+id = "minecraft:riptide"
+what = "Throwing the trident in water or rain launches you instead, further with each level. It does nothing when you are dry."
+
+[[entries]]
+id = "minecraft:channeling"
+what = "A trident thrown at a mob during a thunderstorm calls down lightning on it (the mob must stand under the open sky)."
+
+[[entries]]
+id = "minecraft:impaling"
+what = "Adds 2.5 trident damage per level against water mobs: guardians, drowned in water, squid, fish, dolphins, turtles and axolotls."
+
+[[entries]]
+id = "minecraft:luck_of_the_sea"
+what = "Fishing catches more treasure (enchanted books, name tags, saddles) and less junk."
+
+[[entries]]
+id = "minecraft:lure"
+what = "Fish bite sooner: 5 seconds less waiting per level."
+
+[[entries]]
+id = "minecraft:density"
+what = "Mace only: the smash attack deals 0.5 extra damage per block fallen and level. Can't be combined with Breach."
+
+[[entries]]
+id = "minecraft:breach"
+what = "Mace only: makes the target's armor 15% less effective per level."
+
+[[entries]]
+id = "minecraft:wind_burst"
+what = "Mace only: after a smash attack, a wind burst launches you up again, higher with each level, so you can chain smash attacks. Treasure enchantment: from ominous vaults."
+
+[[entries]]
+id = "minecraft:lunge"
+what = "Spears only: a jab with the spear dashes you forward, further with each level. Costs some hunger and durability each time."

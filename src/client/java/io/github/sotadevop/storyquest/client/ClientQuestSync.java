@@ -24,6 +24,8 @@ public final class ClientQuestSync {
 			(payload, context) -> ClientDiscoveries.setIndex(payload));
 		ClientPlayNetworking.registerGlobalReceiver(DiscoveryPayloads.Info.TYPE,
 			(payload, context) -> ClientDiscoveries.receive(payload));
+		ClientPlayNetworking.registerGlobalReceiver(DiscoveryPayloads.Located.TYPE,
+			(payload, context) -> ClientDiscoveries.located(payload));
 		ClientPlayNetworking.registerGlobalReceiver(DiscoveryPayloads.Discovered.TYPE,
 			(payload, context) -> context.client().gui.toastManager().addToast(new DiscoveryToast(payload.name(), payload.icon())));
 

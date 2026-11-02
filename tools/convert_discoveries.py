@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "quests" / "discoveries"
 OUT = ROOT / "src" / "main" / "resources" / "data" / "storyquest" / "storyquest" / "discovery"
 
-CATEGORIES = {"structures": "structure", "underground": "feature", "biomes": "biome", "mobs": "mob", "items": "item"}
+CATEGORIES = {"structures": "structure", "underground": "feature", "biomes": "biome", "mobs": "mob", "items": "item",
+              "enchantments": "enchantment", "effects": "effect"}
 TEXT_FIELDS = ["what", "where", "there", "get", "todo", "dangers", "related"]
 FIELDS = {"id", "name", "icon", "matches", "loot", "hint", *TEXT_FIELDS}
 
@@ -80,6 +81,8 @@ def main() -> int:
                 for required in ("name", "hint") + (("matches",) if category == "structure" else ()):
                     if not e.get(required):
                         errors.append(f"{path.name} {eid}: {path.stem} need '{required}'")
+            elif category == "item" and eid.startswith("#"):
+                pass  # a shared note for every item in a tag ("#minecraft:spears")
             elif ":" not in eid:
                 errors.append(f"{path.name} {eid}: id must be a game id like minecraft:plains")
             for problem in check_related(e.get("related", ""), names) if e.get("related") else []:

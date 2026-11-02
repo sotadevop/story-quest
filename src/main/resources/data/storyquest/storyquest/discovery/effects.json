@@ -1,0 +1,205 @@
+{
+  "category": "effect",
+  "entries": [
+    {
+      "id": "minecraft:speed",
+      "what": "You walk 20% faster per level.",
+      "where": "Potion of Swiftness (sugar) and beacons."
+    },
+    {
+      "id": "minecraft:slowness",
+      "what": "You walk 15% slower per level.",
+      "where": "Strays' arrows, Potion of Slowness, and the Turtle Master potion."
+    },
+    {
+      "id": "minecraft:haste",
+      "what": "Mining and attacking 10% faster per level.",
+      "where": "Beacons."
+    },
+    {
+      "id": "minecraft:mining_fatigue",
+      "what": "Mining becomes extremely slow: about 3 times slower at level I, and almost impossible at level III.",
+      "where": "Elder guardians in ocean monuments give it to everyone nearby, every minute."
+    },
+    {
+      "id": "minecraft:strength",
+      "what": "Melee hits deal 3 more damage per level.",
+      "where": "Potion of Strength (blaze powder)."
+    },
+    {
+      "id": "minecraft:instant_health",
+      "what": "Heals 4 health (2 hearts) per level at once. Hurts undead mobs instead.",
+      "where": "Potion of Healing (glistering melon slice)."
+    },
+    {
+      "id": "minecraft:instant_damage",
+      "what": "Deals 6 damage per level at once. Heals undead mobs instead.",
+      "where": "Potion of Harming, and witches throw it at you."
+    },
+    {
+      "id": "minecraft:jump_boost",
+      "what": "You jump higher (about half a block per level) and take less fall damage.",
+      "where": "Potion of Leaping (rabbit's foot) and beacons."
+    },
+    {
+      "id": "minecraft:nausea",
+      "what": "The screen wobbles and distorts. No damage, but hard to see.",
+      "where": "Pufferfish (eating one or touching it), and the noxious pools in sulfur caves."
+    },
+    {
+      "id": "minecraft:regeneration",
+      "what": "Heals 1 health every 2.5 seconds at level I, faster at higher levels.",
+      "where": "Potion of Regeneration (ghast tear), golden apples, beacons, and suspicious stew made with an oxeye daisy."
+    },
+    {
+      "id": "minecraft:resistance",
+      "what": "Reduces all damage by 20% per level (level V makes you immune).",
+      "where": "Beacons, the enchanted golden apple, and the Turtle Master potion."
+    },
+    {
+      "id": "minecraft:fire_resistance",
+      "what": "Complete immunity to fire and lava damage. Lava still slows you and blocks your view.",
+      "where": "Potion of Fire Resistance (magma cream), enchanted golden apples, and suspicious stew made with an allium."
+    },
+    {
+      "id": "minecraft:water_breathing",
+      "what": "You don't lose air underwater.",
+      "where": "Potion of Water Breathing (pufferfish), the turtle shell helmet (10 seconds after you dive), and conduits."
+    },
+    {
+      "id": "minecraft:invisibility",
+      "what": "Mobs see you only from very close. Armor and held items stay visible, so take them off for full effect.",
+      "where": "Potion of Invisibility (fermented spider eye on Night Vision)."
+    },
+    {
+      "id": "minecraft:blindness",
+      "what": "You can only see a few blocks and can't sprint or land critical hits.",
+      "where": "Suspicious stew made with an azure bluet."
+    },
+    {
+      "id": "minecraft:night_vision",
+      "what": "Everything looks fully lit, even in caves and underwater.",
+      "where": "Potion of Night Vision (golden carrot), and suspicious stew made with a poppy or torchflower."
+    },
+    {
+      "id": "minecraft:hunger",
+      "what": "Your food bar empties faster.",
+      "where": "Eating rotten flesh, raw chicken or pufferfish, and husks' hits."
+    },
+    {
+      "id": "minecraft:weakness",
+      "what": "Melee hits deal 4 less damage. A splash potion of Weakness plus a golden apple cures a zombie villager.",
+      "where": "Potion of Weakness (fermented spider eye on a water bottle), and witches."
+    },
+    {
+      "id": "minecraft:poison",
+      "what": "Deals 1 damage every 1.25 seconds at level I. It can't kill you: it stops at half a heart. Undead are immune.",
+      "where": "Cave spiders, bogged arrows, bees, pufferfish, spider eyes, poisonous potatoes and the Potion of Poison."
+    },
+    {
+      "id": "minecraft:wither",
+      "what": "Deals damage every 2 seconds, turns your hearts black and CAN kill you.",
+      "where": "Wither skeletons' hits, the Wither's skulls, and wither roses."
+    },
+    {
+      "id": "minecraft:health_boost",
+      "what": "Adds 4 extra health (2 hearts) per level to your maximum.",
+      "where": "No potion gives it; only commands."
+    },
+    {
+      "id": "minecraft:absorption",
+      "what": "Extra golden hearts on top of your health, which take damage first: 4 health per level.",
+      "where": "Golden apples (level I), enchanted golden apples (level IV) and the totem of undying."
+    },
+    {
+      "id": "minecraft:saturation",
+      "what": "Fills your food and saturation bar.",
+      "where": "Suspicious stew made with a dandelion or blue orchid."
+    },
+    {
+      "id": "minecraft:glowing",
+      "what": "You (or a mob) get a white outline that is visible through walls.",
+      "where": "Spectral arrows."
+    },
+    {
+      "id": "minecraft:levitation",
+      "what": "You float upwards, about 0.9 blocks per second per level. When it ends, you fall.",
+      "where": "Shulkers' bullets in End cities."
+    },
+    {
+      "id": "minecraft:luck",
+      "what": "Better loot from fishing and chests opened while it lasts.",
+      "where": "Potion of Luck: not brewable, only in Creative mode or with commands."
+    },
+    {
+      "id": "minecraft:unluck",
+      "what": "Worse loot from fishing and chests.",
+      "where": "Only from commands."
+    },
+    {
+      "id": "minecraft:slow_falling",
+      "what": "You fall slowly and take no fall damage.",
+      "where": "Potion of Slow Falling (phantom membrane)."
+    },
+    {
+      "id": "minecraft:conduit_power",
+      "what": "Water breathing, night vision underwater and faster mining underwater.",
+      "where": "A conduit with a prismarine frame around it (Ocean questline)."
+    },
+    {
+      "id": "minecraft:dolphins_grace",
+      "what": "You swim much faster.",
+      "where": "Swimming close to a dolphin."
+    },
+    {
+      "id": "minecraft:bad_omen",
+      "what": "Entering a village with it starts a raid soon; entering a trial chamber turns its spawners ominous.",
+      "where": "Drinking an ominous bottle, which pillager captains drop."
+    },
+    {
+      "id": "minecraft:hero_of_the_village",
+      "what": "Villagers give you big discounts and gifts.",
+      "where": "Winning a raid."
+    },
+    {
+      "id": "minecraft:darkness",
+      "what": "The screen pulses dark, so you can barely see.",
+      "where": "Sculk shriekers and the Warden in the deep dark."
+    },
+    {
+      "id": "minecraft:trial_omen",
+      "what": "Trial spawners near you become ominous: harder mobs and better rewards, opened with an ominous trial key.",
+      "where": "Entering a trial chamber with Bad Omen."
+    },
+    {
+      "id": "minecraft:raid_omen",
+      "what": "A raid starts at this spot when the effect ends.",
+      "where": "Entering a village with Bad Omen."
+    },
+    {
+      "id": "minecraft:wind_charged",
+      "what": "When you die, you burst into a wind charge explosion.",
+      "where": "Potion of Wind Charging (breeze rod)."
+    },
+    {
+      "id": "minecraft:weaving",
+      "what": "When you die, cobwebs spread around you. You move through cobwebs faster.",
+      "where": "Potion of Weaving (cobweb)."
+    },
+    {
+      "id": "minecraft:oozing",
+      "what": "When you die, two slimes appear.",
+      "where": "Potion of Oozing (slime block)."
+    },
+    {
+      "id": "minecraft:infested",
+      "what": "When you get hit, silverfish sometimes crawl out of you.",
+      "where": "Potion of Infestation (stone)."
+    },
+    {
+      "id": "minecraft:breath_of_the_nautilus",
+      "what": "You don't lose air while it lasts.",
+      "where": "Comes from nautiluses underwater (see the Nautilus entry and the Mounts questline)."
+    }
+  ]
+}

@@ -48,6 +48,10 @@ public final class StoryQuestSettingsScreen extends Screen {
 			.create(x, y + 3 * ROW, BUTTON_WIDTH, BUTTON_HEIGHT, Component.literal("Quest view"),
 				(button, value) -> ClientConfig.setMapView(value)));
 
+		addRenderableWidget(CycleButton.onOffBuilder(ClientConfig.locator())
+			.create(x, y + 4 * ROW, BUTTON_WIDTH, BUTTON_HEIGHT, Component.literal("Locator in Discoveries"),
+				(button, value) -> ClientConfig.setLocator(value)));
+
 		addRenderableWidget(Button.builder(Component.literal("Done"), button -> onClose())
 			.bounds(x, height - 40, BUTTON_WIDTH, BUTTON_HEIGHT)
 			.build());
