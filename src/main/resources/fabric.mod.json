@@ -25,6 +25,7 @@
 		]
 	},
 	"mixins": [
+		"storyquest.common.mixins.json",
 		{
 			"config": "storyquest.mixins.json",
 			"environment": "client"

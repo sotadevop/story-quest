@@ -96,7 +96,9 @@
       "where": "Underground in every biome. A small room of cobblestone and mossy cobblestone with a cage block in the middle. You often hear the monsters before you see it.",
       "goal": {
         "type": "discovered",
-        "key": "feature/dungeon"
+        "keys": [
+          "feature/dungeon"
+        ]
       }
     },
     {
@@ -109,7 +111,9 @@
       "where": "Buried under deserts and swamps, often partly visible in cave walls. Deep fossils (below Y=0) are made of bone blocks with diamond ore in them.",
       "goal": {
         "type": "discovered",
-        "key": "feature/fossil"
+        "keys": [
+          "feature/fossil"
+        ]
       }
     },
     {

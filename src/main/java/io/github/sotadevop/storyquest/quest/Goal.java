@@ -148,17 +148,35 @@ public sealed interface Goal {
 	}
 
 	/**
-	 * {"type": "discovered"}: a Discoveries entry is found, e.g. "feature/dungeon". For places the
-	 * game has no structure or biome for (dungeons, fossils).
+	 * {"type": "discovered"}: one of these Discoveries entries is found, e.g. "feature/dungeon". For
+	 * places the game has no structure or biome for (dungeons, fossils), and for enchantments.
 	 */
-	record Discovered(String key) implements Goal {
+	record Discovered(List<String> keys) implements Goal {
 		static final MapCodec<Discovered> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-			Codec.STRING.fieldOf("key").forGetter(Discovered::key)
+			Codec.STRING.listOf(1, 32).fieldOf("keys").forGetter(Discovered::keys)
 		).apply(i, Discovered::new));
 
 		@Override
 		public String type() {
 			return "discovered";
+		}
+	}
+
+	/**
+	 * {"type": "action"}: a fighting move the mod counts itself, e.g. "critical_hit" 3 times
+	 * (see CombatStats for the list).
+	 */
+	record Action(String action, int count) implements Goal {
+		static final MapCodec<Action> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+			Codec.STRING.validate(a -> io.github.sotadevop.storyquest.progress.CombatStats.ACTIONS.contains(a)
+				? DataResult.success(a)
+				: DataResult.error(() -> "Unknown action '" + a + "'")).fieldOf("action").forGetter(Action::action),
+			Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("count", 1).forGetter(Action::count)
+		).apply(i, Action::new));
+
+		@Override
+		public String type() {
+			return "action";
 		}
 	}
 
@@ -171,7 +189,8 @@ public sealed interface Goal {
 		"level", Level.CODEC,
 		"riding", Riding.CODEC,
 		"near", Near.CODEC,
-		"discovered", Discovered.CODEC
+		"discovered", Discovered.CODEC,
+		"action", Action.CODEC
 	);
 
 	Codec<Goal> CODEC = Codec.STRING

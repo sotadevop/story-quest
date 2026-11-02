@@ -7,6 +7,7 @@ import io.github.sotadevop.storyquest.discovery.DiscoveryTracker;
 import io.github.sotadevop.storyquest.network.QuestBookPayload;
 import io.github.sotadevop.storyquest.network.QuestCompletedPayload;
 import io.github.sotadevop.storyquest.network.TrackQuestPayload;
+import io.github.sotadevop.storyquest.progress.CombatEvents;
 import io.github.sotadevop.storyquest.progress.LiveStatus;
 import io.github.sotadevop.storyquest.progress.QuestProgress;
 import io.github.sotadevop.storyquest.progress.QuestTracker;
@@ -33,6 +34,7 @@ public final class StoryQuest implements ModInitializer {
 		QuestProgress.register();
 		LiveStatus.register();
 		Tracking.register();
+		CombatEvents.register();
 		QuestBookPayload.register();
 		QuestCompletedPayload.register();
 		TrackQuestPayload.register();

@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "io.github.sotadevop.storyquest.mixin.common",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"PlayerCombatMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -61,7 +61,9 @@ public final class GoalChecker {
 			case Goal.Level g -> new Status(Math.min(player.experienceLevel, g.level()), g.level());
 			case Goal.Riding g -> Status.of(player.getVehicle() != null && isType(player.getVehicle(), g.entity()));
 			case Goal.Near g -> Status.of(near(player, g));
-			case Goal.Discovered g -> Status.of(discoveries(player).has(g.key()));
+			case Goal.Discovered g -> Status.of(g.keys().stream().anyMatch(discoveries(player)::has));
+			case Goal.Action g -> new Status(Math.min(g.count(),
+				player.getAttachedOrElse(CombatStats.ATTACHMENT, CombatStats.EMPTY).count(g.action())), g.count());
 		};
 	}
 

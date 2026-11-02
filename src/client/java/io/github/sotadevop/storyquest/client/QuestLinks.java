@@ -63,8 +63,10 @@ final class QuestLinks {
 		} else if (goal instanceof Goal.Riding riding) {
 			mob(out, riding.entity());
 		} else if (goal instanceof Goal.Discovered discovered) {
-			ClientDiscoveries.listing(discovered.key()).ifPresent(l ->
-				out.putIfAbsent(l.key(), new Link(l.key(), l.icon(), Component.literal(l.name()))));
+			for (String key : discovered.keys()) {
+				ClientDiscoveries.listing(key).ifPresent(l ->
+					out.putIfAbsent(l.key(), new Link(l.key(), l.icon(), Component.literal(l.name()))));
+			}
 		}
 		quest.needs().forEach(n -> item(out, n.item()));
 		return List.copyOf(out.values());

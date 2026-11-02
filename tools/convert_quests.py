@@ -28,8 +28,9 @@ LINE_DIR = DATA / "storyquest" / "questline"
 TAG_DIR = DATA / "tags" / "item"
 EVENT_DIR = DATA / "advancement" / "event"
 
-GOAL_KEYS = ("items", "stat", "location", "event", "advancement", "level", "riding", "near", "discovered")
+GOAL_KEYS = ("items", "stat", "location", "event", "advancement", "level", "riding", "near", "discovered", "action")
 # Goals where the player has to go somewhere or meet something; these should get a "where" hint.
+ACTIONS = {"full_charge_hit", "critical_hit", "block_hit", "sweep_hit", "full_bow_hit"}
 FIND_GOALS = ("location", "riding", "near", "discovered")
 LINE_KEYS = {"id", "group", "title", "icon", "description", "requires"}
 QUEST_KEYS = {"id", "line", "kind", "title", "short", "long", "icon", "requires", "where", "warning",
@@ -77,8 +78,13 @@ def convert_goal(q: dict, p: Problems) -> dict | None:
     if kind == "riding":
         return {"type": "riding", "entity": value}
     if kind == "discovered":
-        # A Discoveries key like "feature/dungeon"; checked against the discovery files in build().
-        return {"type": "discovered", "key": value}
+        # Discoveries keys like "feature/dungeon", one or a list (any of them counts); checked in build().
+        return {"type": "discovered", "keys": value if isinstance(value, list) else [value]}
+    if kind == "action":
+        # A fighting move the mod counts itself (CombatStats.ACTIONS).
+        if value.get("type") not in ACTIONS:
+            p.error(f"quest {q['id']}: action type must be one of {sorted(ACTIONS)}")
+        return {"type": "action", "action": value.get("type"), "count": value.get("count", 1)}
     if kind == "near":
         goal = {"type": "near", "entity": value["entity"], "distance": value.get("distance", 8)}
         for key in ("baby", "profession"):
@@ -145,8 +151,11 @@ def build(book: dict) -> tuple[dict[Path, str], Problems]:
                 p.error(f"quest {qid}: each need is {{item = ..., label = ...}}, got {n}")
             elif n["item"].startswith("#storyquest:") and n["item"][len("#storyquest:"):] not in book.get("tags", {}):
                 p.error(f"quest {qid}: need uses unknown tag {n['item']}")
-        if "discovered" in q and q["discovered"] not in discovery_keys():
-            p.error(f"quest {qid}: discovered = '{q['discovered']}' is not a Discoveries entry")
+        for key in ([q["discovered"]] if isinstance(q.get("discovered"), str) else q.get("discovered", [])):
+            category = key.split("/", 1)[0]
+            # Enchantments and effects come from the game registries; written entries are checked here.
+            if category not in ("enchantment", "effect", "biome", "mob", "item") and key not in discovery_keys():
+                p.error(f"quest {qid}: discovered = '{key}' is not a Discoveries entry")
         if any(k in q for k in FIND_GOALS) and not q.get("where"):
             p.note(f"{qid} ({q['title']})")
 

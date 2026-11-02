@@ -9,6 +9,109 @@
   ],
   "quests": [
     {
+      "id": "fight_timing",
+      "kind": "main",
+      "title": "Timing",
+      "icon": "minecraft:clock",
+      "short": "Land 5 hits with a full attack bar.",
+      "text": "Since 2016 (version 1.9) attacks have a cooldown. After each swing, a small bar under the crosshair fills up again. Hit before it's full and the hit does much less damage: at half charge only about 40%, a spam click only 20%.\n\nSo don't click as fast as you can. Swing, wait until the bar is full, swing again. A sword fills its bar in about 0.6 seconds, an axe in about 1 second.\n\nThe Discoveries entry of every weapon shows its damage and speed.",
+      "goal": {
+        "type": "action",
+        "action": "full_charge_hit",
+        "count": 5
+      }
+    },
+    {
+      "id": "fight_crit",
+      "kind": "main",
+      "title": "Critical Hit",
+      "icon": "minecraft:iron_sword",
+      "short": "Land 3 critical hits.",
+      "text": "Jump, and hit while you are falling down again, with a full attack bar. That's a critical hit: 50% more damage, with star particles around the mob.\n\nIt doesn't work while sprinting, swimming, climbing, riding or when you are blinded.\n\nSprint hits are the other trick: sprint into a mob and hit it, and it flies much further back. Good against creepers and to push mobs off ledges. Because a sprinting hit can't be critical, stop sprinting before a jump attack.",
+      "requires": [
+        "fight_timing"
+      ],
+      "goal": {
+        "type": "action",
+        "action": "critical_hit",
+        "count": 3
+      }
+    },
+    {
+      "id": "fight_shield",
+      "kind": "main",
+      "title": "Shield Block",
+      "icon": "minecraft:shield",
+      "short": "Block 3 attacks with a shield.",
+      "text": "Put the shield in your second hand: hold it in the hotbar and press F, which swaps it into the off hand.\n\nHold right click to raise it. It blocks attacks, arrows and even creeper explosions from the front. You walk slowly while blocking and can't attack, so lower it to hit back.\n\nAn axe hit knocks your shield away for 5 seconds - vindicators and some zombies carry axes. The same works for you against players and piglin brutes.",
+      "needs": [
+        {
+          "item": "minecraft:shield",
+          "label": "a shield"
+        }
+      ],
+      "goal": {
+        "type": "action",
+        "action": "block_hit",
+        "count": 3
+      }
+    },
+    {
+      "id": "fight_sweep",
+      "kind": "side",
+      "title": "Sword or Axe",
+      "icon": "minecraft:iron_axe",
+      "short": "Hit several mobs at once with a sword sweep.",
+      "text": "A sword hit with a full bar, while you stand or walk (not sprint, not jump), sweeps: every mob right next to the target takes damage too. Good against groups.\n\nAn axe hits harder but slower, doesn't sweep, and knocks shields away. Against one strong mob, an axe with a full bar is the stronger choice; in a crowd, the sword.\n\nThe Sweeping Edge enchantment makes the sweep stronger.",
+      "requires": [
+        "fight_timing"
+      ],
+      "goal": {
+        "type": "action",
+        "action": "sweep_hit",
+        "count": 1
+      }
+    },
+    {
+      "id": "fight_bow",
+      "kind": "side",
+      "title": "Full Draw",
+      "icon": "minecraft:bow",
+      "short": "Hit something with a fully drawn bow.",
+      "text": "Hold right click until the bow is fully drawn (about 1 second, the bow stops shaking), then let go. A full shot leaves a trail of sparkles and does about three times the damage of a quick one.\n\nArrows fall over distance: aim a little higher for far targets.",
+      "needs": [
+        {
+          "item": "minecraft:bow",
+          "label": "a bow"
+        },
+        {
+          "item": "#minecraft:arrows",
+          "label": "arrows"
+        }
+      ],
+      "goal": {
+        "type": "action",
+        "action": "full_bow_hit",
+        "count": 1
+      }
+    },
+    {
+      "id": "fight_enchant",
+      "kind": "side",
+      "title": "Sharper Blade",
+      "icon": "minecraft:enchanted_book",
+      "short": "Get a sword or axe with Sharpness or Smite.",
+      "text": "The two damage enchantments for swords and axes:\n- Sharpness: more damage against everything.\n- Smite: much more damage, but only against undead (zombies, skeletons, phantoms, wither skeletons, the Wither).\n\nYou can only have one of them. Sharpness is the safe all-round choice; Smite is better for a Nether fortress or a Wither fight. Get them from the enchanting table, an anvil with a book, or a librarian.\n\nThe quest counts an item or book with either one in your inventory.",
+      "where": "The enchanting table (Enchanting questline) often offers them for swords and axes. Librarian villagers sell them as books, which you put on a weapon with an anvil.",
+      "goal": {
+        "type": "discovered",
+        "keys": [
+          "enchantment/minecraft:sharpness",
+          "enchantment/minecraft:smite"
+        ]
+      }
+    },
+    {
       "id": "hunt_zombie",
       "kind": "main",
       "title": "Zombie",

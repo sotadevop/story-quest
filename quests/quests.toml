@@ -1664,6 +1664,95 @@ long = """Zombie horses spawn naturally at night, sometimes with a zombie rider.
 
 
 [[quests]]
+id = "fight_timing"
+line = "hunter"
+kind = "main"
+title = "Timing"
+short = "Land 5 hits with a full attack bar."
+icon = "minecraft:clock"
+action = { type = "full_charge_hit", count = 5 }
+long = """Since 2016 (version 1.9) attacks have a cooldown. After each swing, a small bar under the crosshair fills up again. Hit before it's full and the hit does much less damage: at half charge only about 40%, a spam click only 20%.
+
+So don't click as fast as you can. Swing, wait until the bar is full, swing again. A sword fills its bar in about 0.6 seconds, an axe in about 1 second.
+
+The Discoveries entry of every weapon shows its damage and speed."""
+
+[[quests]]
+id = "fight_crit"
+line = "hunter"
+kind = "main"
+requires = ["fight_timing"]
+title = "Critical Hit"
+short = "Land 3 critical hits."
+icon = "minecraft:iron_sword"
+action = { type = "critical_hit", count = 3 }
+long = """Jump, and hit while you are falling down again, with a full attack bar. That's a critical hit: 50% more damage, with star particles around the mob.
+
+It doesn't work while sprinting, swimming, climbing, riding or when you are blinded.
+
+Sprint hits are the other trick: sprint into a mob and hit it, and it flies much further back. Good against creepers and to push mobs off ledges. Because a sprinting hit can't be critical, stop sprinting before a jump attack."""
+
+[[quests]]
+id = "fight_shield"
+line = "hunter"
+kind = "main"
+title = "Shield Block"
+short = "Block 3 attacks with a shield."
+icon = "minecraft:shield"
+needs = [{ item = "minecraft:shield", label = "a shield" }]
+action = { type = "block_hit", count = 3 }
+long = """Put the shield in your second hand: hold it in the hotbar and press F, which swaps it into the off hand.
+
+Hold right click to raise it. It blocks attacks, arrows and even creeper explosions from the front. You walk slowly while blocking and can't attack, so lower it to hit back.
+
+An axe hit knocks your shield away for 5 seconds - vindicators and some zombies carry axes. The same works for you against players and piglin brutes."""
+
+[[quests]]
+id = "fight_sweep"
+line = "hunter"
+kind = "side"
+requires = ["fight_timing"]
+title = "Sword or Axe"
+short = "Hit several mobs at once with a sword sweep."
+icon = "minecraft:iron_axe"
+action = { type = "sweep_hit", count = 1 }
+long = """A sword hit with a full bar, while you stand or walk (not sprint, not jump), sweeps: every mob right next to the target takes damage too. Good against groups.
+
+An axe hits harder but slower, doesn't sweep, and knocks shields away. Against one strong mob, an axe with a full bar is the stronger choice; in a crowd, the sword.
+
+The Sweeping Edge enchantment makes the sweep stronger."""
+
+[[quests]]
+id = "fight_bow"
+line = "hunter"
+kind = "side"
+title = "Full Draw"
+short = "Hit something with a fully drawn bow."
+icon = "minecraft:bow"
+needs = [{ item = "minecraft:bow", label = "a bow" }, { item = "#minecraft:arrows", label = "arrows" }]
+action = { type = "full_bow_hit", count = 1 }
+long = """Hold right click until the bow is fully drawn (about 1 second, the bow stops shaking), then let go. A full shot leaves a trail of sparkles and does about three times the damage of a quick one.
+
+Arrows fall over distance: aim a little higher for far targets."""
+
+[[quests]]
+id = "fight_enchant"
+line = "hunter"
+kind = "side"
+title = "Sharper Blade"
+short = "Get a sword or axe with Sharpness or Smite."
+icon = "minecraft:enchanted_book"
+discovered = ["enchantment/minecraft:sharpness", "enchantment/minecraft:smite"]
+where = "The enchanting table (Enchanting questline) often offers them for swords and axes. Librarian villagers sell them as books, which you put on a weapon with an anvil."
+long = """The two damage enchantments for swords and axes:
+- Sharpness: more damage against everything.
+- Smite: much more damage, but only against undead (zombies, skeletons, phantoms, wither skeletons, the Wither).
+
+You can only have one of them. Sharpness is the safe all-round choice; Smite is better for a Nether fortress or a Wither fight. Get them from the enchanting table, an anvil with a book, or a librarian.
+
+The quest counts an item or book with either one in your inventory."""
+
+[[quests]]
 id = "hunt_zombie"
 line = "hunter"
 kind = "main"
