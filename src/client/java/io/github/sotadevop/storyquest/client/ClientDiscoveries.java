@@ -36,9 +36,18 @@ public final class ClientDiscoveries {
 	public record ListEntry(String key, Component name, Item icon) {
 	}
 
-	/** Item id -> the potions it brews, from the server (brewing recipes are data in 26.x). */
-	static Map<String, String> brewing() {
-		return index.brewing();
+	/** One extra value of an item from the server ("fuel", "compost", "brew"), or null. */
+	static String extra(Item item, String key) {
+		String all = index.extras().get(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).toString());
+		if (all == null) {
+			return null;
+		}
+		for (String part : all.split("\\|")) {
+			if (part.startsWith(key + "=")) {
+				return part.substring(key.length() + 1);
+			}
+		}
+		return null;
 	}
 
 	private static DiscoveryPayloads.Index index = new DiscoveryPayloads.Index(List.of(), Map.of(), Map.of(), Map.of());

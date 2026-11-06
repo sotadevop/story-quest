@@ -53,27 +53,23 @@ final class PropertySearch {
 			}
 		} else if (q.equals("fuel") || q.equals("fuels")) {
 			for (ClientDiscoveries.ListEntry e : items) {
-				ItemStack stack = new ItemStack(e.icon());
-				double ticks = firstNumber(stack.get(DataComponents.COOKING_FUEL), net.minecraft.world.item.component.CookingFuel.CODEC);
-				if (ticks > 0) {
-					matches.add(new Match(with(e, "smelts " + round(ticks / 200.0) + " items"), ticks));
+				String ticks = ClientDiscoveries.extra(e.icon(), "fuel");
+				if (ticks != null) {
+					int t = Integer.parseInt(ticks);
+					matches.add(new Match(with(e, "smelts " + round(t / 200.0) + " items"), t));
 				}
 			}
 		} else if (q.startsWith("compost")) {
 			for (ClientDiscoveries.ListEntry e : items) {
-				ItemStack stack = new ItemStack(e.icon());
-				var compostable = stack.get(DataComponents.COMPOSTABLE);
-				if (compostable != null) {
-					double layers = firstNumber(compostable, net.minecraft.world.item.component.Compostable.CODEC);
-					String value = layers > 0 && layers < 1 ? Math.round(layers * 100) + "% chance for a layer"
-						: layers >= 1 ? round(layers) + " layer" + (layers == 1 ? "" : "s") : "compostable";
-					matches.add(new Match(with(e, value), layers));
+				String chance = ClientDiscoveries.extra(e.icon(), "compost");
+				if (chance != null) {
+					int c = Integer.parseInt(chance);
+					matches.add(new Match(with(e, c > 0 ? c + "% chance for a layer" : "compostable"), c));
 				}
 			}
 		} else if (q.startsWith("brew") || q.equals("potion ingredients")) {
-			java.util.Map<String, String> brewing = ClientDiscoveries.brewing();
 			for (ClientDiscoveries.ListEntry e : items) {
-				String potions = brewing.get(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.icon()).toString());
+				String potions = ClientDiscoveries.extra(e.icon(), "brew");
 				if (potions != null) {
 					matches.add(new Match(with(e, "brews " + potions), potions.length()));
 				}
@@ -171,42 +167,6 @@ final class PropertySearch {
 			}
 		});
 		return stats[0] > 0 ? stats : null;
-	}
-
-	/**
-	 * The first number in a component's data. Fuel time and compost chance are number providers in
-	 * 26.x; encoding the component and taking its first number covers plain values and simple
-	 * providers without depending on the provider classes. 0 if there is none.
-	 */
-	private static <T> double firstNumber(T component, com.mojang.serialization.Codec<T> codec) {
-		if (component == null) {
-			return 0;
-		}
-		return codec.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, component).result()
-			.map(PropertySearch::firstNumber).orElse(0.0);
-	}
-
-	private static double firstNumber(com.google.gson.JsonElement json) {
-		if (json.isJsonPrimitive() && json.getAsJsonPrimitive().isNumber()) {
-			return json.getAsDouble();
-		}
-		if (json.isJsonObject()) {
-			for (var entry : json.getAsJsonObject().entrySet()) {
-				double n = firstNumber(entry.getValue());
-				if (n > 0) {
-					return n;
-				}
-			}
-		}
-		if (json.isJsonArray()) {
-			for (var element : json.getAsJsonArray()) {
-				double n = firstNumber(element);
-				if (n > 0) {
-					return n;
-				}
-			}
-		}
-		return 0;
 	}
 
 	private static ClientDiscoveries.ListEntry with(ClientDiscoveries.ListEntry e, String value) {

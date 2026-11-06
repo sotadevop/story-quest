@@ -45,15 +45,15 @@ public final class DiscoveryPayloads {
 	 * written entries set for biomes (biomes have no item of their own), and the written "related
 	 * quests" of every entry (the client links them to the journal).
 	 */
-	/** {@code brewing}: item id -> the potions it brews (for the "brewing" search). */
-	public record Index(List<Listing> named, Map<String, Item> icons, Map<String, String> related, Map<String, String> brewing)
+	/** {@code extras}: item id -> "fuel=ticks", "compost=percent", "brew=potions" joined by "|" (for the property search). */
+	public record Index(List<Listing> named, Map<String, Item> icons, Map<String, String> related, Map<String, String> extras)
 			implements CustomPacketPayload {
 		public static final Type<Index> TYPE = new Type<>(id("discovery_index"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Index> CODEC = StreamCodec.composite(
 			Listing.CODEC.apply(ByteBufCodecs.list()), Index::named,
 			ByteBufCodecs.<RegistryFriendlyByteBuf, String, Item, Map<String, Item>>map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, ITEM), Index::icons,
 			ByteBufCodecs.<RegistryFriendlyByteBuf, String, String, Map<String, String>>map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.STRING_UTF8), Index::related,
-			ByteBufCodecs.<RegistryFriendlyByteBuf, String, String, Map<String, String>>map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.STRING_UTF8), Index::brewing,
+			ByteBufCodecs.<RegistryFriendlyByteBuf, String, String, Map<String, String>>map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.STRING_UTF8), Index::extras,
 			Index::new);
 
 		@Override
