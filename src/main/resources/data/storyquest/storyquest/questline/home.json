@@ -116,6 +116,96 @@
       }
     },
     {
+      "id": "hd_hanging_sign",
+      "kind": "main",
+      "title": "Hanging Signs",
+      "icon": "minecraft:oak_hanging_sign",
+      "short": "Craft a hanging sign.",
+      "text": "Hanging signs (added in 1.20) hang under a block or from a small bracket on a wall, and look much nicer than a sign on a post. 2 iron chains above 6 stripped logs make 6; every wood type has its own.\n\nYou can write on both sides. Right-click with honeycomb to wax a sign so nobody can change the text, and with dye or a glow ink sac to color the text or make it glow.",
+      "where": "Crafted: 2 iron chains on top, 6 stripped logs below make 6 signs. Strip a log by right-clicking it with an axe.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#minecraft:hanging_signs",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "hd_chiseled_bookshelf",
+      "kind": "main",
+      "title": "Chiseled Bookshelf",
+      "icon": "minecraft:chiseled_bookshelf",
+      "short": "Craft a chiseled bookshelf.",
+      "text": "A chiseled bookshelf holds up to 6 books you can see, and you take them out one by one by clicking the slot. It holds books, enchanted books, written books and knowledge books.\n\nIt does not count as a bookshelf for the enchanting table, so it won't raise your enchantment levels. With a comparator it gives a signal for the last slot used, which is handy for hidden doors.",
+      "where": "Crafted: 6 planks with 3 wooden slabs in the middle row.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:chiseled_bookshelf",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "hd_glow_frame",
+      "kind": "main",
+      "title": "Glow Item Frame",
+      "icon": "minecraft:glow_item_frame",
+      "short": "Craft a glow item frame.",
+      "text": "A glow item frame works like a normal item frame, but the frame and the item inside are always shown brightly, even in the dark. Good for labeling chests in a dark storage room.\n\nIt gives off no light itself, so it doesn't keep mobs away.",
+      "where": "Crafted from an item frame and a glow ink sac. Glow ink sacs drop from glow squids, which live in dark water, mostly underground.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:glow_item_frame",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "hd_copper_lantern",
+      "kind": "main",
+      "title": "Copper Lantern",
+      "icon": "minecraft:copper_lantern",
+      "short": "Craft a copper lantern.",
+      "text": "Copper lanterns came with the copper update. They turn green over time like other copper, unless you wax them with honeycomb.\n\nLike lanterns, they can stand on a block or hang underneath one, and they look great hanging from iron chains.",
+      "where": "Crafted: a copper torch surrounded by 8 copper nuggets. Copper nuggets come from smelting copper tools and armor, or from a copper ingot in the crafting grid.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:copper_lantern",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "hd_scaffolding",
+      "kind": "main",
+      "title": "Scaffolding",
+      "icon": "minecraft:scaffolding",
+      "short": "Craft scaffolding.",
+      "text": "Scaffolding is the easiest way to build high. Place it against itself and it grows sideways a few blocks without support. Stand inside it and press jump to climb up, sneak to climb down.\n\nBreak the bottom piece and the whole tower above falls and drops as items, so cleaning up takes one hit.",
+      "where": "Crafted: 6 bamboo and 1 string make 6. Bamboo grows in jungles and bamboo jungles.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "minecraft:scaffolding",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
       "id": "hd_pot",
       "kind": "side",
       "title": "Careful Restoration",

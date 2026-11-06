@@ -1,6 +1,16 @@
 package io.github.sotadevop.storyquest.client;
 
 import io.github.sotadevop.storyquest.discovery.LightLevels;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.food.FoodProperties;
@@ -42,11 +52,99 @@ final class PropertySearch {
 						food.nutrition() + food.saturation() / 100.0));
 				}
 			}
+		} else if (q.startsWith("weapon")) {
+			for (ClientDiscoveries.ListEntry e : items) {
+				double[] dmg = attackStats(e.icon());
+				if (dmg != null) {
+					matches.add(new Match(with(e, round(dmg[0]) + " damage, " + round(dmg[0] * dmg[1]) + " per second"), dmg[0] * dmg[1]));
+				}
+			}
+		} else if (q.equals("armor") || q.equals("armour")) {
+			for (ClientDiscoveries.ListEntry e : items) {
+				double[] armor = armorStats(e.icon());
+				if (armor != null) {
+					String tough = armor[1] > 0 ? ", " + round(armor[1]) + " toughness" : "";
+					matches.add(new Match(with(e, round(armor[0]) + " armor" + tough), armor[0] + armor[1] / 100.0));
+				}
+			}
+		} else if (q.startsWith("blast") || q.startsWith("explosion")) {
+			for (ClientDiscoveries.ListEntry e : items) {
+				if (e.icon() instanceof BlockItem block) {
+					float resistance = block.getBlock().getExplosionResistance();
+					// Creepers (power 3) and TNT (power 4) can't break blocks this strong.
+					if (resistance >= 100 && resistance < 3_600_000) {
+						matches.add(new Match(with(e, "blast resistance " + round(resistance)), resistance));
+					}
+				}
+			}
+		} else if (q.startsWith("flammable") || q.equals("burns")) {
+			for (ClientDiscoveries.ListEntry e : items) {
+				if (e.icon() instanceof BlockItem block && block.getBlock().defaultBlockState().ignitedByLava()) {
+					matches.add(new Match(with(e, "catches fire"), 0));
+				}
+			}
+		} else if (q.startsWith("spawn")) {
+			Minecraft mc = Minecraft.getInstance();
+			if (mc.level == null) {
+				return null;
+			}
+			for (ClientDiscoveries.ListEntry e : items) {
+				if (e.icon() instanceof BlockItem block) {
+					BlockState state = block.getBlock().defaultBlockState();
+					// Solid enough to stand on, but monsters can't spawn on top (slabs, glass, leaves, ...).
+					if (!state.getCollisionShape(mc.level, BlockPos.ZERO).isEmpty()
+							&& !state.isValidSpawn(mc.level, BlockPos.ZERO, EntityType.ZOMBIE)) {
+						matches.add(new Match(with(e, "no mob spawns"), 0));
+					}
+				}
+			}
 		} else {
 			return null;
 		}
 		matches.sort(Comparator.comparingDouble(Match::sort).reversed());
 		return matches.stream().map(Match::entry).toList();
+	}
+
+	/** {damage per hit, hits per second} of a weapon, from its attribute modifiers; null if it isn't one. */
+	private static double[] attackStats(Item item) {
+		ItemAttributeModifiers modifiers = new ItemStack(item).get(DataComponents.ATTRIBUTE_MODIFIERS);
+		if (modifiers == null) {
+			return null;
+		}
+		double[] stats = {1, 4};
+		boolean[] weapon = {false};
+		modifiers.forEach(EquipmentSlot.MAINHAND, (attribute, modifier) -> {
+			if (modifier.operation() != AttributeModifier.Operation.ADD_VALUE) {
+				return;
+			}
+			if (attribute.equals(Attributes.ATTACK_DAMAGE)) {
+				stats[0] += modifier.amount();
+				weapon[0] = true;
+			} else if (attribute.equals(Attributes.ATTACK_SPEED)) {
+				stats[1] += modifier.amount();
+			}
+		});
+		return weapon[0] && stats[1] > 0 ? stats : null;
+	}
+
+	/** {armor, toughness} of a piece of armor; null if it gives none. */
+	private static double[] armorStats(Item item) {
+		ItemAttributeModifiers modifiers = new ItemStack(item).get(DataComponents.ATTRIBUTE_MODIFIERS);
+		if (modifiers == null) {
+			return null;
+		}
+		double[] stats = {0, 0};
+		modifiers.modifiers().forEach(entry -> {
+			if (entry.modifier().operation() != AttributeModifier.Operation.ADD_VALUE) {
+				return;
+			}
+			if (entry.attribute().equals(Attributes.ARMOR)) {
+				stats[0] += entry.modifier().amount();
+			} else if (entry.attribute().equals(Attributes.ARMOR_TOUGHNESS)) {
+				stats[1] += entry.modifier().amount();
+			}
+		});
+		return stats[0] > 0 ? stats : null;
 	}
 
 	private static ClientDiscoveries.ListEntry with(ClientDiscoveries.ListEntry e, String value) {

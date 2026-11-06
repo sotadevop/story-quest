@@ -1386,6 +1386,76 @@ Put a flower, sapling, mushroom, cactus, bamboo or fern into it. Potted plants n
 
 
 [[quests]]
+id = "hd_hanging_sign"
+line = "home"
+where = "Crafted: 2 iron chains on top, 6 stripped logs below make 6 signs. Strip a log by right-clicking it with an axe."
+kind = "main"
+title = "Hanging Signs"
+short = "Craft a hanging sign."
+icon = "minecraft:oak_hanging_sign"
+items = [{ item = "#minecraft:hanging_signs", count = 1 }]
+long = """Hanging signs (added in 1.20) hang under a block or from a small bracket on a wall, and look much nicer than a sign on a post. 2 iron chains above 6 stripped logs make 6; every wood type has its own.
+
+You can write on both sides. Right-click with honeycomb to wax a sign so nobody can change the text, and with dye or a glow ink sac to color the text or make it glow."""
+
+
+[[quests]]
+id = "hd_chiseled_bookshelf"
+line = "home"
+where = "Crafted: 6 planks with 3 wooden slabs in the middle row."
+kind = "main"
+title = "Chiseled Bookshelf"
+short = "Craft a chiseled bookshelf."
+icon = "minecraft:chiseled_bookshelf"
+items = [{ item = "minecraft:chiseled_bookshelf", count = 1 }]
+long = """A chiseled bookshelf holds up to 6 books you can see, and you take them out one by one by clicking the slot. It holds books, enchanted books, written books and knowledge books.
+
+It does not count as a bookshelf for the enchanting table, so it won't raise your enchantment levels. With a comparator it gives a signal for the last slot used, which is handy for hidden doors."""
+
+
+[[quests]]
+id = "hd_glow_frame"
+line = "home"
+where = "Crafted from an item frame and a glow ink sac. Glow ink sacs drop from glow squids, which live in dark water, mostly underground."
+kind = "main"
+title = "Glow Item Frame"
+short = "Craft a glow item frame."
+icon = "minecraft:glow_item_frame"
+items = [{ item = "minecraft:glow_item_frame", count = 1 }]
+long = """A glow item frame works like a normal item frame, but the frame and the item inside are always shown brightly, even in the dark. Good for labeling chests in a dark storage room.
+
+It gives off no light itself, so it doesn't keep mobs away."""
+
+
+[[quests]]
+id = "hd_copper_lantern"
+line = "home"
+where = "Crafted: a copper torch surrounded by 8 copper nuggets. Copper nuggets come from smelting copper tools and armor, or from a copper ingot in the crafting grid."
+kind = "main"
+title = "Copper Lantern"
+short = "Craft a copper lantern."
+icon = "minecraft:copper_lantern"
+items = [{ item = "minecraft:copper_lantern", count = 1 }]
+long = """Copper lanterns came with the copper update. They turn green over time like other copper, unless you wax them with honeycomb.
+
+Like lanterns, they can stand on a block or hang underneath one, and they look great hanging from iron chains."""
+
+
+[[quests]]
+id = "hd_scaffolding"
+line = "home"
+where = "Crafted: 6 bamboo and 1 string make 6. Bamboo grows in jungles and bamboo jungles."
+kind = "main"
+title = "Scaffolding"
+short = "Craft scaffolding."
+icon = "minecraft:scaffolding"
+items = [{ item = "minecraft:scaffolding", count = 1 }]
+long = """Scaffolding is the easiest way to build high. Place it against itself and it grows sideways a few blocks without support. Stand inside it and press jump to climb up, sneak to climb down.
+
+Break the bottom piece and the whole tower above falls and drops as items, so cleaning up takes one hit."""
+
+
+[[quests]]
 id = "hd_pot"
 line = "home"
 kind = "side"
