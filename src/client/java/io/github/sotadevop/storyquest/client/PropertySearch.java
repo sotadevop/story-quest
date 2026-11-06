@@ -3,7 +3,6 @@ package io.github.sotadevop.storyquest.client;
 import io.github.sotadevop.storyquest.discovery.LightLevels;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -93,7 +92,7 @@ final class PropertySearch {
 					BlockState state = block.getBlock().defaultBlockState();
 					// Solid enough to stand on, but monsters can't spawn on top (slabs, glass, leaves, ...).
 					if (!state.getCollisionShape(mc.level, BlockPos.ZERO).isEmpty()
-							&& !state.isValidSpawn(mc.level, BlockPos.ZERO, EntityType.ZOMBIE)) {
+							&& !state.isValidSpawn(mc.level, BlockPos.ZERO, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("zombie")))) {
 						matches.add(new Match(with(e, "no mob spawns"), 0));
 					}
 				}
