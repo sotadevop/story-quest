@@ -1,7 +1,6 @@
 package io.github.sotadevop.storyquest.client;
 
 import io.github.sotadevop.storyquest.discovery.LightLevels;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.food.FoodProperties;
@@ -13,8 +12,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Searching items by what they do instead of by name: "light sources", "food", "fuel". The values
- * are read from the game (block light, food component, furnace fuel), so items from other mods
+ * Searching items by what they do instead of by name: "light sources" and "food". The values
+ * are read from the game (block light, food component), so items from other mods
  * are found too. Each match shows its value after the name, best first.
  */
 final class PropertySearch {
@@ -41,17 +40,6 @@ final class PropertySearch {
 				if (food != null && food.nutrition() > 0) {
 					matches.add(new Match(with(e, food.nutrition() + " food, " + round(food.saturation()) + " saturation"),
 						food.nutrition() + food.saturation() / 100.0));
-				}
-			}
-		} else if (q.equals("fuel") || q.equals("fuels")) {
-			Minecraft mc = Minecraft.getInstance();
-			if (mc.level == null) {
-				return null;
-			}
-			for (ClientDiscoveries.ListEntry e : items) {
-				int ticks = mc.level.fuelValues().burnDuration(new ItemStack(e.icon()));
-				if (ticks > 0) {
-					matches.add(new Match(with(e, "smelts " + round(ticks / 200.0) + " items"), ticks));
 				}
 			}
 		} else {
