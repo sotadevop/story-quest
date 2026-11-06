@@ -65,6 +65,7 @@ public final class DiscoveryNetwork {
 			}
 		}
 		Map<String, Item> icons = new HashMap<>(book.icons());
-		ServerPlayNetworking.send(player, new DiscoveryPayloads.Index(structures, icons, book.related()));
+		ServerPlayNetworking.send(player, new DiscoveryPayloads.Index(structures, icons, book.related(),
+			FactIndex.get(player.level().getServer(), book).brewingIngredients()));
 	}
 }

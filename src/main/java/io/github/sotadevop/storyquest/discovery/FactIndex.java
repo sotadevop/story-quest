@@ -219,6 +219,25 @@ public final class FactIndex {
 		}
 	}
 
+	/** Item id -> the potions it brews, as names ("Swiftness, Long Swiftness"), for the client's search. */
+	Map<String, String> brewingIngredients() {
+		Map<String, java.util.TreeSet<String>> byItem = new HashMap<>();
+		brewing.forEach((potion, brew) -> {
+			String path = potion.contains(":") ? potion.substring(potion.indexOf(':') + 1) : potion;
+			StringBuilder name = new StringBuilder();
+			for (String word : path.split("_")) {
+				if (!word.isEmpty()) {
+					name.append(name.isEmpty() ? "" : " ").append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
+				}
+			}
+			byItem.computeIfAbsent(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(brew.ingredient()).toString(),
+				k -> new java.util.TreeSet<>()).add(name.toString());
+		});
+		Map<String, String> out = new HashMap<>();
+		byItem.forEach((item, names) -> out.put(item, String.join(", ", names)));
+		return out;
+	}
+
 	/** The ingredients to brew a potion, in order, starting from a water bottle; empty if unknown. */
 	List<Item> brewingSteps(String potion) {
 		List<Item> steps = new ArrayList<>();

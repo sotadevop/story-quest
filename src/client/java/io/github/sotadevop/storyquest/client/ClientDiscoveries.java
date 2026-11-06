@@ -36,7 +36,12 @@ public final class ClientDiscoveries {
 	public record ListEntry(String key, Component name, Item icon) {
 	}
 
-	private static DiscoveryPayloads.Index index = new DiscoveryPayloads.Index(List.of(), Map.of(), Map.of());
+	/** Item id -> the potions it brews, from the server (brewing recipes are data in 26.x). */
+	static Map<String, String> brewing() {
+		return index.brewing();
+	}
+
+	private static DiscoveryPayloads.Index index = new DiscoveryPayloads.Index(List.of(), Map.of(), Map.of(), Map.of());
 	private static final Map<Category, List<ListEntry>> lists = new EnumMap<>(Category.class);
 	private static final Map<String, DiscoveryPayloads.Info> infos = new HashMap<>();
 	private static final Set<String> pending = new HashSet<>();
@@ -115,7 +120,7 @@ public final class ClientDiscoveries {
 	static void clear() {
 		located.clear();
 		locating.clear();
-		setIndex(new DiscoveryPayloads.Index(List.of(), Map.of(), Map.of()));
+		setIndex(new DiscoveryPayloads.Index(List.of(), Map.of(), Map.of(), Map.of()));
 	}
 
 	static void receive(DiscoveryPayloads.Info info) {
