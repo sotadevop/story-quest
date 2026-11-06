@@ -43,6 +43,8 @@ stone_pickaxes_plus = ["minecraft:stone_pickaxe", "minecraft:copper_pickaxe", "m
 iron_pickaxes_plus = ["minecraft:iron_pickaxe", "minecraft:diamond_pickaxe", "minecraft:netherite_pickaxe"]
 diamond_pickaxes_plus = ["minecraft:diamond_pickaxe", "minecraft:netherite_pickaxe"]
 torches = ["minecraft:torch", "?minecraft:soul_torch", "?minecraft:copper_torch"]
+horse_armor = ["minecraft:leather_horse_armor", "minecraft:iron_horse_armor", "minecraft:golden_horse_armor",
+  "minecraft:diamond_horse_armor", "minecraft:netherite_horse_armor"]
 chests = ["minecraft:chest", "?minecraft:trapped_chest"]
 maps = ["minecraft:map", "minecraft:filled_map"]
 netherite_tools = ["minecraft:netherite_pickaxe", "minecraft:netherite_axe", "minecraft:netherite_sword",
@@ -1584,6 +1586,20 @@ long = """Horses live in plains and savannas. Get on with an empty hand (right c
 
 Open your inventory while riding to put on the saddle. Horse armor protects it."""
 
+
+[[quests]]
+id = "horse_armor"
+line = "mounts"
+where = "Leather: craft it. Iron, gold and diamond: only in chests of dungeons, desert and jungle temples, Nether fortresses, strongholds, ancient cities, End cities and village weaponsmiths. Netherite: smithing table."
+kind = "main"
+requires = ["ride_horse"]
+title = "Horse Armor"
+short = "Get any horse armor."
+icon = "minecraft:diamond_horse_armor"
+items = [{ item = "#storyquest:horse_armor", count = 1 }]
+long = """Horse armor protects your horse like armor protects you. Only leather horse armor can be crafted (7 leather, and you can dye it). Iron, gold and diamond horse armor can't be crafted at all - you only find them in chests. Netherite horse armor is made at a smithing table from diamond horse armor, a netherite ingot and the upgrade template.
+
+To put it on, open the horse's inventory while riding (your inventory key) or right-click the horse with the armor. It doesn't stack."""
 
 [[quests]]
 id = "ride_camel"

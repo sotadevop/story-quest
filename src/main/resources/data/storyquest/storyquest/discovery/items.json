@@ -384,6 +384,36 @@
       "where": "Crafted from sticks and the material (wood, stone, copper, iron, gold, diamond); the netherite spear is a diamond spear upgraded at a smithing table. Husks riding camel husks sometimes carry one.",
       "todo": "Use a spear against groups (the jab hits several mobs) and on horseback (the charge). Against a single mob at close range, a sword or axe is better. The Lunge enchantment dashes you forward with each jab.",
       "related": "Monster Hunter: Spear"
+    },
+    {
+      "id": "minecraft:leather_horse_armor",
+      "what": "Leather armor for a horse. The tiers are leather, iron, gold, diamond and netherite; only leather can be crafted.",
+      "where": "Crafted from 7 leather, and it can be dyed like leather armor.",
+      "todo": "Open the horse's inventory while riding it, or right-click the horse with the armor, to put it on. It doesn't stack."
+    },
+    {
+      "id": "minecraft:iron_horse_armor",
+      "what": "Iron armor for a horse. The tiers are leather, iron, gold, diamond and netherite; only leather can be crafted.",
+      "where": "Can't be crafted. Only found in chests: dungeons, desert and jungle temples, Nether fortresses, strongholds, ancient cities, End cities and village weaponsmiths.",
+      "todo": "Open the horse's inventory while riding it, or right-click the horse with the armor, to put it on. It doesn't stack."
+    },
+    {
+      "id": "minecraft:golden_horse_armor",
+      "what": "Gold armor for a horse. The tiers are leather, iron, gold, diamond and netherite; only leather can be crafted.",
+      "where": "Can't be crafted. Only found in chests: dungeons, desert and jungle temples, Nether fortresses, strongholds, ancient cities, End cities and village weaponsmiths.",
+      "todo": "Open the horse's inventory while riding it, or right-click the horse with the armor, to put it on. It doesn't stack."
+    },
+    {
+      "id": "minecraft:diamond_horse_armor",
+      "what": "Diamond armor for a horse. The tiers are leather, iron, gold, diamond and netherite; only leather can be crafted.",
+      "where": "Can't be crafted. Only found in chests: dungeons, desert and jungle temples, Nether fortresses, strongholds, ancient cities, End cities and village weaponsmiths.",
+      "todo": "Open the horse's inventory while riding it, or right-click the horse with the armor, to put it on. It doesn't stack."
+    },
+    {
+      "id": "minecraft:netherite_horse_armor",
+      "what": "Netherite armor for a horse. The tiers are leather, iron, gold, diamond and netherite; only leather can be crafted.",
+      "where": "Smithing table: diamond horse armor, a netherite ingot and a netherite upgrade template.",
+      "todo": "Open the horse's inventory while riding it, or right-click the horse with the armor, to put it on. It doesn't stack."
     }
   ]
 }

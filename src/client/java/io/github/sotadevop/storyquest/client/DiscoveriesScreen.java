@@ -210,7 +210,15 @@ public final class DiscoveriesScreen extends Screen {
 			return all;
 		}
 		List<ClientDiscoveries.ListEntry> out = new ArrayList<>();
+		// "light sources", "food", "fuel": items by what they do, best first, then the name matches.
+		List<ClientDiscoveries.ListEntry> byProperty = category == Category.ITEM ? PropertySearch.search(query, all) : null;
+		if (byProperty != null) {
+			out.addAll(byProperty);
+		}
 		for (ClientDiscoveries.ListEntry entry : all) {
+			if (byProperty != null && PropertySearch.contains(byProperty, entry)) {
+				continue;
+			}
 			if (entry.name().getString().toLowerCase(Locale.ROOT).contains(query)) {
 				out.add(entry);
 			}

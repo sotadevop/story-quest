@@ -42,6 +42,27 @@
       }
     },
     {
+      "id": "horse_armor",
+      "kind": "main",
+      "title": "Horse Armor",
+      "icon": "minecraft:diamond_horse_armor",
+      "short": "Get any horse armor.",
+      "text": "Horse armor protects your horse like armor protects you. Only leather horse armor can be crafted (7 leather, and you can dye it). Iron, gold and diamond horse armor can't be crafted at all - you only find them in chests. Netherite horse armor is made at a smithing table from diamond horse armor, a netherite ingot and the upgrade template.\n\nTo put it on, open the horse's inventory while riding (your inventory key) or right-click the horse with the armor. It doesn't stack.",
+      "requires": [
+        "ride_horse"
+      ],
+      "where": "Leather: craft it. Iron, gold and diamond: only in chests of dungeons, desert and jungle temples, Nether fortresses, strongholds, ancient cities, End cities and village weaponsmiths. Netherite: smithing table.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "#storyquest:horse_armor",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
       "id": "ride_camel",
       "kind": "main",
       "title": "Camel",

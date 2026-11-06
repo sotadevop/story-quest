@@ -312,7 +312,14 @@ public final class DiscoveryInfo {
 			}
 			sections.add(new Section("How to make it", Component.empty(), rows, false));
 		}
+		if (recipes.isEmpty() && (facts.obtainedBy.containsKey(item) || facts.generatesIn.containsKey(item) || hasSources(facts, item))) {
+			sections.add(text("How to make it", "Can't be crafted. Only from the sources below."));
+		}
 		sources(sections, facts, item);
+		int[] light = LightLevels.of(item);
+		if (light != null) {
+			sections.add(text("Light", "Light level: " + LightLevels.describe(light) + ". 15 is the brightest; mobs can't spawn where the light is above 0."));
+		}
 		Set<Identifier> biomes = facts.generatesIn.getOrDefault(item, Set.of());
 		if (!biomes.isEmpty()) {
 			sections.add(new Section("Found naturally in", biomeList(biomes), List.of(), false));
@@ -342,6 +349,10 @@ public final class DiscoveryInfo {
 			rows.add(new Row(icons, interaction.how(), icons.size() > INTERACTION_ICONS ? INTERACTION_ICONS : 0));
 		}
 		sections.add(new Section(title, Component.empty(), rows, false));
+	}
+
+	private static boolean hasSources(FactIndex facts, Item item) {
+		return !facts.sources.getOrDefault(item, Map.of()).isEmpty();
 	}
 
 	/** "Where it comes from": loot, drops, trades, and the tool it needs. */
