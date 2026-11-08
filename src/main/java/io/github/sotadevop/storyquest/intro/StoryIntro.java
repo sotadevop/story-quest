@@ -40,7 +40,7 @@ import java.util.UUID;
  * The story start: in a new single player world, a vanilla abandoned camp (the variant for the
  * spawn biome, placed like /place structure, so world generation is untouched) appears as close to
  * the normal spawn as possible, with empty containers. The player lies in its straw bed at night,
- * has a nightmare (shown by the client), and wakes up in the morning; the straw bed breaks. Spawn
+ * sees himself from the front for a moment (client), and wakes up in the morning; the straw bed breaks. Spawn
  * stays the normal world spawn. Runs once per world; can be switched off in storyquest-server.json.
  *
  * <p>The camp isn't registered as a structure, so it doesn't count for the "Abandoned Camp" quest,
@@ -48,7 +48,7 @@ import java.util.UUID;
  */
 public final class StoryIntro {
 	/** How long the player lies in the bed before waking up (the client shows the nightmare meanwhile). */
-	static final int SLEEP_TICKS = 260;
+	static final int SLEEP_TICKS = 110;
 	private static final int NEW_WORLD_TICKS = 1200;
 	private static final List<String> VARIANTS = List.of("bamboo_jungle", "birch_forest", "cherry_grove", "dappled_forest",
 		"flower_forest", "forest", "meadow", "old_growth_birch_forest", "old_growth_pine_taiga", "old_growth_spruce_taiga",
@@ -64,7 +64,7 @@ public final class StoryIntro {
 	private record Sleeper(BlockPos bed, int wakeAt) {
 	}
 
-	/** Server to client: 0 = the intro starts (nightmare), 1 = the player wakes up. */
+	/** Server to client: 0 = the intro starts (lying in the bed), 1 = the player wakes up. */
 	public record Stage(int stage) implements CustomPacketPayload {
 		public static final Type<Stage> TYPE = new Type<>(Identifier.fromNamespaceAndPath(StoryQuest.MOD_ID, "intro_stage"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, Stage> CODEC =
@@ -94,6 +94,10 @@ public final class StoryIntro {
 			return;
 		}
 		overworld.setAttached(DONE, true);
+		// Only for survival-style worlds (Survival, Hardcore, Adventure), not Creative or Spectator.
+		if (player.isCreative() || player.isSpectator()) {
+			return;
+		}
 		BlockPos bed = placeCamp(overworld, player.blockPosition());
 		if (bed == null) {
 			StoryQuest.LOGGER.info("Story intro: no spot for the camp found near spawn, skipping the intro");
@@ -117,9 +121,11 @@ public final class StoryIntro {
 			ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
 			if (player != null) {
 				run(server, "time set day");
+				BlockPos bed = entry.getValue().bed();
 				player.stopSleeping();
-				// The straw bed breaks when you get up.
-				player.level().destroyBlock(entry.getValue().bed(), false);
+				// The straw bed breaks when you get up, and you stand where it was.
+				player.level().destroyBlock(bed, false);
+				player.teleportTo(bed.getX() + 0.5, bed.getY(), bed.getZ() + 0.5);
 				ServerPlayNetworking.send(player, new Stage(1));
 			}
 			return true;
@@ -136,7 +142,12 @@ public final class StoryIntro {
 				int x = spawn.getX() + (int) Math.round(Math.cos(angle) * distance);
 				int z = spawn.getZ() + (int) Math.round(Math.sin(angle) * distance);
 				level.getChunk(x >> 4, z >> 4);
-				int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+				int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+				// Dry, fairly flat ground at about the spawn's height: no water, no cliffs.
+				if (!level.getFluidState(new BlockPos(x, y - 1, z)).isEmpty() || !flat(level, x, y, z)
+						|| Math.abs(y - spawn.getY()) > 10) {
+					continue;
+				}
 				run(level.getServer(), "place structure " + structure + " " + x + " " + y + " " + z);
 				BlockPos bed = find(level, new BlockPos(x, y, z), strawBed);
 				if (bed != null) {
@@ -146,6 +157,19 @@ public final class StoryIntro {
 			}
 		}
 		return null;
+	}
+
+	/** The ground around a spot varies by at most 2 blocks (the camp is about 9 x 9 blocks). */
+	private static boolean flat(ServerLevel level, int x, int y, int z) {
+		for (int dx = -5; dx <= 5; dx += 5) {
+			for (int dz = -5; dz <= 5; dz += 5) {
+				int h = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x + dx, z + dz);
+				if (Math.abs(h - y) > 2 || !level.getFluidState(new BlockPos(x + dx, h - 1, z + dz)).isEmpty()) {
+					return false;
+				}
+			}
+		}
+		return true;
 	}
 
 	/** The camp variant whose biomes include the spawn biome; the forest camp otherwise. */
