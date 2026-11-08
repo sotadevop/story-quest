@@ -2,6 +2,7 @@ package io.github.sotadevop.storyquest.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -44,16 +45,39 @@ final class JournalTabs {
 				b -> minecraft.setScreenAndShow(new QuestJournalScreen()))
 			.bounds(panel.x() + PAD, panel.y() + PAD - 1, TAB_WIDTH, TAB_HEIGHT).build();
 		Button discoveries = Button.builder(Component.literal("Discoveries"),
-				b -> minecraft.setScreenAndShow(new DiscoveriesScreen()))
+				b -> openWithIntro(DISCOVERIES, "Discoveries",
+					"Everything you find is recorded here: places, mobs, items and more. Each entry explains what it is, "
+						+ "where to find it and what to do with it. You can also search for items by what they do, like \"light sources\" or \"food\".",
+					DiscoveriesScreen::new))
 			.bounds(panel.x() + PAD + TAB_WIDTH + 2, panel.y() + PAD - 1, TAB_WIDTH, TAB_HEIGHT).build();
 		Button guide = Button.builder(Component.literal("Guide"),
-				b -> minecraft.setScreenAndShow(new GuideScreen()))
+				b -> openWithIntro(GUIDE, "Guide",
+					"Short explanations of game mechanics Minecraft never tells you: how combat works, small tricks with items "
+						+ "and blocks, and what changed in newer versions. Read it whenever you're curious.",
+					GuideScreen::new))
 			.bounds(panel.x() + PAD + 2 * (TAB_WIDTH + 2), panel.y() + PAD - 1, TAB_WIDTH, TAB_HEIGHT).build();
 		Button[] tabs = {quests, discoveries, guide};
 		for (int i = 0; i < tabs.length; i++) {
 			tabs[i].active = i != active;
 		}
+		// Discoveries and Guide appear after the first night (see Reveal).
+		boolean shown = Reveal.dayOneDone(ClientQuests.progress());
+		discoveries.visible = shown;
+		guide.visible = shown;
 		return tabs;
+	}
+
+	/** The first time a tab is opened, a short vanilla message explains it; after "Got it" it opens. */
+	private static void openWithIntro(int tab, String title, String text, java.util.function.Supplier<Screen> screen) {
+		Minecraft minecraft = Minecraft.getInstance();
+		if (ClientConfig.seenIntro(tab)) {
+			minecraft.setScreenAndShow(screen.get());
+			return;
+		}
+		minecraft.setScreenAndShow(new net.minecraft.client.gui.screens.AlertScreen(() -> {
+			ClientConfig.setSeenIntro(tab);
+			minecraft.setScreenAndShow(screen.get());
+		}, Component.literal(title), Component.literal(text), Component.literal("Got it"), true));
 	}
 
 	/** Right edge of the tab row, so headers can keep their text clear of it. */

@@ -32,7 +32,7 @@ get = "Wool with shears (1 to 3 each time, and it grows back), mutton. Wool mean
 todo = """1. Shear sheep instead of killing them: the wool grows back.
 2. Dye a sheep and breed it: lambs inherit the color.
 3. Make a bed from 3 wool to skip the night."""
-related = "Getting Started I: The First Day: Wool for a Bed · Animals: Shepherd"
+related = "Getting Started: Wool for a Bed · Animals: Shepherd"
 
 [[entries]]
 id = "minecraft:chicken"

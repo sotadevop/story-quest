@@ -16,7 +16,7 @@ id = "minecraft:iron_ingot"
 what = "The most useful metal: tools, armor, buckets, shields, rails, hoppers, anvils, iron golems and much more."
 where = "Smelt raw iron from iron ore: most common around height 16 underground, and around height 232 inside high mountains. Iron golems drop 3 to 5 ingots."
 todo = "Get 3 for an iron pickaxe first: it can mine diamonds."
-related = "Getting Started II: The Iron Age: Iron Hunt, Smelting, Iron Pickaxe"
+related = "The Iron Age: Iron Hunt, Smelting, Iron Pickaxe"
 
 [[entries]]
 id = "minecraft:copper_ingot"
@@ -39,7 +39,7 @@ where = "Diamond ore below height 16, more the deeper you go: best around height
 todo = """1. Mine deep: strip mining in the deepslate layer finds the most.
 2. Make a diamond pickaxe first, it's needed for obsidian and ancient debris.
 3. Save 2 diamonds for an enchanting table."""
-related = "Getting Started II: The Iron Age: Diamonds!, Diamond Pickaxe"
+related = "The Iron Age: Diamonds!, Diamond Pickaxe"
 
 [[entries]]
 id = "minecraft:emerald"

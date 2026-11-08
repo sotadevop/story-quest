@@ -12,7 +12,7 @@
       "what": "The most useful metal: tools, armor, buckets, shields, rails, hoppers, anvils, iron golems and much more.",
       "where": "Smelt raw iron from iron ore: most common around height 16 underground, and around height 232 inside high mountains. Iron golems drop 3 to 5 ingots.",
       "todo": "Get 3 for an iron pickaxe first: it can mine diamonds.",
-      "related": "Getting Started II: The Iron Age: Iron Hunt, Smelting, Iron Pickaxe"
+      "related": "The Iron Age: Iron Hunt, Smelting, Iron Pickaxe"
     },
     {
       "id": "minecraft:copper_ingot",
@@ -33,7 +33,7 @@
       "what": "The best tools and armor before netherite. Also the enchanting table and jukebox.",
       "where": "Diamond ore below height 16, more the deeper you go: best around height -58. Mine it with an iron pickaxe or better. Also in chests of villages, temples, shipwrecks, mineshafts, strongholds and more (see below).",
       "todo": "1. Mine deep: strip mining in the deepslate layer finds the most.\n2. Make a diamond pickaxe first, it's needed for obsidian and ancient debris.\n3. Save 2 diamonds for an enchanting table.",
-      "related": "Getting Started II: The Iron Age: Diamonds!, Diamond Pickaxe"
+      "related": "The Iron Age: Diamonds!, Diamond Pickaxe"
     },
     {
       "id": "minecraft:emerald",

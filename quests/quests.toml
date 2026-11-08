@@ -71,7 +71,7 @@ cooked_food = ["minecraft:cooked_beef", "minecraft:cooked_porkchop", "minecraft:
 [[lines]]
 id = "start"
 group = "Beginnings"
-title = "Getting Started I: The First Day"
+title = "Getting Started"
 icon = "minecraft:crafting_table"
 description = "From empty hands to stone tools, light and a bed."
 requires = []
@@ -79,7 +79,7 @@ requires = []
 [[lines]]
 id = "start2"
 group = "Beginnings"
-title = "Getting Started II: The Iron Age"
+title = "The Iron Age"
 icon = "minecraft:iron_pickaxe"
 description = "From stone to iron - and deep down to diamonds."
 requires = ["c1_sleep"]
@@ -261,7 +261,7 @@ description = "Find the stronghold, defeat the Ender Dragon, learn to fly."
 requires = ["n_blaze"]
 
 
-# ================================================================ Getting Started I: The First Day
+# ================================================================ Getting Started
 
 
 [[quests]]
@@ -453,7 +453,7 @@ A chest holds 27 stacks of items. Two chests placed side by side become one larg
 Keep your valuables in a chest near your bed. If you die, everything in your inventory drops where you died."""
 
 
-# ================================================================ Getting Started II: The Iron Age
+# ================================================================ The Iron Age
 
 
 [[quests]]

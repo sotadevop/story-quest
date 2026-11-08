@@ -25,7 +25,7 @@
       "there": "Eats grass to regrow its wool after shearing. Breeds with wheat. You can dye a sheep, and its wool stays that color.",
       "get": "Wool with shears (1 to 3 each time, and it grows back), mutton. Wool means beds, carpets and banners.",
       "todo": "1. Shear sheep instead of killing them: the wool grows back.\n2. Dye a sheep and breed it: lambs inherit the color.\n3. Make a bed from 3 wool to skip the night.",
-      "related": "Getting Started I: The First Day: Wool for a Bed · Animals: Shepherd"
+      "related": "Getting Started: Wool for a Bed · Animals: Shepherd"
     },
     {
       "id": "minecraft:chicken",

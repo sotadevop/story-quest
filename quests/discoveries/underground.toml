@@ -18,7 +18,7 @@ todo = """1. Strip mine for diamonds around height -58: dig 2-high tunnels with 
 2. Bring a better pickaxe: deepslate takes about twice as long to mine as stone.
 3. Watch for sculk: it means the deep dark and an ancient city are close."""
 dangers = "Lava lakes at the bottom, so never dig straight down. The deep dark and its Warden. Monsters spawn everywhere in the dark."
-related = "Getting Started II: The Iron Age: Into the Depths, Diamonds!"
+related = "The Iron Age: Into the Depths, Diamonds!"
 
 [[entries]]
 id = "dungeon"

@@ -35,6 +35,11 @@ public final class ClientConfig {
 		String questView = "list";
 		/** "Locate nearest" in Discoveries. Off by default: it makes exploring much easier. */
 		boolean locator = false;
+		/** Spoilers: show every quest and tab from the start instead of uncovering them step by step. */
+		boolean showAllQuests = false;
+		/** The one-time explanations of the Discoveries and Guide tabs were confirmed. */
+		boolean seenDiscoveriesIntro = false;
+		boolean seenGuideIntro = false;
 	}
 
 	private static Values values = new Values();
@@ -112,6 +117,29 @@ public final class ClientConfig {
 
 	public static void setLocator(boolean on) {
 		values.locator = on;
+		save();
+	}
+
+	public static boolean showAllQuests() {
+		return values.showAllQuests;
+	}
+
+	public static void setShowAllQuests(boolean on) {
+		values.showAllQuests = on;
+		save();
+	}
+
+	/** Whether the one-time explanation of a tab (1 = Discoveries, 2 = Guide) was confirmed. */
+	public static boolean seenIntro(int tab) {
+		return tab == 1 ? values.seenDiscoveriesIntro : values.seenGuideIntro;
+	}
+
+	public static void setSeenIntro(int tab) {
+		if (tab == 1) {
+			values.seenDiscoveriesIntro = true;
+		} else {
+			values.seenGuideIntro = true;
+		}
 		save();
 	}
 

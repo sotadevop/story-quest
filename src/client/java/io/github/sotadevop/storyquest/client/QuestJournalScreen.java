@@ -274,8 +274,7 @@ public final class QuestJournalScreen extends Screen {
 		int textY = y0 + PAD + 5;
 		if (line.isPresent()) {
 			QuestBook.Line l = line.get();
-			long done = l.data().quests().stream().filter(q -> progress.isDone(q.id())).count();
-			String summary = done + " / " + l.data().quests().size() + " complete";
+			String summary = Reveal.counter(ClientQuests.book(), l, progress) + " complete";
 			right -= font.width(summary);
 			g.text(font, summary, right, textY, t.secondary(), false);
 			right -= 10;
@@ -318,6 +317,9 @@ public final class QuestJournalScreen extends Screen {
 		String group = null;
 
 		for (QuestBook.Line line : book.lines()) {
+			if (!Reveal.lineShown(line, progress)) {
+				continue;
+			}
 			if (!line.data().group().equals(group)) {
 				group = line.data().group();
 				g.text(font, Text.fit(font, group, area.width() - 4), area.x0() + 2, y + 2, t.secondary(), false);
@@ -334,8 +336,7 @@ public final class QuestJournalScreen extends Screen {
 			int textX = area.x0() + 26;
 			int textWidth = area.width() - 28;
 			g.text(font, Text.fit(font, line.data().title(), textWidth), textX, y + 3, unlocked ? t.text() : t.locked(), false);
-			long done = line.data().quests().stream().filter(q -> progress.isDone(q.id())).count();
-			String sub = unlocked ? done + " / " + line.data().quests().size() : "Locked";
+			String sub = unlocked ? Reveal.counter(book, line, progress) : "Locked";
 			g.text(font, sub, textX, y + 13, t.secondary(), false);
 
 			addHit(area, area.x0(), y, area.x1(), y + LINE_ROW, () -> selectLine(line));
@@ -362,7 +363,12 @@ public final class QuestJournalScreen extends Screen {
 		g.text(font, "Main quests", area.x0() + 2, y + 2, t.secondary(), false);
 		y += 13;
 		for (Quest main : mains) {
-			y = questRow(g, t, line, progress, main, QuestMap.depth(line, main), area, y);
+			Reveal.State state = Reveal.state(book, main, progress);
+			if (state == Reveal.State.MYSTERY) {
+				y = mysteryRow(g, t, QuestMap.depth(line, main), area, y);
+			} else if (state == Reveal.State.VISIBLE) {
+				y = questRow(g, t, line, progress, main, QuestMap.depth(line, main), area, y);
+			}
 		}
 		if (!sides.isEmpty()) {
 			g.text(font, "Side quests", area.x0() + 2, y + 6, t.secondary(), false);
@@ -371,7 +377,12 @@ public final class QuestJournalScreen extends Screen {
 				// Side quests that need a main quest still start at the left: the main quest is in the other list.
 				int depth = QuestMap.depth(line, side) - (side.requires().stream()
 					.flatMap(r -> book.quest(r).stream()).anyMatch(Quest::isMain) ? 1 : 0);
-				y = questRow(g, t, line, progress, side, Math.max(0, depth), area, y);
+				Reveal.State state = Reveal.state(book, side, progress);
+				if (state == Reveal.State.MYSTERY) {
+					y = mysteryRow(g, t, Math.max(0, depth), area, y);
+				} else if (state == Reveal.State.VISIBLE) {
+					y = questRow(g, t, line, progress, side, Math.max(0, depth), area, y);
+				}
 			}
 		}
 		g.disableScissor();
@@ -386,8 +397,11 @@ public final class QuestJournalScreen extends Screen {
 		int y = area.y0() - bars.offset(QUESTS);
 		int count = 0;
 		for (QuestBook.Line line : book.lines()) {
+			if (!Reveal.lineShown(line, progress)) {
+				continue;
+			}
 			for (Quest quest : line.data().quests()) {
-				if (matches(quest, query)) {
+				if (matches(quest, query) && Reveal.state(book, quest, progress) == Reveal.State.VISIBLE) {
 					if (count == 0) {
 						g.text(font, "Results", area.x0() + 2, y + 2, t.secondary(), false);
 						y += 13;
@@ -409,6 +423,19 @@ public final class QuestJournalScreen extends Screen {
 	private static boolean matches(Quest quest, String query) {
 		return quest.title().toLowerCase(Locale.ROOT).contains(query)
 			|| quest.summary().toLowerCase(Locale.ROOT).contains(query);
+	}
+
+	/** A quest that comes next but isn't uncovered yet: just "???", in the place it will appear. */
+	private int mysteryRow(GuiGraphicsExtractor g, JournalTheme t, int depth, Area area, int y) {
+		int indent = Math.min(depth, 4) * INDENT;
+		int textX = area.x0() + 8 + indent;
+		if (depth > 0) {
+			int cx = textX - 5;
+			g.fill(cx, y, cx + 1, y + 7, t.secondary());
+			g.fill(cx, y + 6, cx + 4, y + 7, t.secondary());
+		}
+		g.text(font, "???", textX, y + (QUEST_ROW - 8) / 2, t.locked(), false);
+		return y + QUEST_ROW;
 	}
 
 	private int questRow(GuiGraphicsExtractor g, JournalTheme t, QuestBook.Line line, QuestProgress progress,
@@ -490,7 +517,11 @@ public final class QuestJournalScreen extends Screen {
 		}
 
 		// Lines first, so the slots sit on top of them.
+		QuestBook revealBook = ClientQuests.book();
 		for (QuestMap.Edge edge : layout.edges()) {
+			if (Reveal.state(revealBook, edge.to(), progress) == Reveal.State.HIDDEN) {
+				continue;
+			}
 			int[] from = position.get(edge.from().id());
 			int[] to = position.get(edge.to().id());
 			if (from != null && to != null) {
@@ -503,6 +534,16 @@ public final class QuestJournalScreen extends Screen {
 		for (QuestMap.Node node : layout.nodes()) {
 			Quest quest = node.quest();
 			int[] p = position.get(quest.id());
+			Reveal.State state = Reveal.state(revealBook, quest, progress);
+			if (state == Reveal.State.HIDDEN) {
+				continue;
+			}
+			if (state == Reveal.State.MYSTERY) {
+				Ui.roundedFill(g, p[0] - 1, p[1] - 1, SLOT + 2, SLOT + 2, Ui.modern() ? Ui.SMALL_RADIUS + 1 : 1, t.panelDark());
+				Ui.roundedFill(g, p[0], p[1], SLOT, SLOT, Ui.modern() ? Ui.SMALL_RADIUS : 0, t.inset());
+				g.text(font, "?", p[0] + (SLOT - font.width("?")) / 2, p[1] + (SLOT - 8) / 2, t.locked(), false);
+				continue;
+			}
 			boolean hover = view.contains(mouseX, mouseY)
 				&& mouseX >= p[0] && mouseX < p[0] + SLOT && mouseY >= p[1] && mouseY < p[1] + SLOT;
 			mapNode(g, t, line, progress, quest, p[0], p[1], !query.isEmpty() && !matches(quest, query));
