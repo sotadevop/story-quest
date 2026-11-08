@@ -40,6 +40,7 @@ public final class StoryQuest implements ModInitializer {
 		TrackQuestPayload.register();
 		DataResourceLoader.get().registerReloadListener(QuestLoader.ID, new QuestLoader());
 		Discoveries.register();
+		io.github.sotadevop.storyquest.intro.StoryIntro.register();
 		DataResourceLoader.get().registerReloadListener(DiscoveryLoader.ID, new DiscoveryLoader());
 		DiscoveryNetwork.register();
 		DiscoveryTracker.register();

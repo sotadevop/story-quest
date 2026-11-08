@@ -24,6 +24,8 @@ public final class ServerConfig {
 		 * their own settings). Server owners who think it makes exploring too easy can switch it off.
 		 */
 		boolean allowLocator = true;
+		/** The story start in new single player worlds: waking up in an abandoned camp. */
+		boolean storyIntro = true;
 	}
 
 	private static Values values = new Values();
@@ -51,5 +53,9 @@ public final class ServerConfig {
 
 	public static boolean allowLocator() {
 		return values.allowLocator;
+	}
+
+	public static boolean storyIntro() {
+		return values.storyIntro;
 	}
 }

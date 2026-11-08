@@ -18,5 +18,6 @@ public final class StoryQuestClient implements ClientModInitializer {
 		ClientQuestSync.register();
 		JournalKey.register();
 		QuestHud.register();
+		io.github.sotadevop.storyquest.client.IntroOverlay.register();
 	}
 }
