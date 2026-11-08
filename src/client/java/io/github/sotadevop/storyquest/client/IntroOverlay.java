@@ -19,7 +19,7 @@ import net.minecraft.sounds.SoundEvents;
 /**
  * The client side of the story start: a nightmare on a black screen (a few lines and a heartbeat),
  * then a short look at yourself lying in the straw bed from the front, then first person, and after
- * waking up a hint which key opens the journal. The HUD is hidden meanwhile.
+ * waking up a hint which key opens the journal.
  */
 public final class IntroOverlay implements HudElement {
 	private static final Identifier ID = Identifier.fromNamespaceAndPath(StoryQuest.MOD_ID, "intro");
@@ -36,7 +36,6 @@ public final class IntroOverlay implements HudElement {
 	/** Ticks since the intro started; -1 when no intro runs. */
 	private static int tick = -1;
 	private static CameraType cameraBefore = CameraType.FIRST_PERSON;
-	private static boolean hideGuiBefore;
 
 	private IntroOverlay() {
 	}
@@ -73,8 +72,6 @@ public final class IntroOverlay implements HudElement {
 	private static void begin() {
 		Minecraft mc = Minecraft.getInstance();
 		cameraBefore = mc.options.getCameraType();
-		hideGuiBefore = mc.options.hideGui;
-		mc.options.hideGui = true;
 		mc.options.setCameraType(CameraType.FIRST_PERSON);
 		tick = 0;
 	}
@@ -82,12 +79,11 @@ public final class IntroOverlay implements HudElement {
 	private static void end() {
 		Minecraft mc = Minecraft.getInstance();
 		tick = -1;
-		mc.options.hideGui = hideGuiBefore;
 		mc.options.setCameraType(cameraBefore);
 		if (mc.player != null) {
 			Component key = KeyMappingHelper.getBoundKeyOf(JournalKey.KEY).getDisplayName();
-			mc.player.displayClientMessage(Component.literal("You wake up. The camp is empty and the fire is cold. Press ")
-				.append(key).append(Component.literal(" to open your quest journal.")), false);
+			mc.player.sendSystemMessage(Component.literal("You wake up. The camp is empty and the fire is cold. Press ")
+				.append(key).append(Component.literal(" to open your quest journal.")));
 		}
 	}
 
