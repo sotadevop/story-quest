@@ -3,9 +3,7 @@
 	"package": "io.github.sotadevop.storyquest.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"ToastManagerAccessor",
-		"InBedScreenMixin",
-		"IntroCameraMixin"
+		"ToastManagerAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1
