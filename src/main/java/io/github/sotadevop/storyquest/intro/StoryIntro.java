@@ -52,7 +52,9 @@ import java.util.UUID;
  * abandoned camp near spawn. The world spawn stays the normal one; only the very first spawn is in
  * the camp.
  * <ol>
- * <li>A spot near spawn where a cleared square won't look odd: flat, dry, without tree trunks.</li>
+ * <li>A spot near spawn where a cleared square won't look odd: level natural ground (grass, dirt,
+ * sand, snow; never water or ice), as few trees as possible, up to 96 blocks away if needed.</li>
+ * <li>Every tree reaching into the area is removed completely (logs and leaves).</li>
  * <li>That square (15 x 15) is cleared and levelled, then the vanilla abandoned camp for the spawn
  * biome is placed on it (like /place structure; world generation is untouched).</li>
  * <li>The camp is stripped to the tent, the fences, one straw bed and a burnt-out campfire.</li>
@@ -66,7 +68,7 @@ public final class StoryIntro {
 	private static final int TIMEOUT_TICKS = 600;
 	private static final int NEW_WORLD_TICKS = 1200;
 	private static final int PAD = 7;
-	private static final int SEARCH = 64;
+	private static final int SEARCH = 96;
 	private static final List<String> VARIANTS = List.of("bamboo_jungle", "birch_forest", "cherry_grove", "dappled_forest",
 		"flower_forest", "forest", "meadow", "old_growth_birch_forest", "old_growth_pine_taiga", "old_growth_spruce_taiga",
 		"pale_garden", "savanna", "snowy_taiga", "sparse_jungle", "swamp", "taiga", "windswept_forest", "wooded_badlands");
@@ -190,15 +192,22 @@ public final class StoryIntro {
 		StoryQuest.LOGGER.info("Story intro: waking up (still sleeping: {})", player.isSleeping());
 		run(player.level().getServer(), "time set day");
 		BlockPos bed = sleeper.bed();
+		ServerLevel level = player.level();
+		// The straw bed is gone when you get up (removed first, so nothing drops), and you stand where it was.
+		BlockState state = level.getBlockState(bed);
+		if (state.getBlock() instanceof AbstractBedBlock) {
+			level.setBlock(bed.relative(state.getValue(BlockStateProperties.HORIZONTAL_FACING)), Blocks.AIR.defaultBlockState(),
+				Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS);
+			level.setBlock(bed, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS);
+		}
 		waking = true;
 		try {
 			player.stopSleeping();
 		} finally {
 			waking = false;
 		}
-		// The straw bed breaks when you get up, and you stand where it was.
-		player.level().destroyBlock(bed, false);
 		player.teleportTo(bed.getX() + 0.5, bed.getY(), bed.getZ() + 0.5);
+		level.getEntitiesOfClass(ItemEntity.class, new AABB(bed).inflate(4)).forEach(Entity::discard);
 		ServerPlayNetworking.send(player, new Stage(1));
 	}
 
@@ -216,6 +225,7 @@ public final class StoryIntro {
 		StoryQuest.LOGGER.info("Story intro: camp site {} {} {} (score {}) for spawn {}", site.x(), site.y(), site.z(), site.score(), spawn);
 		String structure = "minecraft:abandoned_camp_" + variantFor(level, new BlockPos(site.x(), site.y(), site.z()));
 		BlockState surface = level.getBlockState(new BlockPos(site.x(), site.y() - 1, site.z()));
+		removeTrees(level, site);
 		clearPad(level, site, surface);
 		run(level.getServer(), "place structure " + structure + " " + site.x() + " " + site.y() + " " + site.z());
 		return strip(level, site, surface);
@@ -227,8 +237,8 @@ public final class StoryIntro {
 	 */
 	private static Site findSite(ServerLevel level, BlockPos spawn) {
 		Site best = null;
-		for (int distance = 0; distance <= SEARCH; distance += 8) {
-			int steps = distance == 0 ? 1 : 8 + distance / 8 * 2;
+		for (int distance = 0; distance <= SEARCH; distance += 12) {
+			int steps = distance == 0 ? 1 : 8 + distance / 6;
 			for (int step = 0; step < steps; step++) {
 				double angle = step * 2 * Math.PI / steps;
 				int x = spawn.getX() + (int) Math.round(Math.cos(angle) * distance);
@@ -237,6 +247,10 @@ public final class StoryIntro {
 				if (site != null && (best == null || site.score() < best.score())) {
 					best = site;
 				}
+			}
+			// A spot with level ground and no trees: no need to look further away.
+			if (best != null && best.score() <= distance / 4.0 + 20) {
+				break;
 			}
 		}
 		return best;
@@ -253,7 +267,9 @@ public final class StoryIntro {
 				int x = cx + dx;
 				int z = cz + dz;
 				int h = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-				if (!level.getFluidState(pos.set(x, h - 1, z)).isEmpty()) {
+				BlockState ground = level.getBlockState(pos.set(x, h - 1, z));
+				// Only natural ground a camp would stand on: no water, ice, rock, logs or leaves.
+				if (!ground.getFluidState().isEmpty() || !goodGround(ground)) {
 					return null;
 				}
 				min = Math.min(min, h);
@@ -275,7 +291,47 @@ public final class StoryIntro {
 			return null;
 		}
 		int ground = counts.entrySet().stream().max(Map.Entry.comparingByValue()).get().getKey();
-		return new Site(cx, ground, cz, trees * 4 + (max - min) * 20 + distance);
+		return new Site(cx, ground, cz, trees * 4 + (max - min) * 20 + distance / 4.0);
+	}
+
+	private static boolean goodGround(BlockState state) {
+		return state.is(BlockTags.DIRT) || state.is(Blocks.SAND) || state.is(Blocks.RED_SAND) || state.is(Blocks.SNOW_BLOCK);
+	}
+
+	/**
+	 * Removes every tree that stands on or reaches into the camp's area, completely: all connected
+	 * logs, and the leaves around them. Done before levelling, so no half trees are left.
+	 */
+	private static void removeTrees(ServerLevel level, Site site) {
+		int reach = PAD + 4;
+		java.util.Set<BlockPos> logs = new java.util.HashSet<>();
+		java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
+		for (BlockPos pos : BlockPos.betweenClosed(site.x() - reach, site.y() - 2, site.z() - reach,
+				site.x() + reach, site.y() + 30, site.z() + reach)) {
+			if (level.getBlockState(pos).is(BlockTags.LOGS) && logs.add(pos.immutable())) {
+				queue.add(pos.immutable());
+			}
+		}
+		while (!queue.isEmpty() && logs.size() < 4000) {
+			BlockPos pos = queue.poll();
+			for (BlockPos next : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) {
+				if (Math.abs(next.getX() - site.x()) <= reach + 12 && Math.abs(next.getZ() - site.z()) <= reach + 12
+						&& level.getBlockState(next).is(BlockTags.LOGS) && logs.add(next.immutable())) {
+					queue.add(next.immutable());
+				}
+			}
+		}
+		for (BlockPos log : logs) {
+			level.setBlock(log, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS);
+		}
+		for (BlockPos log : logs) {
+			for (BlockPos leaf : BlockPos.betweenClosed(log.offset(-4, -2, -4), log.offset(4, 4, 4))) {
+				if (level.getBlockState(leaf).is(BlockTags.LEAVES)) {
+					level.setBlock(leaf, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS);
+				}
+			}
+		}
+		StoryQuest.LOGGER.info("Story intro: removed {} log blocks of trees around the camp", logs.size());
 	}
 
 	/** Clears and levels the square: everything above the ground goes, holes are filled with soil. */

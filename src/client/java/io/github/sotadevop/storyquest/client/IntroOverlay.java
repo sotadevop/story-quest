@@ -13,6 +13,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * The client side of the story start (about 15 seconds). The time only runs while the world is
@@ -20,7 +23,8 @@ import net.minecraft.resources.Identifier;
  * the player, so both always agree.
  * <ol>
  * <li>black screen with three dots appearing one after another (5 s),</li>
- * <li>fading in on yourself lying in the straw bed, seen from the front (4 s),</li>
+ * <li>a camera flight: it fades in on the camp from about 11 blocks away and slowly glides to you
+ * lying in the straw bed (7 s), from a side with a clear view (see IntroCameraMixin),</li>
  * <li>first person, the normal sleeping view that slowly darkens (5 s),</li>
  * </ol>
  * then a short hint which key opens the quest journal. Vanilla's "Leave Bed" screen doesn't open
@@ -30,7 +34,18 @@ public final class IntroOverlay implements HudElement {
 	private static final Identifier ID = Identifier.fromNamespaceAndPath(StoryQuest.MOD_ID, "intro");
 	private static final int BLACK_END = 100;
 	private static final int FADE = 30;
-	private static final int THIRD_PERSON_END = BLACK_END + 80;
+	private static final int FLIGHT_TICKS = 140;
+	private static final int THIRD_PERSON_END = BLACK_END + FLIGHT_TICKS;
+	private static final double FLIGHT_NANOS = FLIGHT_TICKS * 50_000_000.0;
+
+	/** Where the camera is and where it looks during the flight. */
+	public record Shot(Vec3 position, float yRot, float xRot) {
+	}
+
+	private static Vec3 flightStart;
+	private static Vec3 flightEnd;
+	private static Vec3 flightTarget;
+	private static long flightStartNanos;
 	private static final int DOT_TICKS = 20;
 	private static final int SLEEP_END = THIRD_PERSON_END + 100;
 
@@ -57,10 +72,12 @@ public final class IntroOverlay implements HudElement {
 			}
 			tick++;
 			if (tick == BLACK_END) {
-				mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+				startFlight(mc);
+				mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
 				StoryQuest.LOGGER.info("Story intro (client): third person, sleeping {}", mc.player.isSleeping());
 			}
 			if (tick == THIRD_PERSON_END) {
+				flightTarget = null;
 				mc.options.setCameraType(CameraType.FIRST_PERSON);
 			}
 			if (tick == SLEEP_END) {
@@ -68,6 +85,42 @@ public final class IntroOverlay implements HudElement {
 				ClientPlayNetworking.send(new StoryIntro.Finished());
 			}
 		});
+	}
+
+	/**
+	 * Picks where the flight starts: about 11 blocks away and 5 up, from the first side with a clear
+	 * view of the bed (the tent's walls are in the way on some sides); straight above if none is.
+	 */
+	private static void startFlight(Minecraft mc) {
+		flightTarget = mc.player.position().add(0, 0.35, 0);
+		flightStart = flightTarget.add(0.1, 9, 0);
+		for (int i = 0; i < 16; i++) {
+			double angle = i * Math.PI / 8;
+			Vec3 candidate = flightTarget.add(Math.cos(angle) * 10, 5, Math.sin(angle) * 10);
+			HitResult hit = mc.level.clip(new ClipContext(flightTarget, candidate, ClipContext.Block.COLLIDER,
+				ClipContext.Fluid.NONE, mc.player));
+			if (hit.getType() == HitResult.Type.MISS) {
+				flightStart = candidate;
+				break;
+			}
+		}
+		flightEnd = flightTarget.add(flightStart.subtract(flightTarget).normalize().scale(1.4));
+		flightStartNanos = System.nanoTime();
+	}
+
+	/** The camera for this frame during the flight, or null when the game's own camera is used. */
+	public static Shot shot() {
+		Vec3 target = flightTarget;
+		if (target == null || tick < 0) {
+			return null;
+		}
+		double t = Math.min(1, (System.nanoTime() - flightStartNanos) / FLIGHT_NANOS);
+		double eased = t * t * (3 - 2 * t);
+		Vec3 position = flightStart.lerp(flightEnd, eased);
+		Vec3 d = target.subtract(position);
+		float yRot = (float) (Math.toDegrees(Math.atan2(d.z, d.x)) - 90);
+		float xRot = (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
+		return new Shot(position, yRot, xRot);
 	}
 
 	/** Whether the intro is playing (until the server wakes the player). */
@@ -87,6 +140,7 @@ public final class IntroOverlay implements HudElement {
 	private static void end() {
 		Minecraft mc = Minecraft.getInstance();
 		tick = -1;
+		flightTarget = null;
 		StoryIntro.clientIntro = false;
 		if (mc.player != null) {
 			mc.player.stopSleeping();

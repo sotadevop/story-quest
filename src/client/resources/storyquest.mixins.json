@@ -4,7 +4,8 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"ToastManagerAccessor",
-		"InBedScreenMixin"
+		"InBedScreenMixin",
+		"IntroCameraMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
