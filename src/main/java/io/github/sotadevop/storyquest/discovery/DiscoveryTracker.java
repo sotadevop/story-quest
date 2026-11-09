@@ -54,6 +54,8 @@ public final class DiscoveryTracker {
 	private static final int FOSSIL_BONES = 6;
 	/** At most this many popups per check, so finding a lot at once doesn't flood the screen. */
 	private static final int MAX_POPUPS = 3;
+	/** The quest that unlocks the Discoveries tab; no popups before it. Same id as Reveal.FIRST_NIGHT. */
+	private static final String FIRST_NIGHT = "c1_sleep";
 
 	/** What the popup shows for a new discovery. Null means no popup (items: too many; backfill: old news). */
 	private record Found(Component name, Item icon) {
@@ -257,7 +259,10 @@ public final class DiscoveryTracker {
 		}
 		player.setAttached(Discoveries.ATTACHMENT, before.with(fresh.keySet()));
 
-		if (!ServerPlayNetworking.canSend(player, DiscoveryPayloads.Discovered.TYPE)) {
+		// Before the first night the Discoveries tab is still hidden (see Reveal on the client), so
+		// finds are only saved; they are waiting in the tab when it opens.
+		if (!ServerPlayNetworking.canSend(player, DiscoveryPayloads.Discovered.TYPE)
+				|| !QuestTracker.progressOf(player).isDone(FIRST_NIGHT)) {
 			return;
 		}
 		int popups = 0;
