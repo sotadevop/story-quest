@@ -80,12 +80,17 @@ public final class IntroOverlay implements HudElement {
 		cameraBefore = mc.options.getCameraType();
 		mc.options.setCameraType(CameraType.FIRST_PERSON);
 		tick = 0;
+		StoryIntro.clientIntro = true;
 		StoryQuest.LOGGER.info("Story intro (client): started");
 	}
 
 	private static void end() {
 		Minecraft mc = Minecraft.getInstance();
 		tick = -1;
+		StoryIntro.clientIntro = false;
+		if (mc.player != null) {
+			mc.player.stopSleeping();
+		}
 		mc.options.setCameraType(cameraBefore);
 		if (mc.player != null) {
 			Component key = KeyMappingHelper.getBoundKeyOf(JournalKey.KEY).getDisplayName();

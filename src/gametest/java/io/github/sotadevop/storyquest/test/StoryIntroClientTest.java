@@ -36,6 +36,7 @@ public class StoryIntroClientTest implements FabricClientGameTest {
 			check(!server.computeOnServer(s -> player(s).isSleeping()), "the player should be awake after the intro");
 			Block strawBed = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace("straw_bed"));
 			check(!server.computeOnServer(s -> s.overworld().getBlockState(bed).is(strawBed)), "the straw bed should be gone after waking up");
+			server.runCommand("gamemode spectator @a");
 			server.runCommand("tp @a " + bed.getX() + " " + (bed.getY() + 18) + " " + (bed.getZ() + 6) + " 180 60");
 			context.waitTicks(40);
 			context.takeScreenshot("intro-05-camp");

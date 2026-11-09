@@ -80,9 +80,15 @@ public final class StoryIntro {
 	/** Set while the intro wakes the player itself, so IntroSleepMixin lets it through. */
 	private static boolean waking;
 
+	/** Set by the client while it plays the intro (the client must not wake the player either). */
+	public static volatile boolean clientIntro;
+
 	/** Whether the player lies in the intro's bed and must not be woken by the game (see IntroSleepMixin). */
-	public static boolean holdsInBed(net.minecraft.world.entity.player.Player player) {
-		return !waking && !player.level().isClientSide() && SLEEPERS.containsKey(player.getUUID());
+	public static boolean holdsInBed(net.minecraft.world.entity.LivingEntity entity) {
+		if (!(entity instanceof net.minecraft.world.entity.player.Player player)) {
+			return false;
+		}
+		return player.level().isClientSide() ? clientIntro : !waking && SLEEPERS.containsKey(player.getUUID());
 	}
 
 	private record Sleeper(BlockPos bed, int deadline) {
