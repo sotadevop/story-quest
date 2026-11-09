@@ -67,29 +67,45 @@ public final class QuestHud implements HudElement {
 		}
 		Minecraft minecraft = Minecraft.getInstance();
 		Optional<Quest> main = ClientQuests.shownMain();
-		if (!ClientConfig.showTracker() || minecraft.player == null || main.isEmpty()) {
-			return; // turned off in the settings, nothing loaded yet, or every quest is done
+		if (!ClientConfig.showTracker() || minecraft.player == null) {
+			return; // turned off in the settings or nothing loaded yet
 		}
+		// Only tracked quests show. With nothing tracked (a new world, or after Stop tracking)
+		// just the journal hint is left, so the player knows where to pick a quest.
 		Optional<Quest> side = ClientQuests.shownSide(main);
 		Font font = minecraft.font;
 
-		// Something the main quest needs that you don't carry yet, shown as an extra line.
-		List<Quest.Need> missing = QuestNeeds.missing(main.get());
+		List<Quest.Need> missing = main.map(QuestNeeds::missing).orElse(List.of());
 		// The first item of the quest you don't have yet (Crop Variety: "Still missing: Potato").
-		Optional<QuestChecklist.Entry> missingItem = QuestChecklist.firstMissing(main.get());
-		Optional<String> direction = direction(main.get());
-		int mainHeight = PAD + 9 + 2 + 9 + 4 + (missing.isEmpty() ? 0 : 11) + (missingItem.isPresent() ? 11 : 0)
-			+ (direction.isPresent() ? 11 : 0);
+		Optional<QuestChecklist.Entry> missingItem = main.flatMap(QuestChecklist::firstMissing);
+		Optional<String> direction = main.flatMap(QuestHud::direction);
+		int mainHeight = main.isEmpty() ? PAD - 4 : PAD + 9 + 2 + 9 + 4 + (missing.isEmpty() ? 0 : 11)
+			+ (missingItem.isPresent() ? 11 : 0) + (direction.isPresent() ? 11 : 0);
 		int sideHeight = side.isPresent() ? 4 + 9 + 2 + 9 : 0;
 		int hintHeight = 4 + 9 + PAD;
 		int height = mainHeight + sideHeight + hintHeight;
 
 		int x = graphics.guiWidth() - WIDTH - MARGIN;
 		int y = Math.round(slideTowards(targetTop(minecraft)));
+		boolean hintOnly = main.isEmpty() && side.isEmpty();
+		String hint = "[" + JournalKey.keyName().getString() + "] Journal";
+		if (hintOnly) {
+			// A small box that fits the hint instead of the full tracker width.
+			int w = font.width(hint) + 2 * PAD;
+			int h = 9 + 2 * PAD;
+			int left = graphics.guiWidth() - w - MARGIN;
+			background(graphics, left, y, w, h, Ui.modern());
+			graphics.text(font, hint, left + PAD, y + PAD, GRAY, true);
+			return;
+		}
 		background(graphics, x, y, WIDTH, height, Ui.modern());
 
 		int lineY = y + PAD;
-		lineY = quest(graphics, font, main.get(), x, lineY, YELLOW, WHITE, true);
+		if (main.isPresent()) {
+			lineY = quest(graphics, font, main.get(), x, lineY, YELLOW, WHITE, true);
+		} else {
+			lineY -= 4; // the side quest adds its own gap on top
+		}
 		if (!missing.isEmpty()) {
 			String needs = "Not in your inventory: " + missing.get(0).label() + (missing.size() > 1 ? " (+" + (missing.size() - 1) + ")" : "");
 			graphics.text(font, Text.fit(font, needs, WIDTH - TEXT_X - PAD), x + TEXT_X, lineY + 2, NEEDS, true);
@@ -109,7 +125,6 @@ public final class QuestHud implements HudElement {
 			lineY = quest(graphics, font, side.get(), x, lineY + 4, GRAY, GRAY, false);
 		}
 
-		String hint = "[" + JournalKey.keyName().getString() + "] Journal";
 		graphics.text(font, hint, x + WIDTH - PAD - font.width(hint), y + height - PAD - 9, GRAY, true);
 	}
 

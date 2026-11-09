@@ -48,6 +48,9 @@ public final class QuestJournalScreen extends Screen {
 	private static final int QUEST_ROW = 13;
 	private static final int SCROLL_STEP = 12;
 	private static final int TRACK_BUTTON_HEIGHT = 20;
+	// Shown above the Track button until the first quest is tracked; two lines fit the column.
+	private static final String TRACK_HINT = "Track a quest to keep it on screen while you play.";
+	private static final int HINT_HEIGHT = 22;
 	private static final int SEARCH_HEIGHT = 16;
 	private static final int BAR = ScrollBars.WIDTH;
 	/** Indent per requirement step in the list. */
@@ -141,7 +144,12 @@ public final class QuestJournalScreen extends Screen {
 		// Positioned every frame in drawDetail, because it follows the details column.
 		trackButton = addRenderableWidget(Button.builder(Component.literal("Track quest"), button -> {
 			if (trackButtonQuest != null) {
+				// The very first Track sends you straight back into the game, where the quest now shows.
+				boolean first = ClientQuests.firstTrack();
 				ClientPlayNetworking.send(new TrackQuestPayload(trackButtonQuest));
+				if (first) {
+					onClose();
+				}
 			}
 		}).bounds(0, 0, 100, TRACK_BUTTON_HEIGHT).build());
 		trackButton.visible = false;
@@ -155,7 +163,7 @@ public final class QuestJournalScreen extends Screen {
 	/** Opens on the quest the HUD shows, so the journal starts where the player is. */
 	private void selectDefault() {
 		QuestBook book = ClientQuests.book();
-		Optional<Quest> main = ClientQuests.shownMain();
+		Optional<Quest> main = ClientQuests.shownMain().or(ClientQuests::nextMain);
 		if (main.isPresent()) {
 			selectedQuest = main.get().id();
 			selectedLine = book.lineOf(selectedQuest).orElse(null);
@@ -261,6 +269,20 @@ public final class QuestJournalScreen extends Screen {
 			Ui.modernButton(g, font, tab, t);
 		}
 		Ui.modernButton(g, font, trackButton, t);
+		if (trackButton.visible && ClientQuests.firstTrack()) {
+			// A slow pulse around the Track button, the way the game points at the recipe book.
+			float pulse = 0.5f + 0.5f * (float) Math.sin(System.currentTimeMillis() / 300.0);
+			int alpha = 0x60 + Math.round(pulse * 0x9F);
+			int color = (alpha << 24) | (t.accent() & 0xFFFFFF);
+			int x = trackButton.getX() - 1;
+			int y = trackButton.getY() - 1;
+			int w = trackButton.getWidth() + 2;
+			int h = trackButton.getHeight() + 2;
+			g.fill(x, y, x + w, y + 1, color);
+			g.fill(x, y + h - 1, x + w, y + h, color);
+			g.fill(x, y + 1, x + 1, y + h - 1, color);
+			g.fill(x + w - 1, y + 1, x + w, y + h - 1, color);
+		}
 	}
 
 	private void placeSearch(GuiGraphicsExtractor g, JournalTheme t, int x, int y, int width) {
@@ -636,7 +658,8 @@ public final class QuestJournalScreen extends Screen {
 		boolean open = line.map(l -> Unlocks.isAvailable(l, quest, progress)).orElse(false);
 
 		// The Track button stays visible at the bottom; the text above it scrolls.
-		int buttonHeight = open ? TRACK_BUTTON_HEIGHT + 4 : 0;
+		boolean hint = open && ClientQuests.firstTrack();
+		int buttonHeight = open ? TRACK_BUTTON_HEIGHT + 4 + (hint ? HINT_HEIGHT : 0) : 0;
 		Area area = new Area(column.x0(), column.y0(), column.x1(), column.y1() - buttonHeight);
 		int x = area.x0() + 2;
 		int width = area.width() - 4;
@@ -718,6 +741,13 @@ public final class QuestJournalScreen extends Screen {
 			trackButton.setMessage(Component.literal(tracked ? "Stop tracking" : "Track quest"));
 			trackButton.visible = true;
 			trackButtonQuest = quest.id();
+			if (hint) {
+				int hintY = column.y1() - TRACK_BUTTON_HEIGHT - HINT_HEIGHT;
+				for (var row : font.split(Component.literal(TRACK_HINT), column.width())) {
+					g.text(font, row, column.x0(), hintY, t.accent(), false);
+					hintY += 10;
+				}
+			}
 		}
 	}
 

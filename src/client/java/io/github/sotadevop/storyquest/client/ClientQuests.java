@@ -71,10 +71,20 @@ public final class ClientQuests {
 	 */
 	public static Optional<Quest> shownMain() {
 		Optional<Quest> pinned = tracking().main().flatMap(book::quest).filter(ClientQuests::isAvailable);
-		if (pinned.isPresent()) {
-			return pinned;
-		}
+		return pinned;
+	}
+
+	/** The first open main quest, pinned or not. The journal opens on it when nothing is tracked. */
+	public static Optional<Quest> nextMain() {
 		return Unlocks.available(book, progress()).stream().filter(Quest::isMain).findFirst();
+	}
+
+	/**
+	 * True until the player tracks a quest for the first time in this world: nothing pinned and
+	 * nothing finished yet. The journal then points at the Track button and closes after it.
+	 */
+	public static boolean firstTrack() {
+		return tracking().main().isEmpty() && tracking().side().isEmpty() && progress().completed().isEmpty();
 	}
 
 	/**
@@ -86,6 +96,7 @@ public final class ClientQuests {
 		if (pinned.isPresent() || main.isEmpty()) {
 			return pinned;
 		}
+		// Only next to a main quest the player tracks, so nothing shows before the first Track.
 		String mainId = main.get().id();
 		return Unlocks.available(book, progress()).stream()
 			.filter(q -> !q.isMain() && q.recommendedBefore().filter(mainId::equals).isPresent())
