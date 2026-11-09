@@ -73,7 +73,7 @@ public final class DiscoveryTracker {
 		// A mob that hurts you counts as seen, even if it hit you from the dark or behind a wall
 		// (a skeleton's arrow, a phantom diving out of the night sky).
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
-			if (entity instanceof ServerPlayer player && canDiscover(player)
+			if (entity instanceof ServerPlayer player && canDiscover(player) && DiscoveryGate.open(player)
 					&& source.getEntity() instanceof LivingEntity attacker && Catalog.isDiscoverableMob(attacker.getType())) {
 				Map<String, Found> found = new LinkedHashMap<>();
 				addMob(found, attacker.getType());
@@ -95,7 +95,8 @@ public final class DiscoveryTracker {
 	}
 
 	public static void check(ServerPlayer player, DiscoveryBook book) {
-		if (!canDiscover(player)) {
+		// Not while loading in (see DiscoveryGate). Kills and the quiet backfill on join still count.
+		if (!canDiscover(player) || !DiscoveryGate.open(player)) {
 			return;
 		}
 		Map<String, Found> found = new LinkedHashMap<>();

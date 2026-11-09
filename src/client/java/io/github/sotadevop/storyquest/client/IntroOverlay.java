@@ -1,7 +1,9 @@
 package io.github.sotadevop.storyquest.client;
 
 import io.github.sotadevop.storyquest.StoryQuest;
+import io.github.sotadevop.storyquest.discovery.DiscoveryGate;
 import io.github.sotadevop.storyquest.intro.StoryIntro;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -27,6 +29,8 @@ public final class IntroOverlay implements HudElement {
 
 	/** Ticks since the intro started; -1 when no intro runs. */
 	private static int tick = -1;
+	/** Whether the server was told this connection's world is on screen. */
+	private static boolean readySent;
 
 	private IntroOverlay() {
 	}
@@ -47,9 +51,19 @@ public final class IntroOverlay implements HudElement {
 			tick = 0;
 			StoryQuest.LOGGER.info("Story intro (client): started");
 		});
+		ClientPlayConnectionEvents.JOIN.register((handler, sender, mc) -> readySent = false);
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			// Only while the world is on screen: not during the loading screen or a menu.
-			if (tick < 0 || mc.player == null || mc.gui.screen() != null) {
+			if (mc.player == null || mc.gui.screen() != null) {
+				return;
+			}
+			if (!readySent) {
+				// Tells the server the world is visible now, so discoveries can start (DiscoveryGate).
+				// During the intro the server waits for the second message at its end instead.
+				readySent = true;
+				ready(false);
+			}
+			if (tick < 0) {
 				return;
 			}
 			tick++;
@@ -59,8 +73,15 @@ public final class IntroOverlay implements HudElement {
 				mc.player.sendSystemMessage(Component.literal("Press ").append(key)
 					.append(Component.literal(" to open your quest journal.")));
 				StoryQuest.LOGGER.info("Story intro (client): finished");
+				ready(true);
 			}
 		});
+	}
+
+	private static void ready(boolean afterIntro) {
+		if (ClientPlayNetworking.canSend(DiscoveryGate.Ready.TYPE)) {
+			ClientPlayNetworking.send(new DiscoveryGate.Ready(afterIntro));
+		}
 	}
 
 	/** The black screen and the fade-in: no HUD. */

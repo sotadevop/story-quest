@@ -65,6 +65,7 @@ public final class StoryIntro {
 			return;
 		}
 		StoryQuest.LOGGER.info("Story intro: playing");
+		io.github.sotadevop.storyquest.discovery.DiscoveryGate.introStarted(player);
 		ServerPlayNetworking.send(player, new Start());
 	}
 }
