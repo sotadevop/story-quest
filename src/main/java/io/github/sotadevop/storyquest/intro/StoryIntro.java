@@ -294,8 +294,13 @@ public final class StoryIntro {
 		return new Site(cx, ground, cz, trees * 4 + (max - min) * 20 + distance / 4.0);
 	}
 
+	/** Natural ground a camp would stand on. Not water, ice, stone, gravel, mud, logs or leaves. */
+	private static final java.util.Set<String> GROUND = java.util.Set.of("grass_block", "dirt", "coarse_dirt", "podzol",
+		"rooted_dirt", "mycelium", "moss_block", "pale_moss_block", "sand", "red_sand", "snow_block", "dirt_path");
+
 	private static boolean goodGround(BlockState state) {
-		return state.is(BlockTags.DIRT) || state.is(Blocks.SAND) || state.is(Blocks.RED_SAND) || state.is(Blocks.SNOW_BLOCK);
+		String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+		return GROUND.contains(id);
 	}
 
 	/**
