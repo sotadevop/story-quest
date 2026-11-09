@@ -196,9 +196,16 @@ public final class StoryIntro {
 		return null;
 	}
 
-	/** No loot: the camp's chests, barrels and pots are empty (their loot tables are removed before anyone opens them). */
+	/**
+	 * An abandoned camp: no loot (the chests', barrels' and pots' loot tables are removed before anyone
+	 * opens them) and no light left burning (lanterns are removed).
+	 */
 	private static void emptyContainers(ServerLevel level, BlockPos bed) {
 		for (BlockPos pos : BlockPos.betweenClosed(bed.offset(-24, -10, -24), bed.offset(24, 10, 24))) {
+			if (isLantern(level.getBlockState(pos).getBlock())) {
+				level.removeBlock(pos, false);
+				continue;
+			}
 			BlockEntity entity = level.getBlockEntity(pos);
 			if (entity instanceof RandomizableContainer container) {
 				container.setLootTable(null);
@@ -207,6 +214,15 @@ public final class StoryIntro {
 				container.clearContent();
 			}
 		}
+	}
+
+	/** Lanterns of every kind (iron, soul, copper), not sea lanterns or jack o'lanterns. */
+	private static boolean isLantern(Block block) {
+		if (block instanceof net.minecraft.world.level.block.LanternBlock) {
+			return true;
+		}
+		String path = BuiltInRegistries.BLOCK.getKey(block).getPath();
+		return path.endsWith("lantern") && !path.equals("sea_lantern") && !path.equals("jack_o_lantern");
 	}
 
 	private static void run(MinecraftServer server, String command) {
