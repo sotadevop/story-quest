@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "storyquest-test",
+	"version": "1.0.0",
+	"name": "StoryQuest tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"io.github.sotadevop.storyquest.test.StoryIntroClientTest"
+		]
+	},
+	"depends": {
+		"storyquest": "*"
+	}
+}

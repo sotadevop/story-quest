@@ -148,3 +148,54 @@ jobs:
           git add -A
           git commit -qm "Jar for $GITHUB_SHA"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-jar
+
+  # Plays the story intro in a real game on a virtual screen (src/gametest) and publishes the
+  # screenshots of every phase, the log lines of the intro and any failures to the orphan branch
+  # ci-intro, replacing the previous ones.
+  introtest:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Install virtual display
+        timeout-minutes: 10
+        run: sudo apt-get update -q && sudo apt-get install -y -q xvfb mesa-vulkan-drivers libgl1-mesa-dri
+
+      - name: Run the intro test
+        timeout-minutes: 15
+        run: |
+          set -o pipefail
+          xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest --stacktrace 2>&1 | tee test.log
+
+      - name: Publish screenshots and log to the ci-intro branch
+        if: always()
+        run: |
+          publish() {
+            set -e
+            rm -rf /tmp/shots && mkdir /tmp/shots
+            find build/run -name '*intro-*.png' -exec cp {} /tmp/shots/ \; || true
+            grep -E "Story intro|AssertionError|Exception|FAILED|should" test.log | cut -c1-400 | head -80 > /tmp/shots/log.txt || true
+            tail -40 test.log > /tmp/shots/tail.txt
+            cd /tmp/shots
+            git init -q -b ci-intro
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            printf '# Intro test\n\nFrom commit %s.\n' "$GITHUB_SHA" > README.md
+            git add -A
+            git commit -qm "Intro test for $GITHUB_SHA"
+            git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-intro
+          }
+          ( publish ) > publish.txt 2>&1 || { sed "s/${GH_TOKEN}/***/g" publish.txt; exit 1; }
+        env:
+          GH_TOKEN: ${{ github.token }}

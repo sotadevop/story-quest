@@ -7,6 +7,18 @@ version = project.mod_version
 group = project.maven_group
 base.archivesName = project.archives_base_name
 
+fabricApi {
+	// src/gametest holds a client game test that runs in CI only (not part of the mod jar): it starts
+	// the real game, creates a world, plays the story intro and takes screenshots of every phase.
+	configureTests {
+		createSourceSet = true
+		modId = "storyquest-test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true // Agrees to the Minecraft EULA for the test run's game instance.
+	}
+}
+
 loom {
 	// Client code lives in src/client, so it can never be loaded on a dedicated server by accident.
 	splitEnvironmentSourceSets()

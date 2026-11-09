@@ -58,11 +58,13 @@ public final class IntroOverlay implements HudElement {
 			tick++;
 			if (tick == BLACK_END) {
 				mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+				StoryQuest.LOGGER.info("Story intro (client): third person, sleeping {}", mc.player.isSleeping());
 			}
 			if (tick == THIRD_PERSON_END) {
 				mc.options.setCameraType(CameraType.FIRST_PERSON);
 			}
 			if (tick == SLEEP_END) {
+				StoryQuest.LOGGER.info("Story intro (client): finished, asking the server to wake up");
 				ClientPlayNetworking.send(new StoryIntro.Finished());
 			}
 		});
@@ -78,6 +80,7 @@ public final class IntroOverlay implements HudElement {
 		cameraBefore = mc.options.getCameraType();
 		mc.options.setCameraType(CameraType.FIRST_PERSON);
 		tick = 0;
+		StoryQuest.LOGGER.info("Story intro (client): started");
 	}
 
 	private static void end() {

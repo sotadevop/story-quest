@@ -30,7 +30,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.HangingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -118,14 +118,20 @@ public final class StoryIntro {
 	private static void start(ServerPlayer player) {
 		MinecraftServer server = player.level().getServer();
 		ServerLevel overworld = server.overworld();
-		if (!ServerConfig.storyIntro() || !server.isSingleplayer() || overworld.getAttachedOrCreate(DONE)
-				|| overworld.getGameTime() > NEW_WORLD_TICKS || player.level() != overworld
+		if (!ServerConfig.storyIntro() || overworld.getAttachedOrCreate(DONE)) {
+			return;
+		}
+		if (!server.isSingleplayer() || overworld.getGameTime() > NEW_WORLD_TICKS || player.level() != overworld
 				|| !ServerPlayNetworking.canSend(player, Stage.TYPE)) {
+			StoryQuest.LOGGER.info("Story intro: skipped (singleplayer {}, game time {}, in overworld {}, client has StoryQuest {})",
+				server.isSingleplayer(), overworld.getGameTime(), player.level() == overworld, ServerPlayNetworking.canSend(player, Stage.TYPE));
 			return;
 		}
 		overworld.setAttached(DONE, true);
 		// Only for survival-style worlds (Survival, Hardcore, Adventure), not Creative or Spectator.
-		if (player.isCreative() || player.isSpectator()) {
+		// The game test sets storyquest.introTest to run it in its creative test world.
+		if ((player.isCreative() || player.isSpectator()) && !Boolean.getBoolean("storyquest.introTest")) {
+			StoryQuest.LOGGER.info("Story intro: skipped in Creative/Spectator");
 			return;
 		}
 		BlockPos bed = buildCamp(overworld, player.blockPosition());
@@ -135,7 +141,9 @@ public final class StoryIntro {
 		}
 		run(server, "time set midnight");
 		player.teleportTo(bed.getX() + 0.5, bed.getY() + 0.6, bed.getZ() + 0.5);
-		player.startSleeping(bed);
+		boolean sleeping = player.startSleeping(bed);
+		StoryQuest.LOGGER.info("Story intro: camp at {}, straw bed {} ({}), sleeping {}", player.blockPosition(), bed,
+			level(player).getBlockState(bed), sleeping);
 		SLEEPERS.put(player.getUUID(), new Sleeper(bed, server.getTickCount() + TIMEOUT_TICKS));
 		ServerPlayNetworking.send(player, new Stage(0));
 	}
@@ -157,11 +165,16 @@ public final class StoryIntro {
 		}
 	}
 
+	private static ServerLevel level(ServerPlayer player) {
+		return player.level();
+	}
+
 	private static void wake(ServerPlayer player) {
 		Sleeper sleeper = SLEEPERS.remove(player.getUUID());
 		if (sleeper == null) {
 			return;
 		}
+		StoryQuest.LOGGER.info("Story intro: waking up (still sleeping: {})", player.isSleeping());
 		run(player.level().getServer(), "time set day");
 		BlockPos bed = sleeper.bed();
 		player.stopSleeping();
@@ -182,6 +195,7 @@ public final class StoryIntro {
 		if (site == null) {
 			return null;
 		}
+		StoryQuest.LOGGER.info("Story intro: camp site {} {} {} (score {}) for spawn {}", site.x(), site.y(), site.z(), site.score(), spawn);
 		String structure = "minecraft:abandoned_camp_" + variantFor(level, new BlockPos(site.x(), site.y(), site.z()));
 		BlockState surface = level.getBlockState(new BlockPos(site.x(), site.y() - 1, site.z()));
 		clearPad(level, site, surface);
@@ -285,7 +299,7 @@ public final class StoryIntro {
 		List<BlockPos> beds = new ArrayList<>();
 		for (BlockPos pos : BlockPos.betweenClosed(low, high)) {
 			BlockState state = level.getBlockState(pos);
-			if (state.getBlock() instanceof BedBlock && state.hasProperty(BlockStateProperties.BED_PART)
+			if (state.getBlock() instanceof AbstractBedBlock && state.hasProperty(BlockStateProperties.BED_PART)
 					&& state.getValue(BlockStateProperties.BED_PART) == BedPart.FOOT) {
 				beds.add(pos.immutable());
 			}
@@ -300,9 +314,10 @@ public final class StoryIntro {
 			if (state.isAir()) {
 				continue;
 			}
-			if (state.getBlock() instanceof BedBlock) {
+			if (state.getBlock() instanceof AbstractBedBlock) {
+				// The head lies in the bed's facing direction from the foot.
 				BlockPos foot = state.getValue(BlockStateProperties.BED_PART) == BedPart.FOOT ? pos
-					: pos.relative(BedBlock.getConnectedDirection(state));
+					: pos.relative(state.getValue(BlockStateProperties.HORIZONTAL_FACING).getOpposite());
 				if (!foot.equals(keep)) {
 					level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
 				}
