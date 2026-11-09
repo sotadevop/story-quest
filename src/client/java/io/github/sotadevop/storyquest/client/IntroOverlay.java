@@ -52,6 +52,8 @@ public final class IntroOverlay implements HudElement {
 	/** Ticks since the intro started; -1 when no intro runs. */
 	private static int tick = -1;
 	private static CameraType cameraBefore = CameraType.FIRST_PERSON;
+	/** The player's brightness setting, raised to the maximum during the flight and restored after. */
+	private static Double gammaBefore;
 
 	private IntroOverlay() {
 	}
@@ -72,12 +74,15 @@ public final class IntroOverlay implements HudElement {
 			}
 			tick++;
 			if (tick == BLACK_END) {
+				gammaBefore = mc.options.gamma().get();
+				mc.options.gamma().set(1.0);
 				startFlight(mc);
 				mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
 				StoryQuest.LOGGER.info("Story intro (client): third person, sleeping {}", mc.player.isSleeping());
 			}
 			if (tick == THIRD_PERSON_END) {
 				flightTarget = null;
+				restoreGamma(mc);
 				mc.options.setCameraType(CameraType.FIRST_PERSON);
 			}
 			if (tick == SLEEP_END) {
@@ -123,6 +128,13 @@ public final class IntroOverlay implements HudElement {
 		return new Shot(position, yRot, xRot);
 	}
 
+	private static void restoreGamma(Minecraft mc) {
+		if (gammaBefore != null) {
+			mc.options.gamma().set(gammaBefore);
+			gammaBefore = null;
+		}
+	}
+
 	/** Whether the intro is playing (until the server wakes the player). */
 	public static boolean running() {
 		return tick >= 0;
@@ -141,6 +153,7 @@ public final class IntroOverlay implements HudElement {
 		Minecraft mc = Minecraft.getInstance();
 		tick = -1;
 		flightTarget = null;
+		restoreGamma(mc);
 		StoryIntro.clientIntro = false;
 		if (mc.player != null) {
 			mc.player.stopSleeping();

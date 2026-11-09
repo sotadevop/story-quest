@@ -154,7 +154,8 @@ public final class StoryIntro {
 			StoryQuest.LOGGER.info("Story intro: no good spot for the camp near spawn, starting normally");
 			return;
 		}
-		run(server, "time set midnight");
+		// Early night: dark sky, but still enough light to see the camp in the camera flight.
+		run(server, "time set 13500");
 		player.teleportTo(bed.getX() + 0.5, bed.getY() + 0.6, bed.getZ() + 0.5);
 		boolean sleeping = player.startSleeping(bed);
 		StoryQuest.LOGGER.info("Story intro: camp at {}, straw bed {} ({}), sleeping {}", player.blockPosition(), bed,
