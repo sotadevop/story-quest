@@ -7,6 +7,18 @@ version = project.mod_version
 group = project.maven_group
 base.archivesName = project.archives_base_name
 
+loom {
+	// Client code lives in src/client, so it can never be loaded on a dedicated server by accident.
+	splitEnvironmentSourceSets()
+
+	mods {
+		"storyquest" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
 fabricApi {
 	// src/gametest holds a client game test that runs in CI only (not part of the mod jar): it starts
 	// the real game, creates a world, plays the story intro and takes screenshots of every phase.
@@ -19,17 +31,6 @@ fabricApi {
 	}
 }
 
-loom {
-	// Client code lives in src/client, so it can never be loaded on a dedicated server by accident.
-	splitEnvironmentSourceSets()
-
-	mods {
-		"storyquest" {
-			sourceSet sourceSets.main
-			sourceSet sourceSets.client
-		}
-	}
-}
 
 repositories {
 	// Mod Menu, for the settings screen.
