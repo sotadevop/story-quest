@@ -11,6 +11,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -23,33 +24,49 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.Container;
-import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.decoration.HangingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.phys.AABB;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 /**
- * The story start: in a new single player world, a vanilla abandoned camp (the variant for the
- * spawn biome, placed like /place structure, so world generation is untouched) appears as close to
- * the normal spawn as possible, with empty containers. The player lies in its straw bed at night,
- * sees himself from the front for a moment (client), and wakes up in the morning; the straw bed breaks. Spawn
- * stays the normal world spawn. Runs once per world; can be switched off in storyquest-server.json.
- *
- * <p>The camp isn't registered as a structure, so it doesn't count for the "Abandoned Camp" quest,
- * and lying down this way isn't "sleeping in a bed", so it doesn't count for any sleep quest.
+ * The story start in a new Survival/Hardcore/Adventure single player world: you wake up in an
+ * abandoned camp near spawn. The world spawn stays the normal one; only the very first spawn is in
+ * the camp.
+ * <ol>
+ * <li>A spot near spawn where a cleared square won't look odd: flat, dry, without tree trunks.</li>
+ * <li>That square (15 x 15) is cleared and levelled, then the vanilla abandoned camp for the spawn
+ * biome is placed on it (like /place structure; world generation is untouched).</li>
+ * <li>The camp is stripped to the tent, the fences, one straw bed and a burnt-out campfire.</li>
+ * <li>The player lies in the straw bed at night. The client plays the intro and tells the server
+ * when it's over (or the server wakes him after 30 s); then it's morning and the bed breaks.</li>
+ * </ol>
+ * The camp isn't a registered structure, so it doesn't count for the "Abandoned Camp" quest, and
+ * lying in it isn't "sleeping in a bed" for any quest.
  */
 public final class StoryIntro {
-	/** How long the player lies in the bed before waking up (the client shows the nightmare meanwhile). */
-	static final int SLEEP_TICKS = 300;
+	private static final int TIMEOUT_TICKS = 600;
 	private static final int NEW_WORLD_TICKS = 1200;
+	private static final int PAD = 7;
+	private static final int SEARCH = 64;
 	private static final List<String> VARIANTS = List.of("bamboo_jungle", "birch_forest", "cherry_grove", "dappled_forest",
 		"flower_forest", "forest", "meadow", "old_growth_birch_forest", "old_growth_pine_taiga", "old_growth_spruce_taiga",
 		"pale_garden", "savanna", "snowy_taiga", "sparse_jungle", "swamp", "taiga", "windswept_forest", "wooded_badlands");
@@ -61,7 +78,7 @@ public final class StoryIntro {
 
 	private static final Map<UUID, Sleeper> SLEEPERS = new HashMap<>();
 
-	private record Sleeper(BlockPos bed, int wakeAt) {
+	private record Sleeper(BlockPos bed, int deadline) {
 	}
 
 	/** Server to client: 0 = the intro starts (lying in the bed), 1 = the player wakes up. */
@@ -76,11 +93,24 @@ public final class StoryIntro {
 		}
 	}
 
+	/** Client to server: the intro has played to the end, wake me up. */
+	public record Finished() implements CustomPacketPayload {
+		public static final Type<Finished> TYPE = new Type<>(Identifier.fromNamespaceAndPath(StoryQuest.MOD_ID, "intro_finished"));
+		public static final StreamCodec<RegistryFriendlyByteBuf, Finished> CODEC = StreamCodec.unit(new Finished());
+
+		@Override
+		public Type<Finished> type() {
+			return TYPE;
+		}
+	}
+
 	private StoryIntro() {
 	}
 
 	public static void register() {
 		PayloadTypeRegistry.clientboundPlay().register(Stage.TYPE, Stage.CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(Finished.TYPE, Finished.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(Finished.TYPE, (payload, context) -> wake(context.player()));
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> server.execute(() -> start(handler.player)));
 		ServerTickEvents.END_SERVER_TICK.register(StoryIntro::tick);
 	}
@@ -98,81 +128,222 @@ public final class StoryIntro {
 		if (player.isCreative() || player.isSpectator()) {
 			return;
 		}
-		BlockPos bed = placeCamp(overworld, player.blockPosition());
+		BlockPos bed = buildCamp(overworld, player.blockPosition());
 		if (bed == null) {
-			StoryQuest.LOGGER.info("Story intro: no spot for the camp found near spawn, skipping the intro");
+			StoryQuest.LOGGER.info("Story intro: no good spot for the camp near spawn, starting normally");
 			return;
 		}
 		run(server, "time set midnight");
 		player.teleportTo(bed.getX() + 0.5, bed.getY() + 0.6, bed.getZ() + 0.5);
 		player.startSleeping(bed);
-		SLEEPERS.put(player.getUUID(), new Sleeper(bed, server.getTickCount() + SLEEP_TICKS));
+		SLEEPERS.put(player.getUUID(), new Sleeper(bed, server.getTickCount() + TIMEOUT_TICKS));
 		ServerPlayNetworking.send(player, new Stage(0));
 	}
 
+	/** Safety net: if the client never says the intro is over, wake the player anyway. */
 	private static void tick(MinecraftServer server) {
 		if (SLEEPERS.isEmpty()) {
 			return;
 		}
-		SLEEPERS.entrySet().removeIf(entry -> {
-			if (server.getTickCount() < entry.getValue().wakeAt()) {
-				return false;
+		for (UUID id : List.copyOf(SLEEPERS.keySet())) {
+			if (server.getTickCount() >= SLEEPERS.get(id).deadline()) {
+				ServerPlayer player = server.getPlayerList().getPlayer(id);
+				if (player != null) {
+					wake(player);
+				} else {
+					SLEEPERS.remove(id);
+				}
 			}
-			ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
-			if (player != null) {
-				run(server, "time set day");
-				BlockPos bed = entry.getValue().bed();
-				player.stopSleeping();
-				// The straw bed breaks when you get up, and you stand where it was.
-				player.level().destroyBlock(bed, false);
-				player.teleportTo(bed.getX() + 0.5, bed.getY(), bed.getZ() + 0.5);
-				ServerPlayNetworking.send(player, new Stage(1));
-			}
-			return true;
-		});
+		}
 	}
 
-	/** Places the camp for the spawn biome as close to the spawn as possible; returns its straw bed. */
-	private static BlockPos placeCamp(ServerLevel level, BlockPos spawn) {
-		String structure = "minecraft:abandoned_camp_" + variantFor(level, spawn);
-		Block strawBed = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace("straw_bed"));
-		for (int distance = 6; distance <= 48; distance += 6) {
-			for (int step = 0; step < 8; step++) {
-				double angle = step * Math.PI / 4;
+	private static void wake(ServerPlayer player) {
+		Sleeper sleeper = SLEEPERS.remove(player.getUUID());
+		if (sleeper == null) {
+			return;
+		}
+		run(player.level().getServer(), "time set day");
+		BlockPos bed = sleeper.bed();
+		player.stopSleeping();
+		// The straw bed breaks when you get up, and you stand where it was.
+		player.level().destroyBlock(bed, false);
+		player.teleportTo(bed.getX() + 0.5, bed.getY(), bed.getZ() + 0.5);
+		ServerPlayNetworking.send(player, new Stage(1));
+	}
+
+	// ---------------------------------------------------------------- The camp
+
+	private record Site(int x, int y, int z, double score) {
+	}
+
+	/** Builds the camp near spawn and returns its straw bed, or null if there is no good spot. */
+	private static BlockPos buildCamp(ServerLevel level, BlockPos spawn) {
+		Site site = findSite(level, spawn);
+		if (site == null) {
+			return null;
+		}
+		String structure = "minecraft:abandoned_camp_" + variantFor(level, new BlockPos(site.x(), site.y(), site.z()));
+		BlockState surface = level.getBlockState(new BlockPos(site.x(), site.y() - 1, site.z()));
+		clearPad(level, site, surface);
+		run(level.getServer(), "place structure " + structure + " " + site.x() + " " + site.y() + " " + site.z());
+		return strip(level, site, surface);
+	}
+
+	/**
+	 * The best spot within 64 blocks: the 15 x 15 square must be dry and vary at most 2 blocks in
+	 * height; fewer tree parts, flatter ground and being closer to spawn score better.
+	 */
+	private static Site findSite(ServerLevel level, BlockPos spawn) {
+		Site best = null;
+		for (int distance = 0; distance <= SEARCH; distance += 8) {
+			int steps = distance == 0 ? 1 : 8 + distance / 8 * 2;
+			for (int step = 0; step < steps; step++) {
+				double angle = step * 2 * Math.PI / steps;
 				int x = spawn.getX() + (int) Math.round(Math.cos(angle) * distance);
 				int z = spawn.getZ() + (int) Math.round(Math.sin(angle) * distance);
-				level.getChunk(x >> 4, z >> 4);
-				int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-				// Dry, fairly flat ground at about the spawn's height: no water, no cliffs.
-				if (!level.getFluidState(new BlockPos(x, y - 1, z)).isEmpty() || !flat(level, x, y, z)
-						|| Math.abs(y - spawn.getY()) > 10) {
-					continue;
-				}
-				run(level.getServer(), "place structure " + structure + " " + x + " " + y + " " + z);
-				BlockPos bed = find(level, new BlockPos(x, y, z), strawBed);
-				if (bed != null) {
-					emptyContainers(level, bed);
-					return bed;
+				Site site = rate(level, x, z, distance);
+				if (site != null && (best == null || site.score() < best.score())) {
+					best = site;
 				}
 			}
 		}
-		return null;
+		return best;
 	}
 
-	/** The ground around a spot varies by at most 2 blocks (the camp is about 9 x 9 blocks). */
-	private static boolean flat(ServerLevel level, int x, int y, int z) {
-		for (int dx = -5; dx <= 5; dx += 5) {
-			for (int dz = -5; dz <= 5; dz += 5) {
-				int h = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x + dx, z + dz);
-				if (Math.abs(h - y) > 2 || !level.getFluidState(new BlockPos(x + dx, h - 1, z + dz)).isEmpty()) {
-					return false;
+	private static Site rate(ServerLevel level, int cx, int cz, int distance) {
+		int min = Integer.MAX_VALUE;
+		int max = Integer.MIN_VALUE;
+		Map<Integer, Integer> counts = new HashMap<>();
+		int trees = 0;
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		for (int dx = -PAD; dx <= PAD; dx++) {
+			for (int dz = -PAD; dz <= PAD; dz++) {
+				int x = cx + dx;
+				int z = cz + dz;
+				int h = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+				if (!level.getFluidState(pos.set(x, h - 1, z)).isEmpty()) {
+					return null;
+				}
+				min = Math.min(min, h);
+				max = Math.max(max, h);
+				counts.merge(h, 1, Integer::sum);
+				if ((dx & 1) == 0 && (dz & 1) == 0) {
+					for (int y = h; y < h + 12; y++) {
+						BlockState state = level.getBlockState(pos.set(x, y, z));
+						if (state.is(BlockTags.LOGS)) {
+							trees += 10;
+						} else if (state.is(BlockTags.LEAVES)) {
+							trees++;
+						}
+					}
 				}
 			}
 		}
-		return true;
+		if (max - min > 2) {
+			return null;
+		}
+		int ground = counts.entrySet().stream().max(Map.Entry.comparingByValue()).get().getKey();
+		return new Site(cx, ground, cz, trees * 4 + (max - min) * 20 + distance);
 	}
 
-	/** The camp variant whose biomes include the spawn biome; the forest camp otherwise. */
+	/** Clears and levels the square: everything above the ground goes, holes are filled with soil. */
+	private static void clearPad(ServerLevel level, Site site, BlockState surface) {
+		BlockState filler = surface.is(Blocks.GRASS_BLOCK) || surface.is(Blocks.PODZOL) || surface.is(Blocks.MYCELIUM)
+			? Blocks.DIRT.defaultBlockState() : surface;
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		for (int dx = -PAD; dx <= PAD; dx++) {
+			for (int dz = -PAD; dz <= PAD; dz++) {
+				int x = site.x() + dx;
+				int z = site.z() + dz;
+				for (int y = site.y() + 24; y >= site.y(); y--) {
+					if (!level.getBlockState(pos.set(x, y, z)).isAir()) {
+						level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+					}
+				}
+				for (int y = site.y() - 4; y < site.y() - 1; y++) {
+					BlockState state = level.getBlockState(pos.set(x, y, z));
+					if (state.isAir() || !state.getFluidState().isEmpty() || state.canBeReplaced()) {
+						level.setBlock(pos, filler, Block.UPDATE_CLIENTS);
+					}
+				}
+				level.setBlock(pos.set(x, site.y() - 1, z), surface, Block.UPDATE_CLIENTS);
+			}
+		}
+	}
+
+	/**
+	 * Keeps the tent, the fences, one straw bed and a burnt-out campfire. Chests, barrels, pots,
+	 * lanterns, torches, other beds, suspicious blocks, item frames and dropped items are removed;
+	 * anything removed below the ground is filled with soil. Returns the kept straw bed.
+	 */
+	private static BlockPos strip(ServerLevel level, Site site, BlockState surface) {
+		Block strawBed = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace("straw_bed"));
+		BlockPos center = new BlockPos(site.x(), site.y(), site.z());
+		BlockPos low = center.offset(-PAD - 3, -4, -PAD - 3);
+		BlockPos high = center.offset(PAD + 3, 12, PAD + 3);
+		BlockPos keep = null;
+		List<BlockPos> beds = new ArrayList<>();
+		for (BlockPos pos : BlockPos.betweenClosed(low, high)) {
+			BlockState state = level.getBlockState(pos);
+			if (state.getBlock() instanceof BedBlock && state.hasProperty(BlockStateProperties.BED_PART)
+					&& state.getValue(BlockStateProperties.BED_PART) == BedPart.FOOT) {
+				beds.add(pos.immutable());
+			}
+		}
+		for (BlockPos bed : beds) {
+			if (level.getBlockState(bed).is(strawBed) && (keep == null || bed.distSqr(center) < keep.distSqr(center))) {
+				keep = bed;
+			}
+		}
+		for (BlockPos pos : BlockPos.betweenClosed(low, high)) {
+			BlockState state = level.getBlockState(pos);
+			if (state.isAir()) {
+				continue;
+			}
+			if (state.getBlock() instanceof BedBlock) {
+				BlockPos foot = state.getValue(BlockStateProperties.BED_PART) == BedPart.FOOT ? pos
+					: pos.relative(BedBlock.getConnectedDirection(state));
+				if (!foot.equals(keep)) {
+					level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+				}
+				continue;
+			}
+			if (state.hasProperty(BlockStateProperties.LIT) && state.is(BlockTags.CAMPFIRES)) {
+				level.setBlock(pos, state.setValue(BlockStateProperties.LIT, false), Block.UPDATE_ALL);
+				continue;
+			}
+			BlockEntity entity = level.getBlockEntity(pos);
+			String path = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+			boolean remove = entity instanceof Container || path.startsWith("suspicious_")
+				|| (path.endsWith("lantern") && !path.equals("sea_lantern") && !path.equals("jack_o_lantern"))
+				|| path.endsWith("torch") || path.endsWith("wall_torch");
+			if (remove) {
+				if (entity instanceof Container container) {
+					container.clearContent();
+				}
+				BlockState replacement = pos.getY() < site.y() - 1 ? Blocks.DIRT.defaultBlockState()
+					: pos.getY() == site.y() - 1 ? surface : Blocks.AIR.defaultBlockState();
+				level.setBlock(pos, replacement, Block.UPDATE_ALL);
+			}
+		}
+		AABB box = new AABB(low.getX(), low.getY(), low.getZ(), high.getX() + 1, high.getY() + 1, high.getZ() + 1);
+		for (Entity entity : level.getEntitiesOfClass(Entity.class, box,
+				e -> e instanceof HangingEntity || e instanceof ItemEntity
+					|| BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().equals("armor_stand"))) {
+			entity.discard();
+		}
+		if (keep == null) {
+			// This camp had no straw bed: put one next to the middle.
+			keep = center.relative(Direction.SOUTH, 2);
+			BlockState foot = strawBed.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH)
+				.setValue(BlockStateProperties.BED_PART, BedPart.FOOT);
+			level.setBlock(keep, foot, Block.UPDATE_ALL);
+			level.setBlock(keep.north(), foot.setValue(BlockStateProperties.BED_PART, BedPart.HEAD), Block.UPDATE_ALL);
+		}
+		return keep;
+	}
+
+	/** The camp variant whose biomes include this biome; the forest camp otherwise. */
 	private static String variantFor(ServerLevel level, BlockPos pos) {
 		Holder<Biome> biome = level.getBiome(pos);
 		var structures = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
@@ -185,44 +356,6 @@ public final class StoryIntro {
 			}
 		}
 		return "forest";
-	}
-
-	private static BlockPos find(ServerLevel level, BlockPos center, Block block) {
-		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-20, -8, -20), center.offset(20, 8, 20))) {
-			if (level.getBlockState(pos).is(block)) {
-				return pos.immutable();
-			}
-		}
-		return null;
-	}
-
-	/**
-	 * An abandoned camp: no loot (the chests', barrels' and pots' loot tables are removed before anyone
-	 * opens them) and no light left burning (lanterns are removed).
-	 */
-	private static void emptyContainers(ServerLevel level, BlockPos bed) {
-		for (BlockPos pos : BlockPos.betweenClosed(bed.offset(-24, -10, -24), bed.offset(24, 10, 24))) {
-			if (isLantern(level.getBlockState(pos).getBlock())) {
-				level.removeBlock(pos, false);
-				continue;
-			}
-			BlockEntity entity = level.getBlockEntity(pos);
-			if (entity instanceof RandomizableContainer container) {
-				container.setLootTable(null);
-			}
-			if (entity instanceof Container container) {
-				container.clearContent();
-			}
-		}
-	}
-
-	/** Lanterns of every kind (iron, soul, copper), not sea lanterns or jack o'lanterns. */
-	private static boolean isLantern(Block block) {
-		if (block instanceof net.minecraft.world.level.block.LanternBlock) {
-			return true;
-		}
-		String path = BuiltInRegistries.BLOCK.getKey(block).getPath();
-		return path.endsWith("lantern") && !path.equals("sea_lantern") && !path.equals("jack_o_lantern");
 	}
 
 	private static void run(MinecraftServer server, String command) {

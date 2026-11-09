@@ -11,19 +11,20 @@ import net.minecraft.client.CameraType;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.InBedChatScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 /**
- * The client side of the story start (about 15 seconds, the server wakes the player at the end):
+ * The client side of the story start (about 15 seconds). The time only runs while the world is
+ * on screen (not during the loading screen), and at the end the client tells the server to wake
+ * the player, so both always agree.
  * <ol>
  * <li>black screen with three dots appearing one after another (5 s),</li>
- * <li>fading in on yourself lying in the straw bed, seen from the front (1.5 s fade, 4 s in total),</li>
- * <li>first person, the normal sleeping view, until you wake up,</li>
+ * <li>fading in on yourself lying in the straw bed, seen from the front (4 s),</li>
+ * <li>first person, the normal sleeping view that slowly darkens (5 s),</li>
  * </ol>
- * then a short hint which key opens the quest journal. Vanilla's "Leave Bed" screen is kept closed
- * meanwhile, so the intro can't be cut short by accident.
+ * then a short hint which key opens the quest journal. Vanilla's "Leave Bed" screen doesn't open
+ * meanwhile (see InBedScreenMixin).
  */
 public final class IntroOverlay implements HudElement {
 	private static final Identifier ID = Identifier.fromNamespaceAndPath(StoryQuest.MOD_ID, "intro");
@@ -31,6 +32,7 @@ public final class IntroOverlay implements HudElement {
 	private static final int FADE = 30;
 	private static final int THIRD_PERSON_END = BLACK_END + 80;
 	private static final int DOT_TICKS = 20;
+	private static final int SLEEP_END = THIRD_PERSON_END + 100;
 
 	/** Ticks since the intro started; -1 when no intro runs. */
 	private static int tick = -1;
@@ -49,20 +51,26 @@ public final class IntroOverlay implements HudElement {
 			}
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
-			if (tick < 0) {
+			// Only while the world is on screen: not during the loading screen or a menu.
+			if (tick < 0 || mc.player == null || mc.gui.screen() != null) {
 				return;
 			}
 			tick++;
-			if (mc.gui.screen() instanceof InBedChatScreen) {
-				mc.gui.setScreen(null);
-			}
 			if (tick == BLACK_END) {
 				mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
 			}
 			if (tick == THIRD_PERSON_END) {
 				mc.options.setCameraType(CameraType.FIRST_PERSON);
 			}
+			if (tick == SLEEP_END) {
+				ClientPlayNetworking.send(new StoryIntro.Finished());
+			}
 		});
+	}
+
+	/** Whether the intro is playing (until the server wakes the player). */
+	public static boolean running() {
+		return tick >= 0;
 	}
 
 	private static void begin() {
