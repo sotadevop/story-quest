@@ -77,6 +77,13 @@ public final class StoryIntro {
 		.buildAndRegister(Identifier.fromNamespaceAndPath(StoryQuest.MOD_ID, "intro_done"));
 
 	private static final Map<UUID, Sleeper> SLEEPERS = new HashMap<>();
+	/** Set while the intro wakes the player itself, so IntroSleepMixin lets it through. */
+	private static boolean waking;
+
+	/** Whether the player lies in the intro's bed and must not be woken by the game (see IntroSleepMixin). */
+	public static boolean holdsInBed(net.minecraft.world.entity.player.Player player) {
+		return !waking && !player.level().isClientSide() && SLEEPERS.containsKey(player.getUUID());
+	}
 
 	private record Sleeper(BlockPos bed, int deadline) {
 	}
@@ -177,7 +184,12 @@ public final class StoryIntro {
 		StoryQuest.LOGGER.info("Story intro: waking up (still sleeping: {})", player.isSleeping());
 		run(player.level().getServer(), "time set day");
 		BlockPos bed = sleeper.bed();
-		player.stopSleeping();
+		waking = true;
+		try {
+			player.stopSleeping();
+		} finally {
+			waking = false;
+		}
 		// The straw bed breaks when you get up, and you stand where it was.
 		player.level().destroyBlock(bed, false);
 		player.teleportTo(bed.getX() + 0.5, bed.getY(), bed.getZ() + 0.5);
