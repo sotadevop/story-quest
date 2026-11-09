@@ -48,7 +48,7 @@ import java.util.UUID;
  */
 public final class StoryIntro {
 	/** How long the player lies in the bed before waking up (the client shows the nightmare meanwhile). */
-	static final int SLEEP_TICKS = 110;
+	static final int SLEEP_TICKS = 300;
 	private static final int NEW_WORLD_TICKS = 1200;
 	private static final List<String> VARIANTS = List.of("bamboo_jungle", "birch_forest", "cherry_grove", "dappled_forest",
 		"flower_forest", "forest", "meadow", "old_growth_birch_forest", "old_growth_pine_taiga", "old_growth_spruce_taiga",
