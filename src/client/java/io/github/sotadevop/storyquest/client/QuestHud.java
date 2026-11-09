@@ -62,6 +62,9 @@ public final class QuestHud implements HudElement {
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+		if (IntroOverlay.cutscene()) {
+			return;
+		}
 		Minecraft minecraft = Minecraft.getInstance();
 		Optional<Quest> main = ClientQuests.shownMain();
 		if (!ClientConfig.showTracker() || minecraft.player == null || main.isEmpty()) {

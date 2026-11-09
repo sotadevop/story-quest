@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -60,6 +61,16 @@ public final class IntroOverlay implements HudElement {
 
 	public static void register() {
 		HudElementRegistry.addLast(ID, new IntroOverlay());
+		// The cutscene shows no HUD, and vanilla's sleep fade (the screen darkening in bed) waits
+		// until the first-person part, so the camera flight isn't dark.
+		for (Identifier element : new Identifier[] {VanillaHudElements.SLEEP, VanillaHudElements.HOTBAR,
+				VanillaHudElements.CROSSHAIR}) {
+			HudElementRegistry.replaceElement(element, original -> (graphics, deltaTracker) -> {
+				if (!cutscene()) {
+					original.extractRenderState(graphics, deltaTracker);
+				}
+			});
+		}
 		ClientPlayNetworking.registerGlobalReceiver(StoryIntro.Stage.TYPE, (payload, context) -> {
 			if (payload.stage() == 0) {
 				begin();
@@ -133,6 +144,11 @@ public final class IntroOverlay implements HudElement {
 			mc.options.gamma().set(gammaBefore);
 			gammaBefore = null;
 		}
+	}
+
+	/** The black screen and the camera flight: no HUD and no sleep fade. */
+	static boolean cutscene() {
+		return tick >= 0 && tick < THIRD_PERSON_END;
 	}
 
 	/** Whether the intro is playing (until the server wakes the player). */
