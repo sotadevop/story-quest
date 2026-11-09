@@ -64,7 +64,9 @@ public final class IntroOverlay implements HudElement {
 		// The cutscene shows no HUD, and vanilla's sleep fade (the screen darkening in bed) waits
 		// until the first-person part, so the camera flight isn't dark.
 		for (Identifier element : new Identifier[] {VanillaHudElements.SLEEP, VanillaHudElements.HOTBAR,
-				VanillaHudElements.CROSSHAIR}) {
+				VanillaHudElements.CROSSHAIR, VanillaHudElements.HEALTH_BAR, VanillaHudElements.FOOD_BAR,
+				VanillaHudElements.ARMOR_BAR, VanillaHudElements.AIR_BAR, VanillaHudElements.EXPERIENCE_LEVEL,
+				VanillaHudElements.INFO_BAR, VanillaHudElements.MOB_EFFECTS, VanillaHudElements.HELD_ITEM_TOOLTIP}) {
 			HudElementRegistry.replaceElement(element, original -> (graphics, deltaTracker) -> {
 				if (!cutscene()) {
 					original.extractRenderState(graphics, deltaTracker);
