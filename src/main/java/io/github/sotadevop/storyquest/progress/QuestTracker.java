@@ -142,7 +142,7 @@ public final class QuestTracker {
 		return book.lineFor(pinned.get()).map(l -> l.id().equals(line.id())).orElse(true);
 	}
 
-	/** Removes all progress of a player. Used by /storyquest reset. */
+	/** Removes all progress of a player. Used by /storyquest reset quests and all. */
 	public static void reset(ServerPlayer player) {
 		player.setAttached(QuestProgress.ATTACHMENT, QuestProgress.EMPTY);
 		player.setAttached(LiveStatus.ATTACHMENT, LiveStatus.EMPTY);

@@ -37,7 +37,7 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * /storyquest info       loaded questlines (everyone)
  * /storyquest progress   your progress and unlocked quests (everyone)
- * /storyquest reset      clears your progress (needs cheats / operator)
+ * /storyquest reset quests|discoveries|all   clears your progress (needs cheats / operator)
  * /storyquest complete <quest>   completes a quest for you (needs cheats / operator)
  * /storyquest selftest   builds every Discoveries entry and checks the facts (needs cheats / operator)
  *
@@ -57,7 +57,9 @@ final class StoryQuestCommand {
 				.executes(StoryQuestCommand::selftest))
 			.then(Commands.literal("reset")
 				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-				.executes(StoryQuestCommand::reset))
+				.then(Commands.literal("quests").executes(c -> reset(c, true, false)))
+				.then(Commands.literal("discoveries").executes(c -> reset(c, false, true)))
+				.then(Commands.literal("all").executes(c -> reset(c, true, true))))
 			.then(Commands.literal("unlockall")
 				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 				.executes(StoryQuestCommand::unlockAll))
@@ -131,9 +133,21 @@ final class StoryQuestCommand {
 		return (int) done;
 	}
 
-	private static int reset(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-		QuestTracker.reset(context.getSource().getPlayerOrException());
-		context.getSource().sendSuccess(() -> Component.literal("Your StoryQuest progress was reset."), false);
+	/**
+	 * Quests: progress, live status and tracking. Discoveries: every found entry. Things still in
+	 * reach (the current biome, items in the inventory) are found again by the normal checks.
+	 */
+	private static int reset(CommandContext<CommandSourceStack> context, boolean quests, boolean discoveries)
+			throws CommandSyntaxException {
+		ServerPlayer player = context.getSource().getPlayerOrException();
+		if (quests) {
+			QuestTracker.reset(player);
+		}
+		if (discoveries) {
+			player.setAttached(Discoveries.ATTACHMENT, Discoveries.EMPTY);
+		}
+		String what = quests && discoveries ? "quests and discoveries were" : quests ? "quests were" : "discoveries were";
+		context.getSource().sendSuccess(() -> Component.literal("Your StoryQuest " + what + " reset."), false);
 		return 1;
 	}
 
@@ -152,7 +166,7 @@ final class StoryQuestCommand {
 
 	/**
 	 * Completes every quest and unlocks every discovery at once, quietly: no toasts or chat lines
-	 * for each one. A testing tool, undone with /storyquest reset (quests only).
+	 * for each one. A testing tool, undone with /storyquest reset all.
 	 */
 	private static int unlockAll(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
 		CommandSourceStack source = context.getSource();

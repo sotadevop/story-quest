@@ -19,7 +19,7 @@ Requires Java 25.
 - Settings: Mods (Mod Menu) > StoryQuest > Configure: show or hide the tracker, rounded or square tracker corners, journal dark mode. Saved in `config/storyquest.json`.
 - The journal's Discoveries tab collects structures, biomes, underground features, mobs and items you have found, with a written guide for each and facts (loot sorted by chance, drops, recipes, spawn biomes, where blocks generate) read from the game data.
 - The Quests tab has a search box that finds quests in every questline.
-- `/storyquest progress` lists your progress in chat. With cheats on, `/storyquest reset` and `/storyquest complete <quest>` help with testing.
+- `/storyquest progress` lists your progress in chat. With cheats on, `/storyquest reset quests|discoveries|all`, `/storyquest unlockall` and `/storyquest complete <quest>` help with testing.
 
 ## Releasing
 
