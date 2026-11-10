@@ -1,4 +1,5 @@
 {
-  "key.storyquest.journal": "Open Quest Journal",
-  "key.category.storyquest.main": "StoryQuest"
+	"key.storyquest.journal": "Open Quest Journal",
+	"key.category.storyquest.main": "StoryQuest",
+	"storyquest.options.button": "StoryQuest..."
 }

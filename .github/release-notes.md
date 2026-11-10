@@ -55,6 +55,6 @@ StoryQuest 1.4.0 for Minecraft 26.3 (Fabric). Includes everything planned for 1.
 
 ## Requirements
 - Minecraft 26.3, Fabric Loader 0.19.5 or newer, Fabric API
-- Optional: Mod Menu, for the settings screen
+- Optional: Mod Menu, a second way to open the settings (they also open from Options, "StoryQuest...")
 - Multiplayer: the server and every player need the mod
 - Progress from earlier versions is kept
