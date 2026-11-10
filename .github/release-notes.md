@@ -49,6 +49,9 @@ StoryQuest 1.4.0 for Minecraft 26.3 (Fabric). Includes everything planned for 1.
 - After you finish a quest, the tracker continues with the same questline
 - The tracker and journal say "Not in your inventory" for tools a quest needs
 
+## Creative
+- Quests don't count in Creative or Spectator, like Discoveries: flying around or taking items from the creative menu completes nothing. Blocks mined, items crafted and mobs killed there are not counted later either, and combat lessons pause. Items you still carry when you switch back do count. `/storyquest complete` still works
+
 ## Commands (cheats or operator)
 - `/storyquest reset quests`, `/storyquest reset discoveries`, `/storyquest reset all` reset your progress (the old `/storyquest reset` is replaced by these)
 - `/storyquest unlockall` completes every quest and unlocks every discovery at once, without rewards or popups
