@@ -24,7 +24,24 @@ public class StoryIntroClientTest implements FabricClientGameTest {
 			context.takeScreenshot("intro-02-fade");
 			context.waitTicks(60);
 			context.takeScreenshot("intro-03-done");
+			creativePause(context, server);
 		}
+	}
+
+	/** Logs taken in Creative don't complete Gather Wood; the same logs in Survival do. */
+	private static void creativePause(ClientGameTestContext context, TestServerContext server) {
+		server.runOnServer(s -> {
+			ServerPlayer p = player(s);
+			p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+			p.getInventory().add(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_LOG, 8));
+		});
+		context.waitTicks(60);
+		check(!server.computeOnServer(s -> io.github.sotadevop.storyquest.progress.QuestTracker.progressOf(player(s)).isDone("c1_wood")),
+				"quests must not count in Creative");
+		server.runOnServer(s -> player(s).setGameMode(net.minecraft.world.level.GameType.SURVIVAL));
+		context.waitTicks(60);
+		check(server.computeOnServer(s -> io.github.sotadevop.storyquest.progress.QuestTracker.progressOf(player(s)).isDone("c1_wood")),
+				"quests should count again in Survival");
 	}
 
 	private static ServerPlayer player(net.minecraft.server.MinecraftServer server) {

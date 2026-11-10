@@ -41,10 +41,13 @@ public final class QuestTracker {
 		DiscoveryBook discoveries = server.getOrThrow(DiscoveryLoader.BOOK);
 		int tick = server.getTickCount();
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			CreativePause.update(player, book);
 			if ((tick + player.getId()) % CHECK_INTERVAL_TICKS != 0 || player.isSpectator()) {
 				continue;
 			}
-			check(player, book);
+			if (!CreativePause.isPaused(player)) {
+				check(player, book); // Creative: no quest progress (see CreativePause)
+			}
 			DiscoveryTracker.check(player, discoveries);
 		}
 	}
@@ -147,5 +150,6 @@ public final class QuestTracker {
 		player.setAttached(QuestProgress.ATTACHMENT, QuestProgress.EMPTY);
 		player.setAttached(LiveStatus.ATTACHMENT, LiveStatus.EMPTY);
 		player.setAttached(Tracking.ATTACHMENT, Tracking.NONE);
+		CreativePause.clear(player);
 	}
 }

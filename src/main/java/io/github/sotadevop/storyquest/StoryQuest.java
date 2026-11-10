@@ -36,6 +36,7 @@ public final class StoryQuest implements ModInitializer {
 		LiveStatus.register();
 		Tracking.register();
 		CombatEvents.register();
+		io.github.sotadevop.storyquest.progress.CreativePause.register();
 		QuestBookPayload.register();
 		QuestCompletedPayload.register();
 		TrackQuestPayload.register();

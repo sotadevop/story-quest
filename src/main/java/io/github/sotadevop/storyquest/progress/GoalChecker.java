@@ -101,19 +101,28 @@ public final class GoalChecker {
 		return new Status(current, target);
 	}
 
-	// Stats count everything since the world started, like vanilla statistics.
+	// Stats count everything since the world started, like vanilla statistics, minus what was
+	// gained in Creative or Spectator (see CreativePause).
 	private static Status stat(ServerPlayer player, Goal.Stat goal) {
 		int total = 0;
 		for (Identifier id : goal.ids()) {
-			total += switch (goal.stat()) {
-				case "mined" -> statValue(player, Stats.BLOCK_MINED, BuiltInRegistries.BLOCK, id);
-				case "crafted" -> statValue(player, Stats.ITEM_CRAFTED, BuiltInRegistries.ITEM, id);
-				case "used" -> statValue(player, Stats.ITEM_USED, BuiltInRegistries.ITEM, id);
-				case "killed" -> statValue(player, Stats.ENTITY_KILLED, BuiltInRegistries.ENTITY_TYPE, id);
-				default -> 0;
-			};
+			total += Math.max(0, rawStat(player, goal.stat(), id) - CreativePause.offset(player, statKey(goal.stat(), id)));
 		}
 		return new Status(Math.min(total, goal.count()), goal.count());
+	}
+
+	static String statKey(String stat, Identifier id) {
+		return stat + ":" + id;
+	}
+
+	static int rawStat(ServerPlayer player, String stat, Identifier id) {
+		return switch (stat) {
+			case "mined" -> statValue(player, Stats.BLOCK_MINED, BuiltInRegistries.BLOCK, id);
+			case "crafted" -> statValue(player, Stats.ITEM_CRAFTED, BuiltInRegistries.ITEM, id);
+			case "used" -> statValue(player, Stats.ITEM_USED, BuiltInRegistries.ITEM, id);
+			case "killed" -> statValue(player, Stats.ENTITY_KILLED, BuiltInRegistries.ENTITY_TYPE, id);
+			default -> 0;
+		};
 	}
 
 	private static <T> int statValue(ServerPlayer player, StatType<T> type, Registry<T> registry, Identifier id) {

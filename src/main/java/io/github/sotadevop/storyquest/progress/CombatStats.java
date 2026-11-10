@@ -51,6 +51,9 @@ public record CombatStats(Map<String, Integer> counts) {
 	}
 
 	public static void add(ServerPlayer player, String action) {
+		if (CreativePause.isPaused(player)) {
+			return; // combat lessons don't count in Creative
+		}
 		CombatStats before = player.getAttachedOrElse(ATTACHMENT, EMPTY);
 		Map<String, Integer> next = new HashMap<>(before.counts);
 		// Capped well above any quest target, so the number can never overflow.
