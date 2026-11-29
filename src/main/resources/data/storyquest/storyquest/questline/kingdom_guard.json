@@ -1,0 +1,101 @@
+{
+  "title": "Walls and Guards",
+  "description": "Walls, a gate with a drawbridge, and a garrison that grows into a diamond guard.",
+  "group": "Kingdom",
+  "icon": "minecraft:shield",
+  "order": 25,
+  "requires": [
+    "kq_found"
+  ],
+  "quests": [
+    {
+      "id": "kq_walls",
+      "kind": "main",
+      "title": "Walls",
+      "icon": "minecraft:cobblestone_wall",
+      "short": "Build the first walls.",
+      "text": "Walls come from the village level on. They have their own track in the kingdom book and keep their level when the kingdom grows.",
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/walls"
+      }
+    },
+    {
+      "id": "kq_gatehouse",
+      "kind": "main",
+      "title": "A Gatehouse",
+      "icon": "minecraft:oak_door",
+      "short": "Build a gatehouse.",
+      "text": "The gate track starts with a wooden gate and grows into a gatehouse with towers.",
+      "requires": [
+        "kq_walls"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/gatehouse"
+      }
+    },
+    {
+      "id": "kq_drawbridge",
+      "kind": "main",
+      "title": "Moat and Drawbridge",
+      "icon": "minecraft:chain",
+      "short": "Dig the moat and build the drawbridge.",
+      "text": "The next gate level digs a dry moat around the walls; the drawbridge is the only way across.\n\nRaise and lower it in the Administration window of the kingdom book, or from the steward.",
+      "requires": [
+        "kq_gatehouse"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/drawbridge"
+      }
+    },
+    {
+      "id": "kq_barracks",
+      "kind": "main",
+      "title": "Barracks",
+      "icon": "minecraft:iron_sword",
+      "short": "Build the barracks.",
+      "text": "The barracks bring guards: some stand at the gate and the keep, archers on the towers, and watchmen walk the streets.\n\nThey wear a leather helmet in your kingdom's colour so you always know your own men. Better barracks give them better armour: chainmail, iron and at last diamond.",
+      "requires": [
+        "kq_walls"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/barracks"
+      }
+    },
+    {
+      "id": "kq_guild",
+      "kind": "main",
+      "title": "The Guild and the War Horn",
+      "icon": "minecraft:goat_horn",
+      "short": "Open the guild hall.",
+      "text": "The guild gives you fighters that follow you. You get a goat horn with it: blow it to call them.\n\nBlow it again while sneaking to call your guards instead. Talk to a called guard or fighter to send them back.",
+      "requires": [
+        "kq_barracks"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/guild"
+      }
+    },
+    {
+      "id": "kq_diamond_guard",
+      "kind": "main",
+      "title": "The Diamond Guard",
+      "icon": "minecraft:diamond_chestplate",
+      "short": "Raise the barracks to the diamond guard.",
+      "text": "The last barracks level puts your whole garrison in diamond armour, and the knights' horses in diamond horse armour.\n\nIt needs you to have worn diamond armour yourself, and 24 diamonds.",
+      "requires": [
+        "kq_barracks"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/diamond_guard"
+      }
+    }
+  ],
+  "requires_mod": "kingdomquest"
+}

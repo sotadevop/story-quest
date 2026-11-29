@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.fabricmc.fabric.api.resource.v1.DataResourceLoader;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.resource.v1.DataResourceStore;
 import net.fabricmc.fabric.api.resource.v1.reloader.SimpleReloadListener;
 import net.minecraft.resources.FileToIdConverter;
@@ -46,6 +47,11 @@ public final class QuestLoader extends SimpleReloadListener<QuestLoader.Result> 
 			Identifier id = FILES.fileToId(file.getKey());
 			try (Reader reader = file.getValue().openAsReader()) {
 				JsonElement json = StrictJsonParser.parse(reader);
+				// a line for another mod (e.g. the Kingdom tab for KingdomQuest) is only loaded when that mod is there
+				if (json.isJsonObject() && json.getAsJsonObject().has("requires_mod")
+						&& !FabricLoader.getInstance().isModLoaded(json.getAsJsonObject().get("requires_mod").getAsString())) {
+					continue;
+				}
 				Questline.CODEC.parse(JsonOps.INSTANCE, json)
 					.ifSuccess(line -> lines.put(id, line))
 					.ifError(error -> problems.add("Questline " + id + " could not be read: " + error.message()));

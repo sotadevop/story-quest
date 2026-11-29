@@ -117,17 +117,31 @@ public final class QuestJournalScreen extends Screen {
 	private int pressMapX;
 	private int pressMapY;
 
+	/** The Kingdom tab (KingdomQuest's lines) instead of the Quests tab: same journal, only those lines. */
+	private final boolean kingdom;
+
 	public QuestJournalScreen() {
-		super(Component.literal("Quest Journal"));
+		this(false);
 	}
 
-	/** Opens the journal on one quest, e.g. from a Discoveries entry. */
+	public QuestJournalScreen(boolean kingdom) {
+		super(Component.literal(kingdom ? "Kingdom" : "Quest Journal"));
+		this.kingdom = kingdom;
+	}
+
+	/** Opens the journal on one quest, e.g. from a Discoveries entry (in the Kingdom tab if it is a kingdom quest). */
 	public QuestJournalScreen(String questId) {
-		this();
+		this(ClientQuests.book().lineOf(questId).flatMap(id -> ClientQuests.book().lines().stream().filter(l -> l.id().equals(id)).findFirst())
+				.map(l -> JournalTabs.KINGDOM_GROUP.equals(l.data().group())).orElse(false));
 		ClientQuests.book().quest(questId).ifPresent(quest -> {
 			selectedQuest = quest.id();
 			selectedLine = ClientQuests.book().lineOf(quest.id()).orElse(null);
 		});
+	}
+
+	/** The lines of this tab: the Kingdom group in the Kingdom tab, everything else in the Quests tab. */
+	private List<QuestBook.Line> lines(QuestBook book) {
+		return book.lines().stream().filter(l -> JournalTabs.KINGDOM_GROUP.equals(l.data().group()) == kingdom).toList();
 	}
 
 	@Override
@@ -137,7 +151,7 @@ public final class QuestJournalScreen extends Screen {
 
 	@Override
 	protected void init() {
-		tabs = JournalTabs.create(JournalTabs.panel(width, height), JournalTabs.QUESTS);
+		tabs = JournalTabs.create(JournalTabs.panel(width, height), kingdom ? JournalTabs.KINGDOM : JournalTabs.QUESTS);
 		for (Button tab : tabs) {
 			addRenderableWidget(tab);
 		}
@@ -164,11 +178,12 @@ public final class QuestJournalScreen extends Screen {
 	private void selectDefault() {
 		QuestBook book = ClientQuests.book();
 		Optional<Quest> main = ClientQuests.shownMain().or(ClientQuests::nextMain);
-		if (main.isPresent()) {
+		List<QuestBook.Line> mine = lines(book);
+		if (main.isPresent() && mine.stream().anyMatch(l -> l.id().equals(book.lineOf(main.get().id()).orElse(null)))) {
 			selectedQuest = main.get().id();
 			selectedLine = book.lineOf(selectedQuest).orElse(null);
-		} else if (!book.lines().isEmpty()) {
-			selectLine(book.lines().get(0));
+		} else if (!mine.isEmpty()) {
+			selectLine(mine.get(0));
 		}
 	}
 
@@ -191,7 +206,7 @@ public final class QuestJournalScreen extends Screen {
 	}
 
 	private Optional<QuestBook.Line> currentLine(QuestBook book) {
-		return book.lines().stream().filter(l -> l.id().equals(selectedLine)).findFirst();
+		return lines(book).stream().filter(l -> l.id().equals(selectedLine)).findFirst();
 	}
 
 	private boolean mapMode() {
@@ -220,7 +235,7 @@ public final class QuestJournalScreen extends Screen {
 
 		Ui.panel(g, x0, y0, w, h, t);
 
-		if (book.lines().isEmpty()) {
+		if (lines(book).isEmpty()) {
 			g.centeredText(font, "No quests loaded", x0 + w / 2, y0 + h / 2 - 4, t.text());
 			super.extractRenderState(g, mouseX, mouseY, partialTick);
 			drawModernButtons(g, t);
@@ -338,7 +353,7 @@ public final class QuestJournalScreen extends Screen {
 		int y = area.y0() - bars.offset(LINES);
 		String group = null;
 
-		for (QuestBook.Line line : book.lines()) {
+		for (QuestBook.Line line : lines(book)) {
 			if (!Reveal.lineShown(line, progress)) {
 				continue;
 			}
@@ -418,7 +433,7 @@ public final class QuestJournalScreen extends Screen {
 		g.enableScissor(area.x0(), area.y0(), area.x1(), area.y1());
 		int y = area.y0() - bars.offset(QUESTS);
 		int count = 0;
-		for (QuestBook.Line line : book.lines()) {
+		for (QuestBook.Line line : lines(book)) {
 			if (!Reveal.lineShown(line, progress)) {
 				continue;
 			}

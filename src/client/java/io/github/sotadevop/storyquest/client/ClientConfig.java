@@ -40,6 +40,7 @@ public final class ClientConfig {
 		/** The one-time explanations of the Discoveries and Guide tabs were confirmed. */
 		boolean seenDiscoveriesIntro = false;
 		boolean seenGuideIntro = false;
+		boolean seenKingdomIntro;
 	}
 
 	private static Values values = new Values();
@@ -129,14 +130,16 @@ public final class ClientConfig {
 		save();
 	}
 
-	/** Whether the one-time explanation of a tab (1 = Discoveries, 2 = Guide) was confirmed. */
+	/** Whether the one-time explanation of a tab (1 = Discoveries, 2 = Guide, 3 = Kingdom) was confirmed. */
 	public static boolean seenIntro(int tab) {
-		return tab == 1 ? values.seenDiscoveriesIntro : values.seenGuideIntro;
+		return tab == 1 ? values.seenDiscoveriesIntro : tab == 3 ? values.seenKingdomIntro : values.seenGuideIntro;
 	}
 
 	public static void setSeenIntro(int tab) {
 		if (tab == 1) {
 			values.seenDiscoveriesIntro = true;
+		} else if (tab == 3) {
+			values.seenKingdomIntro = true;
 		} else {
 			values.seenGuideIntro = true;
 		}
