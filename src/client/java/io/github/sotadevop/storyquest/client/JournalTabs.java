@@ -20,6 +20,9 @@ final class JournalTabs {
 	static final int QUESTS = 0;
 	static final int DISCOVERIES = 1;
 	static final int GUIDE = 2;
+	/** KingdomQuest's lines (group "Kingdom"), only there when KingdomQuest is installed. */
+	static final int KINGDOM = 3;
+	static final String KINGDOM_GROUP = "Kingdom";
 	private static final int TAB_HEIGHT = 20;
 
 	/** The panel rectangle: x, y, width, height. */
@@ -42,7 +45,7 @@ final class JournalTabs {
 	static Button[] create(Panel panel, int active) {
 		Minecraft minecraft = Minecraft.getInstance();
 		Button quests = Button.builder(Component.literal("Quests"),
-				b -> minecraft.setScreenAndShow(new QuestJournalScreen()))
+				b -> minecraft.setScreenAndShow(new QuestJournalScreen(false)))
 			.bounds(panel.x() + PAD, panel.y() + PAD - 1, TAB_WIDTH, TAB_HEIGHT).build();
 		Button discoveries = Button.builder(Component.literal("Discoveries"),
 				b -> openWithIntro(DISCOVERIES, "Discoveries",
@@ -56,7 +59,13 @@ final class JournalTabs {
 						+ "and blocks, and what changed in newer versions. Read it whenever you're curious.",
 					GuideScreen::new))
 			.bounds(panel.x() + PAD + 2 * (TAB_WIDTH + 2), panel.y() + PAD - 1, TAB_WIDTH, TAB_HEIGHT).build();
-		Button[] tabs = {quests, discoveries, guide};
+		Button kingdom = Button.builder(Component.literal("Kingdom"),
+				b -> openWithIntro(KINGDOM, "Kingdom",
+					"Quests for KingdomQuest: found your kingdom, grow it from a camp to a citadel, raise walls and guards, and win "
+						+ "villages for your realm. They follow the kingdom book: each quest says where to go next.",
+					() -> new QuestJournalScreen(true)))
+			.bounds(panel.x() + PAD + 3 * (TAB_WIDTH + 2), panel.y() + PAD - 1, TAB_WIDTH, TAB_HEIGHT).build();
+		Button[] tabs = {quests, discoveries, guide, kingdom};
 		for (int i = 0; i < tabs.length; i++) {
 			tabs[i].active = i != active;
 		}
@@ -64,6 +73,8 @@ final class JournalTabs {
 		boolean shown = Reveal.dayOneDone(ClientQuests.progress());
 		discoveries.visible = shown;
 		guide.visible = shown;
+		// the Kingdom tab: only when the server has KingdomQuest's lines (KingdomQuest installed)
+		kingdom.visible = ClientQuests.book().lines().stream().anyMatch(l -> KINGDOM_GROUP.equals(l.data().group()));
 		return tabs;
 	}
 
@@ -82,6 +93,7 @@ final class JournalTabs {
 
 	/** Right edge of the tab row, so headers can keep their text clear of it. */
 	static int tabsRight(Panel panel) {
-		return panel.x() + PAD + 3 * TAB_WIDTH + 4;
+		boolean kingdom = ClientQuests.book().lines().stream().anyMatch(l -> KINGDOM_GROUP.equals(l.data().group()));
+		return panel.x() + PAD + (kingdom ? 4 : 3) * (TAB_WIDTH + 2) - 2;
 	}
 }

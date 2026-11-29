@@ -32,7 +32,7 @@ GOAL_KEYS = ("items", "stat", "location", "event", "advancement", "level", "ridi
 # Goals where the player has to go somewhere or meet something; these should get a "where" hint.
 ACTIONS = {"full_charge_hit", "critical_hit", "block_hit", "sweep_hit", "full_bow_hit"}
 FIND_GOALS = ("location", "riding", "near", "discovered")
-LINE_KEYS = {"id", "group", "title", "icon", "description", "requires"}
+LINE_KEYS = {"id", "group", "title", "icon", "description", "requires", "requires_mod"}
 QUEST_KEYS = {"id", "line", "kind", "title", "short", "long", "icon", "requires", "where", "warning",
               "recommended_before", "milestone", "event_conditions", "needs", *GOAL_KEYS}
 
@@ -208,6 +208,8 @@ def build(book: dict) -> tuple[dict[Path, str], Problems]:
             "requires": l.get("requires", []),
             "quests": out_quests,
         }
+        if l.get("requires_mod"):
+            line_json["requires_mod"] = l["requires_mod"]  # only loaded when that mod is installed
         files[LINE_DIR / f"{l['id']}.json"] = json.dumps(line_json, indent=2, ensure_ascii=False) + "\n"
 
     for q in quests:

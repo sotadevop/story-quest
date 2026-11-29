@@ -7,6 +7,8 @@
 #   group        heading in the journal list (must be listed in [book] groups)
 #   title, description, icon
 #   requires     quest ids that must be done before the line unlocks (empty = open from the start)
+#   requires_mod optional: a mod id; the line is only loaded when that mod is installed (group "Kingdom" =
+#                KingdomQuest, shown in the journal's own Kingdom tab)
 #
 # Quest fields ([[quests]]):
 #   id                  unique across all lines, lowercase. Never rename: progress is saved under it.
@@ -33,7 +35,7 @@
 
 [book]
 # Group headings in the journal, in display order.
-groups = ["Beginnings", "Life", "Adventure", "Crafting", "Underground", "Ocean", "Nether", "The End"]
+groups = ["Beginnings", "Life", "Adventure", "Crafting", "Underground", "Ocean", "Nether", "The End", "Kingdom"]
 
 # Item tags used by quests, written as #storyquest:<name>.
 # A leading "?" marks an optional entry: the tag still loads if that item doesn't exist.
@@ -3909,3 +3911,320 @@ advancement = "minecraft:end/elytra"
 long = """The elytra hangs in an item frame inside the end ship, guarded by shulkers.
 
 Wear it in the chestplate slot, jump and press jump again in the air to glide. Firework rockets boost you through the air."""
+
+
+# ================================================================ Kingdom (KingdomQuest; only when it is installed)
+# The goals are KingdomQuest's hidden milestone advancements (kingdomquest:kingdom/<name>), granted by KingdomQuest.
+
+[[lines]]
+id = "kingdom_rise"
+group = "Kingdom"
+title = "Rise of a Kingdom"
+icon = "kingdomquest:royal_charter"
+description = "From a royal charter and a tent to a citadel."
+requires = []
+requires_mod = "kingdomquest"
+
+[[lines]]
+id = "kingdom_guard"
+group = "Kingdom"
+title = "Walls and Guards"
+icon = "minecraft:shield"
+description = "Walls, a gate with a drawbridge, and a garrison that grows into a diamond guard."
+requires = ["kq_found"]
+requires_mod = "kingdomquest"
+
+[[lines]]
+id = "kingdom_life"
+group = "Kingdom"
+title = "Life in the Kingdom"
+icon = "minecraft:wheat"
+description = "The buildings that feed, supply and fill your kingdom."
+requires = ["kq_found"]
+requires_mod = "kingdomquest"
+
+[[lines]]
+id = "kingdom_realm"
+group = "Kingdom"
+title = "The Wider Realm"
+icon = "minecraft:filled_map"
+description = "Roads out into the land and villages that swear fealty to you."
+requires = ["kq_village"]
+requires_mod = "kingdomquest"
+
+[[quests]]
+id = "kq_charter"
+line = "kingdom_rise"
+kind = "main"
+title = "A Royal Charter"
+icon = "kingdomquest:royal_charter"
+short = "Craft a Royal Charter."
+items = [{ item = "kingdomquest:royal_charter", count = 1 }]
+long = """Every kingdom starts with a charter. Craft it without a pattern from 3 paper, 1 gold ingot, 1 ink sac and 1 feather.
+
+Right-click it to name your kingdom, pick its colour, its logo and the gate side, then seal it."""
+
+[[quests]]
+id = "kq_found"
+line = "kingdom_rise"
+kind = "main"
+requires = ["kq_charter"]
+title = "Found Your Kingdom"
+icon = "minecraft:campfire"
+short = "Found your kingdom with the sealed charter."
+advancement = "kingdomquest:kingdom/founded"
+long = """Hold the sealed charter and look at natural, open ground: a see-through camp, the future wall line and a small model of the finished castle show where it will stand. Right-click to found it.
+
+Builders come and put up your first camp. The heart (the campfire with your banner) is where the kingdom book opens: everything else is built from there."""
+
+[[quests]]
+id = "kq_hamlet"
+line = "kingdom_rise"
+kind = "main"
+requires = ["kq_found"]
+title = "A Hamlet"
+icon = "minecraft:white_bed"
+short = "Grow the camp into a hamlet."
+advancement = "kingdomquest:kingdom/hamlet"
+long = """Open the kingdom book at the heart (or talk to the architect). The Main tab shows the next level, what it needs and what it costs.
+
+The camp has three levels before it becomes a hamlet. Each level asks for something you do in normal Minecraft first (like smelting iron or sleeping in a bed), then for materials."""
+
+[[quests]]
+id = "kq_village"
+line = "kingdom_rise"
+kind = "main"
+requires = ["kq_hamlet"]
+title = "A Village"
+icon = "minecraft:bell"
+short = "Grow the hamlet into a village."
+advancement = "kingdomquest:kingdom/village"
+long = """After three hamlet levels comes the village. From here on, walls and many new buildings can be added.
+
+The book tells you what is missing; the steward tells you too when you talk to him."""
+
+[[quests]]
+id = "kq_town"
+line = "kingdom_rise"
+kind = "main"
+requires = ["kq_village"]
+title = "A Town"
+icon = "minecraft:lantern"
+short = "Grow the village into a town."
+advancement = "kingdomquest:kingdom/town"
+long = """The town needs you to have entered the Nether. Prepare a portal (obsidian and flint and steel) before you go for this level."""
+
+[[quests]]
+id = "kq_castle"
+line = "kingdom_rise"
+kind = "main"
+requires = ["kq_town"]
+title = "A Castle"
+icon = "minecraft:stone_bricks"
+short = "Build the castle keep."
+advancement = "kingdomquest:kingdom/castle"
+long = """The keep rises in the middle of the town. It needs a Nether fortress found: they are big dark-red brick buildings in the Nether, often on long bridges.
+
+With the castle, the tram and the larger buildings become available."""
+
+[[quests]]
+id = "kq_citadel"
+line = "kingdom_rise"
+kind = "main"
+requires = ["kq_castle"]
+milestone = true
+title = "The Citadel"
+icon = "minecraft:dragon_head"
+short = "Raise the citadel."
+advancement = "kingdomquest:kingdom/citadel"
+long = """The last level of the kingdom. It needs the Ender Dragon defeated.
+
+After that, every building can still be upgraded, and Rebuild in the Administration window brings the newest plans of the mod to your kingdom."""
+
+[[quests]]
+id = "kq_walls"
+line = "kingdom_guard"
+kind = "main"
+title = "Walls"
+icon = "minecraft:cobblestone_wall"
+short = "Build the first walls."
+advancement = "kingdomquest:kingdom/walls"
+long = """Walls come from the village level on. They have their own track in the kingdom book and keep their level when the kingdom grows."""
+
+[[quests]]
+id = "kq_gatehouse"
+line = "kingdom_guard"
+kind = "main"
+requires = ["kq_walls"]
+title = "A Gatehouse"
+icon = "minecraft:oak_door"
+short = "Build a gatehouse."
+advancement = "kingdomquest:kingdom/gatehouse"
+long = """The gate track starts with a wooden gate and grows into a gatehouse with towers."""
+
+[[quests]]
+id = "kq_drawbridge"
+line = "kingdom_guard"
+kind = "main"
+requires = ["kq_gatehouse"]
+title = "Moat and Drawbridge"
+icon = "minecraft:chain"
+short = "Dig the moat and build the drawbridge."
+advancement = "kingdomquest:kingdom/drawbridge"
+long = """The next gate level digs a dry moat around the walls; the drawbridge is the only way across.
+
+Raise and lower it in the Administration window of the kingdom book, or from the steward."""
+
+[[quests]]
+id = "kq_barracks"
+line = "kingdom_guard"
+kind = "main"
+requires = ["kq_walls"]
+title = "Barracks"
+icon = "minecraft:iron_sword"
+short = "Build the barracks."
+advancement = "kingdomquest:kingdom/barracks"
+long = """The barracks bring guards: some stand at the gate and the keep, archers on the towers, and watchmen walk the streets.
+
+They wear a leather helmet in your kingdom's colour so you always know your own men. Better barracks give them better armour: chainmail, iron and at last diamond."""
+
+[[quests]]
+id = "kq_guild"
+line = "kingdom_guard"
+kind = "main"
+requires = ["kq_barracks"]
+title = "The Guild and the War Horn"
+icon = "minecraft:goat_horn"
+short = "Open the guild hall."
+advancement = "kingdomquest:kingdom/guild"
+long = """The guild gives you fighters that follow you. You get a goat horn with it: blow it to call them.
+
+Blow it again while sneaking to call your guards instead. Talk to a called guard or fighter to send them back."""
+
+[[quests]]
+id = "kq_diamond_guard"
+line = "kingdom_guard"
+kind = "main"
+requires = ["kq_barracks"]
+milestone = true
+title = "The Diamond Guard"
+icon = "minecraft:diamond_chestplate"
+short = "Raise the barracks to the diamond guard."
+advancement = "kingdomquest:kingdom/diamond_guard"
+long = """The last barracks level puts your whole garrison in diamond armour, and the knights' horses in diamond horse armour.
+
+It needs you to have worn diamond armour yourself, and 24 diamonds."""
+
+[[quests]]
+id = "kq_farm"
+line = "kingdom_life"
+kind = "main"
+title = "A Farm"
+icon = "minecraft:wheat"
+short = "Build the kingdom's farm."
+advancement = "kingdomquest:kingdom/farm"
+long = """The farm and the other production buildings make goods by themselves, also while you are away. Higher levels make more and rarer things."""
+
+[[quests]]
+id = "kq_storehouse"
+line = "kingdom_life"
+kind = "main"
+requires = ["kq_farm"]
+title = "The Storehouse"
+icon = "minecraft:barrel"
+short = "Build the storehouse."
+advancement = "kingdomquest:kingdom/storehouse"
+long = """All goods your kingdom makes are brought to the storehouse. Right-click its counter to open the big storage with search and sorting; you can put your own things in too."""
+
+[[quests]]
+id = "kq_smith"
+line = "kingdom_life"
+kind = "side"
+requires = ["kq_farm"]
+title = "A Smithy"
+icon = "minecraft:anvil"
+short = "Build the smithy."
+advancement = "kingdomquest:kingdom/smith"
+long = """The smithy makes iron goods for the storehouse and grows with the kingdom."""
+
+[[quests]]
+id = "kq_stables"
+line = "kingdom_life"
+kind = "side"
+requires = ["kq_farm"]
+title = "Stables"
+icon = "minecraft:saddle"
+short = "Build the stables."
+advancement = "kingdomquest:kingdom/stables"
+long = """The stables breed horses for you (buy one in the Farming tab of the book) and give the knights their mounts."""
+
+[[quests]]
+id = "kq_pet"
+line = "kingdom_life"
+kind = "side"
+requires = ["kq_found"]
+title = "A Loyal Friend"
+icon = "minecraft:bone"
+short = "Get your first pet from the kennel."
+advancement = "kingdomquest:kingdom/pet"
+long = """The kennel gives you one pet of each kind. Rename it in the Animals list of the realm screen. If it dies, it comes back after a while."""
+
+[[quests]]
+id = "kq_royal_house"
+line = "kingdom_life"
+kind = "side"
+requires = ["kq_found"]
+title = "The Lord's House"
+icon = "minecraft:red_bed"
+short = "Build your own house."
+advancement = "kingdomquest:kingdom/royal_house"
+long = """A big house of your own inside the kingdom, with room to live and store your things."""
+
+[[quests]]
+id = "kq_church"
+line = "kingdom_life"
+kind = "side"
+requires = ["kq_castle"]
+title = "The Church"
+icon = "minecraft:bell"
+short = "Build the church."
+advancement = "kingdomquest:kingdom/church"
+long = """The kingdom's big landmark building, a church in the region's own style."""
+
+[[quests]]
+id = "kq_tram"
+line = "kingdom_life"
+kind = "main"
+requires = ["kq_storehouse"]
+milestone = true
+title = "The Tram"
+icon = "minecraft:minecart"
+short = "Build the tram around the kingdom."
+advancement = "kingdomquest:kingdom/tram"
+long = """A minecart line inside the walls. Pick where you want to go at any station.
+
+It becomes available with the castle."""
+
+[[quests]]
+id = "kq_roads"
+line = "kingdom_realm"
+kind = "main"
+title = "Roads"
+icon = "minecraft:cobblestone"
+short = "Build the kingdom's roads."
+advancement = "kingdomquest:kingdom/roads"
+long = """Roads connect the buildings and lead out of the gate. On the best level they climb with stairs, so you can walk them without jumping.
+
+From the realm map you can connect your kingdoms and villages with roads, and travel there in a moment."""
+
+[[quests]]
+id = "kq_vassal"
+line = "kingdom_realm"
+kind = "main"
+requires = ["kq_roads"]
+milestone = true
+title = "A Village Swears Fealty"
+icon = "minecraft:bell"
+short = "Make a village your vassal."
+advancement = "kingdomquest:kingdom/vassal"
+long = """Ride to a normal Minecraft village and ring its bell: a ceremony begins, you name the village and it joins your realm. It gets a road to your kingdom and your guards protect it."""

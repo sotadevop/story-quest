@@ -1,0 +1,41 @@
+{
+  "title": "The Wider Realm",
+  "description": "Roads out into the land and villages that swear fealty to you.",
+  "group": "Kingdom",
+  "icon": "minecraft:filled_map",
+  "order": 27,
+  "requires": [
+    "kq_village"
+  ],
+  "quests": [
+    {
+      "id": "kq_roads",
+      "kind": "main",
+      "title": "Roads",
+      "icon": "minecraft:cobblestone",
+      "short": "Build the kingdom's roads.",
+      "text": "Roads connect the buildings and lead out of the gate. On the best level they climb with stairs, so you can walk them without jumping.\n\nFrom the realm map you can connect your kingdoms and villages with roads, and travel there in a moment.",
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/roads"
+      }
+    },
+    {
+      "id": "kq_vassal",
+      "kind": "main",
+      "title": "A Village Swears Fealty",
+      "icon": "minecraft:bell",
+      "short": "Make a village your vassal.",
+      "text": "Ride to a normal Minecraft village and ring its bell: a ceremony begins, you name the village and it joins your realm. It gets a road to your kingdom and your guards protect it.",
+      "requires": [
+        "kq_roads"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/vassal"
+      }
+    }
+  ],
+  "requires_mod": "kingdomquest"
+}

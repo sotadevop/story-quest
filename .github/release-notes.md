@@ -8,6 +8,10 @@ StoryQuest 1.4.0 for Minecraft 26.3 (Fabric). Includes everything planned for 1.
 - Nothing is tracked at the start. The first time you open the journal, the Track button points itself out; the tracker shows only quests you track
 - Discoveries don't pop up during the intro or before the first night; what you find is still saved
 
+## Kingdom tab (with KingdomQuest)
+- When KingdomQuest is installed too, the journal gets a **Kingdom** tab with four questlines: Rise of a Kingdom (charter, founding, hamlet to citadel), Walls and Guards, Life in the Kingdom and The Wider Realm (25 quests). Without KingdomQuest nothing changes
+- Questline files can name a mod they need (`requires_mod`); such lines are only loaded when that mod is installed
+
 ## Questlines
 - New groups: Beginnings, Life, Adventure, Crafting, Underground, Ocean, Nether, The End
 - Quests only wait for another quest when they really need it (its item or place). Quests that don't depend on each other are open at the same time; whole questlines still unlock step by step

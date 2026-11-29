@@ -1,0 +1,119 @@
+{
+  "title": "Rise of a Kingdom",
+  "description": "From a royal charter and a tent to a citadel.",
+  "group": "Kingdom",
+  "icon": "kingdomquest:royal_charter",
+  "order": 24,
+  "requires": [],
+  "quests": [
+    {
+      "id": "kq_charter",
+      "kind": "main",
+      "title": "A Royal Charter",
+      "icon": "kingdomquest:royal_charter",
+      "short": "Craft a Royal Charter.",
+      "text": "Every kingdom starts with a charter. Craft it without a pattern from 3 paper, 1 gold ingot, 1 ink sac and 1 feather.\n\nRight-click it to name your kingdom, pick its colour, its logo and the gate side, then seal it.",
+      "goal": {
+        "type": "items",
+        "items": [
+          {
+            "item": "kingdomquest:royal_charter",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "kq_found",
+      "kind": "main",
+      "title": "Found Your Kingdom",
+      "icon": "minecraft:campfire",
+      "short": "Found your kingdom with the sealed charter.",
+      "text": "Hold the sealed charter and look at natural, open ground: a see-through camp, the future wall line and a small model of the finished castle show where it will stand. Right-click to found it.\n\nBuilders come and put up your first camp. The heart (the campfire with your banner) is where the kingdom book opens: everything else is built from there.",
+      "requires": [
+        "kq_charter"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/founded"
+      }
+    },
+    {
+      "id": "kq_hamlet",
+      "kind": "main",
+      "title": "A Hamlet",
+      "icon": "minecraft:white_bed",
+      "short": "Grow the camp into a hamlet.",
+      "text": "Open the kingdom book at the heart (or talk to the architect). The Main tab shows the next level, what it needs and what it costs.\n\nThe camp has three levels before it becomes a hamlet. Each level asks for something you do in normal Minecraft first (like smelting iron or sleeping in a bed), then for materials.",
+      "requires": [
+        "kq_found"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/hamlet"
+      }
+    },
+    {
+      "id": "kq_village",
+      "kind": "main",
+      "title": "A Village",
+      "icon": "minecraft:bell",
+      "short": "Grow the hamlet into a village.",
+      "text": "After three hamlet levels comes the village. From here on, walls and many new buildings can be added.\n\nThe book tells you what is missing; the steward tells you too when you talk to him.",
+      "requires": [
+        "kq_hamlet"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/village"
+      }
+    },
+    {
+      "id": "kq_town",
+      "kind": "main",
+      "title": "A Town",
+      "icon": "minecraft:lantern",
+      "short": "Grow the village into a town.",
+      "text": "The town needs you to have entered the Nether. Prepare a portal (obsidian and flint and steel) before you go for this level.",
+      "requires": [
+        "kq_village"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/town"
+      }
+    },
+    {
+      "id": "kq_castle",
+      "kind": "main",
+      "title": "A Castle",
+      "icon": "minecraft:stone_bricks",
+      "short": "Build the castle keep.",
+      "text": "The keep rises in the middle of the town. It needs a Nether fortress found: they are big dark-red brick buildings in the Nether, often on long bridges.\n\nWith the castle, the tram and the larger buildings become available.",
+      "requires": [
+        "kq_town"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/castle"
+      }
+    },
+    {
+      "id": "kq_citadel",
+      "kind": "main",
+      "title": "The Citadel",
+      "icon": "minecraft:dragon_head",
+      "short": "Raise the citadel.",
+      "text": "The last level of the kingdom. It needs the Ender Dragon defeated.\n\nAfter that, every building can still be upgraded, and Rebuild in the Administration window brings the newest plans of the mod to your kingdom.",
+      "requires": [
+        "kq_castle"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/citadel"
+      }
+    }
+  ],
+  "requires_mod": "kingdomquest"
+}

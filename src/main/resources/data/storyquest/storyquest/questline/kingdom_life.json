@@ -1,0 +1,131 @@
+{
+  "title": "Life in the Kingdom",
+  "description": "The buildings that feed, supply and fill your kingdom.",
+  "group": "Kingdom",
+  "icon": "minecraft:wheat",
+  "order": 26,
+  "requires": [
+    "kq_found"
+  ],
+  "quests": [
+    {
+      "id": "kq_farm",
+      "kind": "main",
+      "title": "A Farm",
+      "icon": "minecraft:wheat",
+      "short": "Build the kingdom's farm.",
+      "text": "The farm and the other production buildings make goods by themselves, also while you are away. Higher levels make more and rarer things.",
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/farm"
+      }
+    },
+    {
+      "id": "kq_storehouse",
+      "kind": "main",
+      "title": "The Storehouse",
+      "icon": "minecraft:barrel",
+      "short": "Build the storehouse.",
+      "text": "All goods your kingdom makes are brought to the storehouse. Right-click its counter to open the big storage with search and sorting; you can put your own things in too.",
+      "requires": [
+        "kq_farm"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/storehouse"
+      }
+    },
+    {
+      "id": "kq_smith",
+      "kind": "side",
+      "title": "A Smithy",
+      "icon": "minecraft:anvil",
+      "short": "Build the smithy.",
+      "text": "The smithy makes iron goods for the storehouse and grows with the kingdom.",
+      "requires": [
+        "kq_farm"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/smith"
+      }
+    },
+    {
+      "id": "kq_stables",
+      "kind": "side",
+      "title": "Stables",
+      "icon": "minecraft:saddle",
+      "short": "Build the stables.",
+      "text": "The stables breed horses for you (buy one in the Farming tab of the book) and give the knights their mounts.",
+      "requires": [
+        "kq_farm"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/stables"
+      }
+    },
+    {
+      "id": "kq_pet",
+      "kind": "side",
+      "title": "A Loyal Friend",
+      "icon": "minecraft:bone",
+      "short": "Get your first pet from the kennel.",
+      "text": "The kennel gives you one pet of each kind. Rename it in the Animals list of the realm screen. If it dies, it comes back after a while.",
+      "requires": [
+        "kq_found"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/pet"
+      }
+    },
+    {
+      "id": "kq_royal_house",
+      "kind": "side",
+      "title": "The Lord's House",
+      "icon": "minecraft:red_bed",
+      "short": "Build your own house.",
+      "text": "A big house of your own inside the kingdom, with room to live and store your things.",
+      "requires": [
+        "kq_found"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/royal_house"
+      }
+    },
+    {
+      "id": "kq_church",
+      "kind": "side",
+      "title": "The Church",
+      "icon": "minecraft:bell",
+      "short": "Build the church.",
+      "text": "The kingdom's big landmark building, a church in the region's own style.",
+      "requires": [
+        "kq_castle"
+      ],
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/church"
+      }
+    },
+    {
+      "id": "kq_tram",
+      "kind": "main",
+      "title": "The Tram",
+      "icon": "minecraft:minecart",
+      "short": "Build the tram around the kingdom.",
+      "text": "A minecart line inside the walls. Pick where you want to go at any station.\n\nIt becomes available with the castle.",
+      "requires": [
+        "kq_storehouse"
+      ],
+      "milestone": true,
+      "goal": {
+        "type": "advancement",
+        "advancement": "kingdomquest:kingdom/tram"
+      }
+    }
+  ],
+  "requires_mod": "kingdomquest"
+}
