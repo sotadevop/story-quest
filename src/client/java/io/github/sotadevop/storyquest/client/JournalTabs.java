@@ -75,6 +75,14 @@ final class JournalTabs {
 		guide.visible = shown;
 		// the Kingdom tab: only when the server has KingdomQuest's lines (KingdomQuest installed)
 		kingdom.visible = ClientQuests.book().lines().stream().anyMatch(l -> KINGDOM_GROUP.equals(l.data().group()));
+		// the shown tabs side by side, no empty slot for a hidden one (it pushed Kingdom into the List | Map switch)
+		int x = panel.x() + PAD;
+		for (Button tab : tabs) {
+			if (tab.visible) {
+				tab.setX(x);
+				x += TAB_WIDTH + 2;
+			}
+		}
 		return tabs;
 	}
 
@@ -94,6 +102,7 @@ final class JournalTabs {
 	/** Right edge of the tab row, so headers can keep their text clear of it. */
 	static int tabsRight(Panel panel) {
 		boolean kingdom = ClientQuests.book().lines().stream().anyMatch(l -> KINGDOM_GROUP.equals(l.data().group()));
-		return panel.x() + PAD + (kingdom ? 4 : 3) * (TAB_WIDTH + 2) - 2;
+		int shown = 1 + (Reveal.dayOneDone(ClientQuests.progress()) ? 2 : 0) + (kingdom ? 1 : 0);
+		return panel.x() + PAD + shown * (TAB_WIDTH + 2) - 2;
 	}
 }

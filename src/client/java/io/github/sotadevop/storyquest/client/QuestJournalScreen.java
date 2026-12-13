@@ -258,7 +258,13 @@ public final class QuestJournalScreen extends Screen {
 		columns[LINES] = new Area(x0 + PAD, top, x0 + PAD + leftWidth - BAR - 1, bottom);
 		int midX = x0 + PAD + leftWidth + 7;
 		placeSearch(g, t, midX, top, midWidth);
-		columns[QUESTS] = new Area(midX, top + SEARCH_HEIGHT + 6, midX + midWidth - BAR - 1, bottom);
+		int listTop = top + SEARCH_HEIGHT + 6;
+		if (line.isPresent()) {
+			String summary = Reveal.counter(ClientQuests.book(), line.get(), progress) + " complete";
+			g.text(font, summary, midX, listTop, t.secondary(), false);
+			listTop += 12;
+		}
+		columns[QUESTS] = new Area(midX, listTop, midX + midWidth - BAR - 1, bottom);
 		columns[DETAIL] = new Area(midX + midWidth + 7, top, x0 + w - PAD - BAR - 1, bottom);
 		divider(g, t, x0 + PAD + leftWidth + 3, top, bottom);
 		divider(g, t, midX + midWidth + 3, top, bottom);
@@ -306,16 +312,9 @@ public final class QuestJournalScreen extends Screen {
 
 	private void drawHeader(GuiGraphicsExtractor g, JournalTheme t, Optional<QuestBook.Line> line,
 			QuestProgress progress, int x0, int y0, int w) {
-		// The title is shown by the tabs; the line's progress and the view switch sit on the right.
+		// The title is shown by the tabs; the view switch sits on the right. The line's progress is one row down,
+		// above the quests (with four tabs the top row has no room for it).
 		int right = x0 + w - PAD;
-		int textY = y0 + PAD + 5;
-		if (line.isPresent()) {
-			QuestBook.Line l = line.get();
-			String summary = Reveal.counter(ClientQuests.book(), l, progress) + " complete";
-			right -= font.width(summary);
-			g.text(font, summary, right, textY, t.secondary(), false);
-			right -= 10;
-		}
 		right = viewSwitch(g, t, "Map", true, right, y0 + PAD + 1);
 		viewSwitch(g, t, "List", false, right - 2, y0 + PAD + 1);
 	}
