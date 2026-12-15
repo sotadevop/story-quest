@@ -3,12 +3,14 @@
 	"id": "storyquest",
 	"version": "${version}",
 	"name": "StoryQuest",
-	"description": "A guided quest system with a quest journal and an on-screen tracker.",
+	"description": "Guided main and side quests with a journal and tracker.",
 	"authors": [
-		"sotadevop"
+		"sota"
 	],
 	"contact": {
-		"sources": "https://github.com/sotadevop/storyquest"
+		"homepage": "https://github.com/sotadevop/story-quest",
+		"sources": "https://github.com/sotadevop/story-quest",
+		"issues": "https://github.com/sotadevop/story-quest/issues"
 	},
 	"license": "GPL-3.0-only",
 	"icon": "assets/storyquest/icon.png",
