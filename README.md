@@ -1,6 +1,7 @@
 # StoryQuest
 
-Fabric mod for Minecraft 26.3: a guided quest system with main and side quests, a quest journal and an on-screen tracker. Successor of the "Minecraft Quest" data pack. Personal project.
+Guided main and side quests with a journal and tracker. Every quest explains what to do and how, from your first
+log to the Ender Dragon. Mod for Minecraft: Java Edition.
 
 ## Requirements
 
@@ -14,14 +15,76 @@ Fabric mod for Minecraft 26.3: a guided quest system with main and side quests, 
 
 In multiplayer, both the server and every client need it.
 
-## Playing
+## Features
 
-- The tracker on the right shows your next main quest (and a recommended side quest, if there is one).
-- `J` opens the quest journal (change it under Options > Controls > Key Binds). Select a quest and press Track to pin it to the tracker; press again to unpin.
-- Settings: Options > "StoryQuest..." (or Mods > StoryQuest > Configure with Mod Menu): show or hide the tracker, rounded or square tracker corners, journal dark mode. Saved in `config/storyquest.json`.
-- The journal's Discoveries tab collects structures, biomes, underground features, mobs and items you have found, with a written guide for each and facts (loot sorted by chance, drops, recipes, spawn biomes, where blocks generate) read from the game data.
-- The Quests tab has a search box that finds quests in every questline.
-- `/storyquest progress` lists your progress in chat. With cheats on, `/storyquest reset quests|discoveries|all`, `/storyquest unlockall` and `/storyquest complete <quest>` help with testing.
+### Quests
+
+- **257 quests in 28 questlines** (232 main quests, 25 side quests), from your first log to the Ender Dragon:
+  - Beginnings: Getting Started, The Iron Age.
+  - Life: Animals, Plants, Farms, Home and Decoration, Villages and Trading, Mounts and Riders.
+  - Adventure: Monster Hunter, Explorer, Wind and Mace, The Sniffer.
+  - Crafting: The Copper Age, Smithing and Trims, Redstone, Enchanting.
+  - Underground: Underground Wonders, The Deep Dark.
+  - Ocean: The Deep Ocean.
+  - Nether: The Nether, Brewing, Netherite, The Wither.
+  - The End: The End.
+  - Kingdom (only with [KingdomQuest](https://github.com/sotadevop/kingdom-quest)): Rise of a Kingdom, Walls and
+    Guards, Life in the Kingdom, The Wider Realm.
+- **Every quest explains how,** in plain steps: where to find things, which tool you need, and warnings before
+  dangerous ones.
+- **Many kinds of goals:** collect items, reach a place or structure, ride a mob, get close to a mob, reach a level,
+  use or craft something, and vanilla advancements.
+- **Combat lessons:** the mod counts fully charged hits, critical hits, sweep attacks, shield blocks and fully
+  drawn bow shots itself, so Monster Hunter can teach them.
+- **Quests unlock step by step:** follow-ups stay hidden until you are ready, the next one shows as "???". Turn
+  "Show all quests" on to see everything at once.
+- **Fair in Creative:** quests don't count in Creative or Spectator mode.
+
+### Tracker
+
+- **Your next main quest on screen,** with live progress (2/3), plus one recommended side quest.
+- **Checklist per item:** wheat 1/1, carrot 0/1, so you see exactly what is missing.
+- **Missing tools:** shows when you don't carry what a quest needs (a pickaxe strong enough, shears, a bottle).
+- **Pin any quest** from the journal to the tracker.
+- **"Quest complete!" popup** in the vanilla advancement style.
+
+### Quest journal (`J`)
+
+- **Quests tab:** every questline as an indented list or a map of how quests lead into each other, with a search
+  box across all questlines.
+- **Discoveries tab:** structures, biomes, underground features, mobs, items, enchantments and effects you have
+  found (over 320 entries), each with a written guide and facts read from the game itself: loot sorted by chance,
+  mob drops, recipes, spawn biomes, where blocks generate, light levels. A "New discovery!" popup tells you when you
+  find something.
+- **Search by what things do:** type "light sources" or "food" to list items by light level or how filling they are,
+  items from other mods included.
+- **Locate nearest** (optional, off by default): finds the closest structure or biome, like `/locate`.
+- **Links in both directions:** a quest links to the items, mobs and places it is about, and each Discoveries entry
+  lists the quests that belong to it.
+- **Guide tab:** 14 topics on how the game works, such as combat timing, hunger and healing, light and monster
+  spawning, villager trading, enchanting, copper ageing, getting your things back after dying and elytra flight.
+- **Things you did before installing count:** past kills, crafted items, visited biomes and found structures are
+  unlocked from the game's own records.
+
+### Story start
+
+- **A new single-player world opens with a black screen** that slowly fades in on your spawn point. Nothing in the
+  world is changed. It can be switched off.
+
+### Settings
+
+- **Options > "StoryQuest..."** (or Mods > StoryQuest > Configure with Mod Menu): show or hide the tracker, modern
+  (rounded) or vanilla (square) look, light, dark or automatic theme (follows dark resource packs), list or map
+  view, locate nearest, show all quests. Saved in `config/storyquest.json`.
+- **Server settings** in `config/storyquest-server.json`: allow locate nearest, play the story start.
+- **Works with other mods:** items in a backpack or extra equipment slots (such as
+  [SotaTweaks](https://github.com/sotadevop/sota-tweaks)) count for quests.
+
+### Commands
+
+- `/storyquest progress` lists your progress in chat.
+- With cheats on: `/storyquest reset quests|discoveries|all`, `/storyquest unlockall` and
+  `/storyquest complete <quest>` for testing.
 
 ## Releasing
 
