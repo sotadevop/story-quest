@@ -1,0 +1,9 @@
+com.mojang.renderpearl.api.device.BackendCreationException: Failed to create window for OpenGL context: Couldn't find matching GLX visual
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/story-quest/story-quest/build/classes/java/gametest:/home/runner/work/story-quest/story-quest/build/resources/gametest:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.19.5/ff9e65cffca4a67f31523e1807fe0855940fcbfa/fabric-loader-0.19.5.jar:/home/runne
+[14:30:30] [Download-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+java.lang.IllegalStateException: Failed to open OpenAL device
+[14:30:33] [Download-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+[14:30:38] [Server thread/INFO] (storyquest) Story intro: playing
+[14:30:39] [Render thread/INFO] (storyquest) Story intro (client): started
+[14:30:48] [Render thread/INFO] (storyquest) Story intro (client): finished

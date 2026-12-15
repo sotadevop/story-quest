@@ -1,0 +1,40 @@
+[14:30:39] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[14:30:40] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd8ca25
+[14:30:40] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd8ca25
+[14:30:40] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd8ca25
+[14:30:40] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd8ca25
+[14:30:40] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd8ca25
+[14:30:40] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd8ca25
+[14:30:40] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd8ca25
+[14:30:40] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd8ca25
+[14:30:40] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: null
+[14:30:40] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[14:30:40] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[14:30:40] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[14:30:40] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[14:30:41] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[14:30:41] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[14:30:42] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[14:30:42] [Render thread/INFO] (Minecraft) Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[14:30:42] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[14:30:48] [Render thread/INFO] (Minecraft) [System] [CHAT] Press J to open your quest journal.
+[14:30:48] [Render thread/INFO] (storyquest) Story intro (client): finished
+[14:30:50] [Render thread/INFO] (Minecraft) Loaded 5 advancements
+[14:30:53] [Render thread/INFO] (Minecraft) [System] [CHAT] New quest: Crafting Table
+[14:30:56] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[14:30:56] [Server thread/INFO] (Minecraft) System chat: Player0 left the game
+[14:30:56] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[14:30:56] [Server thread/INFO] (Minecraft) Stopping server
+[14:30:56] [Server thread/INFO] (Minecraft) Saving players
+[14:30:56] [Server thread/INFO] (Minecraft) Saving worlds
+[14:30:56] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[14:30:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[14:30:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[14:30:57] [Render thread/INFO] (Minecraft) Stopping!
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1797345003227.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/story-quest/story-quest/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 59s
+12 actionable tasks: 11 executed, 1 up-to-date
+Configuration cache entry stored.
