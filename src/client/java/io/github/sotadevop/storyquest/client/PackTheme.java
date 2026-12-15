@@ -11,7 +11,7 @@ import net.minecraft.server.packs.resources.Resource;
 /**
  * Whether the active resource packs make the game's windows dark (a dark GUI pack like
  * Recolourful Containers DARK). Read from the inventory window texture itself, the same texture
- * Sota Tweaks takes its panel colors from, so both mods follow the same pack and any dark pack
+ * SotaTweaks takes its panel colors from, so both mods follow the same pack and any dark pack
  * works, not only one by name. Checked again whenever the selected packs change.
  */
 final class PackTheme {

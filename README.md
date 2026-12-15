@@ -2,15 +2,17 @@
 
 Fabric mod for Minecraft 26.3: a guided quest system with main and side quests, a quest journal and an on-screen tracker. Successor of the "Minecraft Quest" data pack. Personal project.
 
+## Requirements
+
+- Minecraft: Java Edition 26.3
+- Fabric Loader 0.19.5 or newer and Fabric API
+
 ## Install
 
-Put the jar into the `mods` folder together with Fabric API. In multiplayer, both the server and every client need it.
+1. Download the jar from the [latest release](../../releases/latest).
+2. Put it into the `mods` folder together with [Fabric API](https://modrinth.com/mod/fabric-api).
 
-## Build
-
-Every push to GitHub builds the jar (Actions tab, artifact `storyquest`). Locally: `./gradlew build`, output in `build/libs/`.
-
-Requires Java 25.
+In multiplayer, both the server and every client need it.
 
 ## Playing
 
@@ -36,3 +38,13 @@ The written Discoveries entries are in `quests/discoveries/` (`structures.toml`,
 ## Editing interactions
 
 Things you get by clicking (shears on a pumpkin, a bucket on a cow) are hardcoded in Minecraft, so the mod can't read them from recipes or loot tables. They are written in `quests/interactions.toml`; after a change, run `python3 tools/convert_interactions.py` and commit the regenerated file. Axe, hoe and shovel interactions are read from the game's `block_transformer` data and need no entry. `/storyquest selftest` fails if a quest asks for an item that nothing explains how to get.
+
+## Building from source
+
+Every push to GitHub builds the jar (Actions tab, artifact `storyquest`). Locally: `./gradlew build`, output in `build/libs/`.
+
+Requires Java 25.
+
+## License
+
+[GNU General Public License v3.0](LICENSE). You may use, change and share StoryQuest, but any distributed version, including a modified one, must be released under the GPL-3.0 with its source code.
