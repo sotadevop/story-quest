@@ -10,7 +10,7 @@
 	"contact": {
 		"sources": "https://github.com/sotadevop/storyquest"
 	},
-	"license": "All-Rights-Reserved",
+	"license": "GPL-3.0-only",
 	"icon": "assets/storyquest/icon.png",
 	"environment": "*",
 	"entrypoints": {
